@@ -40,7 +40,7 @@ const cases: [string, React.ReactElement][] = [
   ["ImagePlaceholder no icon", <ImagePlaceholder ratio="1:1" showIcon={false} />],
   ["BrowserBar safari iOS glass", <BrowserBar browser="safari-ios" glass />],
   ["BrowserBar safari macOS", <BrowserBar browser="safari-macos" url="salon.example" />],
-  ["TextField disabled", <TextField label="Clinic name" defaultValue="Klinik Seri Melati" disabled />],
+  ["TextField disabled", <TextField label="Business name" defaultValue="Seri Studio" disabled />],
 ];
 
 describe("accessibility (axe-core)", () => {
@@ -123,9 +123,9 @@ describe("behaviour", () => {
     expect(getByLabelText("Phone").getAttribute("aria-invalid")).toBe("true");
   });
   it("TextField disabled is not editable and its label dims", () => {
-    const { getByLabelText, getByText } = render(<TextField label="Clinic name" disabled />);
-    expect((getByLabelText("Clinic name") as HTMLInputElement).disabled).toBe(true);
-    expect((getByText("Clinic name") as HTMLElement).style.color).toBe("var(--color-text-disabled)");
+    const { getByLabelText, getByText } = render(<TextField label="Business name" disabled />);
+    expect((getByLabelText("Business name") as HTMLInputElement).disabled).toBe(true);
+    expect((getByText("Business name") as HTMLElement).style.color).toBe("var(--color-text-disabled)");
   });
   it("SegmentedControl disabled takes no tab stop", () => {
     const { getAllByRole } = render(<SegmentedControl label="View" options={["Day", "Week"]} value="Day" onChange={() => {}} disabled />);

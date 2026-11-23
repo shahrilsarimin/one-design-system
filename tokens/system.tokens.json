@@ -1,6 +1,6 @@
 {
   "$extensions": {
-    "one.version": "1.6.0"
+    "one.version": "1.7.0"
   },
   "opacity": {
     "disabled": {
@@ -182,20 +182,30 @@
       "$description": "Default minimum touch target (iOS value). Use platform/touch-target for the per-platform value: 44pt iOS, 48dp Android, 40px web; never below 24px (WCAG 2.2)."
     },
     "icon": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "12px",
+        "$description": "Icon 12. Dense metadata only (table meta, chip close). Not a tap target on its own."
+      },
       "sm": {
         "$type": "dimension",
         "$value": "16px",
-        "$description": "Inline icons."
+        "$description": "Icon 16. Inline with body-sm text, badges, helper text."
       },
       "md": {
         "$type": "dimension",
         "$value": "20px",
-        "$description": "Default icon."
+        "$description": "Icon 20. Default inside buttons, inputs, menu rows and nav on desktop density."
       },
       "lg": {
         "$type": "dimension",
         "$value": "24px",
-        "$description": "Navigation and empty states."
+        "$description": "Icon 24. Default standalone icon, app bars, tab bars, icon buttons. Matches the 24 px icon frame."
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "32px",
+        "$description": "Icon 32. Empty states, feature tiles and illustration-sized marks."
       }
     },
     "avatar": {

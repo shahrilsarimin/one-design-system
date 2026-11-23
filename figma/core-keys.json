@@ -1,5 +1,5 @@
 {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "note": "Component set keys from DS · 02 Core Components (N3Vi9ZgJbnfcNKDOgpXxJY), generated from figma/core-components.tsv by scripts/catalog.py. Use figma.importComponentSetByKeyAsync(key), then pick a variant by name (see the variants column in the TSV). Icons live in DS · 07 Icons (WljZagDSMq7wZqcpVvWbkz) as icon/<lucide-name>; find them with search_design_system or swap through each component's Icon property.",
   "componentSets": {
     "Button": "f448911d44c37e901f7e4cc044c233040670829a",

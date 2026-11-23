@@ -1,6 +1,6 @@
 {
   "$extensions": {
-    "one.version": "1.6.0"
+    "one.version": "1.7.0"
   },
   "$description": "One DS viewport tier \u00b7 mobile (breakpoints 640 / 1024 / 1440)",
   "layout": {

@@ -22,12 +22,12 @@ Icons come from DS · 07 Icons (Lucide, 1.5 stroke, coloured by icon tokens):
 
 1. In a new Make file, click the kit chip under the prompt and choose **One DS** (published by the One DS Figma team).
 2. Make answers first with a short checklist (platform and size, device chrome and Apple glass, business and people, flow and states, gaps, modes), each with a default; reply to it or say "use defaults" (Rule 1). The kit also forbids real bank, e-wallet, telco and other brand names in sample data, so names are always invented (Rule 2). Then prompt the way a product designer briefs: platform and size, sections in order, the states you need, and any component that does not exist yet. Example that produced the screens below:
-   > Desktop booking dashboard for a dental clinic (1440 wide). Left sidebar nav, page header with a split headline and a search field, 4 stat tiles, a week calendar, and a right panel with today's queue. Also include a 'Patient journey tracker' that does not exist in the kit, built in the One language and marked as a DS gap. Show loading, empty and error states for the queue panel.
+   > Desktop booking dashboard for a small service studio (1440 wide). Left sidebar nav, page header with a split headline and a search field, 4 stat tiles, a week calendar, and a right panel with today's queue. Also include a 'Customer journey tracker' that does not exist in the kit, built in the One language and marked as a DS gap. Show loading, empty and error states for the queue panel.
 3. Make imports the One CSS with `import "@make-kits/one-ds/style.css";` and builds from `components.md`. Missing pieces are composed from existing parts and marked `// DS gap: <name>` so you can propose them back.
 4. Check the result against the checklist in section 5.
 5. To update the kit itself (owners only): edit the files in the kit, click **Update kit**, then **Publish**. Every Make file using One DS picks up the new version. The kit card uses the Foundations cover linked at the top of this guide.
 
-![Make: dental clinic dashboard built with the kit. Raw Make output from the kit test: its sample times and totals predate CNT-09 (12-hour times, two decimals) and are not reference copy](guide-img/make-test-dashboard.jpg)
+![Make: booking dashboard built with the kit. Raw Make output from an earlier kit test (it used the older clinic sample content, since replaced by Seri Studio): its sample times and totals predate CNT-09 (12-hour times, two decimals) and are not reference copy](guide-img/make-test-dashboard.jpg)
 
 The queue panel's error state, generated from the same prompt:
 
@@ -40,7 +40,7 @@ iPhone 17 Pro test (fitness studio app). The "Class capacity meter" is a new com
 ## 3. Build in code
 
 1. Copy `make-kit/styles.css` into your app and import it last. Light is the default; `document.documentElement.dataset.theme = "dark"` for dark, `"high-contrast"` for high contrast.
-2. Use `lucide-react` icons at `strokeWidth={1.5}`, sizes 16 / 20 / 24, coloured with `var(--color-icon-*)`.
+2. Use `lucide-react` icons at `strokeWidth={1.5}`, sizes 12 / 16 / 20 / 24 / 32 (`size/icon/xs` to `xl`; 24 is the default), coloured with `var(--color-icon-*)`.
 3. Start from the reference components in `code/react/` (Button, Text field, Card, Badge, Stat tile, Nav item, Kbd, Segmented control, Gradient, Image placeholder, and the device chrome StatusBar, HomeIndicator and BrowserBar for mockups). They use One variables, so theme and viewport changes apply automatically. For phone mockups use the CSS device frame (`.one-device-stage`, `.one-device` and its `-status`, `-screen`, `-tabbar`, `-home`, `-scrim`, `-sheet`, `-toast` parts, layered by the `--z-*` tokens).
 4. Modes are data attributes on any container: `data-theme`, `data-platform`, `data-text-size="large"`, `data-motion="expressive"` (marketing; ignored when the OS asks for reduced motion) or `"reduced"`, and `data-density="compact"` (40 px fields, 32 px buttons for tables and dashboards).
 5. Tokens for other platforms are in `tokens/` as W3C DTCG files: themes, space, type, motion, `platform.{ios,android,web}`, `viewport.{mobile,tablet,laptop,desktop}` and `component.tokens.json`.

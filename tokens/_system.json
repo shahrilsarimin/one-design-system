@@ -127,17 +127,25 @@
     "value": 44,
     "desc": "Default minimum touch target (iOS value). Use platform/touch-target for the per-platform value: 44pt iOS, 48dp Android, 40px web; never below 24px (WCAG 2.2)."
   },
+  "size/icon/xs": {
+    "value": 12,
+    "desc": "Icon 12. Dense metadata only (table meta, chip close). Not a tap target on its own."
+  },
   "size/icon/sm": {
     "value": 16,
-    "desc": "Inline icons."
+    "desc": "Icon 16. Inline with body-sm text, badges, helper text."
   },
   "size/icon/md": {
     "value": 20,
-    "desc": "Default icon."
+    "desc": "Icon 20. Default inside buttons, inputs, menu rows and nav on desktop density."
   },
   "size/icon/lg": {
     "value": 24,
-    "desc": "Navigation and empty states."
+    "desc": "Icon 24. Default standalone icon, app bars, tab bars, icon buttons. Matches the 24 px icon frame."
+  },
+  "size/icon/xl": {
+    "value": 32,
+    "desc": "Icon 32. Empty states, feature tiles and illustration-sized marks."
   },
   "size/avatar/xs": {
     "value": 24,

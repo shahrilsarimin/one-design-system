@@ -1,24 +1,30 @@
 // One DS · Chart Data
-// Inserts a One chart or progress component with your own data, or updates a chart this plugin made.
-// Instance layers cannot be moved or resized, so the plugin inserts the library component, detaches it
-// and applies the data to the named layers (bar, label, series, arcs, track, fill). Colours, text styles
-// and token bindings come from the library component and are kept.
+// Inserts a One chart or progress component with your own rows, or updates a chart this plugin made.
+// Each row has a label, a value and an optional percent. You name the X axis, the Y axis and the unit;
+// "Auto" picks the chart from the shape of the data. Instance layers cannot be moved or resized, so the
+// plugin inserts the library component, detaches it and applies the data to the named layers (bar,
+// label, series, arcs, track, fill). Colours, text styles and token bindings come from the component.
 
-const PANEL_WIDTH = 320
+const PANEL_WIDTH = 340
 const PLUGIN_KEY = 'oneChart'
 // Must match relaunchButtons[].command in manifest.json. The account-library build uses the plugin id.
 const RELAUNCH = 'open'
 
 type ChartType = 'bar-v' | 'bar-h' | 'histogram' | 'funnel' | 'line' | 'area' | 'spark' | 'donut' | 'gauge' | 'pbar' | 'pring'
 type Viewport = 'Desktop' | 'Tablet' | 'Mobile'
-interface Row { label: string; value: number }
-interface Payload { chart: ChartType; viewport: Viewport; rows: Row[]; mode: 'Value' | 'Percent'; title: string; subtitle: string; prefix: string; suffix: string }
+type Show = 'none' | 'value' | 'percent' | 'both'
+interface Row { label: string; value: number; pct: number | null }
+interface Payload {
+  chart: ChartType | 'auto'; viewport: Viewport; rows: Row[]; mode: 'Value' | 'Percent'
+  title: string; subtitle: string; xTitle: string; yTitle: string; unit: string; unitPos: 'before' | 'after'; show: Show
+}
+interface Resolved extends Payload { chart: ChartType }
 type UiMessage =
   | { type: 'resize'; height: number }
   | { type: 'insert'; payload: Payload }
   | { type: 'update'; payload: Payload }
 
-const SETS: Record<ChartType, { key: string; variant: (v: Viewport) => string; single?: boolean; name: string }> = {
+const SETS: Record<ChartType, { key: string; variant: (v: Viewport) => string; name: string }> = {
   'bar-v': { key: '213ea7f8d3a11d71862e3a9f7b564ba0518c2734', variant: v => 'Orientation=Vertical, Viewport=' + v, name: 'Bar chart' },
   'bar-h': { key: '213ea7f8d3a11d71862e3a9f7b564ba0518c2734', variant: v => 'Orientation=Horizontal, Viewport=' + v, name: 'Bar chart (horizontal)' },
   histogram: { key: '58f533bf99ab24a20962901c8eaa688985615b09', variant: v => 'Type=Count, Viewport=' + v, name: 'Histogram' },
@@ -27,12 +33,13 @@ const SETS: Record<ChartType, { key: string; variant: (v: Viewport) => string; s
   area: { key: '6d4e8364f6e006ea65d864f44cf363de76269454', variant: v => 'Type=Single, Viewport=' + v, name: 'Area chart' },
   spark: { key: '531527da3d808bc611a8e13d9bc7b099d316a5b7', variant: () => 'Trend=Up', name: 'Sparkline' },
   donut: { key: 'abfa2b686a1d1cbe260a0a3645e0f2fea6e59eac', variant: v => 'Type=Donut, Viewport=' + v, name: 'Donut' },
-  gauge: { key: '791eca365342b8176ba6983fa73ff0f17a25d315', variant: v => 'Type=Arc, Viewport=' + v, single: true, name: 'Gauge' },
-  pbar: { key: 'a98a5f63ae5279173deae8e1d55c1a13ed711152', variant: () => 'Value=50', single: true, name: 'Progress bar' },
-  pring: { key: 'ec7b11f32e3ec95273e455e483fb81bf90161643', variant: () => 'Value=50', single: true, name: 'Progress ring' },
+  gauge: { key: '791eca365342b8176ba6983fa73ff0f17a25d315', variant: v => 'Type=Arc, Viewport=' + v, name: 'Gauge' },
+  pbar: { key: 'a98a5f63ae5279173deae8e1d55c1a13ed711152', variant: () => 'Value=50', name: 'Progress bar' },
+  pring: { key: 'ec7b11f32e3ec95273e455e483fb81bf90161643', variant: () => 'Value=50', name: 'Progress ring' },
 }
+const AXIS_CHARTS: ChartType[] = ['bar-v', 'histogram', 'line', 'area', 'bar-h']
 
-figma.showUI(__html__, { width: PANEL_WIDTH, height: 520, themeColors: true })
+figma.showUI(__html__, { width: PANEL_WIDTH, height: 620, themeColors: true })
 figma.root.setRelaunchData({ [RELAUNCH]: 'Insert a One chart with your data' })
 
 function post(type: string, extra: Record<string, unknown> = {}) { figma.ui.postMessage(Object.assign({ type }, extra)) }
@@ -40,10 +47,30 @@ function selectionState() {
   const sel = figma.currentPage.selection
   const node = sel.length === 1 ? sel[0] : null
   const own = node && node.type === 'FRAME' ? node.getPluginData(PLUGIN_KEY) : ''
-  post('selection', { updatable: !!own, chart: own ? (JSON.parse(own) as { chart: ChartType }).chart : null })
+  let saved: unknown = null
+  if (own) { try { saved = JSON.parse(own) } catch (_e) { saved = null } }
+  post('selection', { updatable: !!own, saved })
 }
 figma.on('selectionchange', selectionState)
 selectionState()
+
+// ---------- choosing a chart
+const TIME = /^(mon|tue|wed|thu|fri|sat|sun|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|q[1-4]|w\d|week|\d{1,2}[ :/.-]|\d{4}$|\d{1,2} (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec))/i
+function autoChart(p: Payload): { chart: ChartType; why: string } {
+  const n = p.rows.length
+  if (n === 1) return { chart: 'pbar', why: 'one row, so a progress bar' }
+  const sum = p.rows.reduce((s, r) => s + r.value, 0)
+  const partsOfWhole = p.mode === 'Percent' && n <= 5 && Math.abs(sum - 100) <= 1
+  if (partsOfWhole) return { chart: 'donut', why: 'percent rows that add up to 100, so a donut' }
+  const timeLike = p.rows.filter(r => TIME.test(r.label.trim())).length >= Math.ceil(n * 0.7)
+  if (timeLike && n >= 3) return { chart: 'line', why: 'labels look like dates or periods, so a line chart' }
+  const longLabels = p.rows.some(r => r.label.length > 12)
+  const descending = p.rows.every((r, i, a) => i === 0 || r.value <= a[i - 1].value)
+  if (descending && n >= 3 && n <= 6 && p.rows[0].value > 0 && p.rows[n - 1].value / p.rows[0].value < 0.6 && /\b(steps?|stages?|visits?|visitors?|leads?|enquir\w*|bookings?|booked|sign[- ]?ups?|paid|orders?|checkout|cart|showed up)\b/i.test(p.rows.map(r => r.label).join(' ')))
+    return { chart: 'funnel', why: 'falling steps, so a funnel' }
+  if (longLabels || n > 8) return { chart: 'bar-h', why: longLabels ? 'long labels, so horizontal bars' : 'many categories, so horizontal bars' }
+  return { chart: 'bar-v', why: 'a few categories, so vertical bars' }
+}
 
 // ---------- helpers
 const byName = (root: BaseNode & ChildrenMixin, name: string) => root.findAll(n => n.name === name)
@@ -66,9 +93,27 @@ function niceStep(raw: number) {
 }
 function makeFmt(p: Payload) {
   const decimals = p.rows.some(r => Math.round(r.value) !== r.value) ? 1 : 0
-  return (v: number) => p.prefix + v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + p.suffix
+  const unit = p.mode === 'Percent' ? '%' : p.unit.trim()
+  const pos = p.mode === 'Percent' ? 'after' : p.unitPos
+  const glue = unit.length > 1 && /[a-z]/i.test(unit) ? ' ' : ''
+  return (v: number) => {
+    const n = v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+    if (!unit) return n
+    return pos === 'before' ? unit + glue + n : n + glue + unit
+  }
 }
-function pct(v: number, total: number) { return total > 0 ? Math.round((v / total) * 100) + '%' : '0%' }
+// Share of the total for each row unless the row gives its own percent.
+function shares(p: Payload): number[] {
+  const total = p.rows.reduce((s, r) => s + r.value, 0)
+  return p.rows.map(r => (r.pct != null && isFinite(r.pct) ? r.pct : total > 0 ? (r.value / total) * 100 : 0))
+}
+function pctText(v: number) { return (Math.round(v * 10) / 10).toString().replace(/\.0$/, '') + '%' }
+function rowLabel(p: Payload, i: number, fmt: (v: number) => string, share: number[]) {
+  const v = fmt(p.rows[i].value), s = pctText(share[i])
+  if (p.show === 'percent') return s
+  if (p.show === 'both') return v + ' · ' + s
+  return v
+}
 function header(frame: FrameNode, p: Payload, summary: string) {
   setText(texts(frame, 'title')[0], p.title || texts(frame, 'title')[0]?.characters || '')
   const value = texts(frame, 'value')[0]
@@ -76,7 +121,6 @@ function header(frame: FrameNode, p: Payload, summary: string) {
   const meta = texts(frame, 'meta')[0]
   if (meta && p.subtitle) setText(meta, p.subtitle)
 }
-// match child count to n by cloning the last or removing extras
 function fitCount<T extends SceneNode>(items: T[], n: number): T[] {
   const out = items.slice()
   while (out.length > n && out.length > 1) { const x = out.pop() as T; x.remove() }
@@ -108,14 +152,50 @@ function placeXLabels(frame: FrameNode, plot: FrameNode, centers: number[], labe
     const idx = items.length === centers.length ? j : Math.round(j * step)
     t.textAutoResize = 'WIDTH_AND_HEIGHT'
     setText(t, labels[idx] ?? '')
-    // keep the first and last labels inside the chart so the frame does not clip them
     t.x = Math.round(Math.max(0, Math.min(axis.width - t.width, plot.x - axis.x + centers[idx] - t.width / 2)))
     t.y = 0
   })
 }
+// A text node that copies the look of an existing axis label (font, size, colour token).
+function labelLike(frame: FrameNode, name: string): TextNode | null {
+  const src = (frame.findAll(n => n.type === 'TEXT' && n.name === 'label') as TextNode[])[0] || (frame.findAll(n => n.type === 'TEXT') as TextNode[])[0]
+  if (!src) return null
+  const t = src.clone()
+  t.name = name
+  t.textAutoResize = 'WIDTH_AND_HEIGHT'
+  return t
+}
+// Axis titles: the Y title sits above the plot, unrotated (easier to read than vertical text);
+// the X title sits under the x-axis labels. Old titles are replaced on update.
+function axisTitles(frame: FrameNode, p: Resolved) {
+  for (const n of frame.findAll(x => x.name === 'x-title' || x.name === 'y-title')) n.remove()
+  if (!AXIS_CHARTS.includes(p.chart)) return
+  const isH = p.chart === 'bar-h'
+  const yText = isH ? p.xTitle : p.yTitle, xText = isH ? p.yTitle : p.xTitle
+  const anchor = (byName(frame, isH ? 'bars' : 'plot')[0] as FrameNode | undefined)
+  if (!anchor || !anchor.parent) return
+  const parent = anchor.parent as FrameNode
+  const auto = 'layoutMode' in parent && parent.layoutMode !== 'NONE'
+  if (yText) {
+    const t = labelLike(frame, 'y-title')
+    if (t) {
+      setText(t, yText)
+      if (auto) { parent.insertChild(parent.children.indexOf(anchor), t); t.layoutAlign = 'MIN' } else { parent.appendChild(t); t.x = anchor.x; t.y = anchor.y - t.height - 4 }
+    }
+  }
+  if (xText) {
+    const t = labelLike(frame, 'x-title')
+    if (t) {
+      setText(t, xText)
+      const after = (byName(frame, 'x-axis')[0] as FrameNode | undefined)
+      const ref = after && after.parent === parent ? after : anchor
+      if (auto) { parent.insertChild(parent.children.indexOf(ref) + 1, t); t.layoutAlign = 'CENTER' } else { parent.appendChild(t); t.x = Math.round(ref.x + ref.width / 2 - t.width / 2); t.y = ref.y + ref.height + 4 }
+    }
+  }
+}
 
 // ---------- apply per family
-function applyBarsV(frame: FrameNode, p: Payload, fmt: (v: number) => string) {
+function applyBarsV(frame: FrameNode, p: Resolved, fmt: (v: number) => string) {
   const plot = byName(frame, 'plot')[0] as FrameNode
   const grid = byName(plot, 'grid') as RectangleNode[]
   let bars = (byName(plot, 'bar') as RectangleNode[]).sort((a, b) => a.x - b.x)
@@ -137,35 +217,42 @@ function applyBarsV(frame: FrameNode, p: Payload, fmt: (v: number) => string) {
   const w = n > 1 ? Math.min(w0, step * 0.7) : w0
   const maxIdx = p.rows.reduce((m, r, i, a) => (r.value > a[m].value ? i : m), 0)
   const centers: number[] = []
+  for (const old of byName(plot, 'bar-value')) old.remove()
+  const share = shares(p)
   bars.forEach((b, i) => {
-    const h = Math.max(1, ((p.rows[i].value) / max) * (baseline - top))
+    const h = Math.max(1, (p.rows[i].value / max) * (baseline - top))
     b.resize(w, h)
     b.x = Math.round(n > 1 ? first + i * step + (w0 - w) / 2 : first + (span - w) / 2)
     b.y = Math.round(baseline - h)
     b.fills = highlight && i === maxIdx ? highlight : base
     centers.push(b.x + w / 2)
+    if (p.show !== 'none') {
+      const t = labelLike(frame, 'bar-value')
+      if (t) { plot.appendChild(t); setText(t, rowLabel(p, i, fmt, share)); t.x = Math.round(b.x + w / 2 - t.width / 2); t.y = Math.round(b.y - t.height - 2) }
+    }
   })
   setYAxis(plot, max, baseline, top, v => fmt(v))
   placeXLabels(frame, plot, centers, p.rows.map(r => r.label))
   header(frame, p, fmt(p.rows.reduce((s, r) => s + r.value, 0)))
 }
-function applyBarsH(frame: FrameNode, p: Payload, fmt: (v: number) => string) {
+function applyBarsH(frame: FrameNode, p: Resolved, fmt: (v: number) => string) {
   const list = byName(frame, 'bars')[0] as FrameNode
   const rows = fitCount(list.children.filter(n => n.name === 'row') as FrameNode[], p.rows.length)
   const max = p.mode === 'Percent' ? 100 : Math.max(...p.rows.map(r => r.value), 1)
+  const share = shares(p)
   rows.forEach((row, i) => {
     const r = p.rows[i]
     setText(texts(row, 'label').find(t => t.parent && t.parent.name === 'lbl'), r.label)
-    setText((row.children.filter(n => n.type === 'TEXT') as TextNode[])[0], fmt(r.value))
+    const valueText = (row.children.filter(n => n.type === 'TEXT') as TextNode[])[0]
+    if (valueText) { valueText.visible = p.show !== 'none'; setText(valueText, rowLabel(p, i, fmt, share)) }
     const track = byName(row, 'track')[0] as FrameNode, fill = byName(row, 'fill')[0] as RectangleNode
     fill.resize(Math.max(1, track.width * Math.min(1, r.value / max)), fill.height)
   })
   header(frame, p, fmt(p.rows.reduce((s, r) => s + r.value, 0)))
 }
-function applyFunnel(frame: FrameNode, p: Payload, fmt: (v: number) => string) {
+function applyFunnel(frame: FrameNode, p: Resolved, fmt: (v: number) => string) {
   const list = byName(frame, 'steps')[0] as FrameNode
-  let steps = list.children.filter(n => n.name === 'step') as FrameNode[]
-  // The last step carries the highlight colour, so add and remove steps in the middle.
+  const steps = list.children.filter(n => n.name === 'step') as FrameNode[]
   const proto = steps[Math.min(1, steps.length - 1)]
   while (steps.length > p.rows.length && steps.length > 1) { const i = steps.length > 2 ? steps.length - 2 : steps.length - 1; steps[i].remove(); steps.splice(i, 1) }
   while (steps.length < p.rows.length) { const c = proto.clone(); const lastStep = steps[steps.length - 1]; list.insertChild(list.children.indexOf(lastStep), c); steps.splice(steps.length - 1, 0, c) }
@@ -175,11 +262,12 @@ function applyFunnel(frame: FrameNode, p: Payload, fmt: (v: number) => string) {
     const r = p.rows[i]
     const head = texts(s, 'label')
     setText(head[0], r.label); setText(head[1], fmt(r.value))
-    if (head[2]) { head[2].visible = i > 0; setText(head[2], pct(r.value, first)) }
+    const own = r.pct != null && isFinite(r.pct) ? r.pct : (r.value / first) * 100
+    if (head[2]) { head[2].visible = i > 0; setText(head[2], pctText(own)) }
     const bar = byName(s, 'bar')[0] as RectangleNode
     bar.resize(Math.max(4, maxW * Math.min(1, r.value / first)), bar.height)
   })
-  header(frame, p, pct(p.rows[p.rows.length - 1].value, first))
+  header(frame, p, pctText((p.rows[p.rows.length - 1].value / first) * 100))
 }
 function points(p: Payload, left: number, right: number, top: number, baseline: number, max: number) {
   const n = p.rows.length
@@ -190,7 +278,7 @@ function pathData(pts: { x: number; y: number }[], close?: number) {
   if (close != null) d += ' L ' + pts[pts.length - 1].x.toFixed(2) + ' ' + close.toFixed(2) + ' L ' + pts[0].x.toFixed(2) + ' ' + close.toFixed(2) + ' Z'
   return d
 }
-function applyLine(frame: FrameNode, p: Payload, fmt: (v: number) => string, kind: 'line' | 'area') {
+function applyLine(frame: FrameNode, p: Resolved, fmt: (v: number) => string, kind: 'line' | 'area') {
   const plot = byName(frame, 'plot')[0] as FrameNode
   const grid = byName(plot, 'grid') as RectangleNode[]
   const vectors = plot.findAll(n => n.type === 'VECTOR') as VectorNode[]
@@ -207,7 +295,13 @@ function applyLine(frame: FrameNode, p: Payload, fmt: (v: number) => string, kin
   const dot = plot.findAll(n => n.type === 'ELLIPSE')[0] as EllipseNode | undefined
   if (dot) { const q = pts[pts.length - 1]; dot.x = Math.round(q.x - dot.width / 2); dot.y = Math.round(q.y - dot.height / 2) }
   if (kind === 'line') setYAxis(plot, max, baseline, top, v => fmt(v))
-  // Change badge: first to last value. The badge shows a rise, so hide it when the series falls.
+  for (const old of byName(plot, 'bar-value')) old.remove()
+  if (p.show !== 'none') {
+    const share = shares(p)
+    const i = pts.length - 1
+    const t = labelLike(frame, 'bar-value')
+    if (t) { plot.appendChild(t); setText(t, rowLabel(p, i, fmt, share)); t.x = Math.round(Math.min(pts[i].x - t.width, right - t.width)); t.y = Math.round(pts[i].y - t.height - 6) }
+  }
   const delta = byName(frame, 'delta')[0] as FrameNode | undefined
   if (delta) {
     const a = p.rows[0].value, b = p.rows[p.rows.length - 1].value
@@ -217,11 +311,10 @@ function applyLine(frame: FrameNode, p: Payload, fmt: (v: number) => string, kin
   }
   placeXLabels(frame, plot, pts.map(q => q.x), p.rows.map(r => r.label))
   header(frame, p, fmt(p.rows[p.rows.length - 1].value))
-  // Without a subtitle, describe the range so the old sample range is not left behind.
   const meta = texts(frame, 'meta')[0]
   if (meta && !p.subtitle) setText(meta, p.rows[0].label + ' to ' + p.rows[p.rows.length - 1].label)
 }
-function applySpark(frame: FrameNode, p: Payload) {
+function applySpark(frame: FrameNode, p: Resolved) {
   const v = frame.findAll(n => n.type === 'VECTOR')[0] as VectorNode
   const box = { left: v.x, right: v.x + v.width, top: v.y, bottom: v.y + v.height }
   const vals = p.rows.map(r => r.value)
@@ -232,12 +325,14 @@ function applySpark(frame: FrameNode, p: Payload) {
   const dot = frame.findAll(n => n.type === 'ELLIPSE')[0] as EllipseNode | undefined
   if (dot) { const q = pts[pts.length - 1]; dot.x = Math.round(q.x - dot.width / 2); dot.y = Math.round(q.y - dot.height / 2) }
 }
-function applyDonut(frame: FrameNode, p: Payload, fmt: (v: number) => string) {
+function applyDonut(frame: FrameNode, p: Resolved, fmt: (v: number) => string) {
   const donut = byName(frame, 'donut')[0] as FrameNode
   const arcs = (donut.children.filter(n => n.type === 'ELLIPSE') as EllipseNode[]).sort((a, b) => a.arcData.startingAngle - b.arcData.startingAngle)
   const legend = byName(frame, 'legend')[0] as FrameNode | undefined
-  let rows = p.rows.slice()
-  if (rows.length > arcs.length) { const rest = rows.slice(arcs.length - 1); rows = rows.slice(0, arcs.length - 1).concat([{ label: 'Other', value: rest.reduce((s, r) => s + r.value, 0) }]) }
+  let rows: Row[] = p.rows.slice()
+  if (rows.length > arcs.length) { const rest = rows.slice(arcs.length - 1); rows = rows.slice(0, arcs.length - 1).concat([{ label: 'Other', value: rest.reduce((s, r) => s + r.value, 0), pct: null }]) }
+  const q: Resolved = Object.assign({}, p, { rows })
+  const share = shares(q)
   const total = rows.reduce((s, r) => s + r.value, 0) || 1
   const gap = 0.04, inner = arcs[0].arcData.innerRadius
   let a = -Math.PI / 2
@@ -252,14 +347,20 @@ function applyDonut(frame: FrameNode, p: Payload, fmt: (v: number) => string) {
     const items = legend.children.filter(n => n.name === 'item') as FrameNode[]
     items.forEach((it, i) => {
       it.visible = i < rows.length
-      if (i < rows.length) { const t = texts(it, 'label'); setText(t[0], rows[i].label); setText(t[1], p.mode === 'Percent' ? fmt(rows[i].value) : pct(rows[i].value, total)) }
+      if (i < rows.length) { const t = texts(it, 'label'); setText(t[0], rows[i].label); setText(t[1], q.show === 'value' ? fmt(rows[i].value) : q.show === 'both' ? fmt(rows[i].value) + ' · ' + pctText(share[i]) : pctText(share[i])) }
     })
   }
-  setText(texts(donut, 'center')[0], pct(rows[0].value, total))
+  setText(texts(donut, 'center')[0], pctText(share[0]))
   header(frame, p, fmt(total))
 }
-function single(p: Payload) { const v = p.rows[0]?.value ?? 0; return Math.max(0, Math.min(1, p.mode === 'Percent' ? v / 100 : v / Math.max(p.rows[1]?.value ?? 100, 1))) }
-function applyGauge(frame: FrameNode, p: Payload) {
+function single(p: Payload) {
+  const r = p.rows[0]
+  if (!r) return 0
+  if (r.pct != null && isFinite(r.pct)) return Math.max(0, Math.min(1, r.pct / 100))
+  const v = r.value
+  return Math.max(0, Math.min(1, p.mode === 'Percent' ? v / 100 : v / Math.max(p.rows[1]?.value ?? 100, 1)))
+}
+function applyGauge(frame: FrameNode, p: Resolved) {
   const arcs = (frame.findAll(n => n.type === 'ELLIPSE') as EllipseNode[])
   const track = arcs.reduce((m, x) => (x.arcData.endingAngle > m.arcData.endingAngle ? x : m), arcs[0])
   const val = arcs.find(x => x !== track)
@@ -269,14 +370,14 @@ function applyGauge(frame: FrameNode, p: Payload) {
   setText(label, Math.round(f * 100) + '%')
   header(frame, p, '')
 }
-function applyPbar(frame: FrameNode, p: Payload) {
+function applyPbar(frame: FrameNode, p: Resolved) {
   const f = single(p)
   const track = byName(frame, 'track')[0] as FrameNode, fill = byName(frame, 'fill')[0] as RectangleNode
   fill.resize(Math.max(0.01, track.width * f), fill.height)
   setText(texts(frame, 'value')[0], Math.round(f * 100) + '%')
   setText(texts(frame, 'label')[0], p.rows[0]?.label || p.title || texts(frame, 'label')[0].characters)
 }
-function applyPring(frame: FrameNode, p: Payload) {
+function applyPring(frame: FrameNode, p: Resolved) {
   const f = single(p)
   const prog = byName(frame, 'progress')[0] as EllipseNode
   prog.arcData = { startingAngle: -Math.PI / 2, endingAngle: -Math.PI / 2 + Math.max(0.02, 2 * Math.PI * f), innerRadius: prog.arcData.innerRadius }
@@ -285,15 +386,22 @@ function applyPring(frame: FrameNode, p: Payload) {
 
 // ---------- validation and run
 function validate(p: Payload): string | null {
-  if (!SETS[p.chart]) return 'Choose a chart type.'
-  if (!p.rows.length) return 'Add at least one row as "Label, value".'
+  if (p.chart !== 'auto' && !SETS[p.chart]) return 'Choose a chart type.'
+  if (!p.rows.length) return 'Add at least one row with a label and a value.'
+  if (p.rows.some(r => !r.label.trim())) return 'Every row needs a label.'
   if (p.rows.some(r => !isFinite(r.value) || r.value < 0)) return 'Values must be numbers of 0 or more.'
+  if (p.rows.some(r => r.pct != null && (!isFinite(r.pct) || r.pct < 0 || r.pct > 100))) return 'Percent must be between 0 and 100, or left empty.'
   if (p.rows.length > 24) return 'Use 24 rows or fewer.'
   if (p.mode === 'Percent' && p.rows.some(r => r.value > 100)) return 'In Percent mode every value must be 100 or less.'
   if (['line', 'area', 'spark'].includes(p.chart) && p.rows.length < 2) return 'A line needs at least two rows.'
   return null
 }
-async function apply(frame: FrameNode, p: Payload) {
+function resolve(p: Payload): { r: Resolved; why: string } {
+  if (p.chart !== 'auto') return { r: Object.assign({}, p, { chart: p.chart }), why: '' }
+  const a = autoChart(p)
+  return { r: Object.assign({}, p, { chart: a.chart }), why: a.why }
+}
+async function apply(frame: FrameNode, p: Resolved) {
   await loadFonts(frame)
   const fmt = makeFmt(p)
   switch (p.chart) {
@@ -308,21 +416,20 @@ async function apply(frame: FrameNode, p: Payload) {
     case 'pbar': applyPbar(frame, p); break
     case 'pring': applyPring(frame, p); break
   }
-  frame.setPluginData(PLUGIN_KEY, JSON.stringify({ chart: p.chart, v: 1 }))
+  axisTitles(frame, p)
+  frame.setPluginData(PLUGIN_KEY, JSON.stringify({ v: 2, payload: p }))
   frame.setRelaunchData({ [RELAUNCH]: 'Change the data in this chart' })
 }
-async function insert(p: Payload) {
+async function insert(p: Resolved) {
   const def = SETS[p.chart]
   let set: ComponentSetNode
   try { set = await figma.importComponentSetByKeyAsync(def.key) } catch (_e) { throw new Error('Could not load the One Core library. Enable DS · 02 Core Components in Assets, then try again.') }
-  // Match only the properties this version of the set defines (older published versions have no Viewport).
   const want = def.variant(p.viewport).split(', ').map(pair => pair.split('='))
   const defined = Object.keys(set.componentPropertyDefinitions)
   const comp = (set.children as ComponentNode[]).find(c => want.every(([k, v]) => !defined.includes(k) || (c.variantProperties || {})[k] === v)) || set.defaultVariant
   const vectorFills = comp.findAll(n => n.type === 'VECTOR').map(n => (n as VectorNode).fills)
   const inst = comp.createInstance()
   const frame = inst.detachInstance()
-  // Detaching can reset the paint opacity of a token-bound fill (the 24% area fill), so put the component's fills back.
   frame.findAll(n => n.type === 'VECTOR').forEach((n, i) => { const f = vectorFills[i]; if (f && f !== figma.mixed) (n as VectorNode).fills = f })
   frame.name = def.name + (p.title ? ' · ' + p.title : '')
   const sel = figma.currentPage.selection[0]
@@ -332,22 +439,31 @@ async function insert(p: Payload) {
   figma.currentPage.selection = [frame]
   return frame
 }
+function savedChart(node: FrameNode): ChartType | null {
+  try {
+    const d = JSON.parse(node.getPluginData(PLUGIN_KEY)) as { chart?: ChartType; payload?: Resolved }
+    return d.payload ? d.payload.chart : d.chart || null
+  } catch (_e) { return null }
+}
 
 figma.ui.onmessage = async (m: UiMessage) => {
   if (m.type === 'resize') { figma.ui.resize(PANEL_WIDTH, Math.max(200, Math.min(900, Math.round(m.height)))); return }
-  const p = m.payload
-  const err = validate(p)
+  const err = validate(m.payload)
   if (err) { post('status', { error: true, text: err }); return }
   try {
     if (m.type === 'insert') {
-      const f = await insert(p)
-      post('status', { text: 'Inserted ' + f.name + ' with ' + p.rows.length + ' rows.' })
+      const { r, why } = resolve(m.payload)
+      await insert(r)
+      post('status', { text: 'Inserted ' + SETS[r.chart].name + ' with ' + r.rows.length + ' rows' + (why ? ' (Auto: ' + why + ').' : '.') })
     } else {
       const node = figma.currentPage.selection[0]
       if (!node || node.type !== 'FRAME' || !node.getPluginData(PLUGIN_KEY)) { post('status', { error: true, text: 'Select a chart this plugin inserted.' }); return }
-      const made = JSON.parse(node.getPluginData(PLUGIN_KEY)) as { chart: ChartType }
-      if (made.chart !== p.chart) { post('status', { error: true, text: 'The selected chart is a ' + SETS[made.chart].name + '. Choose that type to update it.' }); return }
-      await apply(node, p)
+      const made = savedChart(node)
+      if (!made) { post('status', { error: true, text: 'This chart has no saved data. Insert a new one.' }); return }
+      const want = m.payload.chart === 'auto' ? made : m.payload.chart
+      if (want !== made) { post('status', { error: true, text: 'The selected chart is a ' + SETS[made].name + '. Choose that type (or Auto) to update it, or insert a new chart.' }); return }
+      const r: Resolved = Object.assign({}, m.payload, { chart: made })
+      await apply(node, r)
       post('status', { text: 'Updated ' + node.name + '.' })
     }
   } catch (e) {

@@ -29,7 +29,7 @@ Voice is product behaviour, not decoration. These rules apply to people and to A
 | Situation | Stakes | Tone | Example |
 | --- | --- | --- | --- |
 | Routine success | Low | Brief, warm | "Booked for Thu 14 Jan, 10:30 AM. We'll remind you at 6:00 PM the evening before." |
-| Onboarding | Low | Encouraging, simple | "Let's set up your clinic. It takes about 3 minutes." |
+| Onboarding | Low | Encouraging, simple | "Let's set up your business. It takes about 3 minutes." |
 | Validation error | Medium | Calm, specific | "Enter a phone number with 10 or 11 digits." |
 | Payment failed | High | Calm, direct, action first | "Payment didn't go through. You haven't been charged. Try again or use another card." |
 | Security alert | Very high | Direct, serious | "We blocked a sign-in from a new device. If this wasn't you, change your password now." |

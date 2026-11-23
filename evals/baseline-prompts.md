@@ -2,7 +2,7 @@
 
 Run each prompt through your agents twice: once with no design system context (baseline), once with the Figma MCP server, Specs and skills. Score both with the rubrics in `judges/`. The difference is the value of the context layer.
 
-1. Build a booking screen for a dental clinic (pick a service, staff and time).
+1. Build a booking screen for a car workshop (pick a service, staff and time).
 2. Build a review screen before paying a restaurant bill with a tip.
 3. Build an empty state for a gym's class schedule.
 4. Write the error message for a failed card payment at checkout.

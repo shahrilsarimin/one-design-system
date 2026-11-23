@@ -1,10 +1,11 @@
 "use strict";
 // One DS · Chart Data
-// Inserts a One chart or progress component with your own data, or updates a chart this plugin made.
-// Instance layers cannot be moved or resized, so the plugin inserts the library component, detaches it
-// and applies the data to the named layers (bar, label, series, arcs, track, fill). Colours, text styles
-// and token bindings come from the library component and are kept.
-const PANEL_WIDTH = 320;
+// Inserts a One chart or progress component with your own rows, or updates a chart this plugin made.
+// Each row has a label, a value and an optional percent. You name the X axis, the Y axis and the unit;
+// "Auto" picks the chart from the shape of the data. Instance layers cannot be moved or resized, so the
+// plugin inserts the library component, detaches it and applies the data to the named layers (bar,
+// label, series, arcs, track, fill). Colours, text styles and token bindings come from the component.
+const PANEL_WIDTH = 340;
 const PLUGIN_KEY = 'oneChart';
 // Must match relaunchButtons[].command in manifest.json. The account-library build uses the plugin id.
 const RELAUNCH = 'open';
@@ -17,21 +18,52 @@ const SETS = {
     area: { key: '6d4e8364f6e006ea65d864f44cf363de76269454', variant: v => 'Type=Single, Viewport=' + v, name: 'Area chart' },
     spark: { key: '531527da3d808bc611a8e13d9bc7b099d316a5b7', variant: () => 'Trend=Up', name: 'Sparkline' },
     donut: { key: 'abfa2b686a1d1cbe260a0a3645e0f2fea6e59eac', variant: v => 'Type=Donut, Viewport=' + v, name: 'Donut' },
-    gauge: { key: '791eca365342b8176ba6983fa73ff0f17a25d315', variant: v => 'Type=Arc, Viewport=' + v, single: true, name: 'Gauge' },
-    pbar: { key: 'a98a5f63ae5279173deae8e1d55c1a13ed711152', variant: () => 'Value=50', single: true, name: 'Progress bar' },
-    pring: { key: 'ec7b11f32e3ec95273e455e483fb81bf90161643', variant: () => 'Value=50', single: true, name: 'Progress ring' },
+    gauge: { key: '791eca365342b8176ba6983fa73ff0f17a25d315', variant: v => 'Type=Arc, Viewport=' + v, name: 'Gauge' },
+    pbar: { key: 'a98a5f63ae5279173deae8e1d55c1a13ed711152', variant: () => 'Value=50', name: 'Progress bar' },
+    pring: { key: 'ec7b11f32e3ec95273e455e483fb81bf90161643', variant: () => 'Value=50', name: 'Progress ring' },
 };
-figma.showUI(__html__, { width: PANEL_WIDTH, height: 520, themeColors: true });
+const AXIS_CHARTS = ['bar-v', 'histogram', 'line', 'area', 'bar-h'];
+figma.showUI(__html__, { width: PANEL_WIDTH, height: 620, themeColors: true });
 figma.root.setRelaunchData({ [RELAUNCH]: 'Insert a One chart with your data' });
 function post(type, extra = {}) { figma.ui.postMessage(Object.assign({ type }, extra)); }
 function selectionState() {
     const sel = figma.currentPage.selection;
     const node = sel.length === 1 ? sel[0] : null;
     const own = node && node.type === 'FRAME' ? node.getPluginData(PLUGIN_KEY) : '';
-    post('selection', { updatable: !!own, chart: own ? JSON.parse(own).chart : null });
+    let saved = null;
+    if (own) {
+        try {
+            saved = JSON.parse(own);
+        }
+        catch (_e) {
+            saved = null;
+        }
+    }
+    post('selection', { updatable: !!own, saved });
 }
 figma.on('selectionchange', selectionState);
 selectionState();
+// ---------- choosing a chart
+const TIME = /^(mon|tue|wed|thu|fri|sat|sun|jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|q[1-4]|w\d|week|\d{1,2}[ :/.-]|\d{4}$|\d{1,2} (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec))/i;
+function autoChart(p) {
+    const n = p.rows.length;
+    if (n === 1)
+        return { chart: 'pbar', why: 'one row, so a progress bar' };
+    const sum = p.rows.reduce((s, r) => s + r.value, 0);
+    const partsOfWhole = p.mode === 'Percent' && n <= 5 && Math.abs(sum - 100) <= 1;
+    if (partsOfWhole)
+        return { chart: 'donut', why: 'percent rows that add up to 100, so a donut' };
+    const timeLike = p.rows.filter(r => TIME.test(r.label.trim())).length >= Math.ceil(n * 0.7);
+    if (timeLike && n >= 3)
+        return { chart: 'line', why: 'labels look like dates or periods, so a line chart' };
+    const longLabels = p.rows.some(r => r.label.length > 12);
+    const descending = p.rows.every((r, i, a) => i === 0 || r.value <= a[i - 1].value);
+    if (descending && n >= 3 && n <= 6 && p.rows[0].value > 0 && p.rows[n - 1].value / p.rows[0].value < 0.6 && /\b(steps?|stages?|visits?|visitors?|leads?|enquir\w*|bookings?|booked|sign[- ]?ups?|paid|orders?|checkout|cart|showed up)\b/i.test(p.rows.map(r => r.label).join(' ')))
+        return { chart: 'funnel', why: 'falling steps, so a funnel' };
+    if (longLabels || n > 8)
+        return { chart: 'bar-h', why: longLabels ? 'long labels, so horizontal bars' : 'many categories, so horizontal bars' };
+    return { chart: 'bar-v', why: 'a few categories, so vertical bars' };
+}
 // ---------- helpers
 const byName = (root, name) => root.findAll(n => n.name === name);
 function texts(root, name) { return root.findAll(n => n.type === 'TEXT' && n.name === name); }
@@ -58,9 +90,30 @@ function niceStep(raw) {
 }
 function makeFmt(p) {
     const decimals = p.rows.some(r => Math.round(r.value) !== r.value) ? 1 : 0;
-    return (v) => p.prefix + v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + p.suffix;
+    const unit = p.mode === 'Percent' ? '%' : p.unit.trim();
+    const pos = p.mode === 'Percent' ? 'after' : p.unitPos;
+    const glue = unit.length > 1 && /[a-z]/i.test(unit) ? ' ' : '';
+    return (v) => {
+        const n = v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+        if (!unit)
+            return n;
+        return pos === 'before' ? unit + glue + n : n + glue + unit;
+    };
 }
-function pct(v, total) { return total > 0 ? Math.round((v / total) * 100) + '%' : '0%'; }
+// Share of the total for each row unless the row gives its own percent.
+function shares(p) {
+    const total = p.rows.reduce((s, r) => s + r.value, 0);
+    return p.rows.map(r => (r.pct != null && isFinite(r.pct) ? r.pct : total > 0 ? (r.value / total) * 100 : 0));
+}
+function pctText(v) { return (Math.round(v * 10) / 10).toString().replace(/\.0$/, '') + '%'; }
+function rowLabel(p, i, fmt, share) {
+    const v = fmt(p.rows[i].value), s = pctText(share[i]);
+    if (p.show === 'percent')
+        return s;
+    if (p.show === 'both')
+        return v + ' · ' + s;
+    return v;
+}
 function header(frame, p, summary) {
     var _a;
     setText(texts(frame, 'title')[0], p.title || ((_a = texts(frame, 'title')[0]) === null || _a === void 0 ? void 0 : _a.characters) || '');
@@ -71,7 +124,6 @@ function header(frame, p, summary) {
     if (meta && p.subtitle)
         setText(meta, p.subtitle);
 }
-// match child count to n by cloning the last or removing extras
 function fitCount(items, n) {
     const out = items.slice();
     while (out.length > n && out.length > 1) {
@@ -108,10 +160,66 @@ function placeXLabels(frame, plot, centers, labels) {
         const idx = items.length === centers.length ? j : Math.round(j * step);
         t.textAutoResize = 'WIDTH_AND_HEIGHT';
         setText(t, (_a = labels[idx]) !== null && _a !== void 0 ? _a : '');
-        // keep the first and last labels inside the chart so the frame does not clip them
         t.x = Math.round(Math.max(0, Math.min(axis.width - t.width, plot.x - axis.x + centers[idx] - t.width / 2)));
         t.y = 0;
     });
+}
+// A text node that copies the look of an existing axis label (font, size, colour token).
+function labelLike(frame, name) {
+    const src = frame.findAll(n => n.type === 'TEXT' && n.name === 'label')[0] || frame.findAll(n => n.type === 'TEXT')[0];
+    if (!src)
+        return null;
+    const t = src.clone();
+    t.name = name;
+    t.textAutoResize = 'WIDTH_AND_HEIGHT';
+    return t;
+}
+// Axis titles: the Y title sits above the plot, unrotated (easier to read than vertical text);
+// the X title sits under the x-axis labels. Old titles are replaced on update.
+function axisTitles(frame, p) {
+    for (const n of frame.findAll(x => x.name === 'x-title' || x.name === 'y-title'))
+        n.remove();
+    if (!AXIS_CHARTS.includes(p.chart))
+        return;
+    const isH = p.chart === 'bar-h';
+    const yText = isH ? p.xTitle : p.yTitle, xText = isH ? p.yTitle : p.xTitle;
+    const anchor = byName(frame, isH ? 'bars' : 'plot')[0];
+    if (!anchor || !anchor.parent)
+        return;
+    const parent = anchor.parent;
+    const auto = 'layoutMode' in parent && parent.layoutMode !== 'NONE';
+    if (yText) {
+        const t = labelLike(frame, 'y-title');
+        if (t) {
+            setText(t, yText);
+            if (auto) {
+                parent.insertChild(parent.children.indexOf(anchor), t);
+                t.layoutAlign = 'MIN';
+            }
+            else {
+                parent.appendChild(t);
+                t.x = anchor.x;
+                t.y = anchor.y - t.height - 4;
+            }
+        }
+    }
+    if (xText) {
+        const t = labelLike(frame, 'x-title');
+        if (t) {
+            setText(t, xText);
+            const after = byName(frame, 'x-axis')[0];
+            const ref = after && after.parent === parent ? after : anchor;
+            if (auto) {
+                parent.insertChild(parent.children.indexOf(ref) + 1, t);
+                t.layoutAlign = 'CENTER';
+            }
+            else {
+                parent.appendChild(t);
+                t.x = Math.round(ref.x + ref.width / 2 - t.width / 2);
+                t.y = ref.y + ref.height + 4;
+            }
+        }
+    }
 }
 // ---------- apply per family
 function applyBarsV(frame, p, fmt) {
@@ -137,13 +245,25 @@ function applyBarsV(frame, p, fmt) {
     const w = n > 1 ? Math.min(w0, step * 0.7) : w0;
     const maxIdx = p.rows.reduce((m, r, i, a) => (r.value > a[m].value ? i : m), 0);
     const centers = [];
+    for (const old of byName(plot, 'bar-value'))
+        old.remove();
+    const share = shares(p);
     bars.forEach((b, i) => {
-        const h = Math.max(1, ((p.rows[i].value) / max) * (baseline - top));
+        const h = Math.max(1, (p.rows[i].value / max) * (baseline - top));
         b.resize(w, h);
         b.x = Math.round(n > 1 ? first + i * step + (w0 - w) / 2 : first + (span - w) / 2);
         b.y = Math.round(baseline - h);
         b.fills = highlight && i === maxIdx ? highlight : base;
         centers.push(b.x + w / 2);
+        if (p.show !== 'none') {
+            const t = labelLike(frame, 'bar-value');
+            if (t) {
+                plot.appendChild(t);
+                setText(t, rowLabel(p, i, fmt, share));
+                t.x = Math.round(b.x + w / 2 - t.width / 2);
+                t.y = Math.round(b.y - t.height - 2);
+            }
+        }
     });
     setYAxis(plot, max, baseline, top, v => fmt(v));
     placeXLabels(frame, plot, centers, p.rows.map(r => r.label));
@@ -153,10 +273,15 @@ function applyBarsH(frame, p, fmt) {
     const list = byName(frame, 'bars')[0];
     const rows = fitCount(list.children.filter(n => n.name === 'row'), p.rows.length);
     const max = p.mode === 'Percent' ? 100 : Math.max(...p.rows.map(r => r.value), 1);
+    const share = shares(p);
     rows.forEach((row, i) => {
         const r = p.rows[i];
         setText(texts(row, 'label').find(t => t.parent && t.parent.name === 'lbl'), r.label);
-        setText(row.children.filter(n => n.type === 'TEXT')[0], fmt(r.value));
+        const valueText = row.children.filter(n => n.type === 'TEXT')[0];
+        if (valueText) {
+            valueText.visible = p.show !== 'none';
+            setText(valueText, rowLabel(p, i, fmt, share));
+        }
         const track = byName(row, 'track')[0], fill = byName(row, 'fill')[0];
         fill.resize(Math.max(1, track.width * Math.min(1, r.value / max)), fill.height);
     });
@@ -164,8 +289,7 @@ function applyBarsH(frame, p, fmt) {
 }
 function applyFunnel(frame, p, fmt) {
     const list = byName(frame, 'steps')[0];
-    let steps = list.children.filter(n => n.name === 'step');
-    // The last step carries the highlight colour, so add and remove steps in the middle.
+    const steps = list.children.filter(n => n.name === 'step');
     const proto = steps[Math.min(1, steps.length - 1)];
     while (steps.length > p.rows.length && steps.length > 1) {
         const i = steps.length > 2 ? steps.length - 2 : steps.length - 1;
@@ -185,14 +309,15 @@ function applyFunnel(frame, p, fmt) {
         const head = texts(s, 'label');
         setText(head[0], r.label);
         setText(head[1], fmt(r.value));
+        const own = r.pct != null && isFinite(r.pct) ? r.pct : (r.value / first) * 100;
         if (head[2]) {
             head[2].visible = i > 0;
-            setText(head[2], pct(r.value, first));
+            setText(head[2], pctText(own));
         }
         const bar = byName(s, 'bar')[0];
         bar.resize(Math.max(4, maxW * Math.min(1, r.value / first)), bar.height);
     });
-    header(frame, p, pct(p.rows[p.rows.length - 1].value, first));
+    header(frame, p, pctText((p.rows[p.rows.length - 1].value / first) * 100));
 }
 function points(p, left, right, top, baseline, max) {
     const n = p.rows.length;
@@ -227,7 +352,19 @@ function applyLine(frame, p, fmt, kind) {
     }
     if (kind === 'line')
         setYAxis(plot, max, baseline, top, v => fmt(v));
-    // Change badge: first to last value. The badge shows a rise, so hide it when the series falls.
+    for (const old of byName(plot, 'bar-value'))
+        old.remove();
+    if (p.show !== 'none') {
+        const share = shares(p);
+        const i = pts.length - 1;
+        const t = labelLike(frame, 'bar-value');
+        if (t) {
+            plot.appendChild(t);
+            setText(t, rowLabel(p, i, fmt, share));
+            t.x = Math.round(Math.min(pts[i].x - t.width, right - t.width));
+            t.y = Math.round(pts[i].y - t.height - 6);
+        }
+    }
     const delta = byName(frame, 'delta')[0];
     if (delta) {
         const a = p.rows[0].value, b = p.rows[p.rows.length - 1].value;
@@ -237,7 +374,6 @@ function applyLine(frame, p, fmt, kind) {
     }
     placeXLabels(frame, plot, pts.map(q => q.x), p.rows.map(r => r.label));
     header(frame, p, fmt(p.rows[p.rows.length - 1].value));
-    // Without a subtitle, describe the range so the old sample range is not left behind.
     const meta = texts(frame, 'meta')[0];
     if (meta && !p.subtitle)
         setText(meta, p.rows[0].label + ' to ' + p.rows[p.rows.length - 1].label);
@@ -265,8 +401,10 @@ function applyDonut(frame, p, fmt) {
     let rows = p.rows.slice();
     if (rows.length > arcs.length) {
         const rest = rows.slice(arcs.length - 1);
-        rows = rows.slice(0, arcs.length - 1).concat([{ label: 'Other', value: rest.reduce((s, r) => s + r.value, 0) }]);
+        rows = rows.slice(0, arcs.length - 1).concat([{ label: 'Other', value: rest.reduce((s, r) => s + r.value, 0), pct: null }]);
     }
+    const q = Object.assign({}, p, { rows });
+    const share = shares(q);
     const total = rows.reduce((s, r) => s + r.value, 0) || 1;
     const gap = 0.04, inner = arcs[0].arcData.innerRadius;
     let a = -Math.PI / 2;
@@ -288,14 +426,23 @@ function applyDonut(frame, p, fmt) {
             if (i < rows.length) {
                 const t = texts(it, 'label');
                 setText(t[0], rows[i].label);
-                setText(t[1], p.mode === 'Percent' ? fmt(rows[i].value) : pct(rows[i].value, total));
+                setText(t[1], q.show === 'value' ? fmt(rows[i].value) : q.show === 'both' ? fmt(rows[i].value) + ' · ' + pctText(share[i]) : pctText(share[i]));
             }
         });
     }
-    setText(texts(donut, 'center')[0], pct(rows[0].value, total));
+    setText(texts(donut, 'center')[0], pctText(share[0]));
     header(frame, p, fmt(total));
 }
-function single(p) { var _a, _b, _c, _d; const v = (_b = (_a = p.rows[0]) === null || _a === void 0 ? void 0 : _a.value) !== null && _b !== void 0 ? _b : 0; return Math.max(0, Math.min(1, p.mode === 'Percent' ? v / 100 : v / Math.max((_d = (_c = p.rows[1]) === null || _c === void 0 ? void 0 : _c.value) !== null && _d !== void 0 ? _d : 100, 1))); }
+function single(p) {
+    var _a, _b;
+    const r = p.rows[0];
+    if (!r)
+        return 0;
+    if (r.pct != null && isFinite(r.pct))
+        return Math.max(0, Math.min(1, r.pct / 100));
+    const v = r.value;
+    return Math.max(0, Math.min(1, p.mode === 'Percent' ? v / 100 : v / Math.max((_b = (_a = p.rows[1]) === null || _a === void 0 ? void 0 : _a.value) !== null && _b !== void 0 ? _b : 100, 1)));
+}
 function applyGauge(frame, p) {
     const arcs = frame.findAll(n => n.type === 'ELLIPSE');
     const track = arcs.reduce((m, x) => (x.arcData.endingAngle > m.arcData.endingAngle ? x : m), arcs[0]);
@@ -323,12 +470,16 @@ function applyPring(frame, p) {
 }
 // ---------- validation and run
 function validate(p) {
-    if (!SETS[p.chart])
+    if (p.chart !== 'auto' && !SETS[p.chart])
         return 'Choose a chart type.';
     if (!p.rows.length)
-        return 'Add at least one row as "Label, value".';
+        return 'Add at least one row with a label and a value.';
+    if (p.rows.some(r => !r.label.trim()))
+        return 'Every row needs a label.';
     if (p.rows.some(r => !isFinite(r.value) || r.value < 0))
         return 'Values must be numbers of 0 or more.';
+    if (p.rows.some(r => r.pct != null && (!isFinite(r.pct) || r.pct < 0 || r.pct > 100)))
+        return 'Percent must be between 0 and 100, or left empty.';
     if (p.rows.length > 24)
         return 'Use 24 rows or fewer.';
     if (p.mode === 'Percent' && p.rows.some(r => r.value > 100))
@@ -336,6 +487,12 @@ function validate(p) {
     if (['line', 'area', 'spark'].includes(p.chart) && p.rows.length < 2)
         return 'A line needs at least two rows.';
     return null;
+}
+function resolve(p) {
+    if (p.chart !== 'auto')
+        return { r: Object.assign({}, p, { chart: p.chart }), why: '' };
+    const a = autoChart(p);
+    return { r: Object.assign({}, p, { chart: a.chart }), why: a.why };
 }
 async function apply(frame, p) {
     await loadFonts(frame);
@@ -373,7 +530,8 @@ async function apply(frame, p) {
             applyPring(frame, p);
             break;
     }
-    frame.setPluginData(PLUGIN_KEY, JSON.stringify({ chart: p.chart, v: 1 }));
+    axisTitles(frame, p);
+    frame.setPluginData(PLUGIN_KEY, JSON.stringify({ v: 2, payload: p }));
     frame.setRelaunchData({ [RELAUNCH]: 'Change the data in this chart' });
 }
 async function insert(p) {
@@ -385,14 +543,12 @@ async function insert(p) {
     catch (_e) {
         throw new Error('Could not load the One Core library. Enable DS · 02 Core Components in Assets, then try again.');
     }
-    // Match only the properties this version of the set defines (older published versions have no Viewport).
     const want = def.variant(p.viewport).split(', ').map(pair => pair.split('='));
     const defined = Object.keys(set.componentPropertyDefinitions);
     const comp = set.children.find(c => want.every(([k, v]) => !defined.includes(k) || (c.variantProperties || {})[k] === v)) || set.defaultVariant;
     const vectorFills = comp.findAll(n => n.type === 'VECTOR').map(n => n.fills);
     const inst = comp.createInstance();
     const frame = inst.detachInstance();
-    // Detaching can reset the paint opacity of a token-bound fill (the 24% area fill), so put the component's fills back.
     frame.findAll(n => n.type === 'VECTOR').forEach((n, i) => { const f = vectorFills[i]; if (f && f !== figma.mixed)
         n.fills = f; });
     frame.name = def.name + (p.title ? ' · ' + p.title : '');
@@ -410,21 +566,30 @@ async function insert(p) {
     figma.currentPage.selection = [frame];
     return frame;
 }
+function savedChart(node) {
+    try {
+        const d = JSON.parse(node.getPluginData(PLUGIN_KEY));
+        return d.payload ? d.payload.chart : d.chart || null;
+    }
+    catch (_e) {
+        return null;
+    }
+}
 figma.ui.onmessage = async (m) => {
     if (m.type === 'resize') {
         figma.ui.resize(PANEL_WIDTH, Math.max(200, Math.min(900, Math.round(m.height))));
         return;
     }
-    const p = m.payload;
-    const err = validate(p);
+    const err = validate(m.payload);
     if (err) {
         post('status', { error: true, text: err });
         return;
     }
     try {
         if (m.type === 'insert') {
-            const f = await insert(p);
-            post('status', { text: 'Inserted ' + f.name + ' with ' + p.rows.length + ' rows.' });
+            const { r, why } = resolve(m.payload);
+            await insert(r);
+            post('status', { text: 'Inserted ' + SETS[r.chart].name + ' with ' + r.rows.length + ' rows' + (why ? ' (Auto: ' + why + ').' : '.') });
         }
         else {
             const node = figma.currentPage.selection[0];
@@ -432,12 +597,18 @@ figma.ui.onmessage = async (m) => {
                 post('status', { error: true, text: 'Select a chart this plugin inserted.' });
                 return;
             }
-            const made = JSON.parse(node.getPluginData(PLUGIN_KEY));
-            if (made.chart !== p.chart) {
-                post('status', { error: true, text: 'The selected chart is a ' + SETS[made.chart].name + '. Choose that type to update it.' });
+            const made = savedChart(node);
+            if (!made) {
+                post('status', { error: true, text: 'This chart has no saved data. Insert a new one.' });
                 return;
             }
-            await apply(node, p);
+            const want = m.payload.chart === 'auto' ? made : m.payload.chart;
+            if (want !== made) {
+                post('status', { error: true, text: 'The selected chart is a ' + SETS[made].name + '. Choose that type (or Auto) to update it, or insert a new chart.' });
+                return;
+            }
+            const r = Object.assign({}, m.payload, { chart: made });
+            await apply(node, r);
             post('status', { text: 'Updated ' + node.name + '.' });
         }
     }

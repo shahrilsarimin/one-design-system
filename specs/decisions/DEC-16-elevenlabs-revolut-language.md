@@ -21,7 +21,7 @@ service-business patterns (booking dashboard, footer, motion).
 **Spacing rule.** 4 px base. 8 between items inside one decision (icon to label, label to field), 24 between
 decisions (field groups, cards), 48–160 between sections by viewport. Full table in DESIGN-LANGUAGE.md.
 
-**Exception (charts).** Data visualisation may use teal, lilac, ember, green, amber and sky (`dataviz/categorical/2-7`) to separate series; ink is always series 1 and electric is never a chart hue. Outside charts, electric means live state only (focus is an ink ring since 1.6.0) and ember/lilac appear only inside the Gradient component (a mesh, never a round orb).
+**Exception (charts).** Data visualisation may use teal, lilac, ember, green, amber and sky (`dataviz/categorical/2-7`) to separate series; ink is always series 1 and electric is never a chart hue. Outside charts, electric means live state and focus (the ring went back to blue in 1.7.0) and ember/lilac appear only inside the Gradient component (a mesh, never a round orb).
 
 **Why.** The owner wants One to feel like an ElevenLabs/Revolut product, not a bank template, and to serve 100+
 industries rather than only finance. Neutral, typographic systems travel across industries; colour stays scarce.

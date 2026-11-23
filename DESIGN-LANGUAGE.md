@@ -1,4 +1,4 @@
-# One Design System v1.5 · Design language
+# One Design System v1.7 · Design language
 
 One is a universal product system. The visual language is led by **ElevenLabs** (warm stone, black pills, airy Geist Light headlines, Inter UI, hairline rings, quiet motion) and disciplined by **Revolut** (big centred statements, black bands, phone-first product cards, glass chips, a confident 300 ms curve). Business and booking patterns come from **Mudah AI** (agent dashboards, chat-app-native flows, audit → build → managed pricing, a quiet site-map footer). The One logo (pixel 1) and the Grid pattern stay.
 
@@ -37,7 +37,7 @@ Rules: never Bold in body (Medium is the heaviest UI weight); headlines are Ligh
 - App screens: page stone `--color-surface-sunken` `#F5F3F1` with white `--color-surface-raised` cards (`elevation/1` ring). Marketing pages: page white `--color-surface-base` with stone feature tiles. Hover `#F5F3F1`, hover `#F5F3F1` (on stone: `surface/hover-on-sunken` `#EBE8E4`), selected `#EBE8E4`, hairline `#E5E2DD`.
 - Ink is pure black; secondary text `#68635C`, tertiary `#8C867E` (large or decorative only).
 - **Primary action = black pill** (white on dark). Secondary = white pill + `elevation/1` ring. Ghost = text with hover fill.
-- **Accent electric `#0447FF`**: live state only (the calendar now line, unread and live dots). **Focus is never blue**: a 2 px ink ring (black on light, white on dark) with a 2 px gap in the surface colour (`focus/ring` effect in Figma, `outline` + `outline-offset` in CSS). Selection, progress and switches on are black (white on dark). Never decoration and never a second primary button.
+- **Accent electric `#0447FF`**: live state (the calendar now line, unread and live dots) and focus. **Focus is blue**: a 2 px electric ring (600 on light, 400 on dark, 800 in high contrast) with a 2 px gap in the surface colour, so it reads on white, stone and the black primary pill alike (`focus/ring` effect in Figma, `outline` + `outline-offset` in CSS). Selection, progress and switches on are black (white on dark). Never decoration and never a second primary button.
 - **Ember and lilac**: only inside the Gradient component (hero visuals, feature media, CTA panels, covers). Since 1.8 the gradient is a mesh: three or four elongated fields (ember/400 `#FC7D5C`, ember/200, lilac/300 `#C9A7FF`, lilac/100 and the base surface) blurred into each other over stone with a fixed grain, in four tones (Dusk, Ember, Lilac, Mist). It never reads as one round orb and never sits behind dense text; electric is not part of it and stays for live state.
 - **Images**: designs and Make builds use the black Image placeholder (`media/placeholder/bg`, black in every theme) with a ratio label until real media exists; no stock photos.
 - **Device chrome**: every screen shows where it runs (Status bar, Home indicator, Android navigation, iOS keyboard, Safari and Chrome bars, macOS window bar), with an Apple glass option.
@@ -53,7 +53,7 @@ Rules: never Bold in body (Medium is the heaviest UI weight); headlines are Ligh
 | On inverse bands | `icon/inverse` |
 | Status | `feedback/*/icon` |
 | Disabled | `icon/disabled` |
-Icons are Lucide 1.5 px (DEC-17), 16 / 20 / 24, and always bound to one of these tokens; never a raw fill, never a hue for decoration.
+Icons are Lucide 1.5 px (DEC-17), outlined to one vector per icon so they scale with the frame, sized 12 / 16 / 20 / 24 / 32 from `size/icon/xs` to `size/icon/xl` (24 is the default and the touch-target content size), and always bound to one of these tokens; never a raw fill, never a hue for decoration.
 
 ## 4. Spacing architecture (4 px base)
 
@@ -119,4 +119,12 @@ Under `prefers-reduced-motion` all loops stop and reveals appear instantly. No b
 
 ## 9. Extending the system (when a component does not exist)
 
-Compose it from existing parts and tokens, in this order: 1) pick the nearest existing component and nest it; 2) use only tokens from sections 3-5; 3) match the anatomy rules: pill for anything you press, 12 radius for anything you type into, 16 for containers; 4) Inter 15/22 for content, Inter Medium 14/20 for labels, Geist only for titles and figures; 5) icon tokens from section 3; 6) state set: default, hover, pressed, focus (2 px ink ring with a 2 px gap outside the control; fields use a 1 px ink edge plus the 4 px soft halo), disabled, loading, error; 7) name it `Category / Name` and flag it as a DS gap for review.
+Compose it from existing parts and tokens, in this order: 1) pick the nearest existing component and nest it; 2) use only tokens from sections 3-5; 3) match the anatomy rules: pill for anything you press, 12 radius for anything you type into, 16 for containers; 4) Inter 15/22 for content, Inter Medium 14/20 for labels, Geist only for titles and figures; 5) icon tokens from section 3; 6) state set: default, hover, pressed, focus (2 px electric ring with a 2 px gap outside the control; fields use a 1 px electric edge plus the 4 px blue halo), disabled, loading, error; 7) name it `Category / Name` and flag it as a DS gap for review.
+
+## 10. Properties, nested components and slots
+
+Every Core set exposes what a designer changes, so nobody detaches an instance to edit it:
+- **Text** properties for every visible string (labels, titles, helper text), **boolean** properties to show or hide optional parts (`Show icon`, `Show description`), and **variant** properties only for real modes and states.
+- **Nested instances** for parts that are components in their own right: a Phone field contains a Flag and exposes it, so the country is picked in the parent's panel; an icon is an **instance swap** (`Icon`, `Chevron icon`) limited to the Icons library.
+- **Slots** where the content is open: Button group (Buttons), Avatar group (Avatars), Card (Content), Dialog and Drawer (Body), Bottom sheet (Content), Popover, Empty state, Hover card, Action bar and Page header (Actions), Top app bar (Trailing actions), Form section (Fields), Filter bar (Filters) and Mega menu (Featured). A slot lists its preferred components and keeps the parent's padding and gap, so whatever goes in lines up. Use a slot instead of a fixed number of hidden copies; keep a fixed structure (Tabs, Stepper, Segmented control) where the parts must stay the same.
+- In code a slot is `children` or a named node prop (`actions`, `content`), and an instance swap is an icon prop.

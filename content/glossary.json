@@ -1,6 +1,6 @@
 {
-  "version": "1.6.0",
-  "notes": "One DS glossary for service businesses (clinics, salons, studios, restaurants, retail). Each term lists the approved word, banned alternatives, a definition and the Bahasa Melayu translation. regulated=true means legal or compliance wording that must be used exactly as written; add such terms only with the approved text supplied by the business. Examples use invented names only; never real bank, wallet or employer names.",
+  "version": "1.7.0",
+  "notes": "One DS glossary for service businesses (studios, salons, clinics, restaurants, retail). Each term lists the approved word, banned alternatives, a definition and the Bahasa Melayu translation. regulated=true means legal or compliance wording that must be used exactly as written; add such terms only with the approved text supplied by the business. Examples use invented names only; never real bank, wallet or employer names.",
   "terms": [
     {
       "term": "booking",
@@ -111,7 +111,7 @@
         "diagnosis",
         "treatment advice from the AI"
       ],
-      "definition": "Disclosure shown when an AI receptionist chats for a clinic (GRD-06, SYS-05). Use the approved text exactly; the clinic may supply its own approved wording.",
+      "definition": "Disclosure shown when an AI receptionist chats for a business (GRD-06, SYS-05). Use the approved text exactly; the business may supply its own approved wording.",
       "regulated": true,
       "translations": {
         "ms": "Penyambut tetamu AI kami boleh membuat, menukar tempahan dan menjawab soalan tentang perkhidmatan dan harga. Ia tidak boleh memberi nasihat perubatan. Untuk apa-apa berkaitan kesihatan anda, sila berbincang dengan doktor."

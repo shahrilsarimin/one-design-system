@@ -255,7 +255,7 @@
     "scopes": [
       "STROKE_COLOR"
     ],
-    "description": "Focus ring: 2 px ink (black on light, white on dark) with a 2 px gap in the surface colour (CSS outline-offset; in Figma the focus/ring effect). Never blue."
+    "description": "Focus ring: 2 px electric blue (600 on light, 400 on dark, 800 in high contrast) with a 2 px gap in the surface colour (CSS outline-offset; in Figma the focus/ring effect). Blue reads as focus on every fill, including the black primary pill."
   },
   "action/primary/bg": {
     "light": "role.primary",

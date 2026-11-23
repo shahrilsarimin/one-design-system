@@ -1,5 +1,5 @@
 {
- "version": "1.6.0",
+ "version": "1.7.0",
  "$description": "Machine-readable migration for One DS (CHANGELOG 'Migration'), cumulative: 1.4.0 renames plus 1.5.0 (1.6.0 adds components and tokens and renames nothing). Component keys did not change, so instances stay linked; apply these to code, prompts and saved Make outputs. null means the property became a plain text layer: override the layer instead. Core 1.7.0 also adds a State axis (Default, Disabled) to Segmented control, Time picker, Rating, Keypad key, Tabs, Pagination and Tab bar, and a Disabled option to every other interactive State axis. 1.5.0: Device bar is replaced by Status bar + Home indicator (iOS, iPadOS) or Status bar + Android navigation bar; Feature card Media=Orb becomes Media=Gradient; the four Brand App icon components give way to App icon template (Platform × Appearance); the Brand Logo property tone is now Tone; the Viewport token footer/wordmark-stroke is removed.",
  "components": {
   "Balance hero": "Revenue hero",

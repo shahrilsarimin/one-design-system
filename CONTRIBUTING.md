@@ -21,7 +21,7 @@ The repository is private: contributions come from collaborators the owner has i
 
 ## Rules that never bend
 - Never hardcode a value that a token covers.
-- No real bank, e-wallet, fintech, payment network, fund, utility, telco, mall, messaging-app or employer names in examples or screenshots, including text inside images (CI checks text only, so check every screenshot by eye). Use invented names (Klinik Seri Melati, Studio Lima).
+- No real bank, e-wallet, fintech, payment network, fund, utility, telco, mall, messaging-app or employer names in examples or screenshots, including text inside images (CI checks text only, so check every screenshot by eye). Use invented names (Seri Studio, Studio Lima).
 - The owner's GitHub handle appears only where GitHub needs it: the repository URL (llms.txt, llms-full.txt and scripts/build_llms.py, which generates them, and SECURITY.md), `.github/CODEOWNERS` and the noreply commit author. The owner's full name appears only in LICENSE. No personal email anywhere.
 - Keep this project in the personal Figma team and personal GitHub account; it is separate from any employer work.
 

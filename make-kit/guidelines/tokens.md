@@ -1,4 +1,4 @@
-# Tokens (v1.6.0)
+# Tokens (v1.7.0)
 
 Hierarchy: **Primitives** (raw values, hidden) → **Brand** (One) → **Theme** roles (Light default · Dark · High contrast) → **Component** tokens. Modifiers: **Viewport** (Mobile · Tablet · Laptop · Desktop), **Platform** (iOS · Android · Web), **Density**, **Typography** (Default · Large text), **Motion** (Standard · Expressive · Reduced).
 Use the highest tier that fits: component token → theme role → never a primitive. CSS variable = token path with `/` replaced by `-` and a `--` prefix (`color/surface/base` → `--color-surface-base`).
@@ -33,7 +33,7 @@ Use the highest tier that fits: component token → theme role → never a primi
 | `--color-border-default` | #E5E2DD | #2E2B28 | Hairlines, dividers, card edges (#E5E2DD on light). |
 | `--color-border-subtle` | #EBE8E4 | #1F1F1F | Section guide lines and table row dividers. |
 | `--color-border-strong` | #8C867E | #777169 | Outlined controls, checkbox and radio edges (3:1). |
-| `--color-border-focus` | #000000 | #FFFFFF | Focus ring: 2 px ink (black on light, white on dark) with a 2 px gap in the surface colour (CSS outline-offset; in Figma the focus/ring effect). Never blue. |
+| `--color-border-focus` | #0447FF | #7BA6FD | Focus ring: 2 px electric blue (600 on light, 400 on dark, 800 in high contrast) with a 2 px gap in the surface colour (CSS outline-offset; in Figma the focus/ring effect). Blue reads as focus on every fill, including the black primary pill. |
 | `--color-action-primary-bg` | #000000 | #FFFFFF | Primary pill: black on light, white on dark. One per view. |
 | `--color-action-primary-bg-hover` | #1F1F1F | #EBE8E4 | Primary hover (pointer devices). |
 | `--color-action-primary-bg-pressed` | #44403B | #E5E2DD | Primary pressed. |

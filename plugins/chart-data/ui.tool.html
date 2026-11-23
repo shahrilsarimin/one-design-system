@@ -15,6 +15,9 @@
     #plugin-root { height: auto; }
     body > #plugin-root > fig-footer { background-color: var(--figma-color-bg); box-shadow: inset 0 1px 0 0 var(--figma-color-border); border-radius: 0 0 var(--radius-large) var(--radius-large); }
     .hint { margin: 0; color: var(--figma-color-text-secondary); font-size: 11px; line-height: 16px; }
+    .rows { display: grid; grid-template-columns: 1fr 64px 52px 24px; gap: 4px 6px; align-items: center; }
+    .colhead { color: var(--figma-color-text-secondary); font-size: 11px; }
+    .rows fig-input-text { min-width: 0; }
     #status { flex: 1; color: var(--figma-color-text-secondary); }
     #status.error { color: var(--figma-color-text-danger); }
   </style>
@@ -22,54 +25,74 @@
 <body>
   <div id="plugin-root">
     <fig-content>
-      <fig-field>
-        <label>Chart type</label>
-        <fig-dropdown id="chart" value="bar-v">
-          <option value="bar-v">Bar chart, vertical</option>
-          <option value="bar-h">Bar chart, horizontal</option>
-          <option value="histogram">Histogram</option>
-          <option value="funnel">Funnel</option>
-          <option value="line">Line chart</option>
-          <option value="area">Area chart</option>
-          <option value="spark">Sparkline</option>
-          <option value="donut">Donut</option>
-          <option value="pbar">Progress bar</option>
-          <option value="pring">Progress ring</option>
-          <option value="gauge">Gauge</option>
-        </fig-dropdown>
-      </fig-field>
-      <fig-field id="vp-field">
-        <label>Viewport</label>
-        <fig-options id="viewport" options="Desktop, Tablet, Mobile" value="Desktop"></fig-options>
-      </fig-field>
-      <fig-field>
-        <label>Values are</label>
-        <fig-options id="mode" options="Numbers, Percent" value="Numbers"></fig-options>
-      </fig-field>
-      <fig-field>
-        <label>Data, one row per line as "Label, value"</label>
-        <fig-input-text id="data" multiline value="Mon, 26&#10;Tue, 32&#10;Wed, 29&#10;Thu, 35&#10;Fri, 38&#10;Sat, 28&#10;Sun, 17"></fig-input-text>
-        <p class="hint" id="data-hint">Categories in order. Values become bar heights and axis labels.</p>
-      </fig-field>
-      <fig-field>
-        <label>Title</label>
-        <fig-input-text id="title" value="Bookings by day"></fig-input-text>
-      </fig-field>
-      <fig-field>
-        <label>Subtitle, for charts that show one</label>
-        <fig-input-text id="subtitle" value=""></fig-input-text>
-      </fig-field>
-      <fig-field direction="horizontal" columns="half">
-        <label>Prefix</label>
-        <fig-input-text id="prefix" placeholder="RM "></fig-input-text>
-      </fig-field>
-      <fig-field direction="horizontal" columns="half">
-        <label>Suffix</label>
-        <fig-input-text id="suffix" placeholder="%"></fig-input-text>
-      </fig-field>
+      <fig-group name="Data">
+        <div class="rows" id="rows">
+          <span class="colhead">Label</span><span class="colhead">Value</span><span class="colhead">% opt.</span><span></span>
+        </div>
+        <fig-button id="add" variant="secondary">Add row</fig-button>
+        <p class="hint">Leave % empty to show each row's share of the total. Up to 24 rows.</p>
+      </fig-group>
+      <fig-group name="Axes and unit">
+        <fig-field>
+          <label>X axis (categories)</label>
+          <fig-input-text id="xTitle" placeholder="Day"></fig-input-text>
+        </fig-field>
+        <fig-field>
+          <label>Y axis (values)</label>
+          <fig-input-text id="yTitle" placeholder="Bookings"></fig-input-text>
+        </fig-field>
+        <fig-field>
+          <label>Unit</label>
+          <fig-input-text id="unit" placeholder="RM, %, visits"></fig-input-text>
+        </fig-field>
+        <fig-field>
+          <label>Unit position</label>
+          <fig-options id="unitPos" options="Before, After" value="After"></fig-options>
+        </fig-field>
+        <fig-field>
+          <label>Values are</label>
+          <fig-options id="mode" options="Numbers, Percent" value="Numbers"></fig-options>
+        </fig-field>
+        <fig-field>
+          <label>Show on the chart</label>
+          <fig-options id="show" options="Nothing, Value, %, Both" value="Value"></fig-options>
+        </fig-field>
+      </fig-group>
+      <fig-group name="Chart">
+        <fig-field>
+          <label>Chart type</label>
+          <fig-dropdown id="chart" value="auto">
+            <option value="auto">Auto, from the data</option>
+            <option value="bar-v">Bar chart, vertical</option>
+            <option value="bar-h">Bar chart, horizontal</option>
+            <option value="histogram">Histogram</option>
+            <option value="funnel">Funnel</option>
+            <option value="line">Line chart</option>
+            <option value="area">Area chart</option>
+            <option value="spark">Sparkline</option>
+            <option value="donut">Donut</option>
+            <option value="pbar">Progress bar</option>
+            <option value="pring">Progress ring</option>
+            <option value="gauge">Gauge</option>
+          </fig-dropdown>
+          <p class="hint" id="auto-hint">Auto: one row is a progress bar; dates or periods make a line; percent rows that add up to 100 make a donut; long labels or many rows make horizontal bars; otherwise vertical bars.</p>
+        </fig-field>
+        <fig-field id="vp-field">
+          <label>Viewport</label>
+          <fig-options id="viewport" options="Desktop, Tablet, Mobile" value="Desktop"></fig-options>
+        </fig-field>
+        <fig-field>
+          <label>Title</label>
+          <fig-input-text id="title" value="Bookings by day"></fig-input-text>
+        </fig-field>
+        <fig-field>
+          <label>Subtitle, for charts that show one</label>
+          <fig-input-text id="subtitle" value=""></fig-input-text>
+        </fig-field>
+      </fig-group>
     </fig-content>
     <fig-footer sticky>
-      <label id="status">Choose a chart, paste your data, then insert.</label>
+      <label id="status">Add your rows, name the axes, then insert.</label>
       <fig-button id="update" variant="secondary" disabled>Update selected</fig-button>
       <fig-button id="insert" type="submit">Insert chart</fig-button>
     </fig-footer>
@@ -77,58 +100,78 @@
   <script>
     const post = m => parent.postMessage({ pluginMessage: m }, '*')
     const $ = id => document.getElementById(id)
-    const HINTS = {
-      'bar-v': ['Categories in order. Values become bar heights and axis labels.', 'Mon, 26\nTue, 32\nWed, 29\nThu, 35\nFri, 38\nSat, 28\nSun, 17'],
-      'bar-h': ['One bar per row. Largest first reads best.', 'Scaling, 86\nConsultation, 64\nWhitening, 38\nBraces, 22'],
-      histogram: ['One row per bin: bin label, count.', '0 to 5, 4\n5 to 10, 9\n10 to 15, 17\n15 to 20, 26\n20 to 25, 30\n25 to 30, 24\n30 to 35, 15\n35 to 40, 8'],
-      funnel: ['Steps in order, from the widest. Each step shows its share of the first.', 'Enquiries, 1200\nChats answered by AI, 1140\nBookings, 212\nShowed up, 180'],
-      line: ['Points in time order, 2 or more.', '1 Nov, 120\n8 Nov, 160\n15 Nov, 150\n22 Nov, 210\n30 Nov, 260'],
-      area: ['Points in time order, 2 or more.', 'Jan, 40\nFeb, 55\nMar, 48\nApr, 70\nMay, 66\nJun, 82'],
-      spark: ['Points in time order. Labels are not shown.', 'a, 12\nb, 14\nc, 13\nd, 17\ne, 21'],
-      donut: ['Up to 4 parts. Extra rows are combined into Other. Shares are worked out for you.', 'Chat, 318\nWebsite, 159\nSocial, 86\nPhone, 49'],
-      pbar: ['One row: label, value (0 to 100). For another total, choose Numbers and add a second row "Of, total".', 'Profile setup, 50'],
-      pring: ['One row: label, value (0 to 100). For another total, choose Numbers and add a second row "Of, total".', 'Done, 72'],
-      gauge: ['One row: label, value (0 to 100). For another total, choose Numbers and add a second row "Of, total".', 'Capacity used, 72'],
+    const MAX = 24
+    let rows = [['Mon', '26'], ['Tue', '32'], ['Wed', '29'], ['Thu', '35'], ['Fri', '38'], ['Sat', '28'], ['Sun', '17']].map(([label, value]) => ({ label, value, pct: '' }))
+    function setValue(el, v) { el.value = v; el.setAttribute('value', v) }
+    function input(value, placeholder, onchange) {
+      const el = document.createElement('fig-input-text')
+      setValue(el, value)
+      if (placeholder) el.setAttribute('placeholder', placeholder)
+      el.addEventListener('change', () => onchange(String(el.value || '')))
+      el.addEventListener('input', () => onchange(String(el.value || '')))
+      return el
     }
+    function render() {
+      const box = $('rows')
+      while (box.children.length > 4) box.removeChild(box.lastChild)
+      const total = rows.reduce((s, r) => s + (Number(r.value) || 0), 0)
+      rows.forEach((r, i) => {
+        const share = total > 0 ? String(Math.round(((Number(r.value) || 0) / total) * 1000) / 10) : ''
+        const del = document.createElement('fig-button')
+        del.setAttribute('variant', 'ghost'); del.setAttribute('aria-label', 'Remove row ' + (i + 1)); del.textContent = '×'
+        if (rows.length <= 1) del.setAttribute('disabled', '')
+        del.addEventListener('click', () => { if (rows.length > 1) { rows.splice(i, 1); render() } })
+        box.append(input(r.label, 'Label', v => { r.label = v }), input(r.value, '0', v => { r.value = v }), input(r.pct, share, v => { r.pct = v }), del)
+      })
+      if (rows.length >= MAX) $('add').setAttribute('disabled', ''); else $('add').removeAttribute('disabled')
+    }
+    $('add').addEventListener('click', () => { if (rows.length < MAX) { rows.push({ label: '', value: '', pct: '' }); render() } })
     const NO_VIEWPORT = ['pbar', 'pring', 'gauge', 'spark']
     const PROGRESS = ['pbar', 'pring', 'gauge']
-    function setValue(el, v) { el.value = v; el.setAttribute('value', v) }
     function onChart() {
       const c = $('chart').value
-      if (!HINTS[c]) return
-      $('data-hint').textContent = HINTS[c][0]
-      setValue($('data'), HINTS[c][1])
       $('vp-field').style.display = NO_VIEWPORT.includes(c) ? 'none' : ''
+      $('auto-hint').style.display = c === 'auto' ? '' : 'none'
       if (PROGRESS.includes(c)) setValue($('mode'), 'Percent')
     }
     $('chart').addEventListener('change', onChart)
-    function parse() {
-      const rows = []
-      for (const line of String($('data').value || '').split('\n')) {
-        if (!line.trim()) continue
-        const i = line.lastIndexOf(',')
-        if (i < 0) return { error: 'Each row needs a comma: "Label, value". Check: ' + line.trim().slice(0, 30) }
-        const raw = line.slice(i + 1).trim()
-        const value = Number(raw.replace(/[^0-9.\-]/g, ''))
-        if (raw === '' || !isFinite(value)) return { error: 'Not a number: ' + raw.slice(0, 20) }
-        rows.push({ label: line.slice(0, i).trim(), value })
-      }
-      return { rows }
-    }
     function status(text, error) { const s = $('status'); s.textContent = text; s.className = error ? 'error' : '' }
+    const SHOW = { 'Nothing': 'none', 'Value': 'value', '%': 'percent', 'Both': 'both' }
+    const SHOW_BACK = { none: 'Nothing', value: 'Value', percent: '%', both: 'Both' }
     function payload() {
-      const r = parse()
-      if (r.error) { status(r.error, true); return null }
+      const out = []
+      for (let i = 0; i < rows.length; i++) {
+        const r = rows[i]
+        const label = r.label.trim(), raw = String(r.value).trim(), value = Number(raw.replace(/[^0-9.\-]/g, ''))
+        if (!label && raw === '') continue
+        if (!label) { status('Row ' + (i + 1) + ' needs a label.', true); return null }
+        if (raw === '' || !isFinite(value)) { status('Row ' + (i + 1) + ' needs a number for its value.', true); return null }
+        const pt = String(r.pct).trim(), pct = pt === '' ? null : Number(pt.replace(/[^0-9.\-]/g, ''))
+        if (pct != null && !isFinite(pct)) { status('Row ' + (i + 1) + ': percent must be a number.', true); return null }
+        out.push({ label, value, pct })
+      }
+      if (!out.length) { status('Add at least one row.', true); return null }
       return {
-        chart: $('chart').value,
+        chart: $('chart').value || 'auto',
         viewport: $('viewport').value || 'Desktop',
-        rows: r.rows,
+        rows: out,
         mode: $('mode').value === 'Percent' ? 'Percent' : 'Value',
         title: String($('title').value || '').trim(),
         subtitle: String($('subtitle').value || '').trim(),
-        prefix: String($('prefix').value || ''),
-        suffix: String($('suffix').value || ''),
+        xTitle: String($('xTitle').value || '').trim(),
+        yTitle: String($('yTitle').value || '').trim(),
+        unit: String($('unit').value || ''),
+        unitPos: $('unitPos').value === 'Before' ? 'before' : 'after',
+        show: SHOW[$('show').value] || 'value',
       }
+    }
+    function load(p) {
+      if (!p || !p.rows) return
+      rows = p.rows.map(r => ({ label: r.label, value: String(r.value), pct: r.pct == null ? '' : String(r.pct) })); render()
+      setValue($('chart'), p.chart); onChart()
+      setValue($('viewport'), p.viewport || 'Desktop'); setValue($('mode'), p.mode === 'Percent' ? 'Percent' : 'Numbers')
+      setValue($('unitPos'), p.unitPos === 'before' ? 'Before' : 'After'); setValue($('show'), SHOW_BACK[p.show] || 'Value')
+      for (const k of ['title', 'subtitle', 'xTitle', 'yTitle', 'unit']) if (p[k] != null) setValue($(k), p[k])
     }
     $('insert').addEventListener('click', () => { const p = payload(); if (p) { status('Inserting…'); post({ type: 'insert', payload: p }) } })
     $('update').addEventListener('click', () => { if ($('update').hasAttribute('disabled')) return; const p = payload(); if (p) { status('Updating…'); post({ type: 'update', payload: p }) } })
@@ -138,9 +181,10 @@
       if (m.type === 'status') status(m.text, m.error)
       if (m.type === 'selection') {
         if (m.updatable) $('update').removeAttribute('disabled'); else $('update').setAttribute('disabled', '')
-        if (m.updatable && m.chart && $('chart').value !== m.chart) { setValue($('chart'), m.chart); onChart() }
+        if (m.updatable && m.saved) { if (m.saved.payload) load(m.saved.payload); else if (m.saved.chart) { setValue($('chart'), m.saved.chart); onChart() } }
       }
     }
+    render(); onChart()
     let last = 0, raf = 0
     const root = $('plugin-root')
     new ResizeObserver(() => { if (raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const h = Math.ceil(root.getBoundingClientRect().height); if (h && h !== last) { last = h; post({ type: 'resize', height: h }) } }) }).observe(root)

@@ -1,3 +1,32 @@
+## 1.7.0 · 24 Nov 2026 · Blue focus, outlined icons, slots, neutral sample content, chart data editor
+**Why:** the owner asked for icons drawn as one outlined vector that scales with its frame, a generic icon, a system that reads for any business rather than a clinic (without removing anything), every comment and annotation addressed, a text area that resizes the way the platforms do, doc cards whose Platforms rows say something different per component, a chart plugin with a row editor (percent, X and Y axes, unit, automatic chart), Foundations used as a library in Core with focus back to blue, flags inside the Icons file, and components built from properties, nested instances and, after research, slots.
+
+**Migration** (pre-adoption minor release, DEC-18)
+- Focus is blue again: Theme `color/border/focus` is electric (600 on light, 400 on dark, 800 in high contrast) and `focus/halo` is a blue halo. The `focus/ring` effect style keeps its 2 px gap. No rename: instances update with the library.
+- Icons are single outlined vectors with Scale constraints. Resize an icon instance with `size/icon/*` (new `xs` 12 and `xl` 32 beside 16, 20, 24) instead of changing stroke weight.
+- `Flag` is a component set in DS · 07 Icons (272 countries, 24 px, one variant per country). Phone field nests it, so pick the country from the Phone field panel.
+- Slots replace fixed hidden copies: Button group `Show primary` and Avatar group `Show avatar` are removed in favour of the `Buttons` and `Avatars` slots. Existing instances keep their content.
+- Phone field: the country chip is a nested, exposed `Flag` instance plus `Country code` text; `Chevron icon` is an instance swap.
+- `figma/rename-map.json` is unchanged apart from its version.
+
+**Changes**
+- Foundations 1.6.0 → 1.7.0: focus role, `focus/ring` and `focus/halo` are electric as above (contrast report: 0 failures); `size/icon/xs` 12 and `size/icon/xl` 32 with descriptions (65 component tokens, unchanged); Core is checked to hold no local variables: every bound colour, size, radius and type value comes from the Foundations library.
+- Core 1.9.0 → 1.10.0 (211 sets, 931 variants):
+  - Slots on 15 sets, each with a description and preferred components: Button group (Buttons), Avatar group (Avatars), Card (Content), Dialog and Drawer (Body), Bottom sheet (Content), Popover, Empty state, Hover card, Action bar, Page header (Actions), Top app bar (Trailing actions), Form section (Fields), Filter bar (Filters) and Mega menu (Featured). Properties were refreshed on 82 sets (text for every visible string, booleans for optional parts, instance swaps for icons); unused properties were removed, including 30 per-key text properties on the iOS keyboard.
+  - Text area: a resize grip sits 4 px inside the bottom-right corner (`Resizable`); it drags height only, like CSS `resize: vertical`, with a three-line minimum. On touch the field grows with its content to eight lines, then scrolls. Disabled has no grip.
+  - Doc cards: the Platforms row now says what changes on iOS, Android and Web for each component (it read the same on every card) and wraps instead of overflowing.
+  - Annotation fixes: Stepper buttons sit 4 px inside the pill at 44; Phone field opens a country list with flags; Agent status avatar is centred; Tab bar indicator is a 56 × 32 pill behind the icon with the label below; Top app bar uses plain icon buttons with an 8 px inset bound to `space/inset/sm` (no grey boxes); Settings page Mobile padding uses the screen margin; Quick action labels wrap to two lines.
+  - Neutral sample content: clinic names, staff titles and treatments are now Seri Studio, an appointment business that reads as a studio, salon, workshop or class. Industry coverage (clinics among 106 industries) is kept.
+- Icons 1.1.3 → 1.2.0: 240 icons, each one vector named `icon`, no strokes, 24 px, Scale constraints, fill bound to icon tokens; `icon/generic` for anything without a match; Flag (272 variants, Malaysia default).
+- Brand 1.2.2 → 1.2.3: the vision line and sample copy use the neutral business.
+- Golden Screens 1.9 → 1.10: Seri Studio throughout (iOS · Customer and the Booking dashboard · Studio); status bars take the app bar fill; Android form top padding 16; Quick action labels on two lines; the hero chat puts the customer on the left and the AI reply on the right, with Agent status full width.
+- Make kit 1.6 → 1.7: Guidelines and patterns describe the blue focus ring and use a neutral business in examples.
+- Repo:
+  - Chart Data plugin rebuilt: a row editor (label, value, optional %), a paste box for "Label, value, %" lines, X and Y axis titles, a unit before or after the number, value and percent labels on bars, and Auto, which picks a chart from the rows. The data is saved on the chart for Update selected. The account-library build is updated too.
+  - `scripts/make_evals.py`: prompts, frame paths and rationales use the neutral business; frame paths match Golden.
+  - `figma/core-components.tsv` property columns come from Figma; `scripts/catalog.py`, `COMPONENTS.md` and the Make kit describe the slots, the Text area grip, Tab bar, Top app bar, Stepper, Phone field and Quick action changes.
+  - DESIGN-LANGUAGE gains section 10 (properties, nested components and slots) and the icon size scale; PHILOSOPHY, HOW-TO, DEC-16 and the Make kit describe the blue focus.
+
 ## 1.6.0 · 23 Nov 2026 · Owner review fixes, ink focus ring, responsive charts and titles, 36 new components, chart data plugin
 **Why:** the owner left one comment and 34 annotations across Core, Golden Screens and Foundations (focus must not be blue, charts and layouts must work on mobile, tablet and desktop, all platforms covered, mobile type sizes, grid in variables, several layout faults), asked for unused Figma files to go, and asked that every component found in ten public design systems (Atlassian, Material 3, Fluent 2, Carbon, Polaris, Lightning, Spectrum, Primer, Ant Design, Apple HIG) exists in One's own version and brand. The repository is now private. A follow-up request added every component in the VOIT collection (mobile and desktop), one plugin for chart and progress data, a correct battery icon, and a flight-style date range picker with times.
 

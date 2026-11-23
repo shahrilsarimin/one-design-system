@@ -5,7 +5,7 @@
     "version": "2026.11",
     "status": "draft",
     "input": {
-      "prompt": "Patient app welcome for Klinik Seri Melati: value first, a sample booking card, start without an account",
+      "prompt": "Customer app welcome for Seri Studio: value first, a sample booking card, start without an account",
       "platform": "ios",
       "brand": "One",
       "theme": "light"
@@ -47,7 +47,7 @@
     ],
     "risk": "low",
     "reviewed_by": [],
-    "figma_frame": "DS \u00b7 Golden Screens / iOS \u00b7 Core flows / iOS \u00b7 Patient / 00 Onboarding",
+    "figma_frame": "DS \u00b7 Golden Screens / iOS \u00b7 Core flows / iOS \u00b7 Customer / 00 Onboarding",
     "rationale": "Onboarding that asks for an account first loses people; this screen shows the value (a real booking) before asking for anything."
   },
   {
@@ -114,7 +114,7 @@
     "version": "2026.11",
     "status": "draft",
     "input": {
-      "prompt": "Clinic booking: practitioner, day chips, time slots and a note",
+      "prompt": "Studio booking: specialist, day chips, time slots and a note",
       "platform": "ios",
       "brand": "One",
       "theme": "light"
@@ -157,8 +157,8 @@
     ],
     "risk": "low",
     "reviewed_by": [],
-    "figma_frame": "DS \u00b7 Golden Screens / iOS \u00b7 Core flows / iOS \u00b7 Patient / 02 Booking \u00b7 Clinic",
-    "rationale": "Booking is the core job for a clinic, and choosing a time is the step with the most decisions."
+    "figma_frame": "DS \u00b7 Golden Screens / iOS \u00b7 Core flows / iOS \u00b7 Customer / 02 Booking \u00b7 Studio",
+    "rationale": "Booking is the core job for a service business, and choosing a time is the step with the most decisions."
   },
   {
     "id": "GS-CONFIRM-001",
@@ -166,7 +166,7 @@
     "version": "2026.11",
     "status": "draft",
     "input": {
-      "prompt": "Confirm a clinic booking in a bottom sheet before it is made",
+      "prompt": "Confirm a booking in a bottom sheet before it is made",
       "platform": "ios",
       "brand": "One",
       "theme": "light"
@@ -182,7 +182,7 @@
         "CNT-04"
       ],
       "must": [
-        "service, time, practitioner and price shown",
+        "service, time, specialist and price shown",
         "button label names the action",
         "sheet can be closed without booking"
       ],
@@ -207,7 +207,7 @@
     ],
     "risk": "medium",
     "reviewed_by": [],
-    "figma_frame": "DS \u00b7 Golden Screens / iOS \u00b7 Core flows / iOS \u00b7 Patient / 03 Booking \u00b7 Confirm sheet",
+    "figma_frame": "DS \u00b7 Golden Screens / iOS \u00b7 Core flows / iOS \u00b7 Customer / 03 Booking \u00b7 Confirm sheet",
     "rationale": "A review step catches wrong-time bookings before they are made."
   },
   {
@@ -260,7 +260,7 @@
     ],
     "risk": "low",
     "reviewed_by": [],
-    "figma_frame": "DS \u00b7 Golden Screens / iOS \u00b7 Core flows / iOS \u00b7 Patient / 04 Booking confirmed \u00b7 Toast",
+    "figma_frame": "DS \u00b7 Golden Screens / iOS \u00b7 Core flows / iOS \u00b7 Customer / 04 Booking confirmed \u00b7 Toast",
     "rationale": "Customers need proof the booking exists and a clear next step; a toast alone is not enough."
   },
   {
@@ -269,7 +269,7 @@
     "version": "2026.11",
     "status": "draft",
     "input": {
-      "prompt": "Dental appointment search results with filters and result count",
+      "prompt": "Appointment search results with filters and result count",
       "platform": "ios",
       "brand": "One",
       "theme": "light"
@@ -311,8 +311,8 @@
     ],
     "risk": "low",
     "reviewed_by": [],
-    "figma_frame": "DS \u00b7 Golden Screens / iOS \u00b7 Core flows / iOS \u00b7 Patient / 05 Search results \u00b7 Dental",
-    "rationale": "Search is how patients find an open slot; filters must be visible and easy to undo."
+    "figma_frame": "DS \u00b7 Golden Screens / iOS \u00b7 Core flows / iOS \u00b7 Customer / 05 Search results \u00b7 Service",
+    "rationale": "Search is how customers find an open slot; filters must be visible and easy to undo."
   },
   {
     "id": "GS-PAY-001",
@@ -320,7 +320,7 @@
     "version": "2026.11",
     "status": "draft",
     "input": {
-      "prompt": "Pay the balance of a clinic visit with a keypad and the total on the button",
+      "prompt": "Pay the balance of a visit with a keypad and the total on the button",
       "platform": "ios",
       "brand": "One",
       "theme": "light"
@@ -363,7 +363,7 @@
     ],
     "risk": "high",
     "reviewed_by": [],
-    "figma_frame": "DS \u00b7 Golden Screens / iOS \u00b7 Core flows / iOS \u00b7 Patient / 06 Checkout \u00b7 Amount entry",
+    "figma_frame": "DS \u00b7 Golden Screens / iOS \u00b7 Core flows / iOS \u00b7 Customer / 06 Checkout \u00b7 Amount entry",
     "rationale": "Money entry is high stakes; the amount, fee and source must be visible before paying."
   },
   {
@@ -424,7 +424,7 @@
     "version": "2026.11",
     "status": "draft",
     "input": {
-      "prompt": "First-time empty bookings for the clinic owner with one way forward",
+      "prompt": "First-time empty bookings for the business owner with one way forward",
       "platform": "ios",
       "brand": "One",
       "theme": "light"
@@ -476,7 +476,7 @@
     "version": "2026.11",
     "status": "draft",
     "input": {
-      "prompt": "Patient details form, step 2 of 3, with validation",
+      "prompt": "Customer details form, step 2 of 3, with validation",
       "platform": "android",
       "brand": "One",
       "theme": "light"
@@ -523,8 +523,8 @@
     ],
     "risk": "medium",
     "reviewed_by": [],
-    "figma_frame": "DS \u00b7 Golden Screens / Forms \u00b7 Android / Android / Patient details \u00b7 Form",
-    "rationale": "Clinic intake forms are long; progress and inline validation keep patients going."
+    "figma_frame": "DS \u00b7 Golden Screens / Forms \u00b7 Android / Android / Customer details \u00b7 Form",
+    "rationale": "Intake forms are long; progress and inline validation keep customers going."
   },
   {
     "id": "GS-LIST-002",
@@ -532,7 +532,7 @@
     "version": "2026.11",
     "status": "draft",
     "input": {
-      "prompt": "Clinic patient list with a detail pane on tablet",
+      "prompt": "Customer list with a detail pane on tablet",
       "platform": "tablet",
       "brand": "One",
       "theme": "light"
@@ -578,8 +578,8 @@
     ],
     "risk": "low",
     "reviewed_by": [],
-    "figma_frame": "DS \u00b7 Golden Screens / Lists & detail \u00b7 Tablet / Tablet 834\u00d71194 / Patients \u00b7 list and detail \u00b7 Klinik Seri Melati",
-    "rationale": "Front-desk staff switch between patients all day; list and detail side by side saves taps."
+    "figma_frame": "DS \u00b7 Golden Screens / Lists & detail \u00b7 Tablet / Tablet 834\u00d71194 / Customers \u00b7 list and detail \u00b7 Seri Studio",
+    "rationale": "Front-desk staff switch between customers all day; list and detail side by side saves taps."
   },
   {
     "id": "GS-DASH-002",
@@ -587,7 +587,7 @@
     "version": "2026.11",
     "status": "draft",
     "input": {
-      "prompt": "Clinic owner booking dashboard on laptop",
+      "prompt": "Owner booking dashboard on laptop",
       "platform": "web",
       "brand": "One",
       "theme": "light"
@@ -626,7 +626,7 @@
     ],
     "risk": "low",
     "reviewed_by": [],
-    "figma_frame": "DS \u00b7 Golden Screens / Dashboards \u00b7 Laptop / Laptop 1280\u00d7800 / Booking dashboard \u00b7 Clinic",
+    "figma_frame": "DS \u00b7 Golden Screens / Dashboards \u00b7 Laptop / Laptop 1280\u00d7970 (browser bar + full page) / Booking dashboard \u00b7 Studio",
     "rationale": "Owners check the day at a glance on a laptop; the whole page is one Core section set."
   },
   {
@@ -635,7 +635,7 @@
     "version": "2026.11",
     "status": "draft",
     "input": {
-      "prompt": "Marketing page for clinics and salons on desktop",
+      "prompt": "Marketing page for studios and salons on desktop",
       "platform": "web",
       "brand": "One",
       "theme": "light"
@@ -678,7 +678,7 @@
     ],
     "risk": "low",
     "reviewed_by": [],
-    "figma_frame": "DS \u00b7 Golden Screens / Marketing \u00b7 Desktop / Desktop 1440 \u00b7 full page (900 fold) / Marketing \u00b7 One for clinics & salons",
+    "figma_frame": "DS \u00b7 Golden Screens / Marketing \u00b7 Desktop / Desktop 1440 \u00b7 full page (900 fold) / Marketing \u00b7 One for studios & salons",
     "rationale": "The marketing page is the first touch for new business customers and must show the real product."
   },
   {
@@ -730,7 +730,7 @@
     ],
     "risk": "low",
     "reviewed_by": [],
-    "figma_frame": "DS \u00b7 Golden Screens / Marketing \u00b7 Mobile web / Mobile web 390 \u00b7 full page / Marketing \u00b7 One for clinics & salons",
+    "figma_frame": "DS \u00b7 Golden Screens / Marketing \u00b7 Mobile web / Mobile web 390 \u00b7 full page / Marketing \u00b7 One for studios & salons",
     "rationale": "Most first visits are on phones; the page must hold at 390 without sideways scrolling."
   },
   {
@@ -782,7 +782,7 @@
     ],
     "risk": "high",
     "reviewed_by": [],
-    "figma_frame": "DS \u00b7 Golden Screens / Review & confirm \u00b7 Web / Web 1280\u00d7800 / Review & pay \u00b7 Checkout",
+    "figma_frame": "DS \u00b7 Golden Screens / Review & confirm \u00b7 Web / Web 1280\u00d7884 (browser bar + 800 viewport) / Review & pay \u00b7 Checkout",
     "rationale": "Checkout errors cost money and trust; the summary and total must be checked before paying."
   },
   {
@@ -891,7 +891,7 @@
     "version": "2026.11",
     "status": "draft",
     "input": {
-      "prompt": "Clinic workspace settings on web with tabs and form sections",
+      "prompt": "Studio workspace settings on web with tabs and form sections",
       "platform": "web",
       "brand": "One",
       "theme": "light"
@@ -937,7 +937,7 @@
     ],
     "risk": "medium",
     "reviewed_by": [],
-    "figma_frame": "DS \u00b7 Golden Screens / Settings \u00b7 Web / Web 1280\u00d7844 / Settings \u00b7 Clinic workspace",
+    "figma_frame": "DS \u00b7 Golden Screens / Settings \u00b7 Web / Web 1280\u00d7896 (browser bar + 812 viewport) / Settings \u00b7 Studio workspace",
     "rationale": "Owners set hours, staff and reminders here; mistakes affect every booking."
   },
   {
@@ -946,7 +946,7 @@
     "version": "2026.11",
     "status": "draft",
     "input": {
-      "prompt": "AI receptionist overview for the clinic owner: live chats, AI bookings and what needs a human",
+      "prompt": "AI receptionist overview for the business owner: live chats, AI bookings and what needs a human",
       "platform": "ios",
       "brand": "One",
       "theme": "light"
@@ -992,7 +992,7 @@
     ],
     "risk": "medium",
     "reviewed_by": [],
-    "figma_frame": "DS \u00b7 Golden Screens / AI assistant panels \u00b7 iOS / iOS \u00b7 Owner / AI receptionist \u00b7 Klinik Seri Melati",
+    "figma_frame": "DS \u00b7 Golden Screens / AI assistant panels \u00b7 iOS / iOS \u00b7 Owner / AI receptionist \u00b7 Seri Studio",
     "rationale": "Owners must see what the AI did and step in quickly; handoff and pause are the trust controls."
   },
   {

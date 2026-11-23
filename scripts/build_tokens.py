@@ -4,7 +4,7 @@ Run: python3 scripts/build_tokens.py
 Outputs tokens/*.tokens.json, tokens/_*.json (inputs for the Figma sync) and tokens/contrast-report.md
 
 The version comes from the VERSION file. Language: ElevenLabs-led, Revolut-disciplined, light first (DEC-16):
-white and stone surfaces, black pill primary, Geist / Inter, electric for live state only (focus is an ink ring), sky for info,
+white and stone surfaces, black pill primary, Geist / Inter, electric for live state and focus, sky for info,
 Lucide icons (DEC-17). Exits non-zero when any contrast pair fails. History is in CHANGELOG.md.
 """
 import colorsys
@@ -101,7 +101,7 @@ PALETTE = {
     "green": ramp_from("#1FA35B", 600),    # success, synced, money in
     "red": ramp_from("#F41A2F", 500),      # ElevenLabs red: real failure only
     "amber": ramp_from("#F5A524", 400),    # attention
-    "electric": ramp_from("#0447FF", 600), # ElevenLabs electric blue: live states only (focus is an ink ring)
+    "electric": ramp_from("#0447FF", 600), # ElevenLabs electric blue: live states and the focus ring
     "ember": ramp_from("#FF4704", 500),    # ElevenLabs ember orange: brand moments, gradients
     "cyan": ramp_from("#4CC9F0", 300),
     "magenta": ramp_from("#F72585", 500),
@@ -134,7 +134,7 @@ BRANDS = {
             "desc": "Master brand. ElevenLabs-led language (warm stone, black pills, Geist Light display, Inter UI) with Revolut product discipline. Pixel 1 mark.",
             "roles": {"primary": ("neutral.1000", "neutral.0", "neutral.1000"), "primary-hover": ("neutral.800", "neutral.200", "neutral.900"),
                       "primary-pressed": ("neutral.700", "neutral.300", "neutral.800"), "on-primary": ("neutral.0", "neutral.1000", "neutral.0"),
-                      "link": ("neutral.1000", "neutral.0", "neutral.1000"), "focus": ("neutral.1000", "neutral.0", "neutral.1000"),
+                      "link": ("neutral.1000", "neutral.0", "neutral.1000"), "focus": ("electric.600", "electric.400", "electric.800"),
                       "text-brand": ("neutral.550", "neutral.400", "neutral.800"), "surface-brand": ("neutral.100", "neutral.850", "neutral.0")}},
 }
 ROLE_NAMES = ["primary", "primary-hover", "primary-pressed", "on-primary", "link", "focus", "text-brand", "surface-brand"]
@@ -230,7 +230,7 @@ roles = {
     "border/default": ("neutral.300", "neutral.750", "neutral.600", "STROKE_COLOR", "Hairlines, dividers, card edges (#E5E2DD on light)."),
     "border/subtle": ("neutral.200", "neutral.800", "neutral.300", "STROKE_COLOR", "Section guide lines and table row dividers."),
     "border/strong": ("neutral.450", "neutral.500", "neutral.900", "STROKE_COLOR", "Outlined controls, checkbox and radio edges (3:1)."),
-    "border/focus": ("role.focus", "role.focus", "role.focus", "STROKE_COLOR", "Focus ring: 2 px ink (black on light, white on dark) with a 2 px gap in the surface colour (CSS outline-offset; in Figma the focus/ring effect). Never blue."),
+    "border/focus": ("role.focus", "role.focus", "role.focus", "STROKE_COLOR", "Focus ring: 2 px electric blue (600 on light, 400 on dark, 800 in high contrast) with a 2 px gap in the surface colour (CSS outline-offset; in Figma the focus/ring effect). Blue reads as focus on every fill, including the black primary pill."),
     "action/primary/bg": ("role.primary", "role.primary", "role.primary", SURF, "Primary pill: black on light, white on dark. One per view."),
     "action/primary/bg-hover": ("role.primary-hover", "role.primary-hover", "role.primary-hover", SURF, "Primary hover (pointer devices)."),
     "action/primary/bg-pressed": ("role.primary-pressed", "role.primary-pressed", "role.primary-pressed", SURF, "Primary pressed."),
@@ -244,7 +244,7 @@ roles = {
     "action/disabled/bg": ("neutral.100", "neutral.800", "neutral.200", SURF, "Disabled control fill."),
     "action/accent/bg": ("electric.600", "electric.400", "electric.800", SURF, "Live-state accent only: the calendar now line and unread dots. Never decoration, selection or a second primary button."),
 }
-FB = {"info": "sky", "success": "green", "warning": "amber", "error": "red"}  # v1.3: info moved off electric (electric is live state only; focus is an ink ring since 1.6.0)
+FB = {"info": "sky", "success": "green", "warning": "amber", "error": "red"}  # v1.3: info moved off electric (electric is live state and focus; focus is blue again since 1.7.0)
 for fb, hue in FB.items():
     roles[f"feedback/{fb}/surface"] = (f"{hue}.50", f"{hue}.950", f"{hue}.50", SURF, f"{fb.title()} background.")
     roles[f"feedback/{fb}/border"] = (f"{hue}.600", f"{hue}.400", f"{hue}.800", "STROKE_COLOR", f"{fb.title()} border.")
@@ -290,7 +290,7 @@ for theme, idx in themes.items():
         rr = ref(f"role.{rp.split('.')[1]}.{theme}") if rp.startswith("role.") else ref(("brand." if rp.startswith("brand.") else "color.") + rp)
         node[parts[-1]] = tok(rr,
                               "color", spec[4], {"figma": {"scopes": spec[3].split(",")}})
-    tree["color"].setdefault("focus", {})["halo"] = tok({"light": "#0000001F", "dark": "#FFFFFF33", "high-contrast": "#00000099"}[theme], "color",
+    tree["color"].setdefault("focus", {})["halo"] = tok({"light": "#0447FF3D", "dark": "#7BA6FD66", "high-contrast": "#0836AF80"}[theme], "color",
         "Soft halo behind a focused field (4 px spread), paired with the 1 px field/border-focus edge. Used by the focus/halo effect style.", {"figma": {"scopes": ["EFFECT_COLOR"]}})
     SHADOW = {"ring": (0.125, 0.12, 1.0, "Hairline ring of elevation/1 (0.5 px spread)."),
               "ring-soft": (0.08, 0.08, 0.6, "Hairline ring of elevation/2 to 4."),
@@ -470,7 +470,7 @@ SYSTEM = {
     "grid/laptop/columns": (12, "Number of layout columns for the Laptop layout grid (1280 frame)."), "grid/laptop/margin": (32, "Outer page margin, px for the Laptop layout grid (1280 frame)."), "grid/laptop/gutter": (24, "Gutter between columns, px for the Laptop layout grid (1280 frame)."),
     "grid/desktop/columns": (12, "Number of layout columns for the Desktop layout grid (1440 frame)."), "grid/desktop/margin": (40, "Outer page margin, px for the Desktop layout grid (1440 frame)."), "grid/desktop/gutter": (24, "Gutter between columns, px for the Desktop layout grid (1440 frame)."),
     "size/touch-target": (44, "Default minimum touch target (iOS value). Use platform/touch-target for the per-platform value: 44pt iOS, 48dp Android, 40px web; never below 24px (WCAG 2.2)."),
-    "size/icon/sm": (16, "Inline icons."), "size/icon/md": (20, "Default icon."), "size/icon/lg": (24, "Navigation and empty states."),
+    "size/icon/xs": (12, "Icon 12. Dense metadata only (table meta, chip close). Not a tap target on its own."), "size/icon/sm": (16, "Icon 16. Inline with body-sm text, badges, helper text."), "size/icon/md": (20, "Icon 20. Default inside buttons, inputs, menu rows and nav on desktop density."), "size/icon/lg": (24, "Icon 24. Default standalone icon, app bars, tab bars, icon buttons. Matches the 24 px icon frame."), "size/icon/xl": (32, "Icon 32. Empty states, feature tiles and illustration-sized marks."),
     "size/avatar/xs": (24, "Inline avatars in text and dense tables."), "size/avatar/sm": (32, "Avatar groups, chat and comment rows."),
     "size/avatar/md": (40, "List leading slot."), "size/avatar/lg": (56, "Profile headers and cards."), "size/avatar/xl": (80, "Account and profile pages."),
 }

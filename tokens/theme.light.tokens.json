@@ -1,6 +1,6 @@
 {
   "$extensions": {
-    "one.version": "1.6.0"
+    "one.version": "1.7.0"
   },
   "color": {
     "surface": {
@@ -340,7 +340,7 @@
       "focus": {
         "$type": "color",
         "$value": "{role.focus.light}",
-        "$description": "Focus ring: 2 px ink (black on light, white on dark) with a 2 px gap in the surface colour (CSS outline-offset; in Figma the focus/ring effect). Never blue.",
+        "$description": "Focus ring: 2 px electric blue (600 on light, 400 on dark, 800 in high contrast) with a 2 px gap in the surface colour (CSS outline-offset; in Figma the focus/ring effect). Blue reads as focus on every fill, including the black primary pill.",
         "$extensions": {
           "figma": {
             "scopes": [
@@ -1001,7 +1001,7 @@
     "focus": {
       "halo": {
         "$type": "color",
-        "$value": "#0000001F",
+        "$value": "#0447FF3D",
         "$description": "Soft halo behind a focused field (4 px spread), paired with the 1 px field/border-focus edge. Used by the focus/halo effect style.",
         "$extensions": {
           "figma": {

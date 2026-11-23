@@ -37,8 +37,8 @@ One borrows the warmth of **ElevenLabs** (white and stone canvases, light displa
 - **Canvas**: white surface/base, stone #F5F3F1 surface/sunken, black ink, warm greys for secondary and tertiary text. Dark and High contrast are full themes, used when asked.
 - **Voice in type**: Geist Light display with the second sentence in text/tertiary; Inter for everything read or tapped; Geist Medium tabular for numbers; Geist Mono for code.
 - **Shape**: pill actions, chips and search; 12 px fields; 16 px cards; 8 px menu items, tiles and tooltips.
-- **Colour**: electric #0447FF only for live states (focus is an ink ring, never blue); ember and lilac only inside the Gradient component.
-- **Icons**: Lucide at 1.5 stroke, 16 / 20 / 24, coloured by icon tokens (DEC-17).
+- **Colour**: electric #0447FF for live states and the focus ring; ember and lilac only inside the Gradient component.
+- **Icons**: Lucide at 1.5 stroke, 12 / 16 / 20 / 24 / 32 from `size/icon/*`, outlined to one vector that scales with its frame, coloured by icon tokens (DEC-17).
 - **Motion**: reveal, marquee, orbit, pulse and skeleton classes; all loops stop and reveals appear instantly under prefers-reduced-motion.
 
 ## One brand, many platforms
