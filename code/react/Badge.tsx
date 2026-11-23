@@ -1,7 +1,7 @@
 import type * as React from "react";
 export type BadgeProps = { tone?: "neutral" | "inverse" | "accent" | "success" | "warning" | "error" | "info"; children: React.ReactNode };
 
-/** One DS Badge: radius 4, label/sm. Colour always paired with text. Accent uses the brand roles (electric is reserved for focus and live state). */
+/** One DS Badge: radius 4, label/sm. Colour always paired with text. Accent uses the brand roles (electric is reserved for live state). */
 export function Badge({ tone = "neutral", children }: BadgeProps) {
   const map: Record<string, [string, string]> = {
     neutral: ["var(--color-surface-sunken)", "var(--color-text-primary)"], inverse: ["var(--color-surface-inverse)", "var(--color-text-inverse)"],

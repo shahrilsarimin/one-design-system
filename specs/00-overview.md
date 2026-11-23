@@ -1,6 +1,6 @@
 # Design System: Overview and How to Use It
 
-Status: v1.5 · Owner: design system owner · Applies to: designers, engineers, AI agents
+Status: v1.6 · Owner: design system owner · Applies to: designers, engineers, AI agents
 
 ## What this system is
 
@@ -20,13 +20,13 @@ One source of truth for brand, product UI, content and AI behaviour. It serves t
 | --- | --- | --- |
 | DS · 00 Foundations | Variables (Primitives, Brand, Theme, Component, Viewport, Platform, Space, Density, Typography, Motion, System), text and effect styles, doc boards | Monthly |
 | DS · 01 Brand | Logo, Grid pattern, glass illustrations, brand boards, applications | Per season |
-| DS · 02 Core Components | 175 component sets: actions, inputs, navigation, data display, feedback & overlays, charts, sections (page-level patterns in four viewports) and platform chrome (status bars, keyboards, browser and window bars) | Fortnightly |
+| DS · 02 Core Components | 211 component sets: actions, inputs, navigation, data display, feedback & overlays, charts, sections (page-level patterns in Mobile, Tablet, Laptop and Desktop; the six added in 1.6 in Desktop and Mobile) and platform chrome (status bars, keyboards, browser and window bars) | Fortnightly |
 | DS · 07 Icons | Lucide icons at 1.5 stroke, Brand mark placeholder | As needed |
 | DS · Golden Screens | Reference screens for evals and onboarding | Each release |
 | Make kit `@make-kits/one-ds` | Guidelines, tokens, components and the One CSS for Figma Make | Each release |
 | `specs/` (this repo) | These rule pages | Continuous |
 
-Archived v0.1 files (03 Patterns, 04 Platform Kits, 05 AI Experience Kit, 06 Marketing Kit, DS · Specs) are listed in `figma/file-map.md`; do not use them.
+The v0.1 starter files (03 Patterns, 04 Platform Kits, 05 AI Experience Kit, 06 Marketing Kit, DS · Specs, Lab) were deleted in 1.6.0; `figma/file-map.md` lists where their content lives now.
 
 ## Ownership tiers
 

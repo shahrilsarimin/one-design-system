@@ -64,4 +64,4 @@ A text or boolean property never reuses the name of a variant axis (Figma reject
 
 ## Where components live
 
-All 175 sets are built and published in DS · 02 Core Components across Actions, Inputs, Navigation, Data display, Feedback & overlays, Charts, Sections and Platform chrome. Industry needs are met by composing these shared sets, never by an industry-specific component; `docs/COVERAGE.md` maps every item of the master inventory. New components follow the contribution path in `specs/08-governance.md`; Figma Make builds missing ones from `make-kit/kit-files/components.md` → "Building a component that does not exist".
+All 211 sets are built and published in DS · 02 Core Components across Actions, Inputs, Navigation, Data display, Feedback & overlays, Charts, Sections and Platform chrome. Industry needs are met by composing these shared sets, never by an industry-specific component; `docs/COVERAGE.md` maps every item of the master inventory. New components follow the contribution path in `specs/08-governance.md`; Figma Make builds missing ones from `make-kit/kit-files/components.md` → "Building a component that does not exist".

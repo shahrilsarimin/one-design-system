@@ -1,6 +1,6 @@
 {
   "$extensions": {
-    "one.version": "1.5.0"
+    "one.version": "1.6.0"
   },
   "typography": {
     "expressive": {
@@ -37,7 +37,7 @@
           "lineHeight": 1.091,
           "letterSpacing": "-0.88px"
         },
-        "$description": "Hero on mobile web, section hero on desktop (ElevenLabs 44/48 at -0.88px). Geist Light."
+        "$description": "Fixed 44/48 headline for section heroes on desktop (ElevenLabs 44/48 at -0.88px); page heroes use responsive/hero. Geist Light."
       },
       "default": {
         "$type": "typography",

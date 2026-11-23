@@ -2,6 +2,8 @@
 
 One DS is a product with one owner (the design system owner). Contributions follow the governance rules in [specs/08-governance.md](specs/08-governance.md). This page is the practical version.
 
+The repository is private: contributions come from collaborators the owner has invited. Ask the owner for access before opening an issue or a pull request.
+
 ## What to contribute
 - **Fix:** a wrong token value, a broken variant, a contrast failure, a doc error. Patch release.
 - **New component or variant:** needed in 3 or more real screens, not covered by composing existing parts. Minor release.

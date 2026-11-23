@@ -18,8 +18,9 @@ Geist and Inter are open stand-ins for Waldenburg and Aeonik Pro (both commercia
 
 | Role | Style | Use |
 |---|---|---|
-| Hero | Geist Light 72/76, -2.5% (`expressive/xl`) · 56/60 (`display/xl`) · 44/48 (`display/lg`) | One per page. Size comes from Viewport `type/hero-size` |
-| Screen / section title | Geist Light 32/36, -1.5% (`display`) | Split headline: line 1 `text/primary`, line 2 `text/tertiary` ("Simple pricing. / Pay for results.") |
+| Hero | Geist Light, -2% (`responsive/hero`): 36/40 Mobile, 56/60 Tablet and Laptop, 64/68 Desktop, from Viewport `type/hero-size`; `expressive/xl` 72/76 for centred statements | One per page |
+| Page and screen title | Geist Light, -1.5% (`responsive/title`): 28/32 Mobile, 32/38 Tablet, 36/42 Laptop, 40/46 Desktop, from Viewport `type/title-size` and `type/title-line` (CSS `.one-type-title`) | Top app bar large title, Page header, Settings, Onboarding and Checkout titles. One per screen |
+| Section title | Geist Light 32/36, -1.5% (`display`) | Split headline: line 1 `text/primary`, line 2 `text/tertiary` ("Simple pricing. / Pay for results.") |
 | Statement | Geist Medium 48/48, -1.25% (`headline/lg`) | Revolut band: centred, on `surface/inverse` or a photo |
 | Group title | Geist Medium 28/32 (`heading/lg`), 22/26 (`headline/sm`) | Dialogs, plan names, card groups |
 | UI titles | Inter Medium 20/27 (`title/lg`), 17/25 (`heading/md`), 15/22 (`heading/sm`) | Article titles, menu groups, card and row titles |
@@ -36,8 +37,8 @@ Rules: never Bold in body (Medium is the heaviest UI weight); headlines are Ligh
 - App screens: page stone `--color-surface-sunken` `#F5F3F1` with white `--color-surface-raised` cards (`elevation/1` ring). Marketing pages: page white `--color-surface-base` with stone feature tiles. Hover `#F5F3F1`, hover `#F5F3F1` (on stone: `surface/hover-on-sunken` `#EBE8E4`), selected `#EBE8E4`, hairline `#E5E2DD`.
 - Ink is pure black; secondary text `#68635C`, tertiary `#8C867E` (large or decorative only).
 - **Primary action = black pill** (white on dark). Secondary = white pill + `elevation/1` ring. Ghost = text with hover fill.
-- **Accent electric `#0447FF`**: focus rings and live state only (the calendar now line, unread and live dots). Selection, progress and switches on are black (white on dark). Never decoration and never a second primary button.
-- **Ember and lilac**: only inside the Gradient component (hero visuals, feature media, CTA panels, covers). Since 1.8 the gradient is a mesh: three or four elongated fields (ember/400 `#FC7D5C`, ember/200, lilac/300 `#C9A7FF`, lilac/100 and the base surface) blurred into each other over stone with a fixed grain, in four tones (Dusk, Ember, Lilac, Mist). It never reads as one round orb and never sits behind dense text; electric is not part of it and stays for focus and live state.
+- **Accent electric `#0447FF`**: live state only (the calendar now line, unread and live dots). **Focus is never blue**: a 2 px ink ring (black on light, white on dark) with a 2 px gap in the surface colour (`focus/ring` effect in Figma, `outline` + `outline-offset` in CSS). Selection, progress and switches on are black (white on dark). Never decoration and never a second primary button.
+- **Ember and lilac**: only inside the Gradient component (hero visuals, feature media, CTA panels, covers). Since 1.8 the gradient is a mesh: three or four elongated fields (ember/400 `#FC7D5C`, ember/200, lilac/300 `#C9A7FF`, lilac/100 and the base surface) blurred into each other over stone with a fixed grain, in four tones (Dusk, Ember, Lilac, Mist). It never reads as one round orb and never sits behind dense text; electric is not part of it and stays for live state.
 - **Images**: designs and Make builds use the black Image placeholder (`media/placeholder/bg`, black in every theme) with a ratio label until real media exists; no stock photos.
 - **Device chrome**: every screen shows where it runs (Status bar, Home indicator, Android navigation, iOS keyboard, Safari and Chrome bars, macOS window bar), with an Apple glass option.
 - Status: success green `#1FA35B`, warning amber `#F5A524`, error red `#F41A2F`, info sky `#0284C7`. Always icon + word, never colour alone.
@@ -87,6 +88,8 @@ Depth: `elevation/0` flat · `elevation/1` ring (white cards, inputs, secondary 
 | Laptop | 1024-1439 | 12 | 32 | 24 | 1200 | 96 | 128 |
 | Desktop | 1440+ | 12 | 40 | 24 | 1280 | 120 | 160 |
 
+In Figma, apply the `layout/columns` grid style to a frame and set its Viewport mode: columns, margin and gutter are bound to the `grid/*` variables, so the grid changes with the mode (the Grids board in Foundations shows all four).
+
 Design frames: Mobile 390 (iPhone mockups 402 × 874, Android 412), Tablet 834, Laptop 1280, Desktop 1440. Set the **Viewport** mode on a frame and every layout token follows; set **Platform** (iOS / Android / Web) for touch targets (44 / 48 / 40), bars and sheets. Apps: mobile uses a floating tab bar; tablet and up use a sidebar (`layout/sidebar-width`); web marketing uses the top nav with a mega menu.
 
 ## 7. Motion
@@ -116,4 +119,4 @@ Under `prefers-reduced-motion` all loops stop and reveals appear instantly. No b
 
 ## 9. Extending the system (when a component does not exist)
 
-Compose it from existing parts and tokens, in this order: 1) pick the nearest existing component and nest it; 2) use only tokens from sections 3-5; 3) match the anatomy rules: pill for anything you press, 12 radius for anything you type into, 16 for containers; 4) Inter 15/22 for content, Inter Medium 14/20 for labels, Geist only for titles and figures; 5) icon tokens from section 3; 6) state set: default, hover, pressed, focus (2 px electric ring outside the control; fields use a 1 px electric edge plus the 4 px halo), disabled, loading, error; 7) name it `Category / Name` and flag it as a DS gap for review.
+Compose it from existing parts and tokens, in this order: 1) pick the nearest existing component and nest it; 2) use only tokens from sections 3-5; 3) match the anatomy rules: pill for anything you press, 12 radius for anything you type into, 16 for containers; 4) Inter 15/22 for content, Inter Medium 14/20 for labels, Geist only for titles and figures; 5) icon tokens from section 3; 6) state set: default, hover, pressed, focus (2 px ink ring with a 2 px gap outside the control; fields use a 1 px ink edge plus the 4 px soft halo), disabled, loading, error; 7) name it `Category / Name` and flag it as a DS gap for review.

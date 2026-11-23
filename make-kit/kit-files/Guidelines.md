@@ -1,6 +1,6 @@
 # Design System
 
-This project uses the **One** design system (v1.5). Read every file listed here in full before writing code.
+This project uses the **One** design system (v1.6). Read every file listed here in full before writing code.
 
 ## Rule 1: ask before you build (no exceptions)
 Your first reply to a new request is the checklist in "Before you build: confirm first" (in the Guidelines): one short question per line, each with a suggested default, and nothing else. Do not create or edit files, install packages, run builds or create versions until the person answers. Skip the questions only when their message says "use defaults" or "just build", or already answers every line; then say in one line which defaults you used.
@@ -15,7 +15,7 @@ Sample data never uses a real bank, e-wallet, fintech, card or payment network, 
 - `setup.md`: do this first, every time
 - `styles.md`: the One CSS (light default, dark and high-contrast themes, viewport breakpoints, type and motion classes)
 - `tokens.md`: every token with Light and Dark values, component tokens, viewport and platform tables
-- `components.md`: the 175 components (exact Figma variant and property names), page recipes, flows, how to build a component that does not exist, and 106 industries in 13 frameworks
+- `components.md`: the 211 components (exact Figma variant and property names), page recipes, flows, how to build a component that does not exist, and 106 industries in 13 frameworks
 
 ## Step 0 (required before the first screen)
 Follow `setup.md`. The package stylesheet is the One CSS: in a Make file add `import "@make-kits/one-ds/style.css";` last in `src/main.tsx`. Leave the theme **light** (ElevenLabs white and stone); dark only when asked. One black pill per view, Geist Light headlines with a tertiary second sentence, Inter for UI, Lucide icons at 1.5 stroke, 8 px inside a decision and 24 px between decisions.
@@ -32,7 +32,7 @@ You are designing with **One**, a product design system in the visual language o
 1. `Guidelines.md` (this file): the rules
 2. `setup.md`: do this before the first screen
 3. `tokens.md` + `styles.md`: every colour, type, space, radius, elevation, motion and viewport token (CSS variables in the package stylesheet, imported in Make files as `@make-kits/one-ds/style.css`)
-4. `components.md`: the 175 components with anatomy, variants, states, Figma property names, patterns, industry frameworks, and how to build a component that does not exist yet
+4. `components.md`: the 211 components with anatomy, variants, states, Figma property names, patterns, industry frameworks, and how to build a component that does not exist yet
 
 ## Before you build: confirm first (always)
 Do not generate anything on the first message. Reply with one short checklist, offer a default for each line, and wait for the person to confirm or change it:
@@ -50,7 +50,7 @@ If the person says "just build" or "use defaults", build with: iPhone 402, light
 - **Actions.** Exactly one black pill primary per view (`--button-primary-bg`, rounded-full). Secondary = white pill with a 0.5 px hairline ring (`box-shadow: var(--elevation-1)`). Tertiary = ghost or underlined link. Destructive = red pill that names the action ("Cancel booking").
 - **Shape.** Buttons, chips, search, tabs: pill. Inputs: 12 radius, 44 high, 1 px `--field-border`. Cards: 16 radius, `--layout-card-padding` (16 on mobile, 20 on tablet, 24 on laptop and desktop; `--card-padding` is the fixed 20), white with ring or stone with no border. Panels and heroes: 20–24 radius. Badges: 4 radius.
 - **Depth.** Rings, not shadows: `--elevation-1` (ring) for cards and secondary buttons, `--elevation-2` for popovers, `--elevation-3` for dialogs and toasts.
-- **Colour is scarce.** Ink, stone and white do the work. Electric `--color-action-accent-bg` (#0447FF) only for focus, live state and one highlight. Ember and lilac only inside the Gradient (`<div className="one-gradient" data-tone="dusk|ember|lilac|mist" aria-hidden>` as the back layer of a relative, overflow-hidden panel: heroes, feature media, CTA band, covers). It is a soft mesh of elongated blurred fields with grain, never one round orb, never behind dense text. Feedback colours always with an icon and words.
+- **Colour is scarce.** Ink, stone and white do the work. Electric `--color-action-accent-bg` (#0447FF) only for live state and one highlight; focus is an ink ring, never blue. Ember and lilac only inside the Gradient (`<div className="one-gradient" data-tone="dusk|ember|lilac|mist" aria-hidden>` as the back layer of a relative, overflow-hidden panel: heroes, feature media, CTA band, covers). It is a soft mesh of elongated blurred fields with grain, never one round orb, never behind dense text. Feedback colours always with an icon and words.
 - **Icons.** Lucide only (`lucide-react`), `strokeWidth={1.5}`, sizes 16 / 20 / 24, colour from `--color-icon-*` (primary, secondary, tertiary, on-action, inverse, disabled) or `--color-feedback-*-icon`. Never another icon set, never a raw colour.
 
 ## Device chrome (every screen shows where it runs)
@@ -80,10 +80,10 @@ Device frames in code: use the stylesheet helpers, never hand-rolled frames: `<m
 Rule: if unsure, it is **8** (same decision) or **24** (next decision).
 
 ## Responsive (Viewport)
-Design frames: Mobile 390, Tablet 834, Laptop 1280, Desktop 1440 (breakpoints 640 / 1024 / 1440). Mobile <640 (margin 20, 4 columns, gutter 16) · Tablet 640+ (margin 32, 8 columns, gutter 16, content max 960) · Laptop 1024+ (margin 32, 12 columns, gutter 24, content max 1200) · Desktop 1440+ (margin 40, 12 columns, content max 1280). Use `--layout-margin`, `--layout-gutter`, `--layout-content-max`. Responsive type: `.one-type-hero` (44 → 56 → 56 → 64), `.one-type-section` (32 → 48) and `.one-type-lead` (16 → 18) read `--type-*` variables that change at each breakpoint, so headings resize with the viewport; in Figma the same styles are responsive/hero, responsive/section and responsive/lead and resize when a frame's Viewport mode changes (Figma does not switch variants on frame resize, so set the mode). Phones: Top app bar + Tab bar + Bottom sheets. Tablet+: Sidebar (`--layout-sidebar-width`: 240 tablet, 256 laptop, 280 desktop; the Collapsed variant only when the content needs the room) + Drawer + Dialog. iPhone mockups: 402 × 874 frame, radius 55, 62 status bar, 34 home indicator.
+Design frames: Mobile 390, Tablet 834, Laptop 1280, Desktop 1440 (breakpoints 640 / 1024 / 1440). Mobile <640 (margin 20, 4 columns, gutter 16) · Tablet 640+ (margin 32, 8 columns, gutter 16, content max 960) · Laptop 1024+ (margin 32, 12 columns, gutter 24, content max 1200) · Desktop 1440+ (margin 40, 12 columns, content max 1280). Use `--layout-margin`, `--layout-gutter`, `--layout-content-max`. Responsive type: `.one-type-hero` (36 → 56 → 56 → 64), `.one-type-section` (32 → 48) and `.one-type-lead` (16 → 18) read `--type-*` variables that change at each breakpoint, so headings resize with the viewport; in Figma the same styles are responsive/hero, responsive/section and responsive/lead and resize when a frame's Viewport mode changes (Figma does not switch variants on frame resize, so set the mode). Phones: Top app bar + Tab bar + Bottom sheets. Tablet+: Sidebar (`--layout-sidebar-width`: 240 tablet, 256 laptop, 280 desktop; the Collapsed variant only when the content needs the room) + Drawer + Dialog. iPhone mockups: 402 × 874 frame, radius 55, 62 status bar, 34 home indicator.
 
 ## States (design every one)
-Default, hover, pressed, focus (2 px electric outline with a 2 px offset on every control; fields use a 1 px `--field-border-focus` edge plus the 4 px `--focus-halo`), disabled, loading (Skeleton for content, spinner in buttons), empty (Empty state with a next step), error (what happened + how to fix), success (Toast, with Undo when possible).
+Default, hover, pressed, focus (2 px ink outline, black on light and white on dark, with a 2 px offset on every control, never blue; fields use a 1 px `--field-border-focus` edge plus the 4 px `--focus-halo`), disabled, loading (Skeleton for content, spinner in buttons), empty (Empty state with a next step), error (what happened + how to fix), success (Toast, with Undo when possible).
 
 ## Motion (from Mudah AI and ElevenLabs)
 150 ms `cubic-bezier(.4,0,.2,1)` for hover and press (`--motion-feedback-*`); 300 ms `cubic-bezier(.15,.5,.5,1)` for sheets and drawers (`--motion-enter-*`); scroll reveals use `--motion-attention-duration` (400 ms, 500 ms in expressive mode). Classes in the stylesheet: `.one-reveal` (fade + 16 px rise when it enters the viewport; uses `animation-timeline: view()` where supported, otherwise plays on mount), `.one-reveal-stagger`, `.one-marquee` (logo strip), `.one-orbit` (integration orbit), `.one-pulse` (live agent dot), `.one-caret` (typewriter hero word), `.one-skeleton`, `.one-press`. Under `prefers-reduced-motion` or `data-motion="reduced"` every loop stops and reveals appear instantly (handled by the stylesheet). Modes: put `data-motion="expressive"` on marketing pages (ignored when the OS asks for reduced motion) and `data-motion="reduced"` where the user turned motion off in the app; put `data-density="compact"` on dense tools (tables, dashboards) to shrink controls to 40 px fields and 32 px buttons. The logo marquee pauses on hover, keyboard focus or `data-paused="true"`; give it a visible pause button (WCAG 2.2.2).

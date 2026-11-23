@@ -74,7 +74,7 @@ for (const rn of Object.keys(BRANDS[0][9])) for (const [ti, th] of ['light', 'da
 // System collection
 const sys = coll('System', ['Value']); const sm = sys.modes[0].modeId;
 for (const [name, val, desc] of SYS) {
-  const v = upsert(sys, name, 'FLOAT'); v.setValueForMode(sm, val); v.description = desc || '';
+  const v = upsert(sys, name, 'FLOAT'); v.setValueForMode(sm, name.startsWith('opacity') ? Math.round(val * 100) : val); v.description = (desc || '') + (name.startsWith('opacity') ? ' Figma opacity variables use 0 to 100; CSS uses 0 to 1.' : '');
   v.scopes = name.startsWith('opacity') ? ['OPACITY'] : name.startsWith('border-width') ? ['STROKE_FLOAT'] : name.startsWith('size/') ? ['WIDTH_HEIGHT'] : name.startsWith('shadow/') ? ['EFFECT_FLOAT'] : [];
 }
 // Gradient stops (v1.2): decorative art only, aliasing primitives

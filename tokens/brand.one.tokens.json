@@ -1,6 +1,6 @@
 {
   "$extensions": {
-    "one.version": "1.5.0"
+    "one.version": "1.6.0"
   },
   "brand": {
     "50": {
@@ -216,11 +216,11 @@
     "focus": {
       "light": {
         "$type": "color",
-        "$value": "{color.electric.600}"
+        "$value": "{color.neutral.1000}"
       },
       "dark": {
         "$type": "color",
-        "$value": "{color.electric.300}"
+        "$value": "{color.neutral.0}"
       },
       "high-contrast": {
         "$type": "color",

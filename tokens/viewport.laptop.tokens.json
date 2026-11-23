@@ -1,6 +1,6 @@
 {
   "$extensions": {
-    "one.version": "1.5.0"
+    "one.version": "1.6.0"
   },
   "$description": "One DS viewport tier \u00b7 laptop (breakpoints 640 / 1024 / 1440)",
   "layout": {
@@ -54,7 +54,7 @@
     "hero-size": {
       "$type": "dimension",
       "$value": "56px",
-      "$description": "Hero headline size per viewport: 44 Mobile, 56 Tablet and Laptop, 64 Desktop (style responsive/hero; expressive/xl 72 stays for centred statements)."
+      "$description": "Hero headline size per viewport: 36 Mobile, 56 Tablet and Laptop, 64 Desktop (style responsive/hero; expressive/xl 72 stays for centred statements)."
     },
     "hero-line": {
       "$type": "dimension",
@@ -70,6 +70,16 @@
       "$type": "dimension",
       "$value": "48px",
       "$description": "Section headline line height."
+    },
+    "title-size": {
+      "$type": "dimension",
+      "$value": "36px",
+      "$description": "Page and screen title size per viewport (style responsive/title)."
+    },
+    "title-line": {
+      "$type": "dimension",
+      "$value": "42px",
+      "$description": "Page and screen title line height per viewport."
     },
     "lead-size": {
       "$type": "dimension",

@@ -35,8 +35,8 @@
         "neutral.1000"
       ],
       "focus": [
-        "electric.600",
-        "electric.300",
+        "neutral.1000",
+        "neutral.0",
         "neutral.1000"
       ],
       "text-brand": [

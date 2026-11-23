@@ -1,0 +1,149 @@
+<!doctype html>
+<html>
+<head>
+  <script>
+    try { window.localStorage.getItem('x') } catch (e) {
+      const store = new Map()
+      Object.defineProperty(window, 'localStorage', { value: { getItem: k => store.has(k) ? store.get(k) : null, setItem: (k, v) => store.set(k, String(v)), removeItem: k => store.delete(k), clear: () => store.clear(), key: i => Array.from(store.keys())[i] ?? null, get length() { return store.size } }, configurable: true })
+    }
+  </script>
+  <style>
+    /* Version for the Figma account library (isTool): PropsKit fig-* controls are injected by Figma.
+       The local repo build uses ui.html, plain HTML with the same message contract. */
+    html, body { margin: 0; padding: 0; height: auto; min-height: 0; }
+    body { display: block; }
+    #plugin-root { height: auto; }
+    body > #plugin-root > fig-footer { background-color: var(--figma-color-bg); box-shadow: inset 0 1px 0 0 var(--figma-color-border); border-radius: 0 0 var(--radius-large) var(--radius-large); }
+    .hint { margin: 0; color: var(--figma-color-text-secondary); font-size: 11px; line-height: 16px; }
+    #status { flex: 1; color: var(--figma-color-text-secondary); }
+    #status.error { color: var(--figma-color-text-danger); }
+  </style>
+</head>
+<body>
+  <div id="plugin-root">
+    <fig-content>
+      <fig-field>
+        <label>Chart type</label>
+        <fig-dropdown id="chart" value="bar-v">
+          <option value="bar-v">Bar chart, vertical</option>
+          <option value="bar-h">Bar chart, horizontal</option>
+          <option value="histogram">Histogram</option>
+          <option value="funnel">Funnel</option>
+          <option value="line">Line chart</option>
+          <option value="area">Area chart</option>
+          <option value="spark">Sparkline</option>
+          <option value="donut">Donut</option>
+          <option value="pbar">Progress bar</option>
+          <option value="pring">Progress ring</option>
+          <option value="gauge">Gauge</option>
+        </fig-dropdown>
+      </fig-field>
+      <fig-field id="vp-field">
+        <label>Viewport</label>
+        <fig-options id="viewport" options="Desktop, Tablet, Mobile" value="Desktop"></fig-options>
+      </fig-field>
+      <fig-field>
+        <label>Values are</label>
+        <fig-options id="mode" options="Numbers, Percent" value="Numbers"></fig-options>
+      </fig-field>
+      <fig-field>
+        <label>Data, one row per line as "Label, value"</label>
+        <fig-input-text id="data" multiline value="Mon, 26&#10;Tue, 32&#10;Wed, 29&#10;Thu, 35&#10;Fri, 38&#10;Sat, 28&#10;Sun, 17"></fig-input-text>
+        <p class="hint" id="data-hint">Categories in order. Values become bar heights and axis labels.</p>
+      </fig-field>
+      <fig-field>
+        <label>Title</label>
+        <fig-input-text id="title" value="Bookings by day"></fig-input-text>
+      </fig-field>
+      <fig-field>
+        <label>Subtitle, for charts that show one</label>
+        <fig-input-text id="subtitle" value=""></fig-input-text>
+      </fig-field>
+      <fig-field direction="horizontal" columns="half">
+        <label>Prefix</label>
+        <fig-input-text id="prefix" placeholder="RM "></fig-input-text>
+      </fig-field>
+      <fig-field direction="horizontal" columns="half">
+        <label>Suffix</label>
+        <fig-input-text id="suffix" placeholder="%"></fig-input-text>
+      </fig-field>
+    </fig-content>
+    <fig-footer sticky>
+      <label id="status">Choose a chart, paste your data, then insert.</label>
+      <fig-button id="update" variant="secondary" disabled>Update selected</fig-button>
+      <fig-button id="insert" type="submit">Insert chart</fig-button>
+    </fig-footer>
+  </div>
+  <script>
+    const post = m => parent.postMessage({ pluginMessage: m }, '*')
+    const $ = id => document.getElementById(id)
+    const HINTS = {
+      'bar-v': ['Categories in order. Values become bar heights and axis labels.', 'Mon, 26\nTue, 32\nWed, 29\nThu, 35\nFri, 38\nSat, 28\nSun, 17'],
+      'bar-h': ['One bar per row. Largest first reads best.', 'Scaling, 86\nConsultation, 64\nWhitening, 38\nBraces, 22'],
+      histogram: ['One row per bin: bin label, count.', '0 to 5, 4\n5 to 10, 9\n10 to 15, 17\n15 to 20, 26\n20 to 25, 30\n25 to 30, 24\n30 to 35, 15\n35 to 40, 8'],
+      funnel: ['Steps in order, from the widest. Each step shows its share of the first.', 'Enquiries, 1200\nChats answered by AI, 1140\nBookings, 212\nShowed up, 180'],
+      line: ['Points in time order, 2 or more.', '1 Nov, 120\n8 Nov, 160\n15 Nov, 150\n22 Nov, 210\n30 Nov, 260'],
+      area: ['Points in time order, 2 or more.', 'Jan, 40\nFeb, 55\nMar, 48\nApr, 70\nMay, 66\nJun, 82'],
+      spark: ['Points in time order. Labels are not shown.', 'a, 12\nb, 14\nc, 13\nd, 17\ne, 21'],
+      donut: ['Up to 4 parts. Extra rows are combined into Other. Shares are worked out for you.', 'Chat, 318\nWebsite, 159\nSocial, 86\nPhone, 49'],
+      pbar: ['One row: label, value (0 to 100). For another total, choose Numbers and add a second row "Of, total".', 'Profile setup, 50'],
+      pring: ['One row: label, value (0 to 100). For another total, choose Numbers and add a second row "Of, total".', 'Done, 72'],
+      gauge: ['One row: label, value (0 to 100). For another total, choose Numbers and add a second row "Of, total".', 'Capacity used, 72'],
+    }
+    const NO_VIEWPORT = ['pbar', 'pring', 'gauge', 'spark']
+    const PROGRESS = ['pbar', 'pring', 'gauge']
+    function setValue(el, v) { el.value = v; el.setAttribute('value', v) }
+    function onChart() {
+      const c = $('chart').value
+      if (!HINTS[c]) return
+      $('data-hint').textContent = HINTS[c][0]
+      setValue($('data'), HINTS[c][1])
+      $('vp-field').style.display = NO_VIEWPORT.includes(c) ? 'none' : ''
+      if (PROGRESS.includes(c)) setValue($('mode'), 'Percent')
+    }
+    $('chart').addEventListener('change', onChart)
+    function parse() {
+      const rows = []
+      for (const line of String($('data').value || '').split('\n')) {
+        if (!line.trim()) continue
+        const i = line.lastIndexOf(',')
+        if (i < 0) return { error: 'Each row needs a comma: "Label, value". Check: ' + line.trim().slice(0, 30) }
+        const raw = line.slice(i + 1).trim()
+        const value = Number(raw.replace(/[^0-9.\-]/g, ''))
+        if (raw === '' || !isFinite(value)) return { error: 'Not a number: ' + raw.slice(0, 20) }
+        rows.push({ label: line.slice(0, i).trim(), value })
+      }
+      return { rows }
+    }
+    function status(text, error) { const s = $('status'); s.textContent = text; s.className = error ? 'error' : '' }
+    function payload() {
+      const r = parse()
+      if (r.error) { status(r.error, true); return null }
+      return {
+        chart: $('chart').value,
+        viewport: $('viewport').value || 'Desktop',
+        rows: r.rows,
+        mode: $('mode').value === 'Percent' ? 'Percent' : 'Value',
+        title: String($('title').value || '').trim(),
+        subtitle: String($('subtitle').value || '').trim(),
+        prefix: String($('prefix').value || ''),
+        suffix: String($('suffix').value || ''),
+      }
+    }
+    $('insert').addEventListener('click', () => { const p = payload(); if (p) { status('Inserting…'); post({ type: 'insert', payload: p }) } })
+    $('update').addEventListener('click', () => { if ($('update').hasAttribute('disabled')) return; const p = payload(); if (p) { status('Updating…'); post({ type: 'update', payload: p }) } })
+    window.onmessage = e => {
+      const m = e.data.pluginMessage
+      if (!m) return
+      if (m.type === 'status') status(m.text, m.error)
+      if (m.type === 'selection') {
+        if (m.updatable) $('update').removeAttribute('disabled'); else $('update').setAttribute('disabled', '')
+        if (m.updatable && m.chart && $('chart').value !== m.chart) { setValue($('chart'), m.chart); onChart() }
+      }
+    }
+    let last = 0, raf = 0
+    const root = $('plugin-root')
+    new ResizeObserver(() => { if (raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { const h = Math.ceil(root.getBoundingClientRect().height); if (h && h !== last) { last = h; post({ type: 'resize', height: h }) } }) }).observe(root)
+  </script>
+</body>
+</html>

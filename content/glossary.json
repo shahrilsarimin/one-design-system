@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.6.0",
   "notes": "One DS glossary for service businesses (clinics, salons, studios, restaurants, retail). Each term lists the approved word, banned alternatives, a definition and the Bahasa Melayu translation. regulated=true means legal or compliance wording that must be used exactly as written; add such terms only with the approved text supplied by the business. Examples use invented names only; never real bank, wallet or employer names.",
   "terms": [
     {

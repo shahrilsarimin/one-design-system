@@ -20,12 +20,12 @@ This skill makes the agent extract first and invent nothing.
    Icons = Lucide from DS · 07 Icons (1.5 stroke, colour bound to icon tokens, DEC-17). Never redraw icons.
 4. **Components match the reference anatomy first**, then add states the reference lacks (focus, error, disabled) using
    existing roles. Note every addition as "added for accessibility" in the description.
-5. **Anything new goes to Lab** (`CPsYGA0vLJbshNNHafp9ZT`) as an EXP page, labelled exploration, never into the libraries,
+5. **Anything new goes to the Sandbox page** in DS · 01 Brand (`PapcFUCH1zWzCXKOSVi7Uy`) as a frame labelled EXP · exploration, never into the libraries,
    until the owner approves it.
 6. **Motion:** transitions only unless the owner asks for animation.
 
 ## Checks before publishing
-- [ ] No asset, colour, font or effect without a source in the reference audit or an approved Lab experiment
+- [ ] No asset, colour, font or effect without a source in the reference audit or an approved Sandbox exploration
 - [ ] Contrast check passes (scripts/build_tokens.py)
 - [ ] Screenshot of the new board next to the matching reference screen
 - [ ] Changelog entry names what was taken from where

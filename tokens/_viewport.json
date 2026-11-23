@@ -64,15 +64,15 @@
     "App sidebar width; mobile collapses to a tab bar or drawer."
   ],
   "type/hero-size": [
-    44,
+    36,
     56,
     56,
     64,
     "FONT_SIZE",
-    "Hero headline size per viewport: 44 Mobile, 56 Tablet and Laptop, 64 Desktop (style responsive/hero; expressive/xl 72 stays for centred statements)."
+    "Hero headline size per viewport: 36 Mobile, 56 Tablet and Laptop, 64 Desktop (style responsive/hero; expressive/xl 72 stays for centred statements)."
   ],
   "type/hero-line": [
-    48,
+    40,
     60,
     60,
     68,
@@ -94,6 +94,22 @@
     52,
     "LINE_HEIGHT",
     "Section headline line height."
+  ],
+  "type/title-size": [
+    28,
+    32,
+    36,
+    40,
+    "FONT_SIZE",
+    "Page and screen title size per viewport (style responsive/title)."
+  ],
+  "type/title-line": [
+    32,
+    38,
+    42,
+    46,
+    "LINE_HEIGHT",
+    "Page and screen title line height per viewport."
   ],
   "type/lead-size": [
     16,

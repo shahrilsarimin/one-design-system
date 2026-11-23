@@ -3,7 +3,7 @@
     "display/xl",
     "type/hero-size",
     "type/hero-line",
-    "Hero headline: 44 Mobile, 56 Tablet and Laptop, 64 Desktop."
+    "Hero headline: 36 Mobile, 56 Tablet and Laptop, 64 Desktop."
   ],
   "responsive/section": [
     "headline/lg",
@@ -16,5 +16,11 @@
     "type/lead-size",
     "type/lead-line",
     "Lead paragraph: 16 Mobile and Tablet, 18 Laptop and Desktop."
+  ],
+  "responsive/title": [
+    "display",
+    "type/title-size",
+    "type/title-line",
+    "Page and screen title: 28 Mobile, 32 Tablet, 36 Laptop, 40 Desktop. Use it instead of headline/lg on screens that can be narrow."
   ]
 }

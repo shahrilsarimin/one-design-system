@@ -1,6 +1,6 @@
 {
   "$extensions": {
-    "one.version": "1.5.0"
+    "one.version": "1.6.0"
   },
   "$description": "One DS platform system styles: device chrome only (status bars, keyboards, browser bars)",
   "platform": {
@@ -120,7 +120,7 @@
         "fontSize": "{type.hero-size}",
         "lineHeight": "{type.hero-line}"
       },
-      "$description": "Hero headline: 44 Mobile, 56 Tablet and Laptop, 64 Desktop. Base style display/xl; size and line height follow the Viewport tier."
+      "$description": "Hero headline: 36 Mobile, 56 Tablet and Laptop, 64 Desktop. Base style display/xl; size and line height follow the Viewport tier."
     },
     "section": {
       "$type": "typography",
@@ -139,6 +139,15 @@
         "lineHeight": "{type.lead-line}"
       },
       "$description": "Lead paragraph: 16 Mobile and Tablet, 18 Laptop and Desktop. Base style body/lg; size and line height follow the Viewport tier."
+    },
+    "title": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.display}",
+        "fontSize": "{type.title-size}",
+        "lineHeight": "{type.title-line}"
+      },
+      "$description": "Page and screen title: 28 Mobile, 32 Tablet, 36 Laptop, 40 Desktop. Use it instead of headline/lg on screens that can be narrow. Base style display; size and line height follow the Viewport tier."
     }
   }
 }

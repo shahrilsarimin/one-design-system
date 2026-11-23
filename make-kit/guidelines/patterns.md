@@ -25,7 +25,7 @@ Make may need something not in `components.md` (e.g. a loyalty card, a prescript
 3. **Surface**: on app screens (stone page) a white `--color-surface-raised` card with `--elevation-1` ring; on marketing pages (white page) a stone `--color-surface-sunken` tile with no border. Never a coloured background.
 4. **Type**: titles Geist Light or `.heading-sm`; content `.body-md`; labels `.label-md`; numbers `.numeric-*` tabular.
 5. **Spacing**: 8 inside a decision, 24 between decisions, `--card-padding` inside cards.
-6. **Colour**: ink first; one accent (electric) only for focus or live state; feedback colours only with icon + words.
+6. **Colour**: ink first; one accent (electric) only for live state (focus is an ink ring, never blue); feedback colours only with icon + words.
 7. **Icons**: Lucide 1.5, 16/20/24, icon tokens.
 8. **States**: default, hover (150 ms), pressed, focus ring, disabled, loading (Skeleton), empty, error.
 9. **Responsive**: works at 390 (stack, full-width actions) and 1280 (columns).

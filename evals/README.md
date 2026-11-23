@@ -2,7 +2,7 @@
 
 Three datasets score whether agents build with One correctly: `golden-screens.json` (screens), `golden-copy.json` (UX copy) and `golden-behaviour.json` (assistant behaviour). Judges live in `judges/`; the runner is `run.py`.
 
-## Status (1.5.0)
+## Status (1.6.0)
 
 - 55 items: every one is `draft` or `planned`, and none has `reviewed_by` yet. Draft results are reported as draft.
 - No scored run is committed. Scoring calls a model (needs `ANTHROPIC_API_KEY`) and a person must review each item before its results count, so the first baseline is an owner task, not something CI can produce.

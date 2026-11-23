@@ -1,4 +1,4 @@
-# How to use One DS (v1.5)
+# How to use One DS (v1.6)
 
 Five short guides: designing in Figma, building with Figma Make, building in code, adding a component, and checking your work. Figma screens are linked to the live frames so they never go stale ([Foundations cover](https://www.figma.com/design/nogTU3FZA9gsDOVowkJERG/?node-id=45-235)); the Make images below are raw output from the kit tests on 22 and 23 Nov 2026.
 

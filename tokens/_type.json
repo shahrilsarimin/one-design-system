@@ -27,7 +27,7 @@
     "sizeL": 52,
     "lhL": 56,
     "tracking": -2,
-    "desc": "Hero on mobile web, section hero on desktop (ElevenLabs 44/48 at -0.88px). Geist Light."
+    "desc": "Fixed 44/48 headline for section heroes on desktop (ElevenLabs 44/48 at -0.88px); page heroes use responsive/hero. Geist Light."
   },
   "display": {
     "font": "display",

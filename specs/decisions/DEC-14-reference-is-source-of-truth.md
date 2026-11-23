@@ -4,7 +4,7 @@ Date: 22 Nov 2026 · Status: Partly superseded (visual language by DEC-16, icon 
 
 **Decision.** Logo, pattern, illustration, colour, type, icon style and input-field anatomy come from the One reference
 file (VRknu8oI5PLaR7n49ur5ac, node 1:3018). Nothing is added to the brand libraries unless it exists there or is approved
-from a Lab experiment. Motion is limited to transitions until animation is explored.
+from an exploration on the Brand › Sandbox page (the separate Lab file was retired in 1.6.0). Motion is limited to transitions until animation is explored.
 
 **Why.** v0.3 drifted from the owner's design (invented assets and colours). A DS that does not match the product it
 serves loses trust immediately.

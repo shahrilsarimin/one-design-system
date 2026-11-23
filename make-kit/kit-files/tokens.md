@@ -1,4 +1,4 @@
-# Tokens (v1.5.0)
+# Tokens (v1.6.0)
 
 Hierarchy: **Primitives** (raw values, hidden) → **Brand** (One) → **Theme** roles (Light default · Dark · High contrast) → **Component** tokens. Modifiers: **Viewport** (Mobile · Tablet · Laptop · Desktop), **Platform** (iOS · Android · Web), **Density**, **Typography** (Default · Large text), **Motion** (Standard · Expressive · Reduced).
 Use the highest tier that fits: component token → theme role → never a primitive. CSS variable = token path with `/` replaced by `-` and a `--` prefix (`color/surface/base` → `--color-surface-base`).
@@ -33,7 +33,7 @@ Use the highest tier that fits: component token → theme role → never a primi
 | `--color-border-default` | #E5E2DD | #2E2B28 | Hairlines, dividers, card edges (#E5E2DD on light). |
 | `--color-border-subtle` | #EBE8E4 | #1F1F1F | Section guide lines and table row dividers. |
 | `--color-border-strong` | #8C867E | #777169 | Outlined controls, checkbox and radio edges (3:1). |
-| `--color-border-focus` | #0447FF | #A5C2FE | Focus ring, 2px, 2px offset. Electric blue. |
+| `--color-border-focus` | #000000 | #FFFFFF | Focus ring: 2 px ink (black on light, white on dark) with a 2 px gap in the surface colour (CSS outline-offset; in Figma the focus/ring effect). Never blue. |
 | `--color-action-primary-bg` | #000000 | #FFFFFF | Primary pill: black on light, white on dark. One per view. |
 | `--color-action-primary-bg-hover` | #1F1F1F | #EBE8E4 | Primary hover (pointer devices). |
 | `--color-action-primary-bg-pressed` | #44403B | #E5E2DD | Primary pressed. |
@@ -157,10 +157,12 @@ Sequential (heatmaps): `--color-dataviz-sequential-1…5` (sky ramp, low → hig
 | `--layout-hero-y` | 64 | 96 | 128 | 160 | Top padding of a hero (ElevenLabs 160 on desktop). |
 | `--layout-nav-height` | 56 | 64 | 64 | 64 | Top navigation bar height. |
 | `--layout-sidebar-width` | 0 | 240 | 256 | 280 | App sidebar width; mobile collapses to a tab bar or drawer. |
-| `--type-hero-size` | 44 | 56 | 56 | 64 | Hero headline size per viewport: 44 Mobile, 56 Tablet and Laptop, 64 Desktop (style responsive/hero; expressive/xl 72 stays for centred statements). |
-| `--type-hero-line` | 48 | 60 | 60 | 68 | Hero headline line height. |
+| `--type-hero-size` | 36 | 56 | 56 | 64 | Hero headline size per viewport: 36 Mobile, 56 Tablet and Laptop, 64 Desktop (style responsive/hero; expressive/xl 72 stays for centred statements). |
+| `--type-hero-line` | 40 | 60 | 60 | 68 | Hero headline line height. |
 | `--type-section-size` | 32 | 40 | 44 | 48 | Section headline size. |
 | `--type-section-line` | 36 | 44 | 48 | 52 | Section headline line height. |
+| `--type-title-size` | 28 | 32 | 36 | 40 | Page and screen title size per viewport (style responsive/title). |
+| `--type-title-line` | 32 | 38 | 42 | 46 | Page and screen title line height per viewport. |
 | `--type-lead-size` | 16 | 16 | 18 | 18 | Lead paragraph size per viewport (style responsive/lead). |
 | `--type-lead-line` | 24 | 24 | 28 | 28 | Lead paragraph line height per viewport. |
 | `--layout-card-padding` | 16 | 20 | 24 | 24 | Card padding per viewport (16 mobile, 20 tablet, 24 laptop and desktop). |
@@ -185,7 +187,7 @@ Breakpoints: Tablet ≥ 640, Laptop ≥ 1024, Desktop ≥ 1440 (the stylesheet s
 |---|---|---|---|---|
 | `.expressive-xl` | Geist | Light | 72/76 | Hero headline on desktop marketing pages (ElevenLabs 'Bringing technology to life' at full size). Geist Light. |
 | `.display-xl` | Geist | Light | 56/60 | Hero headline on laptop and tablet; page title on desktop. Geist Light. |
-| `.display-lg` | Geist | Light | 44/48 | Hero on mobile web, section hero on desktop (ElevenLabs 44/48 at -0.88px). Geist Light. |
+| `.display-lg` | Geist | Light | 44/48 | Fixed 44/48 headline for section heroes on desktop (ElevenLabs 44/48 at -0.88px); page heroes use responsive/hero. Geist Light. |
 | `.display` | Geist | Light | 32/36 | Screen and section title (ElevenLabs 32/36 Light). Pair with a second line in text/tertiary for the split headline. |
 | `.display-thin` | Geist | ExtraLight | 32/36 | Deprecated (removed in 2.0): use display with color/text/tertiary for the second line of a split headline. |
 | `.headline-lg` | Geist | Medium | 48/48 | Revolut-style section statement: centred, black or white band ('Your salary, reimagined'). Geist Medium. |
