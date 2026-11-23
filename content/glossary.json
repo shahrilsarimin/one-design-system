@@ -1,0 +1,146 @@
+{
+  "version": "1.5.0",
+  "notes": "One DS glossary for service businesses (clinics, salons, studios, restaurants, retail). Each term lists the approved word, banned alternatives, a definition and the Bahasa Melayu translation. regulated=true means legal or compliance wording that must be used exactly as written; add such terms only with the approved text supplied by the business. Examples use invented names only; never real bank, wallet or employer names.",
+  "terms": [
+    {
+      "term": "booking",
+      "approved": "booking",
+      "banned": [
+        "reservation (except restaurants and hotels)",
+        "slot (in customer copy)"
+      ],
+      "definition": "A confirmed time a customer has with a business for a service.",
+      "regulated": false,
+      "translations": {
+        "ms": "tempahan"
+      }
+    },
+    {
+      "term": "appointment",
+      "approved": "appointment",
+      "banned": [
+        "session (unless a class)",
+        "visit (in confirmations)"
+      ],
+      "definition": "A booking with a named practitioner, such as a doctor, stylist or trainer.",
+      "regulated": false,
+      "translations": {
+        "ms": "temu janji"
+      }
+    },
+    {
+      "term": "deposit",
+      "approved": "deposit",
+      "banned": [
+        "down payment",
+        "advance"
+      ],
+      "definition": "Money paid when booking to hold the time. Say whether it is refundable and when it is deducted.",
+      "regulated": false,
+      "translations": {
+        "ms": "deposit"
+      }
+    },
+    {
+      "term": "no-show fee",
+      "approved": "no-show fee",
+      "banned": [
+        "penalty",
+        "fine"
+      ],
+      "definition": "A fee charged when a customer misses a booking without cancelling in time. Always show the amount and the cut-off time before the customer books.",
+      "regulated": false,
+      "translations": {
+        "ms": "caj tidak hadir"
+      }
+    },
+    {
+      "term": "cancel",
+      "approved": "cancel",
+      "banned": [
+        "void",
+        "abort"
+      ],
+      "definition": "End a booking or order. Name what is cancelled: \"Cancel booking\", not \"Cancel\".",
+      "regulated": false,
+      "translations": {
+        "ms": "batal"
+      }
+    },
+    {
+      "term": "refund",
+      "approved": "refund",
+      "banned": [
+        "reversal (in customer copy)",
+        "chargeback (unless a dispute)"
+      ],
+      "definition": "Money returned to the customer. State the amount, the method and how long it takes.",
+      "regulated": false,
+      "translations": {
+        "ms": "bayaran balik"
+      }
+    },
+    {
+      "term": "payment",
+      "approved": "payment",
+      "banned": [
+        "transaction (in customer copy)"
+      ],
+      "definition": "Money a customer pays a business. Use \"Pay RM 180.00\" on the button, not \"Submit\".",
+      "regulated": false,
+      "translations": {
+        "ms": "bayaran"
+      }
+    },
+    {
+      "term": "one-time password",
+      "approved": "one-time password (OTP)",
+      "banned": [
+        "PIN"
+      ],
+      "definition": "A single-use number sent by SMS or email to confirm it is you. In buttons and fields call it \"code\" (\"Enter the 6-digit code\").",
+      "regulated": false,
+      "translations": {
+        "ms": "kata laluan sekali guna (OTP)"
+      }
+    },
+    {
+      "term": "medical advice disclaimer",
+      "approved": "Our AI receptionist can book, reschedule and answer questions about services and prices. It can't give medical advice. For anything about your health, please speak to the doctor.",
+      "banned": [
+        "diagnosis",
+        "treatment advice from the AI"
+      ],
+      "definition": "Disclosure shown when an AI receptionist chats for a clinic (GRD-06, SYS-05). Use the approved text exactly; the clinic may supply its own approved wording.",
+      "regulated": true,
+      "translations": {
+        "ms": "Penyambut tetamu AI kami boleh membuat, menukar tempahan dan menjawab soalan tentang perkhidmatan dan harga. Ia tidak boleh memberi nasihat perubatan. Untuk apa-apa berkaitan kesihatan anda, sila berbincang dengan doktor."
+      }
+    },
+    {
+      "term": "cancellation and refund policy",
+      "approved": "Cancel at least {hours} hours before your booking for a full refund of your RM {deposit} deposit. Later cancellations and no-shows are charged a RM {fee} no-show fee.",
+      "banned": [
+        "non-refundable (unless it is)",
+        "penalty"
+      ],
+      "definition": "Shown before payment and in confirmations (CNT-05, CNT-07). Fill the placeholders from the business settings; never paraphrase.",
+      "regulated": true,
+      "translations": {
+        "ms": "Batalkan sekurang-kurangnya {hours} jam sebelum tempahan anda untuk bayaran balik penuh deposit RM {deposit}. Pembatalan lewat dan tidak hadir dikenakan caj tidak hadir RM {fee}."
+      }
+    },
+    {
+      "term": "data use notice",
+      "approved": "We use your name, phone number and booking history to confirm and remind you about bookings. We don't sell your data. You can ask us to delete it any time.",
+      "banned": [
+        "we may share your data with partners"
+      ],
+      "definition": "Privacy notice under the PDPA shown at first contact with the AI receptionist and in booking forms (SYS-05). Businesses add their own contact for requests.",
+      "regulated": true,
+      "translations": {
+        "ms": "Kami menggunakan nama, nombor telefon dan sejarah tempahan anda untuk mengesahkan dan mengingatkan anda tentang tempahan. Kami tidak menjual data anda. Anda boleh meminta kami memadamnya bila-bila masa."
+      }
+    }
+  ]
+}

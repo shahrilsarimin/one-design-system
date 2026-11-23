@@ -1,0 +1,311 @@
+{
+  "$extensions": {
+    "one.version": "1.5.0"
+  },
+  "typography": {
+    "expressive": {
+      "xl": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.expressive}",
+          "fontWeight": 300,
+          "fontSize": "72px",
+          "lineHeight": 1.056,
+          "letterSpacing": "-1.8px"
+        },
+        "$description": "Hero headline on desktop marketing pages (ElevenLabs 'Bringing technology to life' at full size). Geist Light."
+      }
+    },
+    "display": {
+      "xl": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontWeight": 300,
+          "fontSize": "56px",
+          "lineHeight": 1.071,
+          "letterSpacing": "-1.23px"
+        },
+        "$description": "Hero headline on laptop and tablet; page title on desktop. Geist Light."
+      },
+      "lg": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontWeight": 300,
+          "fontSize": "44px",
+          "lineHeight": 1.091,
+          "letterSpacing": "-0.88px"
+        },
+        "$description": "Hero on mobile web, section hero on desktop (ElevenLabs 44/48 at -0.88px). Geist Light."
+      },
+      "default": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontWeight": 300,
+          "fontSize": "32px",
+          "lineHeight": 1.125,
+          "letterSpacing": "-0.48px"
+        },
+        "$description": "Screen and section title (ElevenLabs 32/36 Light). Pair with a second line in text/tertiary for the split headline."
+      }
+    },
+    "display-thin": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.display}",
+        "fontWeight": 200,
+        "fontSize": "32px",
+        "lineHeight": 1.125,
+        "letterSpacing": "-0.48px"
+      },
+      "$description": "Deprecated (removed in 2.0): use display with color/text/tertiary for the second line of a split headline."
+    },
+    "headline": {
+      "lg": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontWeight": 500,
+          "fontSize": "48px",
+          "lineHeight": 1.0,
+          "letterSpacing": "-0.6px"
+        },
+        "$description": "Revolut-style section statement: centred, black or white band ('Your salary, reimagined'). Geist Medium."
+      },
+      "sm": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontWeight": 500,
+          "fontSize": "22px",
+          "lineHeight": 1.182,
+          "letterSpacing": "-0.22px"
+        },
+        "$description": "Card titles in feature grids, plan names in compact cards (Revolut 22/26). Geist Medium."
+      }
+    },
+    "heading": {
+      "lg": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontWeight": 500,
+          "fontSize": "28px",
+          "lineHeight": 1.143,
+          "letterSpacing": "-0.28px"
+        },
+        "$description": "Sheet, dialog and card-group titles; pricing plan names (Revolut 28/32). Geist Medium."
+      },
+      "md": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.body}",
+          "fontWeight": 500,
+          "fontSize": "17px",
+          "lineHeight": 1.471,
+          "letterSpacing": "0.17px"
+        },
+        "$description": "Group headers, product names in mega menus (ElevenLabs 17/25). Inter Medium."
+      },
+      "sm": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.body}",
+          "fontWeight": 500,
+          "fontSize": "15px",
+          "lineHeight": 1.467,
+          "letterSpacing": "0.15px"
+        },
+        "$description": "Card and row titles. Inter Medium."
+      }
+    },
+    "title": {
+      "lg": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.body}",
+          "fontWeight": 500,
+          "fontSize": "20px",
+          "lineHeight": 1.35,
+          "letterSpacing": "-0.2px"
+        },
+        "$description": "News and article titles, large list headers (ElevenLabs 20/27). Inter Medium."
+      }
+    },
+    "body": {
+      "lg": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.body}",
+          "fontWeight": 400,
+          "fontSize": "16px",
+          "lineHeight": 1.5,
+          "letterSpacing": "0.16px"
+        },
+        "$description": "Lead paragraphs, input values. Inter, +1% tracking."
+      },
+      "md": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.body}",
+          "fontWeight": 400,
+          "fontSize": "15px",
+          "lineHeight": 1.467,
+          "letterSpacing": "0.15px"
+        },
+        "$description": "Default reading text and hero subcopy (ElevenLabs 15/22). Inter."
+      },
+      "strong": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.body}",
+          "fontWeight": 500,
+          "fontSize": "15px",
+          "lineHeight": 1.467,
+          "letterSpacing": "0.15px"
+        },
+        "$description": "Emphasis inside body. Inter Medium (ElevenLabs never uses Bold in body)."
+      },
+      "light": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.body}",
+          "fontWeight": 400,
+          "fontSize": "15px",
+          "lineHeight": 1.467,
+          "letterSpacing": "0.15px"
+        },
+        "$description": "Deprecated (removed in 2.0): identical to body/md; use body/md with color/text/secondary."
+      },
+      "sm": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.body}",
+          "fontWeight": 400,
+          "fontSize": "14px",
+          "lineHeight": 1.5,
+          "letterSpacing": "0.14px"
+        },
+        "$description": "Most UI text: descriptions, table cells, menu items (ElevenLabs 14/21, its most used style). Inter."
+      },
+      "xs": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.body}",
+          "fontWeight": 400,
+          "fontSize": "13px",
+          "lineHeight": 1.385,
+          "letterSpacing": "0.13px"
+        },
+        "$description": "Dense meta, card descriptions (ElevenLabs 13/18). Inter."
+      }
+    },
+    "label": {
+      "lg": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.body}",
+          "fontWeight": 500,
+          "fontSize": "16px",
+          "lineHeight": 1.5,
+          "letterSpacing": "0px"
+        },
+        "$description": "Large button and segmented labels (Revolut 16/22 Medium)."
+      },
+      "md": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.body}",
+          "fontWeight": 500,
+          "fontSize": "14px",
+          "lineHeight": 1.429,
+          "letterSpacing": "0px"
+        },
+        "$description": "Default button, tab, chip and nav labels. Inter Medium."
+      },
+      "sm": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.body}",
+          "fontWeight": 500,
+          "fontSize": "13px",
+          "lineHeight": 1.385,
+          "letterSpacing": "0.13px"
+        },
+        "$description": "Small buttons, badges, tags, filter chips. Inter Medium."
+      }
+    },
+    "caption": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.body}",
+        "fontWeight": 400,
+        "fontSize": "12px",
+        "lineHeight": 1.333,
+        "letterSpacing": "0.12px"
+      },
+      "$description": "Helper text, legal, timestamps, chart ticks."
+    },
+    "overline": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.body}",
+        "fontWeight": 500,
+        "fontSize": "12px",
+        "lineHeight": 1.333,
+        "letterSpacing": "0.24px"
+      },
+      "$description": "Eyebrow above a title. Sentence case, text/brand colour."
+    },
+    "numeric": {
+      "xl": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontWeight": 500,
+          "fontSize": "40px",
+          "lineHeight": 1.1,
+          "letterSpacing": "-0.8px"
+        },
+        "$description": "Hero figures: balance, KPI headline, price (Revolut '6.012 EUR'). Geist Medium, tabular."
+      },
+      "lg": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontWeight": 500,
+          "fontSize": "28px",
+          "lineHeight": 1.143,
+          "letterSpacing": "-0.28px"
+        },
+        "$description": "Secondary figures: chart centres, stat tiles, plan prices. Geist Medium, tabular."
+      },
+      "md": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.display}",
+          "fontWeight": 500,
+          "fontSize": "15px",
+          "lineHeight": 1.467,
+          "letterSpacing": "0px"
+        },
+        "$description": "Amounts in rows and tables. Geist Medium, tabular."
+      }
+    },
+    "code": {
+      "sm": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.mono}",
+          "fontWeight": 400,
+          "fontSize": "13px",
+          "lineHeight": 1.692,
+          "letterSpacing": "0px"
+        },
+        "$description": "Code, API snippets, token names (ElevenLabs Geist Mono 13/22)."
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "$extensions": {
+    "one.version": "1.5.0"
+  },
+  "$description": "One DS platform tier \u00b7 ios (DEC-15)",
+  "platform": {
+    "touch-target": {
+      "$type": "dimension",
+      "$value": "44px",
+      "$description": "Minimum hit area. HIG 44pt, Material 48dp, web 40px (WCAG 2.2 target size 24px minimum)."
+    },
+    "screen-margin": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$description": "Horizontal page margin (ElevenLabs 20 on mobile, 32 on web)."
+    },
+    "content-max": {
+      "$type": "dimension",
+      "$value": "402px",
+      "$description": "Max content width."
+    },
+    "nav-bar-height": {
+      "$type": "dimension",
+      "$value": "44px",
+      "$description": "Top app bar height (excluding status bar)."
+    },
+    "tab-bar-height": {
+      "$type": "dimension",
+      "$value": "83px",
+      "$description": "Bottom tab bar incl. home indicator. Web uses top nav instead."
+    },
+    "sheet-radius": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$description": "Top radius of bottom sheets and dialogs."
+    },
+    "keyboard-height": {
+      "$type": "dimension",
+      "$value": "291px",
+      "$description": "Numeric keyboard height used in layouts (reference: iOS numeric keyboard 291)."
+    }
+  }
+}

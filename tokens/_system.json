@@ -1,0 +1,370 @@
+{
+  "opacity/disabled": {
+    "value": 0.38,
+    "desc": "Disabled content when a dedicated colour is not available."
+  },
+  "opacity/scrim": {
+    "value": 0.56,
+    "desc": "Modal and sheet backdrop."
+  },
+  "opacity/state-hover": {
+    "value": 0.08,
+    "desc": "Hover state layer."
+  },
+  "opacity/state-pressed": {
+    "value": 0.12,
+    "desc": "Pressed state layer."
+  },
+  "border-width/hairline": {
+    "value": 1,
+    "desc": "Dividers."
+  },
+  "border-width/default": {
+    "value": 1,
+    "desc": "Card and input borders."
+  },
+  "border-width/strong": {
+    "value": 2,
+    "desc": "Selected and error borders."
+  },
+  "border-width/focus": {
+    "value": 2,
+    "desc": "Focus ring, drawn outside."
+  },
+  "border-width/icon": {
+    "value": 1.5,
+    "desc": "Lucide icon stroke (DEC-17). Bind every icon vector stroke weight to this."
+  },
+  "z/base": {
+    "value": 0,
+    "desc": "Page content."
+  },
+  "z/dropdown": {
+    "value": 100,
+    "desc": "Menus, popovers."
+  },
+  "z/sticky": {
+    "value": 200,
+    "desc": "Sticky headers."
+  },
+  "z/overlay": {
+    "value": 300,
+    "desc": "Scrims."
+  },
+  "z/modal": {
+    "value": 400,
+    "desc": "Dialogs, sheets."
+  },
+  "z/toast": {
+    "value": 500,
+    "desc": "Toasts, snackbars."
+  },
+  "breakpoint/mobile": {
+    "value": 0,
+    "desc": "Phones (0 to 639)."
+  },
+  "breakpoint/tablet": {
+    "value": 640,
+    "desc": "Tablets and foldables (640 to 1023)."
+  },
+  "breakpoint/laptop": {
+    "value": 1024,
+    "desc": "Laptops (1024 to 1439)."
+  },
+  "breakpoint/desktop": {
+    "value": 1440,
+    "desc": "Desktop (1440 and up)."
+  },
+  "grid/mobile/columns": {
+    "value": 4,
+    "desc": "Number of layout columns for the Mobile layout grid (390 frame)."
+  },
+  "grid/mobile/margin": {
+    "value": 20,
+    "desc": "Outer page margin, px for the Mobile layout grid (390 frame)."
+  },
+  "grid/mobile/gutter": {
+    "value": 16,
+    "desc": "Gutter between columns, px for the Mobile layout grid (390 frame)."
+  },
+  "grid/tablet/columns": {
+    "value": 8,
+    "desc": "Number of layout columns for the Tablet layout grid (834 frame)."
+  },
+  "grid/tablet/margin": {
+    "value": 32,
+    "desc": "Outer page margin, px for the Tablet layout grid (834 frame)."
+  },
+  "grid/tablet/gutter": {
+    "value": 16,
+    "desc": "Gutter between columns, px for the Tablet layout grid (834 frame)."
+  },
+  "grid/laptop/columns": {
+    "value": 12,
+    "desc": "Number of layout columns for the Laptop layout grid (1280 frame)."
+  },
+  "grid/laptop/margin": {
+    "value": 32,
+    "desc": "Outer page margin, px for the Laptop layout grid (1280 frame)."
+  },
+  "grid/laptop/gutter": {
+    "value": 24,
+    "desc": "Gutter between columns, px for the Laptop layout grid (1280 frame)."
+  },
+  "grid/desktop/columns": {
+    "value": 12,
+    "desc": "Number of layout columns for the Desktop layout grid (1440 frame)."
+  },
+  "grid/desktop/margin": {
+    "value": 40,
+    "desc": "Outer page margin, px for the Desktop layout grid (1440 frame)."
+  },
+  "grid/desktop/gutter": {
+    "value": 24,
+    "desc": "Gutter between columns, px for the Desktop layout grid (1440 frame)."
+  },
+  "size/touch-target": {
+    "value": 44,
+    "desc": "Default minimum touch target (iOS value). Use platform/touch-target for the per-platform value: 44pt iOS, 48dp Android, 40px web; never below 24px (WCAG 2.2)."
+  },
+  "size/icon/sm": {
+    "value": 16,
+    "desc": "Inline icons."
+  },
+  "size/icon/md": {
+    "value": 20,
+    "desc": "Default icon."
+  },
+  "size/icon/lg": {
+    "value": 24,
+    "desc": "Navigation and empty states."
+  },
+  "size/avatar/xs": {
+    "value": 24,
+    "desc": "Inline avatars in text and dense tables."
+  },
+  "size/avatar/sm": {
+    "value": 32,
+    "desc": "Avatar groups, chat and comment rows."
+  },
+  "size/avatar/md": {
+    "value": 40,
+    "desc": "List leading slot."
+  },
+  "size/avatar/lg": {
+    "value": 56,
+    "desc": "Profile headers and cards."
+  },
+  "size/avatar/xl": {
+    "value": 80,
+    "desc": "Account and profile pages."
+  },
+  "shadow/elevation-1/layer-1/x": {
+    "value": 0,
+    "desc": "elevation/1 layer 1 (ring) x, px."
+  },
+  "shadow/elevation-1/layer-1/y": {
+    "value": 0,
+    "desc": "elevation/1 layer 1 (ring) y, px."
+  },
+  "shadow/elevation-1/layer-1/blur": {
+    "value": 0,
+    "desc": "elevation/1 layer 1 (ring) blur, px."
+  },
+  "shadow/elevation-1/layer-1/spread": {
+    "value": 0.5,
+    "desc": "elevation/1 layer 1 (ring) spread, px."
+  },
+  "shadow/elevation-1/layer-2/x": {
+    "value": 0,
+    "desc": "elevation/1 layer 2 (ambient) x, px."
+  },
+  "shadow/elevation-1/layer-2/y": {
+    "value": 1,
+    "desc": "elevation/1 layer 2 (ambient) y, px."
+  },
+  "shadow/elevation-1/layer-2/blur": {
+    "value": 1,
+    "desc": "elevation/1 layer 2 (ambient) blur, px."
+  },
+  "shadow/elevation-1/layer-2/spread": {
+    "value": 0,
+    "desc": "elevation/1 layer 2 (ambient) spread, px."
+  },
+  "shadow/elevation-1/layer-3/x": {
+    "value": 0,
+    "desc": "elevation/1 layer 3 (ambient) x, px."
+  },
+  "shadow/elevation-1/layer-3/y": {
+    "value": 2,
+    "desc": "elevation/1 layer 3 (ambient) y, px."
+  },
+  "shadow/elevation-1/layer-3/blur": {
+    "value": 4,
+    "desc": "elevation/1 layer 3 (ambient) blur, px."
+  },
+  "shadow/elevation-1/layer-3/spread": {
+    "value": 0,
+    "desc": "elevation/1 layer 3 (ambient) spread, px."
+  },
+  "shadow/elevation-2/layer-1/x": {
+    "value": 0,
+    "desc": "elevation/2 layer 1 (ring-soft) x, px."
+  },
+  "shadow/elevation-2/layer-1/y": {
+    "value": 0,
+    "desc": "elevation/2 layer 1 (ring-soft) y, px."
+  },
+  "shadow/elevation-2/layer-1/blur": {
+    "value": 0,
+    "desc": "elevation/2 layer 1 (ring-soft) blur, px."
+  },
+  "shadow/elevation-2/layer-1/spread": {
+    "value": 0.5,
+    "desc": "elevation/2 layer 1 (ring-soft) spread, px."
+  },
+  "shadow/elevation-2/layer-2/x": {
+    "value": 0,
+    "desc": "elevation/2 layer 2 (soft) x, px."
+  },
+  "shadow/elevation-2/layer-2/y": {
+    "value": 4,
+    "desc": "elevation/2 layer 2 (soft) y, px."
+  },
+  "shadow/elevation-2/layer-2/blur": {
+    "value": 12,
+    "desc": "elevation/2 layer 2 (soft) blur, px."
+  },
+  "shadow/elevation-2/layer-2/spread": {
+    "value": 0,
+    "desc": "elevation/2 layer 2 (soft) spread, px."
+  },
+  "shadow/elevation-2/layer-3/x": {
+    "value": 0,
+    "desc": "elevation/2 layer 3 (soft) x, px."
+  },
+  "shadow/elevation-2/layer-3/y": {
+    "value": 12,
+    "desc": "elevation/2 layer 3 (soft) y, px."
+  },
+  "shadow/elevation-2/layer-3/blur": {
+    "value": 32,
+    "desc": "elevation/2 layer 3 (soft) blur, px."
+  },
+  "shadow/elevation-2/layer-3/spread": {
+    "value": 0,
+    "desc": "elevation/2 layer 3 (soft) spread, px."
+  },
+  "shadow/elevation-3/layer-1/x": {
+    "value": 0,
+    "desc": "elevation/3 layer 1 (ring-soft) x, px."
+  },
+  "shadow/elevation-3/layer-1/y": {
+    "value": 0,
+    "desc": "elevation/3 layer 1 (ring-soft) y, px."
+  },
+  "shadow/elevation-3/layer-1/blur": {
+    "value": 0,
+    "desc": "elevation/3 layer 1 (ring-soft) blur, px."
+  },
+  "shadow/elevation-3/layer-1/spread": {
+    "value": 0.5,
+    "desc": "elevation/3 layer 1 (ring-soft) spread, px."
+  },
+  "shadow/elevation-3/layer-2/x": {
+    "value": 0,
+    "desc": "elevation/3 layer 2 (key) x, px."
+  },
+  "shadow/elevation-3/layer-2/y": {
+    "value": 16,
+    "desc": "elevation/3 layer 2 (key) y, px."
+  },
+  "shadow/elevation-3/layer-2/blur": {
+    "value": 40,
+    "desc": "elevation/3 layer 2 (key) blur, px."
+  },
+  "shadow/elevation-3/layer-2/spread": {
+    "value": 0,
+    "desc": "elevation/3 layer 2 (key) spread, px."
+  },
+  "shadow/elevation-3/layer-3/x": {
+    "value": 0,
+    "desc": "elevation/3 layer 3 (key) x, px."
+  },
+  "shadow/elevation-3/layer-3/y": {
+    "value": 32,
+    "desc": "elevation/3 layer 3 (key) y, px."
+  },
+  "shadow/elevation-3/layer-3/blur": {
+    "value": 80,
+    "desc": "elevation/3 layer 3 (key) blur, px."
+  },
+  "shadow/elevation-3/layer-3/spread": {
+    "value": 0,
+    "desc": "elevation/3 layer 3 (key) spread, px."
+  },
+  "shadow/elevation-4/layer-1/x": {
+    "value": 0,
+    "desc": "elevation/4 layer 1 (ring-soft) x, px."
+  },
+  "shadow/elevation-4/layer-1/y": {
+    "value": 0,
+    "desc": "elevation/4 layer 1 (ring-soft) y, px."
+  },
+  "shadow/elevation-4/layer-1/blur": {
+    "value": 0,
+    "desc": "elevation/4 layer 1 (ring-soft) blur, px."
+  },
+  "shadow/elevation-4/layer-1/spread": {
+    "value": 0.5,
+    "desc": "elevation/4 layer 1 (ring-soft) spread, px."
+  },
+  "shadow/elevation-4/layer-2/x": {
+    "value": 0,
+    "desc": "elevation/4 layer 2 (key) x, px."
+  },
+  "shadow/elevation-4/layer-2/y": {
+    "value": -8,
+    "desc": "elevation/4 layer 2 (key) y, px."
+  },
+  "shadow/elevation-4/layer-2/blur": {
+    "value": 32,
+    "desc": "elevation/4 layer 2 (key) blur, px."
+  },
+  "shadow/elevation-4/layer-2/spread": {
+    "value": 0,
+    "desc": "elevation/4 layer 2 (key) spread, px."
+  },
+  "shadow/elevation-4/layer-3/x": {
+    "value": 0,
+    "desc": "elevation/4 layer 3 (deep) x, px."
+  },
+  "shadow/elevation-4/layer-3/y": {
+    "value": 24,
+    "desc": "elevation/4 layer 3 (deep) y, px."
+  },
+  "shadow/elevation-4/layer-3/blur": {
+    "value": 96,
+    "desc": "elevation/4 layer 3 (deep) blur, px."
+  },
+  "shadow/elevation-4/layer-3/spread": {
+    "value": 0,
+    "desc": "elevation/4 layer 3 (deep) spread, px."
+  },
+  "shadow/focus-halo/layer-1/x": {
+    "value": 0,
+    "desc": "focus/halo layer 1 (halo) x, px."
+  },
+  "shadow/focus-halo/layer-1/y": {
+    "value": 0,
+    "desc": "focus/halo layer 1 (halo) y, px."
+  },
+  "shadow/focus-halo/layer-1/blur": {
+    "value": 0,
+    "desc": "focus/halo layer 1 (halo) blur, px."
+  },
+  "shadow/focus-halo/layer-1/spread": {
+    "value": 4,
+    "desc": "focus/halo layer 1 (halo) spread, px."
+  }
+}

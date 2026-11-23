@@ -1,0 +1,190 @@
+{
+  "$extensions": {
+    "one.version": "1.5.0"
+  },
+  "space": {
+    "inset": {
+      "2xs": {
+        "$type": "dimension",
+        "$value": "{space.2}"
+      },
+      "xs": {
+        "$type": "dimension",
+        "$value": "{space.4}"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{space.8}"
+      },
+      "compact": {
+        "$type": "dimension",
+        "$value": "{space.12}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{space.16}"
+      },
+      "card": {
+        "$type": "dimension",
+        "$value": "{space.20}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{space.24}"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{space.32}"
+      }
+    },
+    "stack": {
+      "2xs": {
+        "$type": "dimension",
+        "$value": "{space.2}"
+      },
+      "xs": {
+        "$type": "dimension",
+        "$value": "{space.4}"
+      },
+      "tight": {
+        "$type": "dimension",
+        "$value": "{space.6}"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{space.8}"
+      },
+      "related": {
+        "$type": "dimension",
+        "$value": "{space.12}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{space.16}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{space.24}"
+      },
+      "group": {
+        "$type": "dimension",
+        "$value": "{space.32}"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{space.40}"
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": "{space.48}"
+      }
+    },
+    "inline": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "{space.4}"
+      },
+      "icon": {
+        "$type": "dimension",
+        "$value": "{space.6}"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{space.8}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{space.12}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{space.16}"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{space.24}"
+      }
+    },
+    "layout": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{space.32}"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{space.48}"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{space.64}"
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{space.96}"
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": "{space.120}"
+      },
+      "hero": {
+        "$type": "dimension",
+        "$value": "{space.160}"
+      }
+    },
+    "overlap": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "-4px",
+        "$description": "Negative gap for overlapping avatars and stacked chips."
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "-8px",
+        "$description": "Negative gap for overlapping avatars and stacked chips."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "-12px",
+        "$description": "Negative gap for overlapping avatars and stacked chips."
+      }
+    }
+  },
+  "radius": {
+    "none": {
+      "$type": "dimension",
+      "$value": "{radius.0}"
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": "{radius.2}"
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "{radius.4}"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "{radius.8}"
+    },
+    "field": {
+      "$type": "dimension",
+      "$value": "{radius.12}"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "{radius.16}"
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "{radius.20}"
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": "{radius.24}"
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    }
+  }
+}

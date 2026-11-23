@@ -1,0 +1,7 @@
+{
+  "inset": "Padding inside a component or container.",
+  "stack": "Vertical gap between stacked items.",
+  "inline": "Horizontal gap between items in a row.",
+  "layout": "Gap between page sections.",
+  "overlap": "Negative gap for overlapping avatars and stacked chips."
+}

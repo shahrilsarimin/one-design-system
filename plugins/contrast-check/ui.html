@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+<head>
+  <style>
+    html, body { margin: 0; padding: 0; height: auto; min-height: 0; }
+    body { display: block; font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 11px; line-height: 16px; color: var(--figma-color-text); background: var(--figma-color-bg); }
+    #plugin-root { height: auto; }
+    .content { padding: 12px 0 4px; }
+    .field { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 12px; }
+    .field > label { flex: 0 0 auto; }
+    .field > select, .field > .range { flex: 0 1 150px; }
+    .range { display: flex; align-items: center; gap: 6px; }
+    .range input { flex: 1; min-width: 0; accent-color: var(--figma-color-bg-brand); }
+    .range output { min-width: 28px; text-align: right; font-variant-numeric: tabular-nums; }
+    select { font: inherit; height: 24px; padding: 0 6px; color: var(--figma-color-text); background: var(--figma-color-bg); border: 1px solid var(--figma-color-border); border-radius: 5px; }
+    input[type=checkbox] { width: 14px; height: 14px; margin: 0; accent-color: var(--figma-color-bg-brand); }
+    .footer { position: sticky; bottom: 0; display: flex; justify-content: flex-end; gap: 8px; padding: 8px 12px; background: var(--figma-color-bg); box-shadow: inset 0 1px 0 0 var(--figma-color-border); }
+    button { font: inherit; font-weight: 500; height: 24px; padding: 0 10px; border: 0; border-radius: 5px; cursor: pointer; background: var(--figma-color-bg-brand); color: var(--figma-color-text-onbrand); }
+    button.secondary { background: transparent; color: var(--figma-color-text); box-shadow: inset 0 0 0 1px var(--figma-color-border-strong); }
+    button:disabled { opacity: 0.4; cursor: default; }
+    button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--figma-color-border-selected); outline-offset: 1px; }
+    .note { color: var(--figma-color-text-secondary); padding: 0 12px 8px; margin: 0; }
+    .error { color: var(--figma-color-text-danger); }
+    #list { max-height: 360px; overflow: auto; padding: 0 12px; }
+    .row { width: 100%; font: inherit; color: inherit; background: none; border: 0; text-align: left; display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--figma-color-border); cursor: pointer; }
+    .row .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .fail { color: var(--figma-color-text-danger); font-weight: 600; white-space: nowrap; }
+    .pass { color: var(--figma-color-text-success); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div id="plugin-root">
+    <div class="content">
+      <p class="note">Checks each text layer against the solid background behind it. AA needs 4.5:1, or 3:1 for large text (TOK-04). Gradients and images behind text are not measured; check those by eye.</p>
+    </div>
+    <div id="summary" role="status" aria-live="polite" class="note">Select a frame, then check.</div>
+    <div id="list"></div>
+    <div class="footer">
+      <button type="button" id="selectFails" class="secondary" disabled>Select failures</button>
+      <button type="button" id="run">Check contrast</button>
+    </div>
+  </div>
+  <script>
+    function post(m) { parent.postMessage({ pluginMessage: m }, '*') }
+    let fails = []
+    const summary = document.getElementById('summary'), list = document.getElementById('list'), selBtn = document.getElementById('selectFails')
+    document.getElementById('run').addEventListener('click', function () { summary.textContent = 'Checking...'; summary.classList.remove('error'); post({ type: 'run' }) })
+    selBtn.addEventListener('click', function () { if (fails.length) post({ type: 'select', ids: fails }) })
+    window.onmessage = function (e) {
+      const m = e.data && e.data.pluginMessage
+      if (!m || m.type !== 'result') return
+      list.innerHTML = ''
+      if (m.error) { summary.textContent = m.error; summary.classList.add('error'); selBtn.setAttribute('disabled', ''); return }
+      fails = m.rows.filter(function (r) { return !r.pass }).map(function (r) { return r.id })
+      summary.classList.toggle('error', fails.length > 0)
+      summary.textContent = fails.length + ' of ' + m.rows.length + ' text layers fail AA.' + (m.skipped ? ' ' + m.skipped + ' skipped (gradient or image behind, no solid fill, or mixed size).' : '') + (m.capped ? ' Stopped at 600 layers.' : '')
+      if (fails.length) selBtn.removeAttribute('disabled'); else selBtn.setAttribute('disabled', '')
+      m.rows.slice(0, 200).forEach(function (r) {
+        const row = document.createElement('button'); row.type = 'button'; row.className = 'row'; row.setAttribute('aria-label', 'Select layer: ' + (r.sample || r.name) + ', ' + r.ratio + ' to 1, ' + (r.pass ? 'passes' : 'needs ' + r.need))
+        const name = document.createElement('span'); name.className = 'name'; name.textContent = r.sample || r.name
+        const val = document.createElement('span'); val.className = r.pass ? 'pass' : 'fail'; val.textContent = r.ratio + ':1 ' + (r.pass ? 'pass' : 'needs ' + r.need)
+        row.appendChild(name); row.appendChild(val)
+        row.addEventListener('click', function () { post({ type: 'select', ids: [r.id] }) })
+        list.appendChild(row)
+      })
+    }
+    let last = 0, raf = 0
+    function report() { const r = document.getElementById('plugin-root'); const h = Math.ceil(r.getBoundingClientRect().height); if (h && h !== last) { last = h; post({ type: 'resize', height: h }) } }
+    new ResizeObserver(function () { if (raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(report) }).observe(document.getElementById('plugin-root'))
+  </script>
+</body>
+</html>

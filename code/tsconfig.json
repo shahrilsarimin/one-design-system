@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "types": [
+      "@figma/code-connect/figma-types"
+    ],
+    "strict": true,
+    "jsx": "react-jsx",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "target": "es2020",
+    "skipLibCheck": true
+  },
+  "include": [
+    "figma/**/*.ts",
+    "react/**/*.ts",
+    "react/**/*.tsx",
+    "tests/**/*.tsx"
+  ]
+}

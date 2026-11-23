@@ -1,0 +1,734 @@
+{
+  "surface/base": {
+    "light": "neutral.0",
+    "dark": "neutral.1000",
+    "high-contrast": "neutral.0",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Page canvas. Light: white (ElevenLabs). Dark: true black (Revolut)."
+  },
+  "surface/raised": {
+    "light": "neutral.0",
+    "dark": "neutral.850",
+    "high-contrast": "neutral.0",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Cards on the canvas, list rows, inputs. Light cards carry elevation/ring; dark cards #191C1F."
+  },
+  "surface/sunken": {
+    "light": "neutral.100",
+    "dark": "neutral.800",
+    "high-contrast": "neutral.100",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Stone wells and feature cards (#F5F3F1), segmented tracks, code blocks."
+  },
+  "surface/overlay": {
+    "light": "neutral.0",
+    "dark": "neutral.800",
+    "high-contrast": "neutral.0",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Menus, popovers, dialogs, sheets."
+  },
+  "surface/inverse": {
+    "light": "neutral.1000",
+    "dark": "neutral.0",
+    "high-contrast": "neutral.1000",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Inverse bands (Revolut black sections on light pages), tooltips, toasts."
+  },
+  "surface/brand": {
+    "light": "role.surface-brand",
+    "dark": "role.surface-brand",
+    "high-contrast": "role.surface-brand",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Muted brand band: stone on light, graphite on dark."
+  },
+  "surface/hover": {
+    "light": "neutral.100",
+    "dark": "neutral.800",
+    "high-contrast": "neutral.100",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Row and ghost-button hover fill (rgba black 5% equivalent)."
+  },
+  "surface/selected": {
+    "light": "neutral.200",
+    "dark": "neutral.750",
+    "high-contrast": "neutral.200",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Selected row, active nav item, pressed ghost button."
+  },
+  "surface/hover-on-sunken": {
+    "light": "neutral.200",
+    "dark": "neutral.750",
+    "high-contrast": "neutral.200",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Hover and pressed fill for controls that sit on stone (sunken) surfaces: segmented tracks, stone cards, code blocks."
+  },
+  "text/primary": {
+    "light": "neutral.1000",
+    "dark": "neutral.0",
+    "high-contrast": "neutral.1000",
+    "scopes": [
+      "TEXT_FILL"
+    ],
+    "description": "Headings, body, amounts. Pure black on light (ElevenLabs)."
+  },
+  "text/secondary": {
+    "light": "neutral.550",
+    "dark": "neutral.400",
+    "high-contrast": "neutral.800",
+    "scopes": [
+      "TEXT_FILL"
+    ],
+    "description": "Subtitles, meta, descriptions, second line of a headline (warm grey)."
+  },
+  "text/tertiary": {
+    "light": "neutral.450",
+    "dark": "neutral.500",
+    "high-contrast": "neutral.700",
+    "scopes": [
+      "TEXT_FILL"
+    ],
+    "description": "Decorative meta and the grey half of a split headline. Large or non-essential text only (placeholders use text/secondary)."
+  },
+  "text/disabled": {
+    "light": "neutral.400",
+    "dark": "neutral.600",
+    "high-contrast": "neutral.500",
+    "scopes": [
+      "TEXT_FILL"
+    ],
+    "description": "Disabled labels. Exempt from contrast rules."
+  },
+  "text/inverse": {
+    "light": "neutral.0",
+    "dark": "neutral.1000",
+    "high-contrast": "neutral.0",
+    "scopes": [
+      "TEXT_FILL"
+    ],
+    "description": "Text on inverse surface."
+  },
+  "text/link": {
+    "light": "role.link",
+    "dark": "role.link",
+    "high-contrast": "role.link",
+    "scopes": [
+      "TEXT_FILL"
+    ],
+    "description": "Inline links: ink colour, underlined."
+  },
+  "text/on-action": {
+    "light": "role.on-primary",
+    "dark": "role.on-primary",
+    "high-contrast": "role.on-primary",
+    "scopes": [
+      "TEXT_FILL"
+    ],
+    "description": "Text and icons on the primary pill."
+  },
+  "text/brand": {
+    "light": "role.text-brand",
+    "dark": "role.text-brand",
+    "high-contrast": "role.text-brand",
+    "scopes": [
+      "TEXT_FILL"
+    ],
+    "description": "Eyebrows and section labels (sentence case, warm grey)."
+  },
+  "icon/primary": {
+    "light": "neutral.1000",
+    "dark": "neutral.0",
+    "high-contrast": "neutral.1000",
+    "scopes": [
+      "SHAPE_FILL",
+      "STROKE_COLOR"
+    ],
+    "description": "Default icon colour: same as text/primary. Icons never take a hue unless they carry status."
+  },
+  "icon/secondary": {
+    "light": "neutral.550",
+    "dark": "neutral.400",
+    "high-contrast": "neutral.800",
+    "scopes": [
+      "SHAPE_FILL",
+      "STROKE_COLOR"
+    ],
+    "description": "Icons in meta rows, inactive tabs, trailing chevrons."
+  },
+  "icon/tertiary": {
+    "light": "neutral.450",
+    "dark": "neutral.500",
+    "high-contrast": "neutral.700",
+    "scopes": [
+      "SHAPE_FILL",
+      "STROKE_COLOR"
+    ],
+    "description": "Placeholder icons inside empty inputs and decorative glyphs."
+  },
+  "icon/on-action": {
+    "light": "role.on-primary",
+    "dark": "role.on-primary",
+    "high-contrast": "role.on-primary",
+    "scopes": [
+      "SHAPE_FILL",
+      "STROKE_COLOR"
+    ],
+    "description": "Icons on the primary pill or a filled icon button."
+  },
+  "icon/inverse": {
+    "light": "neutral.0",
+    "dark": "neutral.1000",
+    "high-contrast": "neutral.0",
+    "scopes": [
+      "SHAPE_FILL",
+      "STROKE_COLOR"
+    ],
+    "description": "Icons on inverse surfaces."
+  },
+  "icon/disabled": {
+    "light": "neutral.300",
+    "dark": "neutral.700",
+    "high-contrast": "neutral.500",
+    "scopes": [
+      "SHAPE_FILL",
+      "STROKE_COLOR"
+    ],
+    "description": "Disabled icons."
+  },
+  "border/default": {
+    "light": "neutral.300",
+    "dark": "neutral.750",
+    "high-contrast": "neutral.600",
+    "scopes": [
+      "STROKE_COLOR"
+    ],
+    "description": "Hairlines, dividers, card edges (#E5E2DD on light)."
+  },
+  "border/subtle": {
+    "light": "neutral.200",
+    "dark": "neutral.800",
+    "high-contrast": "neutral.300",
+    "scopes": [
+      "STROKE_COLOR"
+    ],
+    "description": "Section guide lines and table row dividers."
+  },
+  "border/strong": {
+    "light": "neutral.450",
+    "dark": "neutral.500",
+    "high-contrast": "neutral.900",
+    "scopes": [
+      "STROKE_COLOR"
+    ],
+    "description": "Outlined controls, checkbox and radio edges (3:1)."
+  },
+  "border/focus": {
+    "light": "role.focus",
+    "dark": "role.focus",
+    "high-contrast": "role.focus",
+    "scopes": [
+      "STROKE_COLOR"
+    ],
+    "description": "Focus ring, 2px, 2px offset. Electric blue."
+  },
+  "action/primary/bg": {
+    "light": "role.primary",
+    "dark": "role.primary",
+    "high-contrast": "role.primary",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Primary pill: black on light, white on dark. One per view."
+  },
+  "action/primary/bg-hover": {
+    "light": "role.primary-hover",
+    "dark": "role.primary-hover",
+    "high-contrast": "role.primary-hover",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Primary hover (pointer devices)."
+  },
+  "action/primary/bg-pressed": {
+    "light": "role.primary-pressed",
+    "dark": "role.primary-pressed",
+    "high-contrast": "role.primary-pressed",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Primary pressed."
+  },
+  "action/secondary/bg": {
+    "light": "neutral.0",
+    "dark": "neutral.850",
+    "high-contrast": "neutral.0",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Secondary pill: white with elevation/ring on light (ElevenLabs Contact sales); graphite on dark."
+  },
+  "action/secondary/text": {
+    "light": "neutral.1000",
+    "dark": "neutral.0",
+    "high-contrast": "neutral.1000",
+    "scopes": [
+      "TEXT_FILL"
+    ],
+    "description": "Secondary label."
+  },
+  "action/secondary/bg-hover": {
+    "light": "neutral.100",
+    "dark": "neutral.800",
+    "high-contrast": "neutral.100",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Secondary hover."
+  },
+  "action/secondary/bg-pressed": {
+    "light": "neutral.200",
+    "dark": "neutral.750",
+    "high-contrast": "neutral.200",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Secondary pressed."
+  },
+  "action/danger/bg": {
+    "light": "red.600",
+    "dark": "red.400",
+    "high-contrast": "red.800",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Destructive action. Always confirmed."
+  },
+  "action/danger/bg-hover": {
+    "light": "red.700",
+    "dark": "red.300",
+    "high-contrast": "red.900",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Destructive hover."
+  },
+  "action/danger/bg-pressed": {
+    "light": "red.800",
+    "dark": "red.200",
+    "high-contrast": "red.950",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Destructive pressed."
+  },
+  "action/disabled/bg": {
+    "light": "neutral.100",
+    "dark": "neutral.800",
+    "high-contrast": "neutral.200",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Disabled control fill."
+  },
+  "action/accent/bg": {
+    "light": "electric.600",
+    "dark": "electric.400",
+    "high-contrast": "electric.800",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Live-state accent only: the calendar now line and unread dots. Never decoration, selection or a second primary button."
+  },
+  "feedback/info/surface": {
+    "light": "sky.50",
+    "dark": "sky.950",
+    "high-contrast": "sky.50",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Info background."
+  },
+  "feedback/info/border": {
+    "light": "sky.600",
+    "dark": "sky.400",
+    "high-contrast": "sky.800",
+    "scopes": [
+      "STROKE_COLOR"
+    ],
+    "description": "Info border."
+  },
+  "feedback/info/icon": {
+    "light": "sky.700",
+    "dark": "sky.300",
+    "high-contrast": "sky.800",
+    "scopes": [
+      "SHAPE_FILL"
+    ],
+    "description": "Info icon."
+  },
+  "feedback/info/text": {
+    "light": "sky.800",
+    "dark": "sky.200",
+    "high-contrast": "sky.900",
+    "scopes": [
+      "TEXT_FILL"
+    ],
+    "description": "Info message text."
+  },
+  "feedback/success/surface": {
+    "light": "green.50",
+    "dark": "green.950",
+    "high-contrast": "green.50",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Success, synced, paid, confirmed."
+  },
+  "feedback/success/border": {
+    "light": "green.600",
+    "dark": "green.400",
+    "high-contrast": "green.800",
+    "scopes": [
+      "STROKE_COLOR"
+    ],
+    "description": "Success border."
+  },
+  "feedback/success/icon": {
+    "light": "green.700",
+    "dark": "green.300",
+    "high-contrast": "green.800",
+    "scopes": [
+      "SHAPE_FILL"
+    ],
+    "description": "Success icon."
+  },
+  "feedback/success/text": {
+    "light": "green.800",
+    "dark": "green.200",
+    "high-contrast": "green.900",
+    "scopes": [
+      "TEXT_FILL"
+    ],
+    "description": "Success message text."
+  },
+  "feedback/warning/surface": {
+    "light": "amber.50",
+    "dark": "amber.950",
+    "high-contrast": "amber.50",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Attention, not alarm: pending, expiring, needs a decision."
+  },
+  "feedback/warning/border": {
+    "light": "amber.600",
+    "dark": "amber.400",
+    "high-contrast": "amber.800",
+    "scopes": [
+      "STROKE_COLOR"
+    ],
+    "description": "Warning border."
+  },
+  "feedback/warning/icon": {
+    "light": "amber.700",
+    "dark": "amber.300",
+    "high-contrast": "amber.800",
+    "scopes": [
+      "SHAPE_FILL"
+    ],
+    "description": "Warning icon."
+  },
+  "feedback/warning/text": {
+    "light": "amber.800",
+    "dark": "amber.200",
+    "high-contrast": "amber.900",
+    "scopes": [
+      "TEXT_FILL"
+    ],
+    "description": "Warning message text."
+  },
+  "feedback/error/surface": {
+    "light": "red.50",
+    "dark": "red.950",
+    "high-contrast": "red.50",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Error background."
+  },
+  "feedback/error/border": {
+    "light": "red.600",
+    "dark": "red.400",
+    "high-contrast": "red.800",
+    "scopes": [
+      "STROKE_COLOR"
+    ],
+    "description": "Error border."
+  },
+  "feedback/error/icon": {
+    "light": "red.700",
+    "dark": "red.300",
+    "high-contrast": "red.800",
+    "scopes": [
+      "SHAPE_FILL"
+    ],
+    "description": "Error icon."
+  },
+  "feedback/error/text": {
+    "light": "red.800",
+    "dark": "red.200",
+    "high-contrast": "red.900",
+    "scopes": [
+      "TEXT_FILL"
+    ],
+    "description": "Error message text."
+  },
+  "dataviz/categorical/1": {
+    "light": "neutral.1000",
+    "dark": "neutral.0",
+    "high-contrast": "neutral.1000",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL",
+      "STROKE_COLOR"
+    ],
+    "description": "Series 1. The series that matters (ink: black on light, white on dark). v1.0 (DEC-16): ink first, colour only to separate series."
+  },
+  "dataviz/categorical/2": {
+    "light": "teal.600",
+    "dark": "teal.300",
+    "high-contrast": "teal.800",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL",
+      "STROKE_COLOR"
+    ],
+    "description": "Series 2. v1.0 (DEC-16): ink first, colour only to separate series."
+  },
+  "dataviz/categorical/3": {
+    "light": "lilac.600",
+    "dark": "lilac.300",
+    "high-contrast": "lilac.800",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL",
+      "STROKE_COLOR"
+    ],
+    "description": "Series 3. v1.0 (DEC-16): ink first, colour only to separate series."
+  },
+  "dataviz/categorical/4": {
+    "light": "ember.500",
+    "dark": "ember.400",
+    "high-contrast": "ember.700",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL",
+      "STROKE_COLOR"
+    ],
+    "description": "Series 4. v1.0 (DEC-16): ink first, colour only to separate series."
+  },
+  "dataviz/categorical/5": {
+    "light": "green.700",
+    "dark": "green.400",
+    "high-contrast": "green.800",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL",
+      "STROKE_COLOR"
+    ],
+    "description": "Series 5. v1.0 (DEC-16): ink first, colour only to separate series."
+  },
+  "dataviz/categorical/6": {
+    "light": "amber.600",
+    "dark": "amber.300",
+    "high-contrast": "amber.800",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL",
+      "STROKE_COLOR"
+    ],
+    "description": "Series 6. v1.0 (DEC-16): ink first, colour only to separate series."
+  },
+  "dataviz/categorical/7": {
+    "light": "sky.600",
+    "dark": "sky.400",
+    "high-contrast": "sky.800",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL",
+      "STROKE_COLOR"
+    ],
+    "description": "Series 7. v1.0 (DEC-16): ink first, colour only to separate series."
+  },
+  "dataviz/categorical/8": {
+    "light": "neutral.450",
+    "dark": "neutral.400",
+    "high-contrast": "neutral.700",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL",
+      "STROKE_COLOR"
+    ],
+    "description": "Series 8. Other / remainder. v1.0 (DEC-16): ink first, colour only to separate series."
+  },
+  "dataviz/sequential/1": {
+    "light": "sky.100",
+    "dark": "sky.900",
+    "high-contrast": "sky.100",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Sequential step 1 of 5 (low to high), sky ramp."
+  },
+  "dataviz/sequential/2": {
+    "light": "sky.200",
+    "dark": "sky.800",
+    "high-contrast": "sky.200",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Sequential step 2 of 5 (low to high), sky ramp."
+  },
+  "dataviz/sequential/3": {
+    "light": "sky.400",
+    "dark": "sky.600",
+    "high-contrast": "sky.400",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Sequential step 3 of 5 (low to high), sky ramp."
+  },
+  "dataviz/sequential/4": {
+    "light": "sky.600",
+    "dark": "sky.400",
+    "high-contrast": "sky.600",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Sequential step 4 of 5 (low to high), sky ramp."
+  },
+  "dataviz/sequential/5": {
+    "light": "sky.800",
+    "dark": "sky.200",
+    "high-contrast": "sky.800",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Sequential step 5 of 5 (low to high), sky ramp."
+  },
+  "dataviz/diverging/1": {
+    "light": "magenta.700",
+    "dark": "magenta.400",
+    "high-contrast": "magenta.700",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Diverging step 1 of 5. Midpoint 3 is neutral. Magenta below, cyan above; no red/green."
+  },
+  "dataviz/diverging/2": {
+    "light": "magenta.400",
+    "dark": "magenta.700",
+    "high-contrast": "magenta.400",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Diverging step 2 of 5. Midpoint 3 is neutral. Magenta below, cyan above; no red/green."
+  },
+  "dataviz/diverging/3": {
+    "light": "neutral.200",
+    "dark": "neutral.700",
+    "high-contrast": "neutral.200",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Diverging step 3 of 5. Midpoint 3 is neutral. Magenta below, cyan above; no red/green."
+  },
+  "dataviz/diverging/4": {
+    "light": "cyan.400",
+    "dark": "cyan.700",
+    "high-contrast": "cyan.400",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Diverging step 4 of 5. Midpoint 3 is neutral. Magenta below, cyan above; no red/green."
+  },
+  "dataviz/diverging/5": {
+    "light": "cyan.700",
+    "dark": "cyan.300",
+    "high-contrast": "cyan.700",
+    "scopes": [
+      "FRAME_FILL",
+      "SHAPE_FILL"
+    ],
+    "description": "Diverging step 5 of 5. Midpoint 3 is neutral. Magenta below, cyan above; no red/green."
+  },
+  "dataviz/grid": {
+    "light": "neutral.100",
+    "dark": "neutral.700",
+    "high-contrast": "neutral.300",
+    "scopes": [
+      "STROKE_COLOR"
+    ],
+    "description": "Chart gridlines."
+  },
+  "dataviz/axis": {
+    "light": "neutral.500",
+    "dark": "neutral.400",
+    "high-contrast": "neutral.800",
+    "scopes": [
+      "STROKE_COLOR",
+      "TEXT_FILL"
+    ],
+    "description": "Axis lines and tick labels."
+  }
+}

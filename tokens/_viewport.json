@@ -1,0 +1,122 @@
+{
+  "layout/margin": [
+    20,
+    32,
+    32,
+    40,
+    "GAP",
+    "Page side margin (ElevenLabs uses 20 on mobile, 32 on laptop)."
+  ],
+  "layout/gutter": [
+    16,
+    16,
+    24,
+    24,
+    "GAP",
+    "Grid gutter and card-grid gap."
+  ],
+  "layout/columns": [
+    4,
+    8,
+    12,
+    12,
+    "",
+    "Grid columns."
+  ],
+  "layout/content-max": [
+    600,
+    960,
+    1200,
+    1280,
+    "WIDTH_HEIGHT",
+    "Max content width; centre the container."
+  ],
+  "layout/section-y": [
+    48,
+    64,
+    96,
+    120,
+    "GAP",
+    "Vertical padding between page sections."
+  ],
+  "layout/hero-y": [
+    64,
+    96,
+    128,
+    160,
+    "GAP",
+    "Top padding of a hero (ElevenLabs 160 on desktop)."
+  ],
+  "layout/nav-height": [
+    56,
+    64,
+    64,
+    64,
+    "WIDTH_HEIGHT",
+    "Top navigation bar height."
+  ],
+  "layout/sidebar-width": [
+    0,
+    240,
+    256,
+    280,
+    "WIDTH_HEIGHT",
+    "App sidebar width; mobile collapses to a tab bar or drawer."
+  ],
+  "type/hero-size": [
+    44,
+    56,
+    56,
+    64,
+    "FONT_SIZE",
+    "Hero headline size per viewport: 44 Mobile, 56 Tablet and Laptop, 64 Desktop (style responsive/hero; expressive/xl 72 stays for centred statements)."
+  ],
+  "type/hero-line": [
+    48,
+    60,
+    60,
+    68,
+    "LINE_HEIGHT",
+    "Hero headline line height."
+  ],
+  "type/section-size": [
+    32,
+    40,
+    44,
+    48,
+    "FONT_SIZE",
+    "Section headline size."
+  ],
+  "type/section-line": [
+    36,
+    44,
+    48,
+    52,
+    "LINE_HEIGHT",
+    "Section headline line height."
+  ],
+  "type/lead-size": [
+    16,
+    16,
+    18,
+    18,
+    "FONT_SIZE",
+    "Lead paragraph size per viewport (style responsive/lead)."
+  ],
+  "type/lead-line": [
+    24,
+    24,
+    28,
+    28,
+    "LINE_HEIGHT",
+    "Lead paragraph line height per viewport."
+  ],
+  "layout/card-padding": [
+    16,
+    20,
+    24,
+    24,
+    "GAP",
+    "Card padding per viewport (16 mobile, 20 tablet, 24 laptop and desktop)."
+  ]
+}

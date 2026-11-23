@@ -1,0 +1,74 @@
+{
+  "platform/ios/status-time": [
+    "SF Pro",
+    600,
+    17,
+    22,
+    -0.43,
+    "iOS status bar time."
+  ],
+  "platform/ios/key": [
+    "SF Pro",
+    400,
+    22,
+    28,
+    0,
+    "iOS keyboard letter keys."
+  ],
+  "platform/ios/key-label": [
+    "SF Pro",
+    400,
+    16,
+    21,
+    -0.31,
+    "iOS keyboard function keys (123, space, return)."
+  ],
+  "platform/ios/url": [
+    "SF Pro",
+    400,
+    15,
+    20,
+    -0.23,
+    "Safari iOS address field."
+  ],
+  "platform/macos/title": [
+    "SF Pro",
+    600,
+    13,
+    16,
+    -0.08,
+    "macOS window title; iPadOS status bar time and date."
+  ],
+  "platform/macos/url": [
+    "SF Pro",
+    400,
+    13,
+    16,
+    -0.08,
+    "Safari macOS address field."
+  ],
+  "platform/android/status": [
+    "Roboto",
+    500,
+    14,
+    20,
+    0.1,
+    "Android status bar time."
+  ],
+  "platform/web/tab": [
+    "Inter",
+    400,
+    12,
+    16,
+    0,
+    "Browser tab title."
+  ],
+  "platform/web/url": [
+    "Inter",
+    400,
+    14,
+    20,
+    0,
+    "Browser omnibox URL."
+  ]
+}

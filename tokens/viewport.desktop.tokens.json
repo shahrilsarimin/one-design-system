@@ -1,0 +1,85 @@
+{
+  "$extensions": {
+    "one.version": "1.5.0"
+  },
+  "$description": "One DS viewport tier \u00b7 desktop (breakpoints 640 / 1024 / 1440)",
+  "layout": {
+    "margin": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "Page side margin (ElevenLabs uses 20 on mobile, 32 on laptop)."
+    },
+    "gutter": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$description": "Grid gutter and card-grid gap."
+    },
+    "columns": {
+      "$type": "number",
+      "$value": 12,
+      "$description": "Grid columns."
+    },
+    "content-max": {
+      "$type": "dimension",
+      "$value": "1280px",
+      "$description": "Max content width; centre the container."
+    },
+    "section-y": {
+      "$type": "dimension",
+      "$value": "120px",
+      "$description": "Vertical padding between page sections."
+    },
+    "hero-y": {
+      "$type": "dimension",
+      "$value": "160px",
+      "$description": "Top padding of a hero (ElevenLabs 160 on desktop)."
+    },
+    "nav-height": {
+      "$type": "dimension",
+      "$value": "64px",
+      "$description": "Top navigation bar height."
+    },
+    "sidebar-width": {
+      "$type": "dimension",
+      "$value": "280px",
+      "$description": "App sidebar width; mobile collapses to a tab bar or drawer."
+    },
+    "card-padding": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$description": "Card padding per viewport (16 mobile, 20 tablet, 24 laptop and desktop)."
+    }
+  },
+  "type": {
+    "hero-size": {
+      "$type": "dimension",
+      "$value": "64px",
+      "$description": "Hero headline size per viewport: 44 Mobile, 56 Tablet and Laptop, 64 Desktop (style responsive/hero; expressive/xl 72 stays for centred statements)."
+    },
+    "hero-line": {
+      "$type": "dimension",
+      "$value": "68px",
+      "$description": "Hero headline line height."
+    },
+    "section-size": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Section headline size."
+    },
+    "section-line": {
+      "$type": "dimension",
+      "$value": "52px",
+      "$description": "Section headline line height."
+    },
+    "lead-size": {
+      "$type": "dimension",
+      "$value": "18px",
+      "$description": "Lead paragraph size per viewport (style responsive/lead)."
+    },
+    "lead-line": {
+      "$type": "dimension",
+      "$value": "28px",
+      "$description": "Lead paragraph line height per viewport."
+    }
+  }
+}

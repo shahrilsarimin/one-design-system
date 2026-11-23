@@ -1,0 +1,196 @@
+{
+  "intents": {
+    "standard": {
+      "enter": [
+        200,
+        "decelerate"
+      ],
+      "exit": [
+        150,
+        "accelerate"
+      ],
+      "expand": [
+        300,
+        "emphasized"
+      ],
+      "collapse": [
+        200,
+        "standard"
+      ],
+      "feedback": [
+        150,
+        "standard"
+      ],
+      "page-transition": [
+        300,
+        "emphasized"
+      ],
+      "attention": [
+        400,
+        "emphasized"
+      ],
+      "ai-thinking": [
+        1000,
+        "linear"
+      ]
+    },
+    "expressive": {
+      "enter": [
+        300,
+        "emphasized"
+      ],
+      "exit": [
+        200,
+        "accelerate"
+      ],
+      "expand": [
+        400,
+        "emphasized"
+      ],
+      "collapse": [
+        300,
+        "standard"
+      ],
+      "feedback": [
+        150,
+        "emphasized"
+      ],
+      "page-transition": [
+        500,
+        "emphasized"
+      ],
+      "attention": [
+        500,
+        "emphasized"
+      ],
+      "ai-thinking": [
+        1000,
+        "linear"
+      ]
+    },
+    "reduced": {
+      "enter": [
+        0,
+        "linear"
+      ],
+      "exit": [
+        0,
+        "linear"
+      ],
+      "expand": [
+        0,
+        "linear"
+      ],
+      "collapse": [
+        0,
+        "linear"
+      ],
+      "feedback": [
+        0,
+        "linear"
+      ],
+      "page-transition": [
+        0,
+        "linear"
+      ],
+      "attention": [
+        0,
+        "linear"
+      ],
+      "ai-thinking": [
+        2000,
+        "linear"
+      ]
+    }
+  },
+  "desc": {
+    "enter": "Element appears (toast, sheet, alert).",
+    "exit": "Element leaves. Faster than enter (MOT-03).",
+    "expand": "Accordion, card or row grows.",
+    "collapse": "Content shrinks back.",
+    "feedback": "Press, toggle, selection confirmation.",
+    "page-transition": "Navigating between screens.",
+    "attention": "Rare nudge toward something that needs the user. Plays once, never loops (MOT-09).",
+    "ai-thinking": "Calm, slow pulse while AI works. Reduced mode keeps a slow opacity fade only."
+  },
+  "springs": {
+    "standard": {
+      "spatial/fast": [
+        1400,
+        0.9
+      ],
+      "spatial/default": [
+        700,
+        0.9
+      ],
+      "spatial/slow": [
+        300,
+        0.9
+      ],
+      "effects/fast": [
+        3800,
+        1.0
+      ],
+      "effects/default": [
+        1600,
+        1.0
+      ],
+      "effects/slow": [
+        800,
+        1.0
+      ]
+    },
+    "expressive": {
+      "spatial/fast": [
+        800,
+        0.6
+      ],
+      "spatial/default": [
+        380,
+        0.8
+      ],
+      "spatial/slow": [
+        200,
+        0.8
+      ],
+      "effects/fast": [
+        3800,
+        1.0
+      ],
+      "effects/default": [
+        1600,
+        1.0
+      ],
+      "effects/slow": [
+        800,
+        1.0
+      ]
+    },
+    "reduced": {
+      "spatial/fast": [
+        10000,
+        1.0
+      ],
+      "spatial/default": [
+        10000,
+        1.0
+      ],
+      "spatial/slow": [
+        10000,
+        1.0
+      ],
+      "effects/fast": [
+        10000,
+        1.0
+      ],
+      "effects/default": [
+        10000,
+        1.0
+      ],
+      "effects/slow": [
+        10000,
+        1.0
+      ]
+    }
+  }
+}

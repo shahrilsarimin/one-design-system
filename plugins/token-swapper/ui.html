@@ -1,0 +1,85 @@
+<!doctype html>
+<html>
+<head>
+  <style>
+    html, body { margin: 0; padding: 0; height: auto; min-height: 0; }
+    body { display: block; font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 11px; line-height: 16px; color: var(--figma-color-text); background: var(--figma-color-bg); }
+    #plugin-root { height: auto; }
+    .content { padding: 12px 0 4px; }
+    .field { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 12px; }
+    .field > label { flex: 0 0 auto; }
+    .field > select, .field > .range { flex: 0 1 150px; }
+    .range { display: flex; align-items: center; gap: 6px; }
+    .range input { flex: 1; min-width: 0; accent-color: var(--figma-color-bg-brand); }
+    .range output { min-width: 28px; text-align: right; font-variant-numeric: tabular-nums; }
+    select { font: inherit; height: 24px; padding: 0 6px; color: var(--figma-color-text); background: var(--figma-color-bg); border: 1px solid var(--figma-color-border); border-radius: 5px; }
+    input[type=checkbox] { width: 14px; height: 14px; margin: 0; accent-color: var(--figma-color-bg-brand); }
+    .footer { position: sticky; bottom: 0; display: flex; justify-content: flex-end; gap: 8px; padding: 8px 12px; background: var(--figma-color-bg); box-shadow: inset 0 1px 0 0 var(--figma-color-border); }
+    button { font: inherit; font-weight: 500; height: 24px; padding: 0 10px; border: 0; border-radius: 5px; cursor: pointer; background: var(--figma-color-bg-brand); color: var(--figma-color-text-onbrand); }
+    button.secondary { background: transparent; color: var(--figma-color-text); box-shadow: inset 0 0 0 1px var(--figma-color-border-strong); }
+    button:disabled { opacity: 0.4; cursor: default; }
+    button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--figma-color-border-selected); outline-offset: 1px; }
+    .note { color: var(--figma-color-text-secondary); padding: 0 12px 8px; margin: 0; }
+    .error { color: var(--figma-color-text-danger); }
+  </style>
+</head>
+<body>
+  <div id="plugin-root">
+    <div class="content">
+      <p class="note">Finds colours, gaps, padding and radii that are not bound to a variable, and binds them to the matching semantic token (TOK-01).</p>
+      <div class="field">
+        <label for="mode">Mode</label>
+        <select id="mode"><option value="Scan">Scan</option><option value="Bind">Bind</option></select>
+      </div>
+      <div class="field">
+        <label for="colors">Check colours</label>
+        <input id="colors" type="checkbox" checked>
+      </div>
+      <div class="field">
+        <label for="spacing">Check spacing and radius</label>
+        <input id="spacing" type="checkbox" checked>
+      </div>
+      <div class="field">
+        <label for="tolerance">Colour tolerance</label>
+        <span class="range"><input id="tolerance" type="range" min="0" max="40" step="1" value="0"><output id="tolOut" for="tolerance">0</output></span>
+      </div>
+    </div>
+    <div id="status" role="status" aria-live="polite" class="note">Select layers, then scan. Bind only changes layers in your selection.</div>
+    <div class="footer">
+      <button type="button" id="run">Scan selection</button>
+    </div>
+  </div>
+  <script>
+    function post(message) { parent.postMessage({ pluginMessage: message }, '*') }
+    const modeEl = document.getElementById('mode')
+    const runEl = document.getElementById('run')
+    const statusEl = document.getElementById('status')
+    function isOn(id) { return document.getElementById(id).checked === true }
+    const tolEl = document.getElementById('tolerance')
+    tolEl.addEventListener('input', function () { document.getElementById('tolOut').textContent = tolEl.value })
+    function updateLabel() { runEl.textContent = String(modeEl.value).trim() === 'Bind' ? 'Bind tokens' : 'Scan selection' }
+    modeEl.addEventListener('change', updateLabel)
+    runEl.addEventListener('click', function () {
+      statusEl.textContent = 'Working...'
+      statusEl.classList.remove('error')
+      post({
+        type: 'run',
+        mode: String(modeEl.value).trim() === 'Bind' ? 'bind' : 'scan',
+        tolerance: Number(document.getElementById('tolerance').value) || 0,
+        colors: isOn('colors'),
+        spacing: isOn('spacing'),
+      })
+    })
+    window.onmessage = function (event) {
+      const msg = event.data && event.data.pluginMessage
+      if (msg && msg.type === 'status') {
+        statusEl.textContent = msg.text
+        statusEl.classList.toggle('error', !!msg.error)
+      }
+    }
+    let last = 0, raf = 0
+    function report() { const r = document.getElementById('plugin-root'); const h = Math.ceil(r.getBoundingClientRect().height); if (h && h !== last) { last = h; post({ type: 'resize', height: h }) } }
+    new ResizeObserver(function () { if (raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(report) }).observe(document.getElementById('plugin-root'))
+  </script>
+</body>
+</html>

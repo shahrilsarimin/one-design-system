@@ -1,0 +1,12 @@
+# Keeps the pinned action SHAs and the npm dev dependencies current. Review each PR: CI must stay green.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+  - package-ecosystem: npm
+    directory: /code
+    schedule: { interval: monthly }
+  - package-ecosystem: npm
+    directory: /plugins
+    schedule: { interval: monthly }

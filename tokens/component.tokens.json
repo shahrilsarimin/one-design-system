@@ -1,0 +1,391 @@
+{
+  "$extensions": {
+    "one.version": "1.5.0"
+  },
+  "$description": "One DS component tier: colour values alias Theme roles; sizes alias Radius and Space tokens where one exists, otherwise px values",
+  "button": {
+    "primary": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.action.primary.bg}",
+        "$description": "Primary pill fill: black on light, white on dark."
+      },
+      "label": {
+        "$type": "color",
+        "$value": "{color.text.on-action}",
+        "$description": "Primary label and icon."
+      },
+      "bg-pressed": {
+        "$type": "color",
+        "$value": "{color.action.primary.bg-pressed}",
+        "$description": "Pressed fill."
+      }
+    },
+    "secondary": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.action.secondary.bg}",
+        "$description": "Secondary pill: white + elevation/ring on light."
+      },
+      "label": {
+        "$type": "color",
+        "$value": "{color.action.secondary.text}",
+        "$description": "Secondary label."
+      }
+    },
+    "ghost": {
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.surface.hover}",
+        "$description": "Ghost and nav-link hover fill."
+      }
+    },
+    "disabled": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.action.disabled.bg}",
+        "$description": "Disabled fill."
+      },
+      "label": {
+        "$type": "color",
+        "$value": "{color.text.disabled}",
+        "$description": "Disabled label."
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Pill (9999)."
+    },
+    "height": {
+      "lg": {
+        "$type": "dimension",
+        "$value": "{size.control-height.md}",
+        "$description": "Hero and mobile primary CTA (Revolut 10/24 padding at 16/22 Medium). Follows Density: 48 comfortable, 40 compact."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{size.control-height.sm}",
+        "$description": "Default button (ElevenLabs Sign up). Follows Density: 40 comfortable, 32 compact."
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "32px",
+        "$description": "Compact actions in toolbars, rows, nav (ElevenLabs Log in)."
+      },
+      "xs": {
+        "$type": "dimension",
+        "$value": "28px",
+        "$description": "Inline table and tag actions."
+      }
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.inset.card}",
+      "$description": "Horizontal padding md (ElevenLabs 0 20px); lg 24, sm 12, xs 10."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.inline.icon}",
+      "$description": "Icon-to-label gap inside buttons and chips."
+    }
+  },
+  "spinner": {
+    "stroke": {
+      "md": {
+        "$type": "dimension",
+        "$value": "2.4px",
+        "$description": "Spinner Medium (24 px) track and arc stroke weight."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "4px",
+        "$description": "Spinner Large (40 px) track and arc stroke weight."
+      }
+    }
+  },
+  "progress-ring": {
+    "stroke": {
+      "$type": "dimension",
+      "$value": "6px",
+      "$description": "Progress ring track and progress stroke weight."
+    }
+  },
+  "kbd": {
+    "height": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "22px",
+        "$description": "Kbd Small: shortcut chip inline with body text."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "28px",
+        "$description": "Kbd Medium: shortcut chip in menus and the command palette."
+      }
+    }
+  },
+  "field": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.raised}",
+      "$description": "Input fill: white on light (with border/default), graphite on dark."
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.text.primary}",
+      "$description": "Input value."
+    },
+    "placeholder": {
+      "$type": "color",
+      "$value": "{color.text.secondary}",
+      "$description": "Placeholder (4.5:1, WCAG 1.4.3)."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.border.strong}",
+      "$description": "Resting 1px edge (3:1, WCAG 1.4.11)."
+    },
+    "border-hover": {
+      "$type": "color",
+      "$value": "{color.text.secondary}",
+      "$description": "Hover edge."
+    },
+    "border-focus": {
+      "$type": "color",
+      "$value": "{color.border.focus}",
+      "$description": "Field focus: 1px border/focus edge plus the 4px focus/halo effect (color/focus/halo)."
+    },
+    "border-error": {
+      "$type": "color",
+      "$value": "{color.feedback.error.border}",
+      "$description": "Error edge."
+    },
+    "icon": {
+      "$type": "color",
+      "$value": "{color.icon.secondary}",
+      "$description": "Leading icon in inputs (search, mail)."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.field}",
+      "$description": "Input radius. Search fields use the pill."
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "44px",
+      "$description": "Default input height; sm 36, lg 52."
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.inset.compact}",
+      "$description": "Horizontal input padding (12, on the 4 px grid)."
+    }
+  },
+  "search": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.sunken}",
+      "$description": "Search pill fill (stone), no border until focus."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Search is a pill."
+    }
+  },
+  "card": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.raised}",
+      "$description": "Card fill (white + ring) or use card/bg-muted for stone feature cards."
+    },
+    "bg-muted": {
+      "$type": "color",
+      "$value": "{color.surface.sunken}",
+      "$description": "Stone feature card (ElevenLabs #F5F3F1)."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}",
+      "$description": "Card radius (ElevenLabs 16). Large media cards 20 (Revolut), hero panels 24."
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.inset.card}",
+      "$description": "Default card padding (ElevenLabs 20). For padding that follows the viewport use layout/card-padding."
+    }
+  },
+  "row": {
+    "height": {
+      "$type": "dimension",
+      "$value": "64px",
+      "$description": "List row with avatar and two lines; 48 single line, 40 dense table row."
+    },
+    "divider": {
+      "$type": "color",
+      "$value": "{color.border.subtle}",
+      "$description": "Row hairline."
+    }
+  },
+  "chip": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.action.secondary.bg}",
+      "$description": "Unselected chip: white + ring on light."
+    },
+    "bg-selected": {
+      "$type": "color",
+      "$value": "{color.action.primary.bg}",
+      "$description": "Selected chip: black on light, white on dark."
+    },
+    "label-selected": {
+      "$type": "color",
+      "$value": "{color.text.on-action}",
+      "$description": "Selected chip label."
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "32px",
+      "$description": "Chip and filter pill height."
+    }
+  },
+  "badge": {
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.sm}",
+      "$description": "Badges and tags are small squares (ElevenLabs radius 4); status pills use 9999."
+    }
+  },
+  "tabbar": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.overlay}",
+      "$description": "Floating tab bar fill (glass on dark, white + ring on light)."
+    },
+    "icon-active": {
+      "$type": "color",
+      "$value": "{color.icon.primary}",
+      "$description": "Active tab icon."
+    },
+    "icon-inactive": {
+      "$type": "color",
+      "$value": "{color.icon.secondary}",
+      "$description": "Inactive tab icon."
+    }
+  },
+  "nav": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.base}",
+      "$description": "Top navigation bar."
+    },
+    "link": {
+      "$type": "color",
+      "$value": "{color.text.primary}",
+      "$description": "Nav link (Inter 14/20 Regular)."
+    }
+  },
+  "sidebar": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.base}",
+      "$description": "App sidebar."
+    },
+    "item-active": {
+      "$type": "color",
+      "$value": "{color.surface.selected}",
+      "$description": "Active sidebar item fill."
+    }
+  },
+  "table": {
+    "header-bg": {
+      "$type": "color",
+      "$value": "{color.surface.base}",
+      "$description": "Table header row."
+    },
+    "row-hover": {
+      "$type": "color",
+      "$value": "{color.surface.hover}",
+      "$description": "Table row hover."
+    }
+  },
+  "tooltip": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.inverse}",
+      "$description": "Tooltip fill."
+    }
+  },
+  "sheet": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.overlay}",
+      "$description": "Bottom sheet and dialog."
+    }
+  },
+  "status": {
+    "pending": {
+      "$type": "color",
+      "$value": "{color.feedback.warning.icon}",
+      "$description": "Pending step."
+    },
+    "done": {
+      "$type": "color",
+      "$value": "{color.feedback.success.icon}",
+      "$description": "Completed step."
+    }
+  },
+  "amount": {
+    "positive": {
+      "$type": "color",
+      "$value": "{color.feedback.success.text}",
+      "$description": "Money in."
+    },
+    "negative": {
+      "$type": "color",
+      "$value": "{color.text.primary}",
+      "$description": "Money out stays neutral."
+    }
+  },
+  "media": {
+    "placeholder": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.neutral.950}",
+        "$description": "Black image and video placeholder in every theme. Real media replaces it in product."
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.neutral.400}",
+        "$description": "Placeholder icon and ratio label on media/placeholder/bg (7.5:1)."
+      }
+    }
+  },
+  "overlay": {
+    "scrim": {
+      "$type": "color",
+      "$value": "{color.neutral.1000}",
+      "$description": "Scrim behind dialogs and sheets: black in every theme, shown at opacity/scrim."
+    }
+  },
+  "chrome": {
+    "traffic": {
+      "close": {
+        "$type": "color",
+        "$value": "#FF5F57",
+        "$description": "macOS window close dot (system colour, never themed)."
+      },
+      "minimize": {
+        "$type": "color",
+        "$value": "#FEBC2E",
+        "$description": "macOS window minimise dot (system colour)."
+      },
+      "zoom": {
+        "$type": "color",
+        "$value": "#28C840",
+        "$description": "macOS window zoom dot (system colour)."
+      }
+    }
+  }
+}

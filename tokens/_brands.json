@@ -1,0 +1,54 @@
+{
+  "One": {
+    "ramp": "neutral",
+    "accent": "electric",
+    "display": "Geist",
+    "body": "Inter",
+    "expressive": "Geist",
+    "radius": 16,
+    "control": 9999,
+    "desc": "Master brand. ElevenLabs-led language (warm stone, black pills, Geist Light display, Inter UI) with Revolut product discipline. Pixel 1 mark.",
+    "roles": {
+      "primary": [
+        "neutral.1000",
+        "neutral.0",
+        "neutral.1000"
+      ],
+      "primary-hover": [
+        "neutral.800",
+        "neutral.200",
+        "neutral.900"
+      ],
+      "primary-pressed": [
+        "neutral.700",
+        "neutral.300",
+        "neutral.800"
+      ],
+      "on-primary": [
+        "neutral.0",
+        "neutral.1000",
+        "neutral.0"
+      ],
+      "link": [
+        "neutral.1000",
+        "neutral.0",
+        "neutral.1000"
+      ],
+      "focus": [
+        "electric.600",
+        "electric.300",
+        "neutral.1000"
+      ],
+      "text-brand": [
+        "neutral.550",
+        "neutral.400",
+        "neutral.800"
+      ],
+      "surface-brand": [
+        "neutral.100",
+        "neutral.850",
+        "neutral.0"
+      ]
+    }
+  }
+}

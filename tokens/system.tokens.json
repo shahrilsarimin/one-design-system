@@ -1,0 +1,527 @@
+{
+  "$extensions": {
+    "one.version": "1.5.0"
+  },
+  "opacity": {
+    "disabled": {
+      "$type": "number",
+      "$value": 0.38,
+      "$description": "Disabled content when a dedicated colour is not available."
+    },
+    "scrim": {
+      "$type": "number",
+      "$value": 0.56,
+      "$description": "Modal and sheet backdrop."
+    },
+    "state-hover": {
+      "$type": "number",
+      "$value": 0.08,
+      "$description": "Hover state layer."
+    },
+    "state-pressed": {
+      "$type": "number",
+      "$value": 0.12,
+      "$description": "Pressed state layer."
+    }
+  },
+  "border-width": {
+    "hairline": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Dividers."
+    },
+    "default": {
+      "$type": "dimension",
+      "$value": "1px",
+      "$description": "Card and input borders."
+    },
+    "strong": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$description": "Selected and error borders."
+    },
+    "focus": {
+      "$type": "dimension",
+      "$value": "2px",
+      "$description": "Focus ring, drawn outside."
+    },
+    "icon": {
+      "$type": "dimension",
+      "$value": "1.5px",
+      "$description": "Lucide icon stroke (DEC-17). Bind every icon vector stroke weight to this."
+    }
+  },
+  "z": {
+    "base": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Page content."
+    },
+    "dropdown": {
+      "$type": "number",
+      "$value": 100,
+      "$description": "Menus, popovers."
+    },
+    "sticky": {
+      "$type": "number",
+      "$value": 200,
+      "$description": "Sticky headers."
+    },
+    "overlay": {
+      "$type": "number",
+      "$value": 300,
+      "$description": "Scrims."
+    },
+    "modal": {
+      "$type": "number",
+      "$value": 400,
+      "$description": "Dialogs, sheets."
+    },
+    "toast": {
+      "$type": "number",
+      "$value": 500,
+      "$description": "Toasts, snackbars."
+    }
+  },
+  "breakpoint": {
+    "mobile": {
+      "$type": "dimension",
+      "$value": "0px",
+      "$description": "Phones (0 to 639)."
+    },
+    "tablet": {
+      "$type": "dimension",
+      "$value": "640px",
+      "$description": "Tablets and foldables (640 to 1023)."
+    },
+    "laptop": {
+      "$type": "dimension",
+      "$value": "1024px",
+      "$description": "Laptops (1024 to 1439)."
+    },
+    "desktop": {
+      "$type": "dimension",
+      "$value": "1440px",
+      "$description": "Desktop (1440 and up)."
+    }
+  },
+  "grid": {
+    "mobile": {
+      "columns": {
+        "$type": "number",
+        "$value": 4,
+        "$description": "Number of layout columns for the Mobile layout grid (390 frame)."
+      },
+      "margin": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$description": "Outer page margin, px for the Mobile layout grid (390 frame)."
+      },
+      "gutter": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$description": "Gutter between columns, px for the Mobile layout grid (390 frame)."
+      }
+    },
+    "tablet": {
+      "columns": {
+        "$type": "number",
+        "$value": 8,
+        "$description": "Number of layout columns for the Tablet layout grid (834 frame)."
+      },
+      "margin": {
+        "$type": "dimension",
+        "$value": "32px",
+        "$description": "Outer page margin, px for the Tablet layout grid (834 frame)."
+      },
+      "gutter": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$description": "Gutter between columns, px for the Tablet layout grid (834 frame)."
+      }
+    },
+    "laptop": {
+      "columns": {
+        "$type": "number",
+        "$value": 12,
+        "$description": "Number of layout columns for the Laptop layout grid (1280 frame)."
+      },
+      "margin": {
+        "$type": "dimension",
+        "$value": "32px",
+        "$description": "Outer page margin, px for the Laptop layout grid (1280 frame)."
+      },
+      "gutter": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$description": "Gutter between columns, px for the Laptop layout grid (1280 frame)."
+      }
+    },
+    "desktop": {
+      "columns": {
+        "$type": "number",
+        "$value": 12,
+        "$description": "Number of layout columns for the Desktop layout grid (1440 frame)."
+      },
+      "margin": {
+        "$type": "dimension",
+        "$value": "40px",
+        "$description": "Outer page margin, px for the Desktop layout grid (1440 frame)."
+      },
+      "gutter": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$description": "Gutter between columns, px for the Desktop layout grid (1440 frame)."
+      }
+    }
+  },
+  "size": {
+    "touch-target": {
+      "$type": "dimension",
+      "$value": "44px",
+      "$description": "Default minimum touch target (iOS value). Use platform/touch-target for the per-platform value: 44pt iOS, 48dp Android, 40px web; never below 24px (WCAG 2.2)."
+    },
+    "icon": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "16px",
+        "$description": "Inline icons."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "20px",
+        "$description": "Default icon."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$description": "Navigation and empty states."
+      }
+    },
+    "avatar": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "24px",
+        "$description": "Inline avatars in text and dense tables."
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "32px",
+        "$description": "Avatar groups, chat and comment rows."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "40px",
+        "$description": "List leading slot."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "56px",
+        "$description": "Profile headers and cards."
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "80px",
+        "$description": "Account and profile pages."
+      }
+    }
+  },
+  "shadow": {
+    "elevation-1": {
+      "layer-1": {
+        "x": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/1 layer 1 (ring) x, px."
+        },
+        "y": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/1 layer 1 (ring) y, px."
+        },
+        "blur": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/1 layer 1 (ring) blur, px."
+        },
+        "spread": {
+          "$type": "dimension",
+          "$value": "0.5px",
+          "$description": "elevation/1 layer 1 (ring) spread, px."
+        }
+      },
+      "layer-2": {
+        "x": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/1 layer 2 (ambient) x, px."
+        },
+        "y": {
+          "$type": "dimension",
+          "$value": "1px",
+          "$description": "elevation/1 layer 2 (ambient) y, px."
+        },
+        "blur": {
+          "$type": "dimension",
+          "$value": "1px",
+          "$description": "elevation/1 layer 2 (ambient) blur, px."
+        },
+        "spread": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/1 layer 2 (ambient) spread, px."
+        }
+      },
+      "layer-3": {
+        "x": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/1 layer 3 (ambient) x, px."
+        },
+        "y": {
+          "$type": "dimension",
+          "$value": "2px",
+          "$description": "elevation/1 layer 3 (ambient) y, px."
+        },
+        "blur": {
+          "$type": "dimension",
+          "$value": "4px",
+          "$description": "elevation/1 layer 3 (ambient) blur, px."
+        },
+        "spread": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/1 layer 3 (ambient) spread, px."
+        }
+      }
+    },
+    "elevation-2": {
+      "layer-1": {
+        "x": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/2 layer 1 (ring-soft) x, px."
+        },
+        "y": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/2 layer 1 (ring-soft) y, px."
+        },
+        "blur": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/2 layer 1 (ring-soft) blur, px."
+        },
+        "spread": {
+          "$type": "dimension",
+          "$value": "0.5px",
+          "$description": "elevation/2 layer 1 (ring-soft) spread, px."
+        }
+      },
+      "layer-2": {
+        "x": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/2 layer 2 (soft) x, px."
+        },
+        "y": {
+          "$type": "dimension",
+          "$value": "4px",
+          "$description": "elevation/2 layer 2 (soft) y, px."
+        },
+        "blur": {
+          "$type": "dimension",
+          "$value": "12px",
+          "$description": "elevation/2 layer 2 (soft) blur, px."
+        },
+        "spread": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/2 layer 2 (soft) spread, px."
+        }
+      },
+      "layer-3": {
+        "x": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/2 layer 3 (soft) x, px."
+        },
+        "y": {
+          "$type": "dimension",
+          "$value": "12px",
+          "$description": "elevation/2 layer 3 (soft) y, px."
+        },
+        "blur": {
+          "$type": "dimension",
+          "$value": "32px",
+          "$description": "elevation/2 layer 3 (soft) blur, px."
+        },
+        "spread": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/2 layer 3 (soft) spread, px."
+        }
+      }
+    },
+    "elevation-3": {
+      "layer-1": {
+        "x": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/3 layer 1 (ring-soft) x, px."
+        },
+        "y": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/3 layer 1 (ring-soft) y, px."
+        },
+        "blur": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/3 layer 1 (ring-soft) blur, px."
+        },
+        "spread": {
+          "$type": "dimension",
+          "$value": "0.5px",
+          "$description": "elevation/3 layer 1 (ring-soft) spread, px."
+        }
+      },
+      "layer-2": {
+        "x": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/3 layer 2 (key) x, px."
+        },
+        "y": {
+          "$type": "dimension",
+          "$value": "16px",
+          "$description": "elevation/3 layer 2 (key) y, px."
+        },
+        "blur": {
+          "$type": "dimension",
+          "$value": "40px",
+          "$description": "elevation/3 layer 2 (key) blur, px."
+        },
+        "spread": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/3 layer 2 (key) spread, px."
+        }
+      },
+      "layer-3": {
+        "x": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/3 layer 3 (key) x, px."
+        },
+        "y": {
+          "$type": "dimension",
+          "$value": "32px",
+          "$description": "elevation/3 layer 3 (key) y, px."
+        },
+        "blur": {
+          "$type": "dimension",
+          "$value": "80px",
+          "$description": "elevation/3 layer 3 (key) blur, px."
+        },
+        "spread": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/3 layer 3 (key) spread, px."
+        }
+      }
+    },
+    "elevation-4": {
+      "layer-1": {
+        "x": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/4 layer 1 (ring-soft) x, px."
+        },
+        "y": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/4 layer 1 (ring-soft) y, px."
+        },
+        "blur": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/4 layer 1 (ring-soft) blur, px."
+        },
+        "spread": {
+          "$type": "dimension",
+          "$value": "0.5px",
+          "$description": "elevation/4 layer 1 (ring-soft) spread, px."
+        }
+      },
+      "layer-2": {
+        "x": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/4 layer 2 (key) x, px."
+        },
+        "y": {
+          "$type": "dimension",
+          "$value": "-8px",
+          "$description": "elevation/4 layer 2 (key) y, px."
+        },
+        "blur": {
+          "$type": "dimension",
+          "$value": "32px",
+          "$description": "elevation/4 layer 2 (key) blur, px."
+        },
+        "spread": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/4 layer 2 (key) spread, px."
+        }
+      },
+      "layer-3": {
+        "x": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/4 layer 3 (deep) x, px."
+        },
+        "y": {
+          "$type": "dimension",
+          "$value": "24px",
+          "$description": "elevation/4 layer 3 (deep) y, px."
+        },
+        "blur": {
+          "$type": "dimension",
+          "$value": "96px",
+          "$description": "elevation/4 layer 3 (deep) blur, px."
+        },
+        "spread": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "elevation/4 layer 3 (deep) spread, px."
+        }
+      }
+    },
+    "focus-halo": {
+      "layer-1": {
+        "x": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "focus/halo layer 1 (halo) x, px."
+        },
+        "y": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "focus/halo layer 1 (halo) y, px."
+        },
+        "blur": {
+          "$type": "dimension",
+          "$value": "0px",
+          "$description": "focus/halo layer 1 (halo) blur, px."
+        },
+        "spread": {
+          "$type": "dimension",
+          "$value": "4px",
+          "$description": "focus/halo layer 1 (halo) spread, px."
+        }
+      }
+    }
+  }
+}

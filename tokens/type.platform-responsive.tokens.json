@@ -1,0 +1,144 @@
+{
+  "$extensions": {
+    "one.version": "1.5.0"
+  },
+  "$description": "One DS platform system styles: device chrome only (status bars, keyboards, browser bars)",
+  "platform": {
+    "ios": {
+      "status-time": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "SF Pro",
+          "fontWeight": 600,
+          "fontSize": "17px",
+          "lineHeight": 1.294,
+          "letterSpacing": "-0.43px"
+        },
+        "$description": "iOS status bar time."
+      },
+      "key": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "SF Pro",
+          "fontWeight": 400,
+          "fontSize": "22px",
+          "lineHeight": 1.273,
+          "letterSpacing": "0px"
+        },
+        "$description": "iOS keyboard letter keys."
+      },
+      "key-label": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "SF Pro",
+          "fontWeight": 400,
+          "fontSize": "16px",
+          "lineHeight": 1.312,
+          "letterSpacing": "-0.31px"
+        },
+        "$description": "iOS keyboard function keys (123, space, return)."
+      },
+      "url": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "SF Pro",
+          "fontWeight": 400,
+          "fontSize": "15px",
+          "lineHeight": 1.333,
+          "letterSpacing": "-0.23px"
+        },
+        "$description": "Safari iOS address field."
+      }
+    },
+    "macos": {
+      "title": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "SF Pro",
+          "fontWeight": 600,
+          "fontSize": "13px",
+          "lineHeight": 1.231,
+          "letterSpacing": "-0.08px"
+        },
+        "$description": "macOS window title; iPadOS status bar time and date."
+      },
+      "url": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "SF Pro",
+          "fontWeight": 400,
+          "fontSize": "13px",
+          "lineHeight": 1.231,
+          "letterSpacing": "-0.08px"
+        },
+        "$description": "Safari macOS address field."
+      }
+    },
+    "android": {
+      "status": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Roboto",
+          "fontWeight": 500,
+          "fontSize": "14px",
+          "lineHeight": 1.429,
+          "letterSpacing": "0.1px"
+        },
+        "$description": "Android status bar time."
+      }
+    },
+    "web": {
+      "tab": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Inter",
+          "fontWeight": 400,
+          "fontSize": "12px",
+          "lineHeight": 1.333,
+          "letterSpacing": "0px"
+        },
+        "$description": "Browser tab title."
+      },
+      "url": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "Inter",
+          "fontWeight": 400,
+          "fontSize": "14px",
+          "lineHeight": 1.429,
+          "letterSpacing": "0px"
+        },
+        "$description": "Browser omnibox URL."
+      }
+    }
+  },
+  "responsive": {
+    "hero": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.display}",
+        "fontSize": "{type.hero-size}",
+        "lineHeight": "{type.hero-line}"
+      },
+      "$description": "Hero headline: 44 Mobile, 56 Tablet and Laptop, 64 Desktop. Base style display/xl; size and line height follow the Viewport tier."
+    },
+    "section": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.display}",
+        "fontSize": "{type.section-size}",
+        "lineHeight": "{type.section-line}"
+      },
+      "$description": "Section headline: 32, 40, 44, 48. Base style headline/lg; size and line height follow the Viewport tier."
+    },
+    "lead": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.body}",
+        "fontSize": "{type.lead-size}",
+        "lineHeight": "{type.lead-line}"
+      },
+      "$description": "Lead paragraph: 16 Mobile and Tablet, 18 Laptop and Desktop. Base style body/lg; size and line height follow the Viewport tier."
+    }
+  }
+}

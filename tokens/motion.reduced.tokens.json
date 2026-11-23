@@ -1,0 +1,173 @@
+{
+  "$extensions": {
+    "one.version": "1.5.0"
+  },
+  "motion": {
+    "enter": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{duration.0}",
+        "$description": "Element appears (toast, sheet, alert)."
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{easing.linear}"
+      }
+    },
+    "exit": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{duration.0}",
+        "$description": "Element leaves. Faster than enter (MOT-03)."
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{easing.linear}"
+      }
+    },
+    "expand": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{duration.0}",
+        "$description": "Accordion, card or row grows."
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{easing.linear}"
+      }
+    },
+    "collapse": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{duration.0}",
+        "$description": "Content shrinks back."
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{easing.linear}"
+      }
+    },
+    "feedback": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{duration.0}",
+        "$description": "Press, toggle, selection confirmation."
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{easing.linear}"
+      }
+    },
+    "page-transition": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{duration.0}",
+        "$description": "Navigating between screens."
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{easing.linear}"
+      }
+    },
+    "attention": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{duration.0}",
+        "$description": "Rare nudge toward something that needs the user. Plays once, never loops (MOT-09)."
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{easing.linear}"
+      }
+    },
+    "ai-thinking": {
+      "duration": {
+        "$type": "duration",
+        "$value": "2000ms",
+        "$description": "Calm, slow pulse while AI works. Reduced mode keeps a slow opacity fade only."
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{easing.linear}"
+      }
+    },
+    "spring": {
+      "spatial": {
+        "fast": {
+          "$type": "number",
+          "$value": 10000,
+          "$description": "Spring spatial fast: stiffness 10000, damping ratio 1.0, mass 1.",
+          "$extensions": {
+            "ds.spring": {
+              "stiffness": 10000,
+              "dampingRatio": 1.0,
+              "mass": 1
+            }
+          }
+        },
+        "default": {
+          "$type": "number",
+          "$value": 10000,
+          "$description": "Spring spatial default: stiffness 10000, damping ratio 1.0, mass 1.",
+          "$extensions": {
+            "ds.spring": {
+              "stiffness": 10000,
+              "dampingRatio": 1.0,
+              "mass": 1
+            }
+          }
+        },
+        "slow": {
+          "$type": "number",
+          "$value": 10000,
+          "$description": "Spring spatial slow: stiffness 10000, damping ratio 1.0, mass 1.",
+          "$extensions": {
+            "ds.spring": {
+              "stiffness": 10000,
+              "dampingRatio": 1.0,
+              "mass": 1
+            }
+          }
+        }
+      },
+      "effects": {
+        "fast": {
+          "$type": "number",
+          "$value": 10000,
+          "$description": "Spring effects fast: stiffness 10000, damping ratio 1.0, mass 1.",
+          "$extensions": {
+            "ds.spring": {
+              "stiffness": 10000,
+              "dampingRatio": 1.0,
+              "mass": 1
+            }
+          }
+        },
+        "default": {
+          "$type": "number",
+          "$value": 10000,
+          "$description": "Spring effects default: stiffness 10000, damping ratio 1.0, mass 1.",
+          "$extensions": {
+            "ds.spring": {
+              "stiffness": 10000,
+              "dampingRatio": 1.0,
+              "mass": 1
+            }
+          }
+        },
+        "slow": {
+          "$type": "number",
+          "$value": 10000,
+          "$description": "Spring effects slow: stiffness 10000, damping ratio 1.0, mass 1.",
+          "$extensions": {
+            "ds.spring": {
+              "stiffness": 10000,
+              "dampingRatio": 1.0,
+              "mass": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+# One Design System v1.5 · Design language
+
+One is a universal product system. The visual language is led by **ElevenLabs** (warm stone, black pills, airy Geist Light headlines, Inter UI, hairline rings, quiet motion) and disciplined by **Revolut** (big centred statements, black bands, phone-first product cards, glass chips, a confident 300 ms curve). Business and booking patterns come from **Mudah AI** (agent dashboards, chat-app-native flows, audit → build → managed pricing, a quiet site-map footer). The One logo (pixel 1) and the Grid pattern stay.
+
+Values below were measured from the live sites' computed styles on 22 Nov 2026 (DEC-16).
+
+## 1. What we took from each reference
+
+| Reference | What it gives One | Measured |
+|---|---|---|
+| ElevenLabs (lead) | Warm stone palette, black pill CTAs, white secondary pills with a 0.5 px ring, Inter UI with +1% tracking, Waldenburg-style light display, stone feature cards, grainy orb gradients, split grey second line in headlines, vertical section guide lines, 150 ms hover | Inter 14/21, 15/22; display 44/48 at -0.88 px, 32/36 Light; text #000, #777169, #A59F97; stone #F5F3F1, #EBE8E4; radius 4 / 16 / pill; gaps 6 / 8 / 12; ring shadow `0 0 0 .5px rgba(0,0,0,.125), 0 1px 1px rgba(0,0,0,.04), 0 2px 4px rgba(0,0,0,.04)` |
+| Revolut | Display in a geometric grotesk Medium, centred section statements, full-bleed black bands, phone product cards with glass chips, outline pills on dark, 20 px cards | Aeonik Pro 500 80/80, 48/48, 28/32, 22/26; button 10×24 at 16/22 Medium; ink #1F1F1F, #191C1F; grey #717173; easing `cubic-bezier(.15,.5,.5,1)` 300 ms |
+| Mudah AI | Booking dashboard (today, upcoming, waitlist, no-shows), agent-online status, activity timeline, chat bubbles, monthly report KPIs, three-step pricing, FAQ accordion, floating capsule nav, typewriter hero word, marquee logos, orbit integrations, site-map footer | Geist 14/20; 36/40 at -1.8 px; radius 10 / 8; gaps 8 / 12; transitions 150-300 ms `cubic-bezier(.4,0,.2,1)`; keyframes pulse, marquee, orbit, accordion |
+
+## 2. Typography
+
+Geist and Inter are open stand-ins for Waldenburg and Aeonik Pro (both commercial). Swap the Brand `font/display` variable if the licensed faces are bought; nothing else changes.
+
+| Role | Style | Use |
+|---|---|---|
+| Hero | Geist Light 72/76, -2.5% (`expressive/xl`) · 56/60 (`display/xl`) · 44/48 (`display/lg`) | One per page. Size comes from Viewport `type/hero-size` |
+| Screen / section title | Geist Light 32/36, -1.5% (`display`) | Split headline: line 1 `text/primary`, line 2 `text/tertiary` ("Simple pricing. / Pay for results.") |
+| Statement | Geist Medium 48/48, -1.25% (`headline/lg`) | Revolut band: centred, on `surface/inverse` or a photo |
+| Group title | Geist Medium 28/32 (`heading/lg`), 22/26 (`headline/sm`) | Dialogs, plan names, card groups |
+| UI titles | Inter Medium 20/27 (`title/lg`), 17/25 (`heading/md`), 15/22 (`heading/sm`) | Article titles, menu groups, card and row titles |
+| Body | Inter Regular 16/24, 15/22, 14/21, 13/18, +1% tracking | 14/21 (`body/sm`) is the default UI text; 15/22 (`body/md`) for reading text |
+| Labels | Inter Medium 16/24, 14/20, 13/18 | Buttons, tabs, chips, badges |
+| Figures | Geist Medium 40/44, 28/32, 15/22, tabular | Balances, KPIs, prices, table amounts |
+| Code | Geist Mono 13/22 | Snippets, IDs, tokens |
+
+Rules: never Bold in body (Medium is the heaviest UI weight); headlines are Light, statements are Medium; sentence case everywhere; eyebrows are 12/16 Medium in `text/brand`, never all caps.
+
+## 3. Colour
+
+- **Light is the default theme** (ElevenLabs). Dark (Revolut black) and High contrast are modes, never separate components.
+- App screens: page stone `--color-surface-sunken` `#F5F3F1` with white `--color-surface-raised` cards (`elevation/1` ring). Marketing pages: page white `--color-surface-base` with stone feature tiles. Hover `#F5F3F1`, hover `#F5F3F1` (on stone: `surface/hover-on-sunken` `#EBE8E4`), selected `#EBE8E4`, hairline `#E5E2DD`.
+- Ink is pure black; secondary text `#68635C`, tertiary `#8C867E` (large or decorative only).
+- **Primary action = black pill** (white on dark). Secondary = white pill + `elevation/1` ring. Ghost = text with hover fill.
+- **Accent electric `#0447FF`**: focus rings and live state only (the calendar now line, unread and live dots). Selection, progress and switches on are black (white on dark). Never decoration and never a second primary button.
+- **Ember and lilac**: only inside the Gradient component (hero visuals, feature media, CTA panels, covers). Since 1.8 the gradient is a mesh: three or four elongated fields (ember/400 `#FC7D5C`, ember/200, lilac/300 `#C9A7FF`, lilac/100 and the base surface) blurred into each other over stone with a fixed grain, in four tones (Dusk, Ember, Lilac, Mist). It never reads as one round orb and never sits behind dense text; electric is not part of it and stays for focus and live state.
+- **Images**: designs and Make builds use the black Image placeholder (`media/placeholder/bg`, black in every theme) with a ratio label until real media exists; no stock photos.
+- **Device chrome**: every screen shows where it runs (Status bar, Home indicator, Android navigation, iOS keyboard, Safari and Chrome bars, macOS window bar), with an Apple glass option.
+- Status: success green `#1FA35B`, warning amber `#F5A524`, error red `#F41A2F`, info sky `#0284C7`. Always icon + word, never colour alone.
+
+### Icon colour
+| Context | Token |
+|---|---|
+| Default icon, nav, toolbar | `icon/primary` (= text/primary) |
+| Meta rows, inactive tabs, chevrons, input leading icons | `icon/secondary` |
+| Placeholder, decorative | `icon/tertiary` |
+| On the black pill or a filled icon button | `icon/on-action` |
+| On inverse bands | `icon/inverse` |
+| Status | `feedback/*/icon` |
+| Disabled | `icon/disabled` |
+Icons are Lucide 1.5 px (DEC-17), 16 / 20 / 24, and always bound to one of these tokens; never a raw fill, never a hue for decoration.
+
+## 4. Spacing architecture (4 px base)
+
+| px | Token | Use it for |
+|---|---|---|
+| 2 | `inset/2xs`, `stack/2xs` | Badge vertical padding, focus offset, hairline separation |
+| 4 | `inset/xs`, `stack/xs`, `inline/xs` | Tag padding; title → subtitle inside one label group; badge icon → text |
+| 6 | `stack/tight`, `inline/icon`, `button/gap` | Icon → label in buttons and chips (ElevenLabs gap 6) |
+| 8 | `inset/sm`, `stack/sm`, `inline/sm` | Chip and icon-button padding; label → input; items in a menu; buttons in a group |
+| 12 | `inset/compact`, `stack/related`, `inline/md` | Input side padding, table cells; related items in a card; avatar → text |
+| 16 | `inset/md`, `stack/md`, `inline/lg` | List-row side padding, mobile card padding; between list rows; mobile grid gap |
+| 20 | `inset/card`, `layout/margin` (mobile) | Card padding; mobile page margin |
+| 24 | `inset/lg`, `stack/lg`, `inline/xl` | Dialog and desktop card padding; groups inside a section; desktop grid gap |
+| 32 | `inset/xl`, `stack/group`, `layout/sm` | Section header → content; tablet and laptop page margin |
+| 40-48 | `stack/xl`, `stack/2xl`, `layout/md` | Subsections; desktop page margin (40); mobile section gap (48) |
+| 64-120 | `layout/lg`, `layout/xl`, `layout/2xl` | Between page sections: 64 tablet, 96 laptop, 120 desktop (`layout/section-y`) |
+| 160 | `layout/hero` | Hero top padding on desktop |
+
+**The 8 vs 24 rule:** 8 separates things that belong to one decision (a label and its field, two buttons, chips). 24 separates decisions (one form group from the next, one card group from the next). 12 sits between: things related but separately readable (title, body and meta in a card). If unsure, ask "can the user act on these separately?" Yes → 16 or more. No → 8 or less.
+
+## 5. Shape and depth
+
+Radius: 4 badges, tags and checkboxes; 8 menu items, tiles and tooltips; 12 inputs; 16 cards; 20 media and feature cards; 24 hero panels, sheets, desktop dialogs; pill for buttons, chips, search, toggles, segmented controls (track and selected item), avatars.
+Depth: `elevation/0` flat · `elevation/1` ring (white cards, inputs, secondary pills, chips) · `elevation/2` menus, popovers and tooltips · `elevation/3` dialogs, toasts and the command palette · `elevation/4` bottom sheets and drawers (an upward shadow). Stone cards carry no shadow.
+
+## 6. Layout and platforms
+
+| Viewport | Breakpoint range | Columns | Margin | Gutter | Content max | Section gap | Hero top |
+|---|---|---|---|---|---|---|---|
+| Mobile | 0-639 | 4 | 20 | 16 | 600 | 48 | 64 |
+| Tablet | 640-1023 | 8 | 32 | 16 | 960 | 64 | 96 |
+| Laptop | 1024-1439 | 12 | 32 | 24 | 1200 | 96 | 128 |
+| Desktop | 1440+ | 12 | 40 | 24 | 1280 | 120 | 160 |
+
+Design frames: Mobile 390 (iPhone mockups 402 × 874, Android 412), Tablet 834, Laptop 1280, Desktop 1440. Set the **Viewport** mode on a frame and every layout token follows; set **Platform** (iOS / Android / Web) for touch targets (44 / 48 / 40), bars and sheets. Apps: mobile uses a floating tab bar; tablet and up use a sidebar (`layout/sidebar-width`); web marketing uses the top nav with a mega menu.
+
+## 7. Motion
+
+| Intent | Duration | Easing | Where |
+|---|---|---|---|
+| Hover, colour, press | 150 ms | `cubic-bezier(.4,0,.2,1)` | Buttons, rows, links (ElevenLabs) |
+| Enter / exit | 200 / 150 ms | decelerate / accelerate | Toasts, menus, tooltips |
+| Expand, sheets, page | 300 ms | `cubic-bezier(.15,.5,.5,1)` | Accordions, sheets, carousels, route changes (Revolut) |
+| Scroll reveal | `--motion-attention-duration`: 400 ms standard, 500 ms expressive (the MOT-03 ceiling for large surfaces), instant when reduced; 16 px rise, 60 ms stagger | decelerate | Section content on marketing pages (Mudah AI) |
+| Typewriter word | 60 ms per character, 1.8 s hold | linear | One hero keyword, max one per page |
+| Marquee | 30 s per loop, pause on hover | linear | Logo clouds only |
+| Orbit | 20 s per turn | linear | Integration diagrams only |
+| AI thinking | 1 s pulse | linear | Agent status dot, generating states |
+Under `prefers-reduced-motion` all loops stop and reveals appear instantly. No bounce, no confetti, no looping attention-seekers outside the four named loops.
+
+## 8. Composition patterns (how ElevenLabs and Revolut would build an app)
+
+1. **Split hero** (ElevenLabs): headline left in Geist Light, subcopy right in Inter 15/22 secondary, two pills under the headline (black + white ring).
+2. **Stone showcase**: a stone panel (`surface/sunken`, radius 24) holding a segmented control on top and media below.
+3. **Statement band** (Revolut): full-bleed black band, centred `headline/lg`, one white pill, optional outline chips below.
+4. **Phone product card** (Revolut): Image placeholder or Gradient, a centred figure in `numeric/xl` white, a glass chip, a payment row floating at the bottom.
+5. **Feature grid** (ElevenLabs): stone cards, 32 px icon tile top-left, title `heading/sm`, body `body/xs` secondary, 16 px gap.
+6. **Agent dashboard** (Mudah AI): sidebar with counts, list with search and segmented week filter, detail panel with a status timeline and a chat transcript.
+7. **Pricing** (ElevenLabs + Mudah AI): plan cards in stone, the featured plan as a black inverse card with a white Secondary pill (one high-emphasis pill per view), price in `numeric/lg`, feature list with icons.
+8. **Footer** (Mudah AI + ElevenLabs): brand blurb column, 3-5 link columns in 14/21, and a legal row with a status dot. No oversized brand wordmark.
+
+## 9. Extending the system (when a component does not exist)
+
+Compose it from existing parts and tokens, in this order: 1) pick the nearest existing component and nest it; 2) use only tokens from sections 3-5; 3) match the anatomy rules: pill for anything you press, 12 radius for anything you type into, 16 for containers; 4) Inter 15/22 for content, Inter Medium 14/20 for labels, Geist only for titles and figures; 5) icon tokens from section 3; 6) state set: default, hover, pressed, focus (2 px electric ring outside the control; fields use a 1 px electric edge plus the 4 px halo), disabled, loading, error; 7) name it `Category / Name` and flag it as a DS gap for review.

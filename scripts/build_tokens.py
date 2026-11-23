@@ -1,0 +1,675 @@
+"""One Design System: build DTCG token files and check contrast.
+
+Run: python3 scripts/build_tokens.py
+Outputs tokens/*.tokens.json, tokens/_*.json (inputs for the Figma sync) and tokens/contrast-report.md
+
+The version comes from the VERSION file. Language: ElevenLabs-led, Revolut-disciplined, light first (DEC-16):
+white and stone surfaces, black pill primary, Geist / Inter, electric for focus and live state only, sky for info,
+Lucide icons (DEC-17). Exits non-zero when any contrast pair fails. History is in CHANGELOG.md.
+"""
+import colorsys
+import json
+import os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "tokens")
+os.makedirs(OUT, exist_ok=True)
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from version import VERSION, MINOR  # noqa: E402
+
+STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950]
+LIGHT = {50: 0.965, 100: 0.925, 200: 0.85, 300: 0.75, 400: 0.64, 500: 0.55,
+         600: 0.46, 700: 0.38, 800: 0.30, 900: 0.22, 950: 0.14}
+
+
+def hex_to_hls(h):
+    h = h.lstrip("#")
+    r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    return colorsys.rgb_to_hls(r, g, b)
+
+
+def to_hex(r, g, b):
+    return "#{:02X}{:02X}{:02X}".format(round(r * 255), round(g * 255), round(b * 255))
+
+
+# OKLCH ramps: fixed perceptual lightness per step so contrast is predictable across hues.
+OK_L = {50: 0.975, 100: 0.945, 200: 0.89, 300: 0.815, 400: 0.73, 500: 0.645, 600: 0.545, 700: 0.47, 800: 0.40, 900: 0.32, 950: 0.24}
+OK_C = {50: 0.18, 100: 0.3, 200: 0.5, 300: 0.75, 400: 0.95, 500: 1.0, 600: 0.95, 700: 0.85, 800: 0.72, 900: 0.6, 950: 0.45}
+
+
+def _srgb_to_lin(c):
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+
+def _lin_to_srgb(c):
+    return 12.92 * c if c <= 0.0031308 else 1.055 * (c ** (1 / 2.4)) - 0.055
+
+
+def hex_to_oklch(h):
+    import math
+    h = h.lstrip("#")
+    r, g, b = (_srgb_to_lin(int(h[i:i + 2], 16) / 255) for i in (0, 2, 4))
+    l = 0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b
+    m = 0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b
+    s = 0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b
+    l, m, s = (x ** (1 / 3) for x in (l, m, s))
+    L = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s
+    A = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s
+    B = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s
+    return L, math.hypot(A, B), math.atan2(B, A)
+
+
+def oklch_to_rgb(L, C, H):
+    import math
+    A, B = C * math.cos(H), C * math.sin(H)
+    l = (L + 0.3963377774 * A + 0.2158037573 * B) ** 3
+    m = (L - 0.1055613458 * A - 0.0638541728 * B) ** 3
+    s = (L - 0.0894841775 * A - 1.2914855480 * B) ** 3
+    r = 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s
+    g = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s
+    b = -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s
+    return r, g, b
+
+
+def ramp_from(anchor, pin=None):
+    """OKLCH ramp keeping the anchor hue and chroma; the anchor hex is pinned at step `pin`."""
+    _, C0, H = hex_to_oklch(anchor)
+    out = {}
+    for s in STEPS:
+        c = C0 * OK_C[s]
+        while True:
+            rgb = oklch_to_rgb(OK_L[s], c, H)
+            if all(-0.0005 <= v <= 1.0005 for v in rgb) or c < 0.001:
+                break
+            c *= 0.96
+        out[s] = to_hex(*(_lin_to_srgb(min(1, max(0, v))) for v in rgb))
+    if pin:
+        out[pin] = anchor.upper()
+    return out
+
+
+# ---------- primitives: the One palette ----------
+PALETTE = {
+    # v1.0.0 (DEC-16): ElevenLabs-led warm stone neutrals + Revolut black for dark. Sampled from elevenlabs.io and
+    # revolut.com computed styles: text #000, secondary #777169, tertiary #A59F97, stone #F5F3F1 / #EBE8E4,
+    # hairline #E5E5E5, Revolut ink #1F1F1F / #191C1F.
+    "neutral": {0: "#FFFFFF", 50: "#FDFCFC", 100: "#F5F3F1", 200: "#EBE8E4", 300: "#E5E2DD", 400: "#A59F97",
+                450: "#8C867E", 500: "#777169", 550: "#68635C", 600: "#57534E", 650: "#4A4641", 700: "#44403B",
+                750: "#2E2B28", 800: "#1F1F1F", 850: "#191C1F", 900: "#141414", 950: "#0B0B0B", 975: "#050505",
+                1000: "#000000"},
+    "green": ramp_from("#1FA35B", 600),    # success, synced, money in
+    "red": ramp_from("#F41A2F", 500),      # ElevenLabs red: real failure only
+    "amber": ramp_from("#F5A524", 400),    # attention
+    "electric": ramp_from("#0447FF", 600), # ElevenLabs electric blue: focus rings and live states only
+    "ember": ramp_from("#FF4704", 500),    # ElevenLabs ember orange: brand moments, gradients
+    "cyan": ramp_from("#4CC9F0", 300),
+    "magenta": ramp_from("#F72585", 500),
+    "blue": ramp_from("#0A59D2", 600),
+    "violet": ramp_from("#8B5CF6", 500),
+    "lilac": ramp_from("#C9A7FF", 300),    # mesh gradient mid tone
+    "sky": ramp_from("#0284C7", 600),      # light sky blue: info feedback and the sequential data ramp (electric stays for focus and live state)
+    "teal": ramp_from("#14A3A3", 500),
+    "plum": ramp_from("#8E4FD6", 600),
+}
+PALETTE["brand"] = dict(PALETTE["neutral"])  # legacy key: One is a mono brand
+PALETTE["mint"] = dict(PALETTE["green"])
+
+# ---------- brand (single) + platforms ----------
+# One is ONE brand (since 0.5.0). Differences live in the Platform collection (iOS, Android, Web), not in brands (DEC-15).
+# Brand collection modes. Each brand maps its ramp and fonts; Theme aliases brand/* so every
+# component, slide, poster and merch template switches brand by changing one mode.
+# role -> (light, dark, high contrast) primitive refs. Theme aliases these Brand role variables,
+# so a mono brand (white action on dark) and a hue brand (blue action) both work.
+def hue_roles(r, a):
+    return {"primary": (f"{r}.600", f"{r}.300", f"{r}.800"), "primary-hover": (f"{r}.700", f"{r}.200", f"{r}.900"),
+            "primary-pressed": (f"{r}.800", f"{r}.100", f"{r}.950"), "on-primary": ("neutral.0", "neutral.950", "neutral.0"),
+            "link": (f"{r}.600", f"{r}.300", f"{r}.800"), "focus": (f"{r}.600", f"{r}.300", f"{r}.800"),
+            "text-brand": (f"{r}.700", f"{r}.300", f"{r}.800"), "surface-brand": (f"{r}.50", f"{r}.950", "neutral.0")}
+
+
+BRANDS = {
+    "One": {"ramp": "neutral", "accent": "electric", "display": "Geist", "body": "Inter", "expressive": "Geist",
+            "radius": 16, "control": 9999,
+            "desc": "Master brand. ElevenLabs-led language (warm stone, black pills, Geist Light display, Inter UI) with Revolut product discipline. Pixel 1 mark.",
+            "roles": {"primary": ("neutral.1000", "neutral.0", "neutral.1000"), "primary-hover": ("neutral.800", "neutral.200", "neutral.900"),
+                      "primary-pressed": ("neutral.700", "neutral.300", "neutral.800"), "on-primary": ("neutral.0", "neutral.1000", "neutral.0"),
+                      "link": ("neutral.1000", "neutral.0", "neutral.1000"), "focus": ("electric.600", "electric.300", "neutral.1000"),
+                      "text-brand": ("neutral.550", "neutral.400", "neutral.800"), "surface-brand": ("neutral.100", "neutral.850", "neutral.0")}},
+}
+ROLE_NAMES = ["primary", "primary-hover", "primary-pressed", "on-primary", "link", "focus", "text-brand", "surface-brand"]
+
+
+def tok(value, ttype, desc=None, ext=None):
+    t = {"$type": ttype, "$value": value}
+    if desc:
+        t["$description"] = desc
+    if ext:
+        t["$extensions"] = ext
+    return t
+
+
+def ref(path):
+    return "{" + path + "}"
+
+
+primitives = {"color": {}}
+for name, r in PALETTE.items():
+    primitives["color"][name] = {str(k): tok(v, "color") for k, v in r.items()}
+primitives["space"] = {str(v): tok(f"{v}px", "dimension") for v in [0, 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 120, 160]}
+primitives["radius"] = {k: tok(f"{v}px", "dimension") for k, v in
+                        {"0": 0, "2": 2, "4": 4, "8": 8, "10": 10, "12": 12, "16": 16, "20": 20, "24": 24, "32": 32, "full": 9999}.items()}
+primitives["font-size"] = {str(v): tok(f"{v}px", "dimension") for v in [12, 13, 14, 16, 18, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64]}
+primitives["duration"] = {str(v): tok(f"{v}ms", "duration") for v in [0, 50, 100, 150, 200, 300, 400, 500, 700, 1000]}
+primitives["easing"] = {
+    "standard": tok([0.4, 0.0, 0.2, 1.0], "cubicBezier", "Hover, colour and small state changes (ElevenLabs, 150ms)"),
+    "decelerate": tok([0.0, 0.0, 0.2, 1.0], "cubicBezier", "Elements entering, scroll reveals"),
+    "accelerate": tok([0.4, 0.0, 1.0, 1.0], "cubicBezier", "Elements leaving"),
+    "emphasized": tok([0.15, 0.5, 0.5, 1.0], "cubicBezier", "Revolut curve: page transitions, sheets, carousels (300ms)"),
+    "linear": tok([0.0, 0.0, 1.0, 1.0], "cubicBezier", "Progress and loaders only"),
+}
+
+brand_tokens = {}
+for bname, b in BRANDS.items():
+    tree = {"brand": {str(s): tok(ref(f"color.{b['ramp']}.{s}"), "color") for s in STEPS},
+            "accent": {str(s): tok(ref(f"color.{b['accent']}.{s}"), "color") for s in STEPS},
+            "font": {"display": tok([b["display"], "system-ui", "sans-serif"], "fontFamily"),
+                     "body": tok([b["body"], "system-ui", "sans-serif"], "fontFamily"),
+                     "expressive": tok([b["expressive"], "Inter", "system-ui", "sans-serif"], "fontFamily",
+                                       "Expressive level only: campaigns, posters, merch."),
+                     "mono": tok(["Geist Mono", "ui-monospace", "monospace"], "fontFamily")},
+            "radius": {"personality": tok(f"{b['radius']}px", "dimension", "Brand corner personality for cards and hero surfaces"),
+                       "control": tok(f"{b['control']}px", "dimension", "Button and chip radius. One uses pills.")},
+            "role": {rn: {t: tok(ref("color." + b["roles"][rn][i]), "color") for i, t in enumerate(["light", "dark", "high-contrast"])} for rn in ROLE_NAMES},
+            "gradient": {k: tok(ref(v), "color", "Gradient stop for decorative brand art (glows, hero visuals). Never for text or UI state.")
+                         for k, v in {"ember": "color.ember.400", "ember-soft": "color.ember.200", "lilac": "color.lilac.300",
+                                      "lilac-soft": "color.lilac.100", "stone": f"color.{b['ramp']}.100", "white": f"color.{b['ramp']}.50"}.items()},
+            "app-icon": {"tile": tok(ref("color.neutral.950"), "color", "App icon Default and Tinted tile (neutral 950, never themed)."),
+                         "tile-light": tok(ref(f"color.{b['ramp']}.100"), "color", "App icon Light appearance tile (stone).")},
+            "$description": b["desc"]}
+    brand_tokens[bname] = tree
+
+
+def resolve_brand(prim, brand="One", theme_idx=0):
+    fam, step = prim.split(".")
+    if fam == "role":
+        return resolve_brand(BRANDS[brand]["roles"][step][theme_idx], brand)
+    if fam == "brand":
+        fam = BRANDS[brand]["ramp"]
+    elif fam == "accent":
+        fam = BRANDS[brand]["accent"]
+    return PALETTE[fam][int(step)]
+
+
+# ---------- semantic colour roles: (light, dark, high contrast, scopes, description) ----------
+SURF = "FRAME_FILL,SHAPE_FILL"
+roles = {
+    "surface/base": ("neutral.0", "neutral.1000", "neutral.0", SURF, "Page canvas. Light: white (ElevenLabs). Dark: true black (Revolut)."),
+    "surface/raised": ("neutral.0", "neutral.850", "neutral.0", SURF, "Cards on the canvas, list rows, inputs. Light cards carry elevation/ring; dark cards #191C1F."),
+    "surface/sunken": ("neutral.100", "neutral.800", "neutral.100", SURF, "Stone wells and feature cards (#F5F3F1), segmented tracks, code blocks."),
+    "surface/overlay": ("neutral.0", "neutral.800", "neutral.0", SURF, "Menus, popovers, dialogs, sheets."),
+    "surface/inverse": ("neutral.1000", "neutral.0", "neutral.1000", SURF, "Inverse bands (Revolut black sections on light pages), tooltips, toasts."),
+    "surface/brand": ("role.surface-brand", "role.surface-brand", "role.surface-brand", SURF, "Muted brand band: stone on light, graphite on dark."),
+    "surface/hover": ("neutral.100", "neutral.800", "neutral.100", SURF, "Row and ghost-button hover fill (rgba black 5% equivalent)."),
+    "surface/selected": ("neutral.200", "neutral.750", "neutral.200", SURF, "Selected row, active nav item, pressed ghost button."),
+    "surface/hover-on-sunken": ("neutral.200", "neutral.750", "neutral.200", SURF, "Hover and pressed fill for controls that sit on stone (sunken) surfaces: segmented tracks, stone cards, code blocks."),
+    "text/primary": ("neutral.1000", "neutral.0", "neutral.1000", "TEXT_FILL", "Headings, body, amounts. Pure black on light (ElevenLabs)."),
+    "text/secondary": ("neutral.550", "neutral.400", "neutral.800", "TEXT_FILL", "Subtitles, meta, descriptions, second line of a headline (warm grey)."),
+    "text/tertiary": ("neutral.450", "neutral.500", "neutral.700", "TEXT_FILL", "Decorative meta and the grey half of a split headline. Large or non-essential text only (placeholders use text/secondary)."),
+    "text/disabled": ("neutral.400", "neutral.600", "neutral.500", "TEXT_FILL", "Disabled labels. Exempt from contrast rules."),
+    "text/inverse": ("neutral.0", "neutral.1000", "neutral.0", "TEXT_FILL", "Text on inverse surface."),
+    "text/link": ("role.link", "role.link", "role.link", "TEXT_FILL", "Inline links: ink colour, underlined."),
+    "text/on-action": ("role.on-primary", "role.on-primary", "role.on-primary", "TEXT_FILL", "Text and icons on the primary pill."),
+    "text/brand": ("role.text-brand", "role.text-brand", "role.text-brand", "TEXT_FILL", "Eyebrows and section labels (sentence case, warm grey)."),
+    "icon/primary": ("neutral.1000", "neutral.0", "neutral.1000", "SHAPE_FILL,STROKE_COLOR", "Default icon colour: same as text/primary. Icons never take a hue unless they carry status."),
+    "icon/secondary": ("neutral.550", "neutral.400", "neutral.800", "SHAPE_FILL,STROKE_COLOR", "Icons in meta rows, inactive tabs, trailing chevrons."),
+    "icon/tertiary": ("neutral.450", "neutral.500", "neutral.700", "SHAPE_FILL,STROKE_COLOR", "Placeholder icons inside empty inputs and decorative glyphs."),
+    "icon/on-action": ("role.on-primary", "role.on-primary", "role.on-primary", "SHAPE_FILL,STROKE_COLOR", "Icons on the primary pill or a filled icon button."),
+    "icon/inverse": ("neutral.0", "neutral.1000", "neutral.0", "SHAPE_FILL,STROKE_COLOR", "Icons on inverse surfaces."),
+    "icon/disabled": ("neutral.300", "neutral.700", "neutral.500", "SHAPE_FILL,STROKE_COLOR", "Disabled icons."),
+    "border/default": ("neutral.300", "neutral.750", "neutral.600", "STROKE_COLOR", "Hairlines, dividers, card edges (#E5E2DD on light)."),
+    "border/subtle": ("neutral.200", "neutral.800", "neutral.300", "STROKE_COLOR", "Section guide lines and table row dividers."),
+    "border/strong": ("neutral.450", "neutral.500", "neutral.900", "STROKE_COLOR", "Outlined controls, checkbox and radio edges (3:1)."),
+    "border/focus": ("role.focus", "role.focus", "role.focus", "STROKE_COLOR", "Focus ring, 2px, 2px offset. Electric blue."),
+    "action/primary/bg": ("role.primary", "role.primary", "role.primary", SURF, "Primary pill: black on light, white on dark. One per view."),
+    "action/primary/bg-hover": ("role.primary-hover", "role.primary-hover", "role.primary-hover", SURF, "Primary hover (pointer devices)."),
+    "action/primary/bg-pressed": ("role.primary-pressed", "role.primary-pressed", "role.primary-pressed", SURF, "Primary pressed."),
+    "action/secondary/bg": ("neutral.0", "neutral.850", "neutral.0", SURF, "Secondary pill: white with elevation/ring on light (ElevenLabs Contact sales); graphite on dark."),
+    "action/secondary/text": ("neutral.1000", "neutral.0", "neutral.1000", "TEXT_FILL", "Secondary label."),
+    "action/secondary/bg-hover": ("neutral.100", "neutral.800", "neutral.100", SURF, "Secondary hover."),
+    "action/secondary/bg-pressed": ("neutral.200", "neutral.750", "neutral.200", SURF, "Secondary pressed."),
+    "action/danger/bg": ("red.600", "red.400", "red.800", SURF, "Destructive action. Always confirmed."),
+    "action/danger/bg-hover": ("red.700", "red.300", "red.900", SURF, "Destructive hover."),
+    "action/danger/bg-pressed": ("red.800", "red.200", "red.950", SURF, "Destructive pressed."),
+    "action/disabled/bg": ("neutral.100", "neutral.800", "neutral.200", SURF, "Disabled control fill."),
+    "action/accent/bg": ("electric.600", "electric.400", "electric.800", SURF, "Live-state accent only: the calendar now line and unread dots. Never decoration, selection or a second primary button."),
+}
+FB = {"info": "sky", "success": "green", "warning": "amber", "error": "red"}  # v1.3: info moved off electric (focus and live only)
+for fb, hue in FB.items():
+    roles[f"feedback/{fb}/surface"] = (f"{hue}.50", f"{hue}.950", f"{hue}.50", SURF, f"{fb.title()} background.")
+    roles[f"feedback/{fb}/border"] = (f"{hue}.600", f"{hue}.400", f"{hue}.800", "STROKE_COLOR", f"{fb.title()} border.")
+    roles[f"feedback/{fb}/icon"] = (f"{hue}.700", f"{hue}.300", f"{hue}.800", "SHAPE_FILL", f"{fb.title()} icon.")
+    roles[f"feedback/{fb}/text"] = (f"{hue}.800", f"{hue}.200", f"{hue}.900", "TEXT_FILL", f"{fb.title()} message text.")
+roles["feedback/success/surface"] = ("green.50", "green.950", "green.50", SURF, "Success, synced, paid, confirmed.")
+roles["feedback/warning/surface"] = ("amber.50", "amber.950", "amber.50", SURF, "Attention, not alarm: pending, expiring, needs a decision.")
+
+# data visualisation. Categorical order is fixed; never rely on colour alone (label series in words or with markers).
+CAT = [("ink", "Series 1. The series that matters (ink: black on light, white on dark)"), ("teal", "Series 2"), ("lilac", "Series 3"), ("ember", "Series 4"),
+       ("green", "Series 5"), ("amber", "Series 6"), ("sky", "Series 7"), ("neutral", "Series 8. Other / remainder")]
+CATMAP = {"ink": ("neutral.1000", "neutral.0", "neutral.1000"), "teal": ("teal.600", "teal.300", "teal.800"),
+          "lilac": ("lilac.600", "lilac.300", "lilac.800"), "ember": ("ember.500", "ember.400", "ember.700"),
+          "green": ("green.700", "green.400", "green.800"), "amber": ("amber.600", "amber.300", "amber.800"),
+          "sky": ("sky.600", "sky.400", "sky.800"), "neutral": ("neutral.450", "neutral.400", "neutral.700")}
+for i, (fam, d) in enumerate(CAT, 1):
+    l, dk, hc = CATMAP[fam]
+    roles[f"dataviz/categorical/{i}"] = (l, dk, hc, "FRAME_FILL,SHAPE_FILL,STROKE_COLOR", d + ". v1.0 (DEC-16): ink first, colour only to separate series.")
+for i, s in enumerate(["100", "200", "400", "600", "800"], 1):
+    dk = {"100": "900", "200": "800", "400": "600", "600": "400", "800": "200"}[s]
+    roles[f"dataviz/sequential/{i}"] = (f"sky.{s}", f"sky.{dk}", f"sky.{s}", "FRAME_FILL,SHAPE_FILL", f"Sequential step {i} of 5 (low to high), sky ramp.")
+DIV = [("magenta.700", "magenta.400"), ("magenta.400", "magenta.700"), ("neutral.200", "neutral.700"), ("cyan.400", "cyan.700"), ("cyan.700", "cyan.300")]
+for i, (l, dk) in enumerate(DIV, 1):
+    roles[f"dataviz/diverging/{i}"] = (l, dk, l, "FRAME_FILL,SHAPE_FILL", f"Diverging step {i} of 5. Midpoint 3 is neutral. Magenta below, cyan above; no red/green.")
+roles["dataviz/grid"] = ("neutral.100", "neutral.700", "neutral.300", "STROKE_COLOR", "Chart gridlines.")
+roles["dataviz/axis"] = ("neutral.500", "neutral.400", "neutral.800", "STROKE_COLOR,TEXT_FILL", "Axis lines and tick labels.")
+
+
+def resolve(prim, brand="One", theme_idx=0):
+    return resolve_brand(prim, brand, theme_idx)
+
+
+themes = {"light": 0, "dark": 1, "high-contrast": 2}
+semantic = {}
+for theme, idx in themes.items():
+    tree = {}
+    for role, spec in roles.items():
+        node = tree
+        parts = ["color"] + role.split("/")
+        for p in parts[:-1]:
+            node = node.setdefault(p, {})
+        rp = spec[idx]
+        rr = ref(f"role.{rp.split('.')[1]}.{theme}") if rp.startswith("role.") else ref(("brand." if rp.startswith("brand.") else "color.") + rp)
+        node[parts[-1]] = tok(rr,
+                              "color", spec[4], {"figma": {"scopes": spec[3].split(",")}})
+    tree["color"].setdefault("focus", {})["halo"] = tok({"light": "#0447FF29", "dark": "#A5C2FE47", "high-contrast": "#00000099"}[theme], "color",
+        "Soft halo behind a focused field (4 px spread), paired with the 1 px field/border-focus edge. Used by the focus/halo effect style.", {"figma": {"scopes": ["EFFECT_COLOR"]}})
+    SHADOW = {"ring": (0.125, 0.12, 1.0, "Hairline ring of elevation/1 (0.5 px spread)."),
+              "ring-soft": (0.08, 0.08, 0.6, "Hairline ring of elevation/2 to 4."),
+              "ambient": (0.04, 0.30, 0.20, "Close, soft shadow of elevation/1."),
+              "soft": (0.06, 0.40, 0.25, "Diffuse shadow of elevation/2."),
+              "key": (0.10, 0.50, 0.30, "Main shadow of elevation/3 and the upward shadow of elevation/4."),
+              "deep": (0.14, 0.60, 0.40, "Long drop shadow of elevation/4 (bottom sheets, drawers)."),
+              "none": (0.0, 0.0, 0.0, "Fully transparent shadow colour for elevation/0 (flat).")}
+    for k, (l, d, h, desc) in SHADOW.items():
+        a = {"light": l, "dark": d, "high-contrast": h}[theme]
+        base = "#FFFFFF" if (theme == "dark" and k.startswith("ring")) else "#000000"
+        tree["color"].setdefault("shadow", {})[k] = tok(base + f"{round(a * 255):02X}", "color", desc, {"figma": {"scopes": ["EFFECT_COLOR"]}})
+    semantic[theme] = tree
+
+# ---------- contrast check (every brand x theme) ----------
+
+def lum(hexc):
+    h = hexc.lstrip("#")
+    rgb = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    lin = [c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+
+def ratio(a, b):
+    la, lb = lum(a), lum(b)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
+
+
+pairs = [
+    ("text/primary", "surface/base", 4.5), ("text/primary", "surface/raised", 4.5), ("text/primary", "surface/overlay", 4.5),
+    ("text/secondary", "surface/base", 4.5), ("text/secondary", "surface/raised", 4.5), ("text/secondary", "surface/sunken", 4.5),
+    ("text/tertiary", "surface/base", 3.0), ("text/link", "surface/base", 4.5), ("text/brand", "surface/base", 4.5),
+    ("text/brand", "surface/brand", 4.5), ("text/primary", "surface/brand", 4.5), ("text/inverse", "surface/inverse", 4.5),
+    ("text/on-action", "action/primary/bg", 4.5), ("text/on-action", "action/primary/bg-hover", 4.5),
+    ("text/on-action", "action/primary/bg-pressed", 4.5), ("text/on-action", "action/danger/bg", 4.5),
+    ("text/on-action", "action/danger/bg-hover", 4.5), ("text/on-action", "action/danger/bg-pressed", 4.5),
+    ("action/secondary/text", "action/secondary/bg", 4.5), ("action/secondary/text", "action/secondary/bg-hover", 4.5),
+    ("action/secondary/text", "action/secondary/bg-pressed", 4.5),
+    ("border/strong", "surface/base", 3.0), ("border/strong", "surface/raised", 3.0), ("border/strong", "surface/sunken", 3.0), ("icon/tertiary", "surface/base", 3.0), ("border/focus", "surface/base", 3.0), ("border/focus", "surface/raised", 3.0),
+    # stone (sunken) wells and feature cards carry text, icons, focus rings and charts too
+    ("text/primary", "surface/sunken", 4.5), ("text/tertiary", "surface/sunken", 3.0), ("text/link", "surface/sunken", 4.5),
+    ("icon/tertiary", "surface/sunken", 3.0), ("border/focus", "surface/sunken", 3.0),
+    # selected and hover fills carry text; the live accent (now line, unread dot) is a UI part
+    ("text/primary", "surface/selected", 4.5), ("text/secondary", "surface/selected", 4.5), ("text/primary", "surface/hover-on-sunken", 4.5), ("text/secondary", "surface/hover-on-sunken", 4.5),
+    ("text/secondary", "surface/hover", 4.5), ("action/accent/bg", "surface/base", 3.0), ("action/accent/bg", "surface/raised", 3.0),
+]
+for fb in FB:
+    pairs.append((f"feedback/{fb}/text", f"feedback/{fb}/surface", 4.5))
+    pairs.append((f"feedback/{fb}/icon", f"feedback/{fb}/surface", 3.0))
+for i in range(1, 9):
+    pairs.append((f"dataviz/categorical/{i}", "surface/raised", 3.0))
+    pairs.append((f"dataviz/categorical/{i}", "surface/sunken", 3.0))
+
+lines = ["# Contrast report", "", f"One tokens v{VERSION}. Generated by scripts/build_tokens.py. WCAG 2.2 AA: 4.5:1 text, 3:1 UI parts and chart marks.",
+         "Checked for the One brand in Light, Dark and High contrast, including field edges, placeholders and icons.", "",
+         "| Brand | Theme | Foreground | Background | Ratio | Needed | Result |", "| --- | --- | --- | --- | --- | --- | --- |"]
+fails = 0
+fail_lines = []
+for brand in BRANDS:
+    for theme, idx in themes.items():
+        for fg, bg, need in pairs:
+            r = ratio(resolve(roles[fg][idx], brand, idx), resolve(roles[bg][idx], brand, idx))
+            ok = r >= need
+            row = f"| {brand} | {theme} | {fg} | {bg} | {r:.2f} | {need} | {'pass' if ok else 'FAIL'} |"
+            lines.append(row)
+            if not ok:
+                fails += 1
+                fail_lines.append(row)
+lines += ["", f"Failures: {fails}"]
+
+# ---------- typography ----------
+# role: (font var, weight, size default, lh default, size large, lh large, tracking %, description)
+TYPE = {
+    # v1.0.0 (DEC-16): ElevenLabs type system. Display = Geist Light (stand-in for Waldenburg Light 300, tracking -2%);
+    # headline = Geist Medium (stand-in for Revolut Aeonik Pro 500); UI and body = Inter with +1% tracking; code = Geist Mono.
+    # Existing style names are kept so every component binding survives; new names are additive.
+    "expressive/xl": ("expressive", "Light", 72, 76, 80, 84, -2.5, "Hero headline on desktop marketing pages (ElevenLabs 'Bringing technology to life' at full size). Geist Light."),
+    "display/xl": ("display", "Light", 56, 60, 64, 68, -2.2, "Hero headline on laptop and tablet; page title on desktop. Geist Light."),
+    "display/lg": ("display", "Light", 44, 48, 52, 56, -2, "Hero on mobile web, section hero on desktop (ElevenLabs 44/48 at -0.88px). Geist Light."),
+    "display": ("display", "Light", 32, 36, 40, 44, -1.5, "Screen and section title (ElevenLabs 32/36 Light). Pair with a second line in text/tertiary for the split headline."),
+    "display-thin": ("display", "ExtraLight", 32, 36, 40, 44, -1.5, "Deprecated (removed in 2.0): use display with color/text/tertiary for the second line of a split headline."),
+    "headline/lg": ("display", "Medium", 48, 48, 56, 56, -1.25, "Revolut-style section statement: centred, black or white band ('Your salary, reimagined'). Geist Medium."),
+    "heading/lg": ("display", "Medium", 28, 32, 34, 38, -1, "Sheet, dialog and card-group titles; pricing plan names (Revolut 28/32). Geist Medium."),
+    "headline/sm": ("display", "Medium", 22, 26, 26, 30, -1, "Card titles in feature grids, plan names in compact cards (Revolut 22/26). Geist Medium."),
+    "title/lg": ("body", "Medium", 20, 27, 24, 32, -1, "News and article titles, large list headers (ElevenLabs 20/27). Inter Medium."),
+    "heading/md": ("body", "Medium", 17, 25, 20, 28, 1, "Group headers, product names in mega menus (ElevenLabs 17/25). Inter Medium."),
+    "heading/sm": ("body", "Medium", 15, 22, 18, 26, 1, "Card and row titles. Inter Medium."),
+    "body/lg": ("body", "Regular", 16, 24, 20, 30, 1, "Lead paragraphs, input values. Inter, +1% tracking."),
+    "body/md": ("body", "Regular", 15, 22, 19, 28, 1, "Default reading text and hero subcopy (ElevenLabs 15/22). Inter."),
+    "body/strong": ("body", "Medium", 15, 22, 19, 28, 1, "Emphasis inside body. Inter Medium (ElevenLabs never uses Bold in body)."),
+    "body/light": ("body", "Regular", 15, 22, 19, 28, 1, "Deprecated (removed in 2.0): identical to body/md; use body/md with color/text/secondary."),
+    "body/sm": ("body", "Regular", 14, 21, 18, 26, 1, "Most UI text: descriptions, table cells, menu items (ElevenLabs 14/21, its most used style). Inter."),
+    "body/xs": ("body", "Regular", 13, 18, 16, 22, 1, "Dense meta, card descriptions (ElevenLabs 13/18). Inter."),
+    "label/lg": ("body", "Medium", 16, 24, 19, 28, 0, "Large button and segmented labels (Revolut 16/22 Medium)."),
+    "label/md": ("body", "Medium", 14, 20, 17, 24, 0, "Default button, tab, chip and nav labels. Inter Medium."),
+    "label/sm": ("body", "Medium", 13, 18, 16, 22, 1, "Small buttons, badges, tags, filter chips. Inter Medium."),
+    "caption": ("body", "Regular", 12, 16, 15, 20, 1, "Helper text, legal, timestamps, chart ticks."),
+    "overline": ("body", "Medium", 12, 16, 15, 20, 2, "Eyebrow above a title. Sentence case, text/brand colour."),
+    "numeric/xl": ("display", "Medium", 40, 44, 48, 52, -2, "Hero figures: balance, KPI headline, price (Revolut '6.012 EUR'). Geist Medium, tabular."),
+    "numeric/lg": ("display", "Medium", 28, 32, 34, 38, -1, "Secondary figures: chart centres, stat tiles, plan prices. Geist Medium, tabular."),
+    "numeric/md": ("display", "Medium", 15, 22, 19, 28, 0, "Amounts in rows and tables. Geist Medium, tabular."),
+    "code/sm": ("mono", "Regular", 13, 22, 16, 26, 0, "Code, API snippets, token names (ElevenLabs Geist Mono 13/22)."),
+}
+# Platform system styles: device chrome only (status bars, keyboards, browser bars), never product UI.
+PLATFORM_TYPE = {  # name: (family, weight, size, line height, letter-spacing px, description)
+    "platform/ios/status-time": ("SF Pro", 600, 17, 22, -0.43, "iOS status bar time."),
+    "platform/ios/key": ("SF Pro", 400, 22, 28, 0, "iOS keyboard letter keys."),
+    "platform/ios/key-label": ("SF Pro", 400, 16, 21, -0.31, "iOS keyboard function keys (123, space, return)."),
+    "platform/ios/url": ("SF Pro", 400, 15, 20, -0.23, "Safari iOS address field."),
+    "platform/macos/title": ("SF Pro", 600, 13, 16, -0.08, "macOS window title; iPadOS status bar time and date."),
+    "platform/macos/url": ("SF Pro", 400, 13, 16, -0.08, "Safari macOS address field."),
+    "platform/android/status": ("Roboto", 500, 14, 20, 0.1, "Android status bar time."),
+    "platform/web/tab": ("Inter", 400, 12, 16, 0, "Browser tab title."),
+    "platform/web/url": ("Inter", 400, 14, 20, 0, "Browser omnibox URL."),
+}
+# Responsive styles: size and line height bind to Viewport variables, so a frame's Viewport mode resizes the type.
+RESPONSIVE_TYPE = {  # name: (base style, size variable, line-height variable, description)
+    "responsive/hero": ("display/xl", "type/hero-size", "type/hero-line", "Hero headline: 44 Mobile, 56 Tablet and Laptop, 64 Desktop."),
+    "responsive/section": ("headline/lg", "type/section-size", "type/section-line", "Section headline: 32, 40, 44, 48."),
+    "responsive/lead": ("body/lg", "type/lead-size", "type/lead-line", "Lead paragraph: 16 Mobile and Tablet, 18 Laptop and Desktop."),
+}
+typography = {"typography": {}}
+type_size_default, type_size_large = {}, {}
+for name, (fam, wt, fs, lh, fsl, lhl, tr, d) in TYPE.items():
+    node = typography["typography"]
+    parts = name.split("/")
+    if len(parts) == 1 and any(k.startswith(name + "/") for k in TYPE):
+        parts = [name, "default"]  # DTCG: a group cannot also be a token; Figma style "display" = typography.display.default
+    for p in parts[:-1]:
+        node = node.setdefault(p, {})
+    # DTCG typography: numeric weight, unitless line-height ratio, letter-spacing as a px dimension (tracking % of the size).
+    weight = {"Thin": 100, "ExtraLight": 200, "Light": 300, "Regular": 400, "Medium": 500, "SemiBold": 600, "Bold": 700}[wt]
+    node[parts[-1]] = tok({"fontFamily": ref(f"font.{fam}"), "fontWeight": weight, "fontSize": f"{fs}px",
+                           "lineHeight": round(lh / fs, 3), "letterSpacing": f"{round(fs * tr / 100, 2):g}px"}, "typography", d)
+    type_size_default[name] = (fs, lh)
+    type_size_large[name] = (fsl, lhl)
+
+# ---------- space, density, system ----------
+space_semantic = {"space": {
+    # v1.0.0 spacing architecture (see DESIGN-LANGUAGE.md): 4px base, values measured on elevenlabs.io / revolut.com / mudahai.com
+    "inset": {k: tok(ref(f"space.{v}"), "dimension") for k, v in {"2xs": 2, "xs": 4, "sm": 8, "compact": 12, "md": 16, "card": 20, "lg": 24, "xl": 32}.items()},
+    "stack": {k: tok(ref(f"space.{v}"), "dimension") for k, v in {"2xs": 2, "xs": 4, "tight": 6, "sm": 8, "related": 12, "md": 16, "lg": 24, "group": 32, "xl": 40, "2xl": 48}.items()},
+    "inline": {k: tok(ref(f"space.{v}"), "dimension") for k, v in {"xs": 4, "icon": 6, "sm": 8, "md": 12, "lg": 16, "xl": 24}.items()},
+    "layout": {k: tok(ref(f"space.{v}"), "dimension") for k, v in {"sm": 32, "md": 48, "lg": 64, "xl": 96, "2xl": 120, "hero": 160}.items()},
+    "overlap": {k: tok(f"{v}px", "dimension", "Negative gap for overlapping avatars and stacked chips.") for k, v in {"xs": -4, "sm": -8, "md": -12}.items()},
+}, "radius": {k: tok(ref(f"radius.{v}"), "dimension") for k, v in {"none": "0", "xs": "2", "sm": "4", "md": "8", "field": "12", "lg": "16", "xl": "20", "2xl": "24", "pill": "full"}.items()}}
+SPACE_DESC = {
+    "inset": "Padding inside a component or container.", "stack": "Vertical gap between stacked items.",
+    "inline": "Horizontal gap between items in a row.", "layout": "Gap between page sections.",
+    "overlap": "Negative gap for overlapping avatars and stacked chips.",
+}
+density = {}
+for mode, vals in {"comfortable": {"control-height/md": 48, "control-height/sm": 40, "inset/md": 16, "stack/md": 16},
+                   "compact": {"control-height/md": 40, "control-height/sm": 32, "inset/md": 12, "stack/md": 12}}.items():
+    tree = {"size": {}, "space": {}}
+    for k, v in vals.items():
+        group = "size" if k.startswith("control") else "space"
+        a, b = k.split("/")
+        tree[group].setdefault("density" if group == "space" else a, {})[b if group == "size" else a.split("-")[0]] = tok(f"{v}px", "dimension")
+    density[mode] = tree
+
+SYSTEM = {
+    "opacity/disabled": (0.38, "Disabled content when a dedicated colour is not available."),
+    "opacity/scrim": (0.56, "Modal and sheet backdrop."),
+    "opacity/state-hover": (0.08, "Hover state layer."),
+    "opacity/state-pressed": (0.12, "Pressed state layer."),
+    "border-width/hairline": (1, "Dividers."), "border-width/default": (1, "Card and input borders."),
+    "border-width/strong": (2, "Selected and error borders."), "border-width/focus": (2, "Focus ring, drawn outside."),
+    "border-width/icon": (1.5, "Lucide icon stroke (DEC-17). Bind every icon vector stroke weight to this."),
+    "z/base": (0, "Page content."), "z/dropdown": (100, "Menus, popovers."), "z/sticky": (200, "Sticky headers."),
+    "z/overlay": (300, "Scrims."), "z/modal": (400, "Dialogs, sheets."), "z/toast": (500, "Toasts, snackbars."),
+    "breakpoint/mobile": (0, "Phones (0 to 639)."), "breakpoint/tablet": (640, "Tablets and foldables (640 to 1023)."),
+    "breakpoint/laptop": (1024, "Laptops (1024 to 1439)."), "breakpoint/desktop": (1440, "Desktop (1440 and up)."),
+    "grid/mobile/columns": (4, "Number of layout columns for the Mobile layout grid (390 frame)."), "grid/mobile/margin": (20, "Outer page margin, px for the Mobile layout grid (390 frame)."), "grid/mobile/gutter": (16, "Gutter between columns, px for the Mobile layout grid (390 frame)."),
+    "grid/tablet/columns": (8, "Number of layout columns for the Tablet layout grid (834 frame)."), "grid/tablet/margin": (32, "Outer page margin, px for the Tablet layout grid (834 frame)."), "grid/tablet/gutter": (16, "Gutter between columns, px for the Tablet layout grid (834 frame)."),
+    "grid/laptop/columns": (12, "Number of layout columns for the Laptop layout grid (1280 frame)."), "grid/laptop/margin": (32, "Outer page margin, px for the Laptop layout grid (1280 frame)."), "grid/laptop/gutter": (24, "Gutter between columns, px for the Laptop layout grid (1280 frame)."),
+    "grid/desktop/columns": (12, "Number of layout columns for the Desktop layout grid (1440 frame)."), "grid/desktop/margin": (40, "Outer page margin, px for the Desktop layout grid (1440 frame)."), "grid/desktop/gutter": (24, "Gutter between columns, px for the Desktop layout grid (1440 frame)."),
+    "size/touch-target": (44, "Default minimum touch target (iOS value). Use platform/touch-target for the per-platform value: 44pt iOS, 48dp Android, 40px web; never below 24px (WCAG 2.2)."),
+    "size/icon/sm": (16, "Inline icons."), "size/icon/md": (20, "Default icon."), "size/icon/lg": (24, "Navigation and empty states."),
+    "size/avatar/xs": (24, "Inline avatars in text and dense tables."), "size/avatar/sm": (32, "Avatar groups, chat and comment rows."),
+    "size/avatar/md": (40, "List leading slot."), "size/avatar/lg": (56, "Profile headers and cards."), "size/avatar/xl": (80, "Account and profile pages."),
+}
+# Shadow geometry: every effect-style layer's offset, blur and spread is a System token (bound in Figma, composed in CSS).
+ELEVATION_GEOMETRY = {  # style: [(colour role, x, y, blur, spread), ...]
+    "elevation-1": [("ring", 0, 0, 0, 0.5), ("ambient", 0, 1, 1, 0), ("ambient", 0, 2, 4, 0)],
+    "elevation-2": [("ring-soft", 0, 0, 0, 0.5), ("soft", 0, 4, 12, 0), ("soft", 0, 12, 32, 0)],
+    "elevation-3": [("ring-soft", 0, 0, 0, 0.5), ("key", 0, 16, 40, 0), ("key", 0, 32, 80, 0)],
+    "elevation-4": [("ring-soft", 0, 0, 0, 0.5), ("key", 0, -8, 32, 0), ("deep", 0, 24, 96, 0)],
+    "focus-halo": [("halo", 0, 0, 0, 4)],
+}
+for _st, _layers in ELEVATION_GEOMETRY.items():
+    for _i, (_role, _x, _y, _b, _sp) in enumerate(_layers, 1):
+        for _part, _val in (("x", _x), ("y", _y), ("blur", _b), ("spread", _sp)):
+            SYSTEM[f"shadow/{_st}/layer-{_i}/{_part}"] = (_val, f"{_st.replace('-', '/', 1) if _st.startswith('elevation') else 'focus/halo'} layer {_i} ({_role}) {_part}, px.")
+system = {}
+for k, (v, d) in SYSTEM.items():
+    node = system
+    parts = k.split("/")
+    for p in parts[:-1]:
+        node = node.setdefault(p, {})
+    t = "number" if k.startswith(("opacity", "z", "grid/") ) and not k.endswith(("margin", "gutter")) else "dimension"
+    node[parts[-1]] = tok(v if t == "number" else f"{v}px", t, d or None)
+
+# ---------- motion ----------
+MOTION = {
+    # v1.0.0: ElevenLabs 150ms (0.4,0,0.2,1) for hover/colour; Revolut (0.15,0.5,0.5,1) at 300ms for movement.
+    "standard": {"enter": (200, "decelerate"), "exit": (150, "accelerate"), "expand": (300, "emphasized"),
+                 "collapse": (200, "standard"), "feedback": (150, "standard"), "page-transition": (300, "emphasized"),
+                 "attention": (400, "emphasized"), "ai-thinking": (1000, "linear")},
+    "expressive": {"enter": (300, "emphasized"), "exit": (200, "accelerate"), "expand": (400, "emphasized"),
+                   "collapse": (300, "standard"), "feedback": (150, "emphasized"), "page-transition": (500, "emphasized"),
+                   "attention": (500, "emphasized"), "ai-thinking": (1000, "linear")},
+    "reduced": {k: (0, "linear") for k in ["enter", "exit", "expand", "collapse", "feedback", "page-transition", "attention"]} | {"ai-thinking": (2000, "linear")},
+}
+MOTION_DESC = {
+    "enter": "Element appears (toast, sheet, alert).", "exit": "Element leaves. Faster than enter (MOT-03).",
+    "expand": "Accordion, card or row grows.", "collapse": "Content shrinks back.",
+    "feedback": "Press, toggle, selection confirmation.", "page-transition": "Navigating between screens.",
+    "attention": "Rare nudge toward something that needs the user. Plays once, never loops (MOT-09).",
+    "ai-thinking": "Calm, slow pulse while AI works. Reduced mode keeps a slow opacity fade only.",
+}
+# springs: Material 3 Expressive model. spatial = position/size, effects = opacity/colour.
+SPRINGS = {"standard": {"spatial/fast": (1400, 0.9), "spatial/default": (700, 0.9), "spatial/slow": (300, 0.9),
+                        "effects/fast": (3800, 1.0), "effects/default": (1600, 1.0), "effects/slow": (800, 1.0)},
+           "expressive": {"spatial/fast": (800, 0.6), "spatial/default": (380, 0.8), "spatial/slow": (200, 0.8),
+                          "effects/fast": (3800, 1.0), "effects/default": (1600, 1.0), "effects/slow": (800, 1.0)},
+           "reduced": {k: (10000, 1.0) for k in ["spatial/fast", "spatial/default", "spatial/slow", "effects/fast", "effects/default", "effects/slow"]}}
+motion = {}
+for mode, mapping in MOTION.items():
+    tree = {"motion": {k: {"duration": tok(ref(f"duration.{d}") if d in [0, 50, 100, 150, 200, 300, 400, 500, 700, 1000] else f"{d}ms", "duration", MOTION_DESC[k]),
+                           "easing": tok(ref(f"easing.{e}"), "cubicBezier")} for k, (d, e) in mapping.items()}}
+    tree["motion"]["spring"] = {}
+    for sk, (st, dr) in SPRINGS[mode].items():
+        a, b = sk.split("/")
+        tree["motion"]["spring"].setdefault(a, {})[b] = tok(st, "number", f"Spring {a} {b}: stiffness {st}, damping ratio {dr}, mass 1.",
+                                                            {"ds.spring": {"stiffness": st, "dampingRatio": dr, "mass": 1}})
+    motion[mode] = tree
+
+
+def dump(name, data):
+    if isinstance(data, dict) and name.endswith(".tokens.json"):
+        data = {"$extensions": {"one.version": VERSION}, **data}
+    with open(os.path.join(OUT, name), "w") as f:
+        json.dump(data, f, indent=2)
+
+
+dump("primitives.tokens.json", primitives)
+for b, tree in brand_tokens.items():
+    dump(f"brand.{b.lower().replace(' ', '-')}.tokens.json", tree)
+for t, tree in semantic.items():
+    dump(f"theme.{t}.tokens.json", tree)
+dump("typography.tokens.json", typography)
+dump("space.tokens.json", space_semantic)
+dump("system.tokens.json", system)
+for m, tree in density.items():
+    dump(f"density.{m}.tokens.json", tree)
+for m, tree in motion.items():
+    dump(f"motion.{m}.tokens.json", tree)
+with open(os.path.join(OUT, "contrast-report.md"), "w") as f:
+    f.write("\n".join(lines) + "\n")
+
+# machine inputs for the Figma sync
+dump("_resolved-palette.json", {k: {str(s): v for s, v in r.items()} for k, r in PALETTE.items()})
+dump("_semantic-roles.json", {role: {"light": s[0], "dark": s[1], "high-contrast": s[2], "scopes": s[3].split(","),
+                                     "description": s[4]} for role, s in roles.items()})
+
+# ---------- platform tier (DEC-15) ----------
+# One brand, three platforms. Only values that genuinely differ by platform live here.
+PLATFORM = {  # name: (iOS, Android, Web, scope, description)
+    "platform/touch-target": (44, 48, 40, "WIDTH_HEIGHT", "Minimum hit area. HIG 44pt, Material 48dp, web 40px (WCAG 2.2 target size 24px minimum)."),
+    "platform/screen-margin": (20, 20, 32, "GAP", "Horizontal page margin (ElevenLabs 20 on mobile, 32 on web)."),
+    "platform/content-max": (402, 600, 1280, "WIDTH_HEIGHT", "Max content width."),
+    "platform/nav-bar-height": (44, 64, 64, "WIDTH_HEIGHT", "Top app bar height (excluding status bar)."),
+    "platform/tab-bar-height": (83, 80, 0, "WIDTH_HEIGHT", "Bottom tab bar incl. home indicator. Web uses top nav instead."),
+    "platform/sheet-radius": (24, 28, 24, "CORNER_RADIUS", "Top radius of bottom sheets and dialogs."),
+    "platform/keyboard-height": (291, 280, 0, "WIDTH_HEIGHT", "Numeric keyboard height used in layouts (reference: iOS numeric keyboard 291)."),
+}
+# ---------- viewport tier (v1.0, DEC-16): responsive layout as variable modes ----------
+VIEWPORT = {  # name: (Mobile 0-639, Tablet 640-1023, Laptop 1024-1439, Desktop 1440+, scope, description)
+    "layout/margin": (20, 32, 32, 40, "GAP", "Page side margin (ElevenLabs uses 20 on mobile, 32 on laptop)."),
+    "layout/gutter": (16, 16, 24, 24, "GAP", "Grid gutter and card-grid gap."),
+    "layout/columns": (4, 8, 12, 12, "", "Grid columns."),
+    "layout/content-max": (600, 960, 1200, 1280, "WIDTH_HEIGHT", "Max content width; centre the container."),
+    "layout/section-y": (48, 64, 96, 120, "GAP", "Vertical padding between page sections."),
+    "layout/hero-y": (64, 96, 128, 160, "GAP", "Top padding of a hero (ElevenLabs 160 on desktop)."),
+    "layout/nav-height": (56, 64, 64, 64, "WIDTH_HEIGHT", "Top navigation bar height."),
+    "layout/sidebar-width": (0, 240, 256, 280, "WIDTH_HEIGHT", "App sidebar width; mobile collapses to a tab bar or drawer."),
+    "type/hero-size": (44, 56, 56, 64, "FONT_SIZE", "Hero headline size per viewport: 44 Mobile, 56 Tablet and Laptop, 64 Desktop (style responsive/hero; expressive/xl 72 stays for centred statements)."),
+    "type/hero-line": (48, 60, 60, 68, "LINE_HEIGHT", "Hero headline line height."),
+    "type/section-size": (32, 40, 44, 48, "FONT_SIZE", "Section headline size."),
+    "type/section-line": (36, 44, 48, 52, "LINE_HEIGHT", "Section headline line height."),
+    "type/lead-size": (16, 16, 18, 18, "FONT_SIZE", "Lead paragraph size per viewport (style responsive/lead)."),
+    "type/lead-line": (24, 24, 28, 28, "LINE_HEIGHT", "Lead paragraph line height per viewport."),
+    "layout/card-padding": (16, 20, 24, 24, "GAP", "Card padding per viewport (16 mobile, 20 tablet, 24 laptop and desktop)."),
+}
+dump("_viewport.json", VIEWPORT)
+
+# ---------- component tier ----------
+# Component tokens alias semantic roles. Components bind ONLY to these; designers rarely touch them.
+COMPONENT = {  # name: (type, value-or-alias, description)
+    "button/primary/bg": ("COLOR", "color/action/primary/bg", "Primary pill fill: black on light, white on dark."),
+    "button/primary/label": ("COLOR", "color/text/on-action", "Primary label and icon."),
+    "button/primary/bg-pressed": ("COLOR", "color/action/primary/bg-pressed", "Pressed fill."),
+    "button/secondary/bg": ("COLOR", "color/action/secondary/bg", "Secondary pill: white + elevation/ring on light."),
+    "button/secondary/label": ("COLOR", "color/action/secondary/text", "Secondary label."),
+    "button/ghost/bg-hover": ("COLOR", "color/surface/hover", "Ghost and nav-link hover fill."),
+    "button/disabled/bg": ("COLOR", "color/action/disabled/bg", "Disabled fill."),
+    "button/disabled/label": ("COLOR", "color/text/disabled", "Disabled label."),
+    "button/radius": ("FLOAT", "radius/control", "Pill (9999)."),
+    "button/height/lg": ("FLOAT", "size/control-height/md", "Hero and mobile primary CTA (Revolut 10/24 padding at 16/22 Medium). Follows Density: 48 comfortable, 40 compact."),
+    "button/height/md": ("FLOAT", "size/control-height/sm", "Default button (ElevenLabs Sign up). Follows Density: 40 comfortable, 32 compact."),
+    "button/height/sm": ("FLOAT", 32, "Compact actions in toolbars, rows, nav (ElevenLabs Log in)."),
+    "button/height/xs": ("FLOAT", 28, "Inline table and tag actions."),
+    "button/padding-x": ("FLOAT", "space/inset/card", "Horizontal padding md (ElevenLabs 0 20px); lg 24, sm 12, xs 10."),
+    "button/gap": ("FLOAT", "space/inline/icon", "Icon-to-label gap inside buttons and chips."),
+    "spinner/stroke/md": ("FLOAT", 2.4, "Spinner Medium (24 px) track and arc stroke weight."),
+    "spinner/stroke/lg": ("FLOAT", 4, "Spinner Large (40 px) track and arc stroke weight."),
+    "progress-ring/stroke": ("FLOAT", 6, "Progress ring track and progress stroke weight."),
+    "kbd/height/sm": ("FLOAT", 22, "Kbd Small: shortcut chip inline with body text."),
+    "kbd/height/md": ("FLOAT", 28, "Kbd Medium: shortcut chip in menus and the command palette."),
+    "field/bg": ("COLOR", "color/surface/raised", "Input fill: white on light (with border/default), graphite on dark."),
+    "field/text": ("COLOR", "color/text/primary", "Input value."),
+    "field/placeholder": ("COLOR", "color/text/secondary", "Placeholder (4.5:1, WCAG 1.4.3)."),
+    "field/border": ("COLOR", "color/border/strong", "Resting 1px edge (3:1, WCAG 1.4.11)."),
+    "field/border-hover": ("COLOR", "color/text/secondary", "Hover edge."),
+    "field/border-focus": ("COLOR", "color/border/focus", "Field focus: 1px border/focus edge plus the 4px focus/halo effect (color/focus/halo)."),
+    "field/border-error": ("COLOR", "color/feedback/error/border", "Error edge."),
+    "field/icon": ("COLOR", "color/icon/secondary", "Leading icon in inputs (search, mail)."),
+    "field/radius": ("FLOAT", "radius/field", "Input radius. Search fields use the pill."),
+    "field/height": ("FLOAT", 44, "Default input height; sm 36, lg 52."),
+    "field/padding": ("FLOAT", "space/inset/compact", "Horizontal input padding (12, on the 4 px grid)."),
+    "search/bg": ("COLOR", "color/surface/sunken", "Search pill fill (stone), no border until focus."),
+    "search/radius": ("FLOAT", "radius/pill", "Search is a pill."),
+    "card/bg": ("COLOR", "color/surface/raised", "Card fill (white + ring) or use card/bg-muted for stone feature cards."),
+    "card/bg-muted": ("COLOR", "color/surface/sunken", "Stone feature card (ElevenLabs #F5F3F1)."),
+    "card/radius": ("FLOAT", "radius/lg", "Card radius (ElevenLabs 16). Large media cards 20 (Revolut), hero panels 24."),
+    "card/padding": ("FLOAT", "space/inset/card", "Default card padding (ElevenLabs 20). For padding that follows the viewport use layout/card-padding."),
+    "row/height": ("FLOAT", 64, "List row with avatar and two lines; 48 single line, 40 dense table row."),
+    "row/divider": ("COLOR", "color/border/subtle", "Row hairline."),
+    "chip/bg": ("COLOR", "color/action/secondary/bg", "Unselected chip: white + ring on light."),
+    "chip/bg-selected": ("COLOR", "color/action/primary/bg", "Selected chip: black on light, white on dark."),
+    "chip/label-selected": ("COLOR", "color/text/on-action", "Selected chip label."),
+    "chip/height": ("FLOAT", 32, "Chip and filter pill height."),
+    "badge/radius": ("FLOAT", "radius/sm", "Badges and tags are small squares (ElevenLabs radius 4); status pills use 9999."),
+    "tabbar/bg": ("COLOR", "color/surface/overlay", "Floating tab bar fill (glass on dark, white + ring on light)."),
+    "tabbar/icon-active": ("COLOR", "color/icon/primary", "Active tab icon."),
+    "tabbar/icon-inactive": ("COLOR", "color/icon/secondary", "Inactive tab icon."),
+    "nav/bg": ("COLOR", "color/surface/base", "Top navigation bar."),
+    "nav/link": ("COLOR", "color/text/primary", "Nav link (Inter 14/20 Regular)."),
+    "sidebar/bg": ("COLOR", "color/surface/base", "App sidebar."),
+    "sidebar/item-active": ("COLOR", "color/surface/selected", "Active sidebar item fill."),
+    "table/header-bg": ("COLOR", "color/surface/base", "Table header row."),
+    "table/row-hover": ("COLOR", "color/surface/hover", "Table row hover."),
+    "tooltip/bg": ("COLOR", "color/surface/inverse", "Tooltip fill."),
+    "sheet/bg": ("COLOR", "color/surface/overlay", "Bottom sheet and dialog."),
+    "status/pending": ("COLOR", "color/feedback/warning/icon", "Pending step."),
+    "status/done": ("COLOR", "color/feedback/success/icon", "Completed step."),
+    "amount/positive": ("COLOR", "color/feedback/success/text", "Money in."),
+    "amount/negative": ("COLOR", "color/text/primary", "Money out stays neutral."),
+    "media/placeholder/bg": ("COLOR", "color/neutral/950", "Black image and video placeholder in every theme. Real media replaces it in product."),
+    "media/placeholder/fg": ("COLOR", "color/neutral/400", "Placeholder icon and ratio label on media/placeholder/bg (7.5:1)."),
+    "overlay/scrim": ("COLOR", "color/neutral/1000", "Scrim behind dialogs and sheets: black in every theme, shown at opacity/scrim."),
+    "chrome/traffic/close": ("COLOR", "#FF5F57", "macOS window close dot (system colour, never themed)."),
+    "chrome/traffic/minimize": ("COLOR", "#FEBC2E", "macOS window minimise dot (system colour)."),
+    "chrome/traffic/zoom": ("COLOR", "#28C840", "macOS window zoom dot (system colour)."),
+}
+dump("_platform.json", PLATFORM)
+dump("_component.json", COMPONENT)
+dump("_brands.json", BRANDS)
+dump("_type.json", {k: {"font": v[0], "weight": v[1], "size": v[2], "lh": v[3], "sizeL": v[4], "lhL": v[5], "tracking": v[6], "desc": v[7]} for k, v in TYPE.items()})
+dump("_system.json", {k: {"value": v, "desc": d} for k, (v, d) in SYSTEM.items()})
+dump("_motion.json", {"intents": MOTION, "desc": MOTION_DESC, "springs": SPRINGS})
+dump("_space-desc.json", SPACE_DESC)
+dump("_platform-type.json", PLATFORM_TYPE)
+dump("_responsive-type.json", RESPONSIVE_TYPE)
+dump("_elevation.json", ELEVATION_GEOMETRY)
+
+print(f"One tokens v{VERSION} written to {OUT}. Contrast failures: {fails}")
+for l in fail_lines:
+    print(l)
+if fails:
+    raise SystemExit(1)

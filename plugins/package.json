@@ -1,0 +1,12 @@
+{
+  "name": "one-ds-plugins",
+  "version": "1.5.0",
+  "private": true,
+  "scripts": {
+    "build": "set -e; for d in component-readiness content-stress contrast-check token-swapper; do tsc --noEmitOnError --target es2017 --lib es2017 --strict --skipLibCheck --typeRoots ./node_modules/@figma $d/code.ts; done"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.100.0",
+    "typescript": "^5.6.0"
+  }
+}

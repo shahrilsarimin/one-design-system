@@ -1,0 +1,1102 @@
+{
+  "$extensions": {
+    "one.version": "1.5.0"
+  },
+  "color": {
+    "surface": {
+      "base": {
+        "$type": "color",
+        "$value": "{color.neutral.1000}",
+        "$description": "Page canvas. Light: white (ElevenLabs). Dark: true black (Revolut).",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "{color.neutral.850}",
+        "$description": "Cards on the canvas, list rows, inputs. Light cards carry elevation/ring; dark cards #191C1F.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "sunken": {
+        "$type": "color",
+        "$value": "{color.neutral.800}",
+        "$description": "Stone wells and feature cards (#F5F3F1), segmented tracks, code blocks.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": "{color.neutral.800}",
+        "$description": "Menus, popovers, dialogs, sheets.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Inverse bands (Revolut black sections on light pages), tooltips, toasts.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "brand": {
+        "$type": "color",
+        "$value": "{role.surface-brand.dark}",
+        "$description": "Muted brand band: stone on light, graphite on dark.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{color.neutral.800}",
+        "$description": "Row and ghost-button hover fill (rgba black 5% equivalent).",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{color.neutral.750}",
+        "$description": "Selected row, active nav item, pressed ghost button.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "hover-on-sunken": {
+        "$type": "color",
+        "$value": "{color.neutral.750}",
+        "$description": "Hover and pressed fill for controls that sit on stone (sunken) surfaces: segmented tracks, stone cards, code blocks.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      }
+    },
+    "text": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Headings, body, amounts. Pure black on light (ElevenLabs).",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        }
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{color.neutral.400}",
+        "$description": "Subtitles, meta, descriptions, second line of a headline (warm grey).",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        }
+      },
+      "tertiary": {
+        "$type": "color",
+        "$value": "{color.neutral.500}",
+        "$description": "Decorative meta and the grey half of a split headline. Large or non-essential text only (placeholders use text/secondary).",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        }
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.neutral.600}",
+        "$description": "Disabled labels. Exempt from contrast rules.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        }
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{color.neutral.1000}",
+        "$description": "Text on inverse surface.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        }
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{role.link.dark}",
+        "$description": "Inline links: ink colour, underlined.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        }
+      },
+      "on-action": {
+        "$type": "color",
+        "$value": "{role.on-primary.dark}",
+        "$description": "Text and icons on the primary pill.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        }
+      },
+      "brand": {
+        "$type": "color",
+        "$value": "{role.text-brand.dark}",
+        "$description": "Eyebrows and section labels (sentence case, warm grey).",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "TEXT_FILL"
+            ]
+          }
+        }
+      }
+    },
+    "icon": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.neutral.0}",
+        "$description": "Default icon colour: same as text/primary. Icons never take a hue unless they carry status.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "secondary": {
+        "$type": "color",
+        "$value": "{color.neutral.400}",
+        "$description": "Icons in meta rows, inactive tabs, trailing chevrons.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "tertiary": {
+        "$type": "color",
+        "$value": "{color.neutral.500}",
+        "$description": "Placeholder icons inside empty inputs and decorative glyphs.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "on-action": {
+        "$type": "color",
+        "$value": "{role.on-primary.dark}",
+        "$description": "Icons on the primary pill or a filled icon button.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "inverse": {
+        "$type": "color",
+        "$value": "{color.neutral.1000}",
+        "$description": "Icons on inverse surfaces.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.neutral.700}",
+        "$description": "Disabled icons.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "SHAPE_FILL",
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.neutral.750}",
+        "$description": "Hairlines, dividers, card edges (#E5E2DD on light).",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{color.neutral.800}",
+        "$description": "Section guide lines and table row dividers.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "strong": {
+        "$type": "color",
+        "$value": "{color.neutral.500}",
+        "$description": "Outlined controls, checkbox and radio edges (3:1).",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{role.focus.dark}",
+        "$description": "Focus ring, 2px, 2px offset. Electric blue.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      }
+    },
+    "action": {
+      "primary": {
+        "bg": {
+          "$type": "color",
+          "$value": "{role.primary.dark}",
+          "$description": "Primary pill: black on light, white on dark. One per view.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        },
+        "bg-hover": {
+          "$type": "color",
+          "$value": "{role.primary-hover.dark}",
+          "$description": "Primary hover (pointer devices).",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        },
+        "bg-pressed": {
+          "$type": "color",
+          "$value": "{role.primary-pressed.dark}",
+          "$description": "Primary pressed.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        }
+      },
+      "secondary": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.neutral.850}",
+          "$description": "Secondary pill: white with elevation/ring on light (ElevenLabs Contact sales); graphite on dark.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "Secondary label.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "TEXT_FILL"
+              ]
+            }
+          }
+        },
+        "bg-hover": {
+          "$type": "color",
+          "$value": "{color.neutral.800}",
+          "$description": "Secondary hover.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        },
+        "bg-pressed": {
+          "$type": "color",
+          "$value": "{color.neutral.750}",
+          "$description": "Secondary pressed.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        }
+      },
+      "danger": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.red.400}",
+          "$description": "Destructive action. Always confirmed.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        },
+        "bg-hover": {
+          "$type": "color",
+          "$value": "{color.red.300}",
+          "$description": "Destructive hover.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        },
+        "bg-pressed": {
+          "$type": "color",
+          "$value": "{color.red.200}",
+          "$description": "Destructive pressed.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        }
+      },
+      "disabled": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.neutral.800}",
+          "$description": "Disabled control fill.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        }
+      },
+      "accent": {
+        "bg": {
+          "$type": "color",
+          "$value": "{color.electric.400}",
+          "$description": "Live-state accent only: the calendar now line and unread dots. Never decoration, selection or a second primary button.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "feedback": {
+      "info": {
+        "surface": {
+          "$type": "color",
+          "$value": "{color.sky.950}",
+          "$description": "Info background.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.sky.400}",
+          "$description": "Info border.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "STROKE_COLOR"
+              ]
+            }
+          }
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.sky.300}",
+          "$description": "Info icon.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.sky.200}",
+          "$description": "Info message text.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "TEXT_FILL"
+              ]
+            }
+          }
+        }
+      },
+      "success": {
+        "surface": {
+          "$type": "color",
+          "$value": "{color.green.950}",
+          "$description": "Success, synced, paid, confirmed.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.green.400}",
+          "$description": "Success border.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "STROKE_COLOR"
+              ]
+            }
+          }
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.green.300}",
+          "$description": "Success icon.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.green.200}",
+          "$description": "Success message text.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "TEXT_FILL"
+              ]
+            }
+          }
+        }
+      },
+      "warning": {
+        "surface": {
+          "$type": "color",
+          "$value": "{color.amber.950}",
+          "$description": "Attention, not alarm: pending, expiring, needs a decision.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.amber.400}",
+          "$description": "Warning border.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "STROKE_COLOR"
+              ]
+            }
+          }
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.amber.300}",
+          "$description": "Warning icon.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.amber.200}",
+          "$description": "Warning message text.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "TEXT_FILL"
+              ]
+            }
+          }
+        }
+      },
+      "error": {
+        "surface": {
+          "$type": "color",
+          "$value": "{color.red.950}",
+          "$description": "Error background.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.red.400}",
+          "$description": "Error border.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "STROKE_COLOR"
+              ]
+            }
+          }
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{color.red.300}",
+          "$description": "Error icon.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.red.200}",
+          "$description": "Error message text.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "TEXT_FILL"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "dataviz": {
+      "categorical": {
+        "1": {
+          "$type": "color",
+          "$value": "{color.neutral.0}",
+          "$description": "Series 1. The series that matters (ink: black on light, white on dark). v1.0 (DEC-16): ink first, colour only to separate series.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL",
+                "STROKE_COLOR"
+              ]
+            }
+          }
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{color.teal.300}",
+          "$description": "Series 2. v1.0 (DEC-16): ink first, colour only to separate series.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL",
+                "STROKE_COLOR"
+              ]
+            }
+          }
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{color.lilac.300}",
+          "$description": "Series 3. v1.0 (DEC-16): ink first, colour only to separate series.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL",
+                "STROKE_COLOR"
+              ]
+            }
+          }
+        },
+        "4": {
+          "$type": "color",
+          "$value": "{color.ember.400}",
+          "$description": "Series 4. v1.0 (DEC-16): ink first, colour only to separate series.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL",
+                "STROKE_COLOR"
+              ]
+            }
+          }
+        },
+        "5": {
+          "$type": "color",
+          "$value": "{color.green.400}",
+          "$description": "Series 5. v1.0 (DEC-16): ink first, colour only to separate series.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL",
+                "STROKE_COLOR"
+              ]
+            }
+          }
+        },
+        "6": {
+          "$type": "color",
+          "$value": "{color.amber.300}",
+          "$description": "Series 6. v1.0 (DEC-16): ink first, colour only to separate series.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL",
+                "STROKE_COLOR"
+              ]
+            }
+          }
+        },
+        "7": {
+          "$type": "color",
+          "$value": "{color.sky.400}",
+          "$description": "Series 7. v1.0 (DEC-16): ink first, colour only to separate series.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL",
+                "STROKE_COLOR"
+              ]
+            }
+          }
+        },
+        "8": {
+          "$type": "color",
+          "$value": "{color.neutral.400}",
+          "$description": "Series 8. Other / remainder. v1.0 (DEC-16): ink first, colour only to separate series.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL",
+                "STROKE_COLOR"
+              ]
+            }
+          }
+        }
+      },
+      "sequential": {
+        "1": {
+          "$type": "color",
+          "$value": "{color.sky.900}",
+          "$description": "Sequential step 1 of 5 (low to high), sky ramp.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{color.sky.800}",
+          "$description": "Sequential step 2 of 5 (low to high), sky ramp.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{color.sky.600}",
+          "$description": "Sequential step 3 of 5 (low to high), sky ramp.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        },
+        "4": {
+          "$type": "color",
+          "$value": "{color.sky.400}",
+          "$description": "Sequential step 4 of 5 (low to high), sky ramp.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        },
+        "5": {
+          "$type": "color",
+          "$value": "{color.sky.200}",
+          "$description": "Sequential step 5 of 5 (low to high), sky ramp.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        }
+      },
+      "diverging": {
+        "1": {
+          "$type": "color",
+          "$value": "{color.magenta.400}",
+          "$description": "Diverging step 1 of 5. Midpoint 3 is neutral. Magenta below, cyan above; no red/green.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        },
+        "2": {
+          "$type": "color",
+          "$value": "{color.magenta.700}",
+          "$description": "Diverging step 2 of 5. Midpoint 3 is neutral. Magenta below, cyan above; no red/green.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        },
+        "3": {
+          "$type": "color",
+          "$value": "{color.neutral.700}",
+          "$description": "Diverging step 3 of 5. Midpoint 3 is neutral. Magenta below, cyan above; no red/green.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        },
+        "4": {
+          "$type": "color",
+          "$value": "{color.cyan.700}",
+          "$description": "Diverging step 4 of 5. Midpoint 3 is neutral. Magenta below, cyan above; no red/green.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        },
+        "5": {
+          "$type": "color",
+          "$value": "{color.cyan.300}",
+          "$description": "Diverging step 5 of 5. Midpoint 3 is neutral. Magenta below, cyan above; no red/green.",
+          "$extensions": {
+            "figma": {
+              "scopes": [
+                "FRAME_FILL",
+                "SHAPE_FILL"
+              ]
+            }
+          }
+        }
+      },
+      "grid": {
+        "$type": "color",
+        "$value": "{color.neutral.700}",
+        "$description": "Chart gridlines.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "STROKE_COLOR"
+            ]
+          }
+        }
+      },
+      "axis": {
+        "$type": "color",
+        "$value": "{color.neutral.400}",
+        "$description": "Axis lines and tick labels.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "STROKE_COLOR",
+              "TEXT_FILL"
+            ]
+          }
+        }
+      }
+    },
+    "focus": {
+      "halo": {
+        "$type": "color",
+        "$value": "#A5C2FE47",
+        "$description": "Soft halo behind a focused field (4 px spread), paired with the 1 px field/border-focus edge. Used by the focus/halo effect style.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "EFFECT_COLOR"
+            ]
+          }
+        }
+      }
+    },
+    "shadow": {
+      "ring": {
+        "$type": "color",
+        "$value": "#FFFFFF1F",
+        "$description": "Hairline ring of elevation/1 (0.5 px spread).",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "EFFECT_COLOR"
+            ]
+          }
+        }
+      },
+      "ring-soft": {
+        "$type": "color",
+        "$value": "#FFFFFF14",
+        "$description": "Hairline ring of elevation/2 to 4.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "EFFECT_COLOR"
+            ]
+          }
+        }
+      },
+      "ambient": {
+        "$type": "color",
+        "$value": "#0000004C",
+        "$description": "Close, soft shadow of elevation/1.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "EFFECT_COLOR"
+            ]
+          }
+        }
+      },
+      "soft": {
+        "$type": "color",
+        "$value": "#00000066",
+        "$description": "Diffuse shadow of elevation/2.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "EFFECT_COLOR"
+            ]
+          }
+        }
+      },
+      "key": {
+        "$type": "color",
+        "$value": "#00000080",
+        "$description": "Main shadow of elevation/3 and the upward shadow of elevation/4.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "EFFECT_COLOR"
+            ]
+          }
+        }
+      },
+      "deep": {
+        "$type": "color",
+        "$value": "#00000099",
+        "$description": "Long drop shadow of elevation/4 (bottom sheets, drawers).",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "EFFECT_COLOR"
+            ]
+          }
+        }
+      },
+      "none": {
+        "$type": "color",
+        "$value": "#00000000",
+        "$description": "Fully transparent shadow colour for elevation/0 (flat).",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "EFFECT_COLOR"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

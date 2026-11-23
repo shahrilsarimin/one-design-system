@@ -1,0 +1,42 @@
+# One Design System
+
+> AI-ready product design system (v1.5.0) in the One visual language (led by ElevenLabs, disciplined by Revolut): white and stone surfaces, black pill primary actions, Geist Light headlines, Inter UI, Lucide icons, 8 px inside a decision and 24 px between decisions. One brand across iOS, Android and Web, design frames Mobile 390 / Tablet 834 / Laptop 1280 / Desktop 1440 (breakpoints 640 / 1024 / 1440), 175 components, 106 industries in 13 business frameworks.
+
+Everything below in one file: [llms-full.txt](llms-full.txt) (generated). Links are relative to the repository root, https://github.com/shahrilsarimin/one-design-system/blob/main/.
+
+## Start here
+- [README](README.md): what exists in Figma and how the repo is built
+- [Design language](DESIGN-LANGUAGE.md): references, type, colour, spacing architecture, motion, composition patterns
+- [Make kit guidelines](make-kit/kit-files/Guidelines.md): the rules given to Figma Make. In a Make file the stylesheet is `import "@make-kits/one-ds/style.css"`
+- [How-to](docs/HOW-TO.md): designing in Figma, building with Make, building in code, adding a component, checking your work
+- [Make kit files](make-kit/kit-files/): Guidelines, setup, styles, tokens and components exactly as loaded into the kit
+
+## Tokens
+- [Tokens reference](make-kit/guidelines/tokens.md): every role with Light and Dark values, component, viewport and platform tokens
+- [One CSS](make-kit/styles.css): CSS variables, type classes, motion classes, shadcn bridge
+- [DTCG tokens](tokens/): themes, space, type, motion, platform.*, viewport.* and component.tokens.json
+
+## Components
+- [Components](COMPONENTS.md): 175 components with anatomy, variants, states, tokens, do and don't, Figma variant names, and industry frameworks
+- [Figma component index](figma/core-components.tsv): names, variant axes, properties and component keys
+- [Patterns](make-kit/guidelines/patterns.md): page recipes, flows, building a missing component
+
+## Code
+- [React reference components and Code Connect templates](code/README.md)
+- [Figma plugins](plugins/README.md)
+
+## Decisions
+- [Decision index](specs/decisions/README.md)
+- [DEC-14 Reference is the source of truth](specs/decisions/DEC-14-reference-is-source-of-truth.md)
+- [DEC-15 One brand, many platforms](specs/decisions/DEC-15-one-brand-many-platforms.md)
+- [DEC-16 ElevenLabs and Revolut language](specs/decisions/DEC-16-elevenlabs-revolut-language.md)
+- [DEC-17 Lucide icons](specs/decisions/DEC-17-lucide-single-icon-set.md)
+- [DEC-18 Viewport names and pre-adoption versioning](specs/decisions/DEC-18-viewport-names-and-pre-adoption-versioning.md)
+
+## Governance, quality and agents
+- [Governance](specs/08-governance.md) and [Contributing](CONTRIBUTING.md): release types, review, deprecation
+- [Changelog](CHANGELOG.md)
+- [Specs](specs/): rules with stable IDs (SYS, TOK, CMP, PAT, CNT, MOT, AI, GRD, GOV)
+- [Evals](evals/): golden screens, copy and behaviour datasets with judge prompts
+- [Agent skills](skills/) and [agent rules](rules/AGENTS.md)
+- [Figma file map](figma/file-map.md), [library keys](figma/library-keys.json) and the [1.5.0 rename map](figma/rename-map.json)

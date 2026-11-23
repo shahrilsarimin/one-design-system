@@ -1,0 +1,132 @@
+name: tokens
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+env:
+  LC_ALL: C.UTF-8
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { fetch-depth: 0 }
+      - name: Load the banned-name patterns (.github/banned-names.txt)
+        run: grep -v '^#' .github/banned-names.txt | grep -v '^$' > "$RUNNER_TEMP/banned.txt"
+      - name: No real bank, e-wallet, fintech, payment network, fund, utility, telco, mall, messaging-app or employer names in the tree (DEC-16 references are allowed)
+        run: |
+          if git grep -nIiE -f "$RUNNER_TEMP/banned.txt" -- . ':!**/package-lock.json'; then
+            echo "Replace the names above with invented ones."; exit 1
+          fi
+      - name: No such names anywhere in history or commit messages
+        run: |
+          if git grep -lIiE -f "$RUNNER_TEMP/banned.txt" $(git rev-list --all) -- . ':!**/package-lock.json'; then
+            echo "A commit in history carries a banned name. Rewrite the branch before merging."; exit 1
+          fi
+          if git log --all --format=%B | grep -iE -f "$RUNNER_TEMP/banned.txt"; then
+            echo "A commit message carries a banned name."; exit 1
+          fi
+      - name: One version everywhere
+        run: |
+          v=$(cat VERSION)
+          for f in code/package.json plugins/package.json plugins/package-lock.json content/glossary.json figma/library-keys.json figma/core-keys.json; do
+            grep -q "\"version\": \"$v\"" "$f" || { echo "$f does not say version $v"; exit 1; }
+          done
+          grep -q "^# One Design System · v$v" README.md || { echo "README header is not v$v"; exit 1; }
+          grep -q "system $v (" README.md || { echo "README versioning paragraph is not $v"; exit 1; }
+          grep -q "^## $v " CHANGELOG.md || { echo "CHANGELOG has no $v entry"; exit 1; }
+          for f in tokens/*.tokens.json; do
+            grep -q "\"one.version\": \"$v\"" "$f" || { echo "$f does not carry one.version $v"; exit 1; }
+          done
+          for f in make-kit/styles.css make-kit/kit-files/package-styles.css; do
+            grep -q "One DS v$v" "$f" || { echo "$f header is not v$v"; exit 1; }
+          done
+          grep -q "(v$v)" llms.txt || { echo "llms.txt is not v$v"; exit 1; }
+          n=$(python3 -c "import json;print(len(json.load(open('tokens/_component.json'))))")
+          grep -q "Component ($n tokens)" README.md || { echo "README component token count is not $n"; exit 1; }
+          grep -q "($n component tokens)" CHANGELOG.md || { echo "CHANGELOG component token count is not $n"; exit 1; }
+          python3 - <<'PY'
+          import re, sys
+          m = re.search(r"system [0-9.]+ \(Foundations ([0-9.]+), Core ([0-9.]+), Icons ([0-9.]+), Brand ([0-9.]+), Golden Screens ([0-9.]+), Make kit ([0-9.]+)", open("README.md").read())
+          names = ["DS · 00 Foundations", "DS · 02 Core Components", "DS · 07 Icons", "DS · 01 Brand", "DS · Golden Screens (eval references)", "DS · 00 Foundations (Make kit)"]
+          rows = {r.split("|")[1].strip(): r.split("|")[3].strip() for r in open("figma/file-map.md") if r.startswith("| DS ·")}
+          bad = [f"{n}: file-map says {rows.get(n)}, README says {v}" for n, v in zip(names, m.groups()) if rows.get(n) != v]
+          if bad:
+              print("figma/file-map.md versions differ from README:\n" + "\n".join(bad)); sys.exit(1)
+          PY
+          grep -q "\"version\": \"$v\"" figma/rename-map.json || { echo "figma/rename-map.json is not $v"; exit 1; }
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
+        env:
+          GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+          GITLEAKS_ENABLE_COMMENTS: "false"
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with: { python-version: '3.12' }
+      - name: Build tokens, CSS, docs, Make kit, Figma scripts and evals (build_tokens.py fails on any contrast error)
+        run: |
+          python3 scripts/build_tokens.py
+          python3 scripts/build_tier_tokens.py
+          python3 scripts/build_css.py
+          python3 scripts/build_tokens_doc.py
+          python3 scripts/catalog.py
+          python3 scripts/build_make_kit.py
+          python3 scripts/figma_variables_js.py
+          python3 scripts/figma_tier_js.py
+          python3 scripts/make_evals.py
+          python3 scripts/core_factory_keys.py
+          python3 scripts/build_llms.py
+      - name: Every CSS custom property has a valid value and every var() is defined
+        run: python3 scripts/check_css.py
+      - name: Eval datasets are well formed
+        run: python3 evals/run.py --check
+      - name: Every set in the Figma index is documented in COMPONENTS.md under the same name, with its Figma variants
+        run: python3 scripts/check_catalog.py && python3 scripts/coverage.py
+      - name: Make kit uses the consumer stylesheet import
+        run: grep -q '@make-kits/one-ds/style.css' make-kit/kit-files/Guidelines.md
+      - name: Generated files are committed (changed or new)
+        run: |
+          paths="tokens make-kit COMPONENTS.md figma/js figma/core-keys.json evals llms-full.txt docs/COVERAGE.md"
+          out=$(git status --porcelain -- $paths)
+          if [ -n "$out" ]; then echo "$out"; git diff -- $paths | head -200; exit 1; fi
+  code:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: code } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: '22' }
+      - run: npm ci
+      - name: Type-check components, tests and Code Connect templates
+        run: npx tsc --noEmit -p .
+      - name: Render every component and check it with axe-core, plus documented behaviour
+        run: npm test
+      - name: Parse Code Connect templates (warnings fail the build)
+        run: |
+          npx figma connect parse > /dev/null 2> parse.log || { cat parse.log; exit 1; }
+          if grep -E "^(WARN|ERROR)|^\\s*(WARN|ERROR)\\b" parse.log; then exit 1; fi
+      - name: Same tests on React 19 (the peer range is react >=18)
+        run: |
+          npm i --no-save react@19 react-dom@19 @types/react@19 @types/react-dom@19
+          npm test
+  plugins:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: plugins } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: '22' }
+      - run: npm ci
+      - name: Compiled plugin code is committed
+        run: |
+          npm run build
+          out=$(git status --porcelain -- .)
+          if [ -n "$out" ]; then echo "$out"; exit 1; fi

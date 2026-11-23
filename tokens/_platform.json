@@ -1,0 +1,51 @@
+{
+  "platform/touch-target": [
+    44,
+    48,
+    40,
+    "WIDTH_HEIGHT",
+    "Minimum hit area. HIG 44pt, Material 48dp, web 40px (WCAG 2.2 target size 24px minimum)."
+  ],
+  "platform/screen-margin": [
+    20,
+    20,
+    32,
+    "GAP",
+    "Horizontal page margin (ElevenLabs 20 on mobile, 32 on web)."
+  ],
+  "platform/content-max": [
+    402,
+    600,
+    1280,
+    "WIDTH_HEIGHT",
+    "Max content width."
+  ],
+  "platform/nav-bar-height": [
+    44,
+    64,
+    64,
+    "WIDTH_HEIGHT",
+    "Top app bar height (excluding status bar)."
+  ],
+  "platform/tab-bar-height": [
+    83,
+    80,
+    0,
+    "WIDTH_HEIGHT",
+    "Bottom tab bar incl. home indicator. Web uses top nav instead."
+  ],
+  "platform/sheet-radius": [
+    24,
+    28,
+    24,
+    "CORNER_RADIUS",
+    "Top radius of bottom sheets and dialogs."
+  ],
+  "platform/keyboard-height": [
+    291,
+    280,
+    0,
+    "WIDTH_HEIGHT",
+    "Numeric keyboard height used in layouts (reference: iOS numeric keyboard 291)."
+  ]
+}

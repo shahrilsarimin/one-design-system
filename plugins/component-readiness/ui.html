@@ -1,0 +1,68 @@
+<!doctype html>
+<html>
+<head>
+  <style>
+    html, body { margin: 0; padding: 0; height: auto; min-height: 0; }
+    body { display: block; font-family: Inter, system-ui, -apple-system, sans-serif; font-size: 11px; line-height: 16px; color: var(--figma-color-text); background: var(--figma-color-bg); }
+    #plugin-root { height: auto; }
+    .content { padding: 12px 0 4px; }
+    .footer { position: sticky; bottom: 0; display: flex; justify-content: flex-end; gap: 8px; padding: 8px 12px; background: var(--figma-color-bg); box-shadow: inset 0 1px 0 0 var(--figma-color-border); }
+    button { font: inherit; font-weight: 500; height: 24px; padding: 0 10px; border: 0; border-radius: 5px; cursor: pointer; background: var(--figma-color-bg-brand); color: var(--figma-color-text-onbrand); }
+    button:disabled { opacity: 0.4; cursor: default; }
+    button:focus-visible { outline: 2px solid var(--figma-color-border-selected); outline-offset: 1px; }
+    .error { color: var(--figma-color-text-danger); }
+    .note { color: var(--figma-color-text-secondary); line-height: 16px; padding: 0 12px 8px; margin: 0; }
+    #out { max-height: 420px; overflow: auto; padding: 0 12px; }
+    .card { border: 1px solid var(--figma-color-border); border-radius: 6px; padding: 8px; margin-bottom: 8px; }
+    .head { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 6px; }
+    .check { display: flex; gap: 6px; padding: 3px 0; line-height: 15px; }
+    .ok { color: var(--figma-color-text-success); }
+    .no { color: var(--figma-color-text-danger); }
+    .detail { color: var(--figma-color-text-secondary); }
+  </style>
+</head>
+<body>
+  <div id="plugin-root">
+    <div class="content">
+      <p class="note">Checks the automatable parts of the definition of done (CMP-01 to CMP-09). Accessibility review, Code Connect and Specs entries still need a person.</p>
+    </div>
+    <div id="summary" role="status" aria-live="polite" class="note">Select components or component sets, then check.</div>
+    <div id="out"></div>
+    <div class="footer">
+      <button type="button" id="run">Check readiness</button>
+    </div>
+  </div>
+  <script>
+    function post(m) { parent.postMessage({ pluginMessage: m }, '*') }
+    const summary = document.getElementById('summary'), out = document.getElementById('out')
+    document.getElementById('run').addEventListener('click', function () { summary.textContent = 'Checking...'; summary.classList.remove('error'); post({ type: 'run' }) })
+    window.onmessage = function (e) {
+      const m = e.data && e.data.pluginMessage
+      if (!m || m.type !== 'result') return
+      out.innerHTML = ''
+      if (m.error) { summary.textContent = m.error; summary.classList.add('error'); return }
+      const ready = m.reports.filter(function (r) { return r.score === 100 }).length
+      summary.classList.remove('error')
+      summary.textContent = ready + ' of ' + m.reports.length + ' components pass every automated check.'
+      m.reports.forEach(function (r) {
+        const card = document.createElement('div'); card.className = 'card'
+        const head = document.createElement('div'); head.className = 'head'
+        const n = document.createElement('span'); n.textContent = r.name
+        const s = document.createElement('span'); s.className = r.score === 100 ? 'ok' : 'no'; s.textContent = r.score + '%'
+        head.appendChild(n); head.appendChild(s); card.appendChild(head)
+        r.checks.forEach(function (c) {
+          const row = document.createElement('div'); row.className = 'check'
+          const mark = document.createElement('span'); mark.className = c.pass ? 'ok' : 'no'; mark.textContent = c.pass ? 'Pass' : 'Fix'
+          const body = document.createElement('span'); body.textContent = c.id + ' ' + c.label
+          if (!c.pass) { const d = document.createElement('div'); d.className = 'detail'; d.textContent = c.detail; body.appendChild(d) }
+          row.appendChild(mark); row.appendChild(body); card.appendChild(row)
+        })
+        out.appendChild(card)
+      })
+    }
+    let last = 0, raf = 0
+    function report() { const r = document.getElementById('plugin-root'); const h = Math.ceil(r.getBoundingClientRect().height); if (h && h !== last) { last = h; post({ type: 'resize', height: h }) } }
+    new ResizeObserver(function () { if (raf) cancelAnimationFrame(raf); raf = requestAnimationFrame(report) }).observe(document.getElementById('plugin-root'))
+  </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+{
+ "version": "1.5.0",
+ "$description": "Machine-readable migration for One DS (CHANGELOG 'Migration'), cumulative: 1.4.0 renames plus 1.5.0. Component keys did not change, so instances stay linked; apply these to code, prompts and saved Make outputs. null means the property became a plain text layer: override the layer instead. Core 1.7.0 also adds a State axis (Default, Disabled) to Segmented control, Time picker, Rating, Keypad key, Tabs, Pagination and Tab bar, and a Disabled option to every other interactive State axis. 1.5.0: Device bar is replaced by Status bar + Home indicator (iOS, iPadOS) or Status bar + Android navigation bar; Feature card Media=Orb becomes Media=Gradient; the four Brand App icon components give way to App icon template (Platform × Appearance); the Brand Logo property tone is now Tone; the Viewport token footer/wordmark-stroke is removed.",
+ "components": {
+  "Balance hero": "Revenue hero",
+  "Transaction row": "Payment row",
+  "Freshness badge": "Sync badge",
+  "Account row": "Payout account row",
+  "Device bar": [
+   "Status bar",
+   "Home indicator",
+   "Android navigation bar"
+  ],
+  "App icon": "App icon template",
+  "App icon / 96": "App icon template",
+  "App icon / 48": "App icon template",
+  "App icon / 32": "App icon template"
+ },
+ "variantValues": {
+  "Size": {
+   "lg": "Large",
+   "md": "Medium",
+   "sm": "Small",
+   "xs": "Extra small"
+  },
+  "Progress bar.Value": {
+   "40": "50"
+  },
+  "Progress ring.Value": {
+   "72": "75"
+  },
+  "Section header.Size": {
+   "Default": "Medium"
+  },
+  "Feature card.Media": {
+   "Orb": "Gradient"
+  }
+ },
+ "properties": {
+  "Alert": {
+   "Dismissible": "Show close",
+   "Title": null,
+   "Body": null,
+   "Action label": null
+  },
+  "*": {
+   "Link-label": "Link label",
+   "Crumb-1": "Crumb label",
+   "Tab-label": "Tab label",
+   "Step-label": "Step label",
+   "More-label": "More label",
+   "Account-label": "Account label",
+   "Step-title": "Step title"
+  },
+  "Spinner": {
+   "Show ellipse": "Show track"
+  },
+  "Time picker": {
+   "Group": "Group label"
+  },
+  "Status pill": {
+   "Label": null
+  },
+  "Progress ring": {
+   "Value label": "Show value"
+  },
+  "Stat tile": {
+   "Delta": null
+  },
+  "Payment row": {
+   "Title": null,
+   "Icon": null
+  },
+  "Sync badge": {
+   "Label": null
+  },
+  "Inline validation": {
+   "Message": null
+  },
+  "Banner": {
+   "Message": null
+  },
+  "Tab bar": {
+   "Tab label": "Tab 1 label"
+  },
+  "Logo": {
+   "tone": "Tone"
+  }
+ },
+ "axes": {
+  "Tag": {
+   "Removable": "Size (Medium, Small) + Show remove"
+  },
+  "Drawer": {
+   "Side": "Size (Medium, Large)"
+  },
+  "Breadcrumbs": {
+   "Size": "Type (Full, Collapsed)"
+  },
+  "Carousel": {
+   "Type": "Viewport (Mobile, Desktop)"
+  },
+  "Donut": {
+   "With legend": "Show legend (boolean)",
+   "+Type": "new axis Type (Donut, Pie)"
+  },
+  "Empty state": {
+   "Size": "Context"
+  },
+  "Segmented control": {
+   "Options": "Selection (\"<selected> of <options>\", e.g. 2 of 3)",
+   "Selected": "Selection"
+  }
+ },
+ "tokens": {
+  "card/padding (Viewport)": "layout/card-padding",
+  "--card-padding (viewport-varying)": "--layout-card-padding",
+  "footer/wordmark-stroke": null
+ }
+}

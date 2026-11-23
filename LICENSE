@@ -1,0 +1,16 @@
+SPDX-License-Identifier: LicenseRef-One-DS-Source-Available
+
+Copyright (c) 2026 Muhammad Shahril bin Sarimin. All rights reserved.
+
+This repository (design tokens, guidelines, documentation, code, plugins and Figma scripts for the One Design
+System) is published for viewing and evaluation. No licence to copy, modify or redistribute it is granted
+without written permission from the copyright holder, except for the limited grant below.
+
+Limited grant for building with the system. You may copy and use the contents of tokens/, make-kit/,
+rules/ (including rules/AGENTS.md), code/react/ and code/figma/, unmodified or adapted, inside your own
+designs, prototypes, applications and AI tool context (for example Figma Make, coding agents and llms.txt
+consumers) to build products that use the One Design System. You may not republish these files as a
+design system, component library, template or kit of your own.
+
+Third-party parts keep their own licences: Lucide icons (ISC), Geist and Geist Mono (SIL Open Font License 1.1),
+Inter (SIL Open Font License 1.1).

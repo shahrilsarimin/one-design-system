@@ -1,0 +1,327 @@
+{
+  "button/primary/bg": [
+    "COLOR",
+    "color/action/primary/bg",
+    "Primary pill fill: black on light, white on dark."
+  ],
+  "button/primary/label": [
+    "COLOR",
+    "color/text/on-action",
+    "Primary label and icon."
+  ],
+  "button/primary/bg-pressed": [
+    "COLOR",
+    "color/action/primary/bg-pressed",
+    "Pressed fill."
+  ],
+  "button/secondary/bg": [
+    "COLOR",
+    "color/action/secondary/bg",
+    "Secondary pill: white + elevation/ring on light."
+  ],
+  "button/secondary/label": [
+    "COLOR",
+    "color/action/secondary/text",
+    "Secondary label."
+  ],
+  "button/ghost/bg-hover": [
+    "COLOR",
+    "color/surface/hover",
+    "Ghost and nav-link hover fill."
+  ],
+  "button/disabled/bg": [
+    "COLOR",
+    "color/action/disabled/bg",
+    "Disabled fill."
+  ],
+  "button/disabled/label": [
+    "COLOR",
+    "color/text/disabled",
+    "Disabled label."
+  ],
+  "button/radius": [
+    "FLOAT",
+    "radius/control",
+    "Pill (9999)."
+  ],
+  "button/height/lg": [
+    "FLOAT",
+    "size/control-height/md",
+    "Hero and mobile primary CTA (Revolut 10/24 padding at 16/22 Medium). Follows Density: 48 comfortable, 40 compact."
+  ],
+  "button/height/md": [
+    "FLOAT",
+    "size/control-height/sm",
+    "Default button (ElevenLabs Sign up). Follows Density: 40 comfortable, 32 compact."
+  ],
+  "button/height/sm": [
+    "FLOAT",
+    32,
+    "Compact actions in toolbars, rows, nav (ElevenLabs Log in)."
+  ],
+  "button/height/xs": [
+    "FLOAT",
+    28,
+    "Inline table and tag actions."
+  ],
+  "button/padding-x": [
+    "FLOAT",
+    "space/inset/card",
+    "Horizontal padding md (ElevenLabs 0 20px); lg 24, sm 12, xs 10."
+  ],
+  "button/gap": [
+    "FLOAT",
+    "space/inline/icon",
+    "Icon-to-label gap inside buttons and chips."
+  ],
+  "spinner/stroke/md": [
+    "FLOAT",
+    2.4,
+    "Spinner Medium (24 px) track and arc stroke weight."
+  ],
+  "spinner/stroke/lg": [
+    "FLOAT",
+    4,
+    "Spinner Large (40 px) track and arc stroke weight."
+  ],
+  "progress-ring/stroke": [
+    "FLOAT",
+    6,
+    "Progress ring track and progress stroke weight."
+  ],
+  "kbd/height/sm": [
+    "FLOAT",
+    22,
+    "Kbd Small: shortcut chip inline with body text."
+  ],
+  "kbd/height/md": [
+    "FLOAT",
+    28,
+    "Kbd Medium: shortcut chip in menus and the command palette."
+  ],
+  "field/bg": [
+    "COLOR",
+    "color/surface/raised",
+    "Input fill: white on light (with border/default), graphite on dark."
+  ],
+  "field/text": [
+    "COLOR",
+    "color/text/primary",
+    "Input value."
+  ],
+  "field/placeholder": [
+    "COLOR",
+    "color/text/secondary",
+    "Placeholder (4.5:1, WCAG 1.4.3)."
+  ],
+  "field/border": [
+    "COLOR",
+    "color/border/strong",
+    "Resting 1px edge (3:1, WCAG 1.4.11)."
+  ],
+  "field/border-hover": [
+    "COLOR",
+    "color/text/secondary",
+    "Hover edge."
+  ],
+  "field/border-focus": [
+    "COLOR",
+    "color/border/focus",
+    "Field focus: 1px border/focus edge plus the 4px focus/halo effect (color/focus/halo)."
+  ],
+  "field/border-error": [
+    "COLOR",
+    "color/feedback/error/border",
+    "Error edge."
+  ],
+  "field/icon": [
+    "COLOR",
+    "color/icon/secondary",
+    "Leading icon in inputs (search, mail)."
+  ],
+  "field/radius": [
+    "FLOAT",
+    "radius/field",
+    "Input radius. Search fields use the pill."
+  ],
+  "field/height": [
+    "FLOAT",
+    44,
+    "Default input height; sm 36, lg 52."
+  ],
+  "field/padding": [
+    "FLOAT",
+    "space/inset/compact",
+    "Horizontal input padding (12, on the 4 px grid)."
+  ],
+  "search/bg": [
+    "COLOR",
+    "color/surface/sunken",
+    "Search pill fill (stone), no border until focus."
+  ],
+  "search/radius": [
+    "FLOAT",
+    "radius/pill",
+    "Search is a pill."
+  ],
+  "card/bg": [
+    "COLOR",
+    "color/surface/raised",
+    "Card fill (white + ring) or use card/bg-muted for stone feature cards."
+  ],
+  "card/bg-muted": [
+    "COLOR",
+    "color/surface/sunken",
+    "Stone feature card (ElevenLabs #F5F3F1)."
+  ],
+  "card/radius": [
+    "FLOAT",
+    "radius/lg",
+    "Card radius (ElevenLabs 16). Large media cards 20 (Revolut), hero panels 24."
+  ],
+  "card/padding": [
+    "FLOAT",
+    "space/inset/card",
+    "Default card padding (ElevenLabs 20). For padding that follows the viewport use layout/card-padding."
+  ],
+  "row/height": [
+    "FLOAT",
+    64,
+    "List row with avatar and two lines; 48 single line, 40 dense table row."
+  ],
+  "row/divider": [
+    "COLOR",
+    "color/border/subtle",
+    "Row hairline."
+  ],
+  "chip/bg": [
+    "COLOR",
+    "color/action/secondary/bg",
+    "Unselected chip: white + ring on light."
+  ],
+  "chip/bg-selected": [
+    "COLOR",
+    "color/action/primary/bg",
+    "Selected chip: black on light, white on dark."
+  ],
+  "chip/label-selected": [
+    "COLOR",
+    "color/text/on-action",
+    "Selected chip label."
+  ],
+  "chip/height": [
+    "FLOAT",
+    32,
+    "Chip and filter pill height."
+  ],
+  "badge/radius": [
+    "FLOAT",
+    "radius/sm",
+    "Badges and tags are small squares (ElevenLabs radius 4); status pills use 9999."
+  ],
+  "tabbar/bg": [
+    "COLOR",
+    "color/surface/overlay",
+    "Floating tab bar fill (glass on dark, white + ring on light)."
+  ],
+  "tabbar/icon-active": [
+    "COLOR",
+    "color/icon/primary",
+    "Active tab icon."
+  ],
+  "tabbar/icon-inactive": [
+    "COLOR",
+    "color/icon/secondary",
+    "Inactive tab icon."
+  ],
+  "nav/bg": [
+    "COLOR",
+    "color/surface/base",
+    "Top navigation bar."
+  ],
+  "nav/link": [
+    "COLOR",
+    "color/text/primary",
+    "Nav link (Inter 14/20 Regular)."
+  ],
+  "sidebar/bg": [
+    "COLOR",
+    "color/surface/base",
+    "App sidebar."
+  ],
+  "sidebar/item-active": [
+    "COLOR",
+    "color/surface/selected",
+    "Active sidebar item fill."
+  ],
+  "table/header-bg": [
+    "COLOR",
+    "color/surface/base",
+    "Table header row."
+  ],
+  "table/row-hover": [
+    "COLOR",
+    "color/surface/hover",
+    "Table row hover."
+  ],
+  "tooltip/bg": [
+    "COLOR",
+    "color/surface/inverse",
+    "Tooltip fill."
+  ],
+  "sheet/bg": [
+    "COLOR",
+    "color/surface/overlay",
+    "Bottom sheet and dialog."
+  ],
+  "status/pending": [
+    "COLOR",
+    "color/feedback/warning/icon",
+    "Pending step."
+  ],
+  "status/done": [
+    "COLOR",
+    "color/feedback/success/icon",
+    "Completed step."
+  ],
+  "amount/positive": [
+    "COLOR",
+    "color/feedback/success/text",
+    "Money in."
+  ],
+  "amount/negative": [
+    "COLOR",
+    "color/text/primary",
+    "Money out stays neutral."
+  ],
+  "media/placeholder/bg": [
+    "COLOR",
+    "color/neutral/950",
+    "Black image and video placeholder in every theme. Real media replaces it in product."
+  ],
+  "media/placeholder/fg": [
+    "COLOR",
+    "color/neutral/400",
+    "Placeholder icon and ratio label on media/placeholder/bg (7.5:1)."
+  ],
+  "overlay/scrim": [
+    "COLOR",
+    "color/neutral/1000",
+    "Scrim behind dialogs and sheets: black in every theme, shown at opacity/scrim."
+  ],
+  "chrome/traffic/close": [
+    "COLOR",
+    "#FF5F57",
+    "macOS window close dot (system colour, never themed)."
+  ],
+  "chrome/traffic/minimize": [
+    "COLOR",
+    "#FEBC2E",
+    "macOS window minimise dot (system colour)."
+  ],
+  "chrome/traffic/zoom": [
+    "COLOR",
+    "#28C840",
+    "macOS window zoom dot (system colour)."
+  ]
+}

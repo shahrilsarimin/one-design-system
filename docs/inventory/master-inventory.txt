@@ -1,0 +1,3123 @@
+UNIVERSAL DESIGN SYSTEM — MASTER COMPONENT INVENTORY
+====================================================
+
+DESIGN SYSTEM ARCHITECTURE
+
+FOUNDATIONS
+↓
+CORE UI COMPONENTS
+↓
+FORM & INPUT COMPONENTS
+↓
+NAVIGATION COMPONENTS
+↓
+DATA DISPLAY COMPONENTS
+↓
+FEEDBACK & SYSTEM COMPONENTS
+↓
+COMPLEX / ENTERPRISE COMPONENTS
+↓
+UNIVERSAL PATTERNS
+↓
+AI COMPONENTS
+↓
+INDUSTRY COMPONENTS
+↓
+INDUSTRY PATTERNS
+↓
+TEMPLATES
+↓
+PRODUCT EXPERIENCE
+
+
+====================================================
+00 — FOUNDATIONS
+====================================================
+
+Color
+Typography
+Font Family
+Font Size
+Font Weight
+Line Height
+Letter Spacing
+Spacing
+Grid
+Layout
+Container
+Breakpoints
+Responsive Grid
+Border
+Border Width
+Border Style
+Radius
+Shadow
+Elevation
+Opacity
+Blur
+Icon
+Icon Size
+Illustration
+Image
+Motion
+Animation
+Transition
+Duration
+Easing
+Z-Index
+Design Tokens
+Semantic Tokens
+Component Tokens
+Accessibility Tokens
+Responsive Tokens
+Theme
+Light Mode
+Dark Mode
+High Contrast
+Brand Tokens
+
+
+====================================================
+01 — CORE UI / ACTION COMPONENTS
+====================================================
+
+Button
+Primary Button
+Secondary Button
+Tertiary Button
+Ghost Button
+Text Button
+Link Button
+Destructive Button
+Icon Button
+Floating Action Button
+Split Button
+Button Group
+Button Toolbar
+Action Button
+Confirm Button
+Cancel Button
+Save Button
+Submit Button
+Reset Button
+Retry Button
+Refresh Button
+Undo Button
+Redo Button
+Copy Button
+Share Button
+Download Button
+Upload Button
+Print Button
+Export Button
+Import Button
+Edit Button
+Delete Button
+Archive Button
+Duplicate Button
+Move Button
+Add Button
+Remove Button
+Back Button
+Close Button
+More Button
+Overflow Button
+
+
+====================================================
+02 — FORM & INPUT
+====================================================
+
+Form
+Form Section
+Form Group
+Form Row
+Form Column
+Form Footer
+Form Header
+Form Summary
+Field
+Field Label
+Helper Text
+Required Indicator
+Optional Indicator
+Validation Message
+Error Message
+Success Message
+Warning Message
+Fieldset
+
+Text Input
+Textarea
+Number Input
+Currency Input
+Percentage Input
+Email Input
+Phone Input
+URL Input
+Password Input
+Search Input
+OTP Input
+PIN Input
+Code Input
+Masked Input
+Autocomplete Input
+Combobox
+
+Date Input
+Time Input
+Date-Time Input
+Month Input
+Year Input
+Date Range Input
+
+Rich Text Input
+Markdown Input
+Code Input
+Tag Input
+Token Input
+
+Input States
+Empty
+Filled
+Hover
+Focus
+Active
+Disabled
+Read Only
+Error
+Warning
+Success
+Loading
+  component chart 
+Tier 1 — must have
+* Bar
+* Line
+* Area
+* Stacked bar
+* Pie
+* Donut
+* Scatter
+* Histogram
+* Heatmap
+* Funnel
+* Waterfall
+* KPI + sparkline
+* Progress
+* Gauge
+* Table
+Tier 2 — common in enterprise/product dashboards
+* Treemap
+* Radar
+* Bubble
+* Box plot
+* Cohort
+* Sankey
+* Gantt
+* Timeline
+* Calendar heatmap
+* Pareto
+* Bullet
+* Target vs actual
+* Variance
+* Dual-axis
+Tier 3 — specialist
+* Candlestick
+* OHLC
+* Chord
+* Sunburst
+* Network graph
+* Dendrogram
+* Parallel coordinates
+* Voronoi
+* Streamgraph
+* Marimekko
+* Alluvial
+
+
+====================================================
+03 — SELECTION COMPONENTS
+====================================================
+
+Checkbox
+Checkbox Group
+Radio
+Radio Group
+Switch
+Toggle
+Toggle Button
+Segmented Control
+Select
+Multi Select
+Combobox
+Autocomplete
+Dropdown Select
+Selectable Card
+Selectable List
+Selection Toolbar
+Bulk Selection
+Range Selector
+Option Group
+
+
+====================================================
+04 — PICKER COMPONENTS
+====================================================
+
+Date Picker
+Date Range Picker
+Month Picker
+Year Picker
+Time Picker
+Date-Time Picker
+Calendar Picker
+Color Picker
+Country Picker
+Language Picker
+Currency Picker
+Address Picker
+Location Picker
+Account Picker
+User Picker
+Product Picker
+File Picker
+Emoji Picker
+Icon Picker
+Time Slot Picker
+Resource Picker
+Room Picker
+Seat Picker
+Branch Picker
+Store Picker
+
+
+====================================================
+05 — NAVIGATION
+====================================================
+
+Header
+Top Navigation
+Navbar
+Sidebar
+Side Navigation
+Navigation Rail
+Bottom Navigation
+Bottom Tab Bar
+Tabs
+Tab Bar
+Breadcrumb
+Pagination
+Stepper
+Progress Navigation
+Drawer
+Navigation Drawer
+Menu
+Submenu
+Mega Menu
+Anchor Navigation
+Back Navigation
+Page Header
+Section Navigation
+Command Navigation
+
+
+====================================================
+06 — MENU
+====================================================
+
+Dropdown Menu
+Context Menu
+Overflow Menu
+Action Menu
+Navigation Menu
+User Menu
+Command Menu
+Command Palette
+Menu Item
+Menu Group
+Menu Divider
+Checkbox Menu Item
+Radio Menu Item
+Nested Menu
+Submenu
+Quick Actions
+
+
+====================================================
+07 — CARDS
+====================================================
+
+Basic Card
+Content Card
+Action Card
+Interactive Card
+Selectable Card
+Profile Card
+Product Card
+Service Card
+Feature Card
+Summary Card
+KPI Card
+Statistic Card
+Pricing Card
+Comparison Card
+Media Card
+Article Card
+Notification Card
+Status Card
+Recommendation Card
+Empty Card
+Horizontal Card
+Vertical Card
+Expandable Card
+Collapsible Card
+Dashboard Card
+Transaction Card
+Account Card
+Order Card
+Policy Card
+Task Card
+Case Card
+
+
+====================================================
+08 — LISTS
+====================================================
+
+Basic List
+List Item
+One-Line List
+Two-Line List
+Three-Line List
+Avatar List
+Icon List
+Action List
+Selectable List
+Expandable List
+Grouped List
+Nested List
+Checklist
+Task List
+Search Result List
+Activity List
+Notification List
+Transaction List
+Conversation List
+User List
+Member List
+Contact List
+File List
+Document List
+Order List
+Product List
+Timeline List
+
+
+====================================================
+09 — TABLE / DATA
+====================================================
+
+Table
+Data Table
+Data Grid
+Sortable Table
+Filterable Table
+Selectable Table
+Editable Table
+Expandable Table
+Tree Table
+Comparison Table
+Pivot Table
+Financial Table
+Transaction Table
+Schedule Table
+
+Table Pagination
+Column Selector
+Column Sorting
+Column Filtering
+Row Selection
+Bulk Actions
+Row Actions
+Inline Editing
+Fixed Header
+Fixed Columns
+Resizable Columns
+Column Reordering
+Table Search
+Table Export
+Table Empty State
+Table Loading State
+Table Error State
+
+
+====================================================
+10 — STATUS
+====================================================
+
+Badge
+Tag
+Chip
+Pill
+Label
+Status Dot
+Status Indicator
+Counter
+Notification Badge
+Priority Indicator
+Severity Indicator
+Risk Indicator
+Availability Indicator
+Progress Status
+Verification Badge
+Online Status
+Offline Status
+
+Status Values
+
+Draft
+Active
+Inactive
+Pending
+Processing
+Approved
+Rejected
+Completed
+Failed
+Cancelled
+Expired
+Archived
+Scheduled
+Paused
+Suspended
+Blocked
+In Review
+Requires Action
+Verified
+Unverified
+
+
+====================================================
+11 — FEEDBACK
+====================================================
+
+Alert
+Banner
+Inline Alert
+Toast
+Snackbar
+Notification
+Success Message
+Error Message
+Warning Message
+Info Message
+Confirmation
+Validation Message
+System Message
+Announcement
+Maintenance Message
+Security Alert
+Permission Alert
+
+
+====================================================
+12 — LOADING
+====================================================
+
+Spinner
+Circular Progress
+Linear Progress
+Progress Bar
+Progress Indicator
+Skeleton
+Skeleton Text
+Skeleton Card
+Skeleton Table
+Skeleton List
+Skeleton Image
+Shimmer
+Loading Overlay
+Loading Button
+Full Page Loading
+Pull To Refresh
+Progress Step
+
+
+====================================================
+13 — EMPTY / ERROR
+====================================================
+
+Empty State
+No Data State
+No Results State
+No Search Results
+First Use State
+Getting Started State
+Error State
+Network Error
+Server Error
+Permission Error
+404
+403
+500
+Timeout
+Session Expired
+Offline State
+Maintenance State
+Retry State
+Access Denied
+Something Went Wrong
+Connection Lost
+
+
+====================================================
+14 — MODAL / OVERLAY
+====================================================
+
+Modal
+Dialog
+Alert Dialog
+Confirmation Dialog
+Full Screen Modal
+Bottom Sheet
+Action Sheet
+Side Sheet
+Drawer
+Popover
+Tooltip
+Context Popover
+Lightbox
+Image Viewer
+Document Viewer
+Video Viewer
+Preview Overlay
+Confirmation Overlay
+
+
+====================================================
+15 — GUIDANCE / HELP
+====================================================
+
+Tooltip
+Rich Tooltip
+Popover
+Info Tooltip
+Help Tooltip
+Coachmark
+Guided Tooltip
+Product Tour
+Walkthrough
+Onboarding Hint
+Contextual Help
+FAQ Popover
+Feature Discovery
+What's New
+Inline Help
+Help Panel
+
+
+====================================================
+16 — SEARCH
+====================================================
+
+Search Bar
+Search Field
+Search Button
+Search Suggestion
+Autocomplete
+Recent Search
+Search History
+Trending Search
+Search Result
+Search Result Group
+Search Filter
+Search Sort
+Search Scope
+Saved Search
+Advanced Search
+Global Search
+Voice Search
+Semantic Search
+AI Search
+Search Highlight
+Search Empty State
+Search Result Preview
+
+
+====================================================
+17 — FILTER / SORT
+====================================================
+
+Filter Button
+Filter Panel
+Filter Drawer
+Filter Chip
+Filter Group
+Advanced Filter
+Date Filter
+Range Filter
+Category Filter
+Status Filter
+Checkbox Filter
+Multi Select Filter
+Search Filter
+Location Filter
+Price Filter
+Saved Filter
+Active Filter Summary
+Clear Filter
+Clear All
+Sort Button
+Sort Menu
+Sort Chip
+Sort Direction
+Group By
+View Switcher
+
+
+====================================================
+18 — CHARTS / DATA VISUALISATION
+====================================================
+
+Line Chart
+Area Chart
+Bar Chart
+Column Chart
+Stacked Bar Chart
+Stacked Column Chart
+Grouped Bar Chart
+Scatter Plot
+Histogram
+Pie Chart
+Donut Chart
+Treemap
+Bubble Chart
+Gauge
+Meter
+Progress Chart
+Goal Chart
+Funnel Chart
+Waterfall Chart
+Timeline Chart
+Calendar Heatmap
+Gantt Chart
+Candlestick Chart
+OHLC Chart
+Portfolio Chart
+Performance Chart
+Trend Chart
+Sparkline
+Radar Chart
+Heatmap
+KPI Visualization
+
+
+====================================================
+19 — CHART CONTROLS
+====================================================
+
+Chart Legend
+Chart Tooltip
+Data Point
+Axis
+Grid
+Time Range
+Date Range
+Comparison
+Benchmark
+Zoom
+Pan
+Chart Filter
+Chart Toggle
+Chart Export
+Full Screen Chart
+Data Table View
+Chart Type Selector
+Metric Selector
+Period Selector
+Drill Down
+Drill Up
+
+
+====================================================
+20 — AVATAR / IDENTITY
+====================================================
+
+Avatar
+Avatar Group
+Initial Avatar
+Profile Image
+Profile
+Profile Header
+User Identity
+User Card
+Organisation
+Organisation Card
+Team
+Team Card
+Department
+Role
+Verified Identity
+Online Presence
+Offline Presence
+Away Status
+User Status
+Customer Profile
+Employee Profile
+Contact Profile
+
+
+====================================================
+21 — MEDIA
+====================================================
+
+Image
+Thumbnail
+Image Gallery
+Carousel
+Image Viewer
+Lightbox
+Video
+Video Player
+Audio Player
+Audio Waveform
+Illustration
+Logo
+Media Card
+Media Gallery
+Media Uploader
+Media Preview
+Image Cropper
+Image Editor
+File Preview
+
+
+====================================================
+22 — FILE / DOCUMENT
+====================================================
+
+File Upload
+Drag & Drop Upload
+File Picker
+File Card
+File List
+File Preview
+Document Preview
+PDF Preview
+Image Preview
+Attachment
+Attachment List
+Upload Progress
+Download
+Rename
+Replace
+Delete
+File Version
+Version History
+Document Metadata
+Document Status
+Document Approval
+Document Signature
+Document Viewer
+
+
+====================================================
+23 — COMMUNICATION
+====================================================
+
+Chat
+Chat Bubble
+Message
+Conversation
+Conversation List
+Message Composer
+Reply
+Reaction
+Mention
+Attachment
+Emoji
+Typing Indicator
+Read Receipt
+Delivery Receipt
+Voice Message
+Voice Call
+Video Call
+Contact Card
+Message Status
+Message Thread
+Internal Note
+System Message
+AI Message
+
+
+====================================================
+24 — NOTIFICATIONS
+====================================================
+
+Notification Bell
+Notification Badge
+Notification Item
+Notification Panel
+Notification Drawer
+Push Notification
+Email Notification
+SMS Notification
+System Notification
+Security Notification
+Reminder
+Announcement
+Notification Preference
+Notification Group
+Notification History
+Notification Center
+
+
+====================================================
+25 — CALENDAR / SCHEDULING
+====================================================
+
+Calendar
+Month Calendar
+Week Calendar
+Day Calendar
+Agenda
+Event
+Event Card
+Time Slot
+Schedule
+Availability
+Booking
+Recurring Booking
+Reminder
+Countdown
+Timeline
+Resource Calendar
+Conflict Indicator
+Appointment
+Meeting
+Schedule Selector
+Time Slot Selector
+Availability Calendar
+
+
+====================================================
+26 — PEOPLE / ORGANISATION
+====================================================
+
+User
+User Card
+Employee
+Customer
+Contact
+Team
+Organisation
+Department
+Role
+Permission
+Member List
+Organisation Chart
+User Selector
+Assignee
+Approver
+Owner
+Reviewer
+Manager
+Stakeholder
+Participant
+Guest
+
+
+====================================================
+27 — DASHBOARD
+====================================================
+
+Dashboard
+Dashboard Header
+KPI
+Metric
+Statistic
+Summary
+Scorecard
+Widget
+Chart Widget
+Table Widget
+Activity Widget
+Alert Widget
+Goal Widget
+Progress Widget
+Recommendation Widget
+Dashboard Filter
+Dashboard Date Selector
+Custom Widget
+Widget Selector
+Dashboard Builder
+Drag & Drop Dashboard
+Dashboard Layout
+Dashboard Sharing
+
+
+====================================================
+28 — WORKFLOW
+====================================================
+
+Workflow
+Workflow Step
+Trigger
+Condition
+Action
+Branch
+Approval
+Assignment
+Automation
+Rule
+Rule Builder
+Workflow Builder
+Status
+History
+Execution Log
+Exception
+Retry
+Escalation
+Dependency
+Workflow Timeline
+Workflow Status
+Workflow Detail
+
+
+====================================================
+29 — TASK / PROJECT
+====================================================
+
+Task
+Subtask
+Checklist
+Project
+Project Card
+Milestone
+Dependency
+Priority
+Assignee
+Due Date
+Progress
+Kanban Board
+Board
+Column
+Timeline
+Gantt
+Activity
+Comment
+Attachment
+Task Status
+Project Status
+Project Member
+Project Overview
+
+
+====================================================
+30 — APPROVAL
+====================================================
+
+Approval Request
+Approver
+Approval Card
+Approval Status
+Approve
+Reject
+Request Changes
+Delegate
+Escalate
+Approval Comment
+Approval History
+Approval Chain
+Approval Step
+Approval Deadline
+Approval Reminder
+
+
+====================================================
+31 — AUTHENTICATION
+====================================================
+
+Login
+Signup
+Logout
+Password
+PIN
+OTP
+Verification
+Passkey
+Biometric
+Face Verification
+Fingerprint Verification
+Device Verification
+Trusted Device
+Session Timeout
+Security Challenge
+CAPTCHA
+Account Recovery
+Password Reset
+PIN Reset
+Email Verification
+Phone Verification
+Identity Verification
+
+
+====================================================
+32 — SECURITY / PRIVACY
+====================================================
+
+Security Warning
+Permission
+Consent
+Privacy Notice
+Terms
+Data Sharing
+Masked Data
+Show / Hide Data
+Verification
+Identity Verification
+Access Control
+Role Permission
+Security Status
+Audit Trail
+Activity Log
+Session Management
+Device Management
+Security Settings
+Privacy Settings
+Data Access
+Data Retention
+
+
+====================================================
+33 — LOCATION
+====================================================
+
+Map
+Map Marker
+Marker Cluster
+Location Picker
+Address Picker
+Address Card
+Branch Locator
+Store Locator
+Distance
+Directions
+Current Location
+Geolocation
+Delivery Location
+Service Area
+Radius
+Route
+Route Map
+Location Search
+Branch Selector
+Store Selector
+
+
+====================================================
+34 — COMMERCE
+====================================================
+
+Product
+Product Card
+Product Gallery
+Product Variant
+Product Options
+Product Specification
+Price
+Discount
+Stock Status
+Rating
+Review
+Wishlist
+Compare Product
+Shopping Cart
+Cart Item
+Quantity Selector
+Coupon
+Promotion
+Bundle
+Recommended Product
+Recently Viewed
+Checkout
+Shipping Address
+Delivery Method
+Order Summary
+Tax
+Shipping Fee
+Total
+Order Review
+Order Confirmation
+Order Status
+Shipment Tracking
+Return Request
+Refund Status
+Replacement
+
+
+====================================================
+35 — PAYMENT
+====================================================
+
+Payment Form
+Payment Method
+Payment Method Selector
+Card Input
+Bank Selector
+Wallet
+QR Payment
+Payment Link
+Amount Input
+Fee
+Tax
+Discount
+Subtotal
+Total
+Payment Review
+Payment Confirmation
+Payment Status
+Payment Failure
+Payment Receipt
+Refund
+Refund Status
+Recurring Payment
+Payment History
+Transaction Detail
+
+
+====================================================
+36 — FINANCIAL DATA
+====================================================
+
+Currency
+Amount
+Balance
+Available Balance
+Price
+Percentage
+Rate
+Interest Rate
+Fee
+Tax
+Discount
+Profit
+Loss
+Revenue
+Cost
+Budget
+Forecast
+Actual
+Variance
+ROI
+Growth
+Change
+Return
+Yield
+Exchange Rate
+Currency Converter
+
+
+====================================================
+37 — AI COMPONENTS
+====================================================
+
+AI Assistant
+AI Chat
+AI Search
+AI Answer
+AI Prompt Input
+Prompt Suggestion
+Suggested Prompts
+AI Response
+Streaming Response
+Thinking Indicator
+AI Recommendation
+AI Insight
+AI Summary
+Generated Content
+Generated Image
+Generated Data
+Confidence Indicator
+Source
+Citation
+AI Feedback
+Regenerate
+Copy AI Response
+Accept
+Reject
+Edit AI Output
+Human Handoff
+AI Disclaimer
+AI Error
+AI Empty State
+AI Loading
+AI Tool Call
+AI Action
+AI Automation
+Agent Status
+Agent Activity
+Agent Approval
+AI Decision
+AI Explanation
+AI Memory
+AI Context
+AI Personalisation
+
+
+====================================================
+38 — RICH TEXT / CONTENT
+====================================================
+
+Rich Text Editor
+Markdown Editor
+Heading
+Paragraph
+Quote
+Callout
+Code Block
+Inline Code
+Ordered List
+Unordered List
+Checklist
+Mention
+Link
+Inline Image
+Attachment
+Comment
+Annotation
+Highlight
+Footnote
+Table Editor
+Content Block
+Content Card
+Article
+Article Metadata
+
+
+====================================================
+39 — ACCESSIBILITY
+====================================================
+
+Focus Ring
+Skip Link
+Screen Reader Label
+Keyboard Navigation
+Focus Trap
+Accessible Modal
+Accessible Tooltip
+Accessible Form
+Accessible Table
+Accessible Chart
+Reduced Motion
+High Contrast
+Touch Target
+Error Announcement
+Live Region
+Keyboard Shortcut
+Accessible Navigation
+Accessible Status
+Accessible Validation
+Accessible Data Visualization
+
+
+====================================================
+40 — INDUSTRY-AGNOSTIC COMPLEX COMPONENTS
+====================================================
+
+Master Detail
+Split View
+Comparison View
+Bulk Action
+Multi Select Toolbar
+Activity Timeline
+Audit Trail
+Version History
+Change Log
+Approval Flow
+Status Workflow
+Kanban
+Calendar
+Gantt
+Resource Planner
+Dashboard Builder
+Form Builder
+Page Builder
+Rule Builder
+Workflow Builder
+Search Builder
+Filter Builder
+Report Builder
+Data Export
+Data Import
+Import Wizard
+Export Wizard
+Onboarding Wizard
+Configuration Builder
+Permission Matrix
+Role Builder
+Notification Center
+Command Center
+Operations Console
+Admin Console
+
+
+====================================================
+41 — BANKING & FINANCIAL SERVICES
+====================================================
+
+ACCOUNT / CUSTOMER
+
+Account Summary
+Account Selector
+Account Balance
+Available Balance
+Current Balance
+Account Number
+Account Details
+Account Relationship
+Joint Account
+Beneficiary
+Nominee
+Account Status
+Account Type
+Account Opening
+Account Closure
+Account Switcher
+Customer Relationship
+Customer Portfolio
+
+
+MONEY MOVEMENT
+
+Transfer Form
+Transfer Method Selector
+From Account
+To Account
+Amount Input
+Transfer Limit
+Transfer Fee
+Transfer Review
+Transfer Confirmation
+Transfer Receipt
+Scheduled Transfer
+Recurring Transfer
+Transfer Status
+Transfer History
+Beneficiary Management
+Transfer Verification
+
+
+PAYMENTS
+
+Payment Form
+Bill Payment
+Payment Method
+Payee Selector
+National real-time payment
+National QR payment
+QR Payment
+Payment Link
+Payment Review
+Payment Confirmation
+Payment Receipt
+Payment History
+Recurring Payment
+Payment Status
+
+
+CARDS
+
+Card Selector
+Card Preview
+Card Details
+Card Status
+Freeze Card
+Unfreeze Card
+Spending Limit
+Transaction Limit
+Card Activation
+PIN Management
+Replace Card
+Card Transaction
+Card Settings
+Card Security
+Card Delivery
+
+
+LOANS
+
+Loan Summary
+Loan Calculator
+Loan Amount
+Interest Rate
+Tenure Selector
+Monthly Repayment
+Eligibility Checker
+Loan Application
+Loan Document Upload
+Loan Application Status
+Repayment Schedule
+Early Settlement
+Outstanding Balance
+Loan Disbursement
+Loan Payment
+
+
+WEALTH / INVESTMENT
+
+Portfolio Summary
+Portfolio Selector
+Asset Allocation
+Investment Account
+Fund Selector
+Investment Product Card
+Risk Profile
+Risk Assessment
+Investment Goal
+Investment Goal Card
+Performance Chart
+Return
+Profit
+Loss
+Holdings
+Transaction History
+Buy Order
+Sell Order
+Investment Review
+Investment Confirmation
+Investment Summary
+Investment Projection
+Portfolio Allocation
+Fund Comparison
+Market Performance
+Dividend
+Capital Gain
+Investment Statement
+
+
+COMPLIANCE
+
+KYC Form
+Identity Verification
+Risk Rating
+AML Alert
+Suspicious Transaction
+Source of Funds
+Beneficial Owner
+Compliance Review
+Compliance Status
+Audit Trail
+Transaction Monitoring
+Customer Verification
+Document Verification
+Risk Assessment
+
+
+BANKING PATTERNS
+
+Open Account
+Transfer Money
+Pay Bill
+Send Money
+Receive Money
+Add Beneficiary
+Manage Card
+Apply Loan
+Invest Money
+Review Portfolio
+Update Personal Information
+Verify Identity
+Transaction Dispute
+Statement Download
+
+
+====================================================
+42 — FINTECH
+====================================================
+
+Wallet Balance
+Wallet Activity
+Cash In
+Cash Out
+Add Money
+Withdraw Money
+P2P Transfer
+Merchant Payment
+Payment Request
+Payment Link
+QR Payment
+Split Payment
+Transaction Timeline
+Transaction Detail
+Fee Breakdown
+Exchange Rate
+Currency Converter
+Verification Flow
+Identity Check
+Fraud Alert
+Spending Insights
+Financial Goal
+Savings Goal
+Referral
+Cashback
+Rewards
+Wallet Security
+Wallet Limit
+Wallet Verification
+Funding Source
+Linked Account
+Virtual Card
+Digital Card
+
+
+====================================================
+43 — INSURANCE
+====================================================
+
+POLICY
+
+Policy Card
+Policy Summary
+Coverage Summary
+Premium Summary
+Policy Status
+Policy Details
+Beneficiary
+Insured Person
+Coverage Selector
+Add-on
+Rider
+Renewal
+Policy Documents
+Policy Number
+Policy Term
+Premium Schedule
+
+
+CLAIMS
+
+Claim Form
+Claim Type
+Incident Details
+Claimant
+Supporting Documents
+Photo Evidence
+Claim Timeline
+Claim Status
+Adjuster Assignment
+Claim Assessment
+Settlement
+Claim Decision
+Claim Amount
+Claim History
+Claim Appeal
+
+
+UNDERWRITING
+
+Risk Assessment
+Underwriting Questionnaire
+Medical Information
+Asset Information
+Risk Score
+Premium Calculation
+Underwriting Decision
+Coverage Recommendation
+
+
+====================================================
+44 — HEALTHCARE
+====================================================
+
+PATIENT
+
+Patient Profile
+Patient Summary
+Patient ID
+Medical History
+Allergies
+Medication List
+Emergency Contact
+Insurance Information
+Patient Timeline
+Medical Record
+Care Team
+
+
+APPOINTMENT
+
+Appointment Booking
+Doctor Selector
+Specialty Selector
+Date / Time Slot
+Availability
+Appointment Summary
+Appointment Confirmation
+Reschedule
+Cancellation
+Appointment Reminder
+Waiting Time
+Teleconsultation
+
+
+CLINICAL
+
+Vital Signs
+Blood Pressure
+Temperature
+Heart Rate
+Oxygen Level
+Weight
+Height
+Diagnosis
+Symptoms
+Clinical Notes
+Prescription
+Medication
+Lab Result
+Medical Test
+Treatment Plan
+Care Plan
+Clinical Assessment
+Patient Risk
+
+
+HEALTHCARE WORKFLOW
+
+Patient Queue
+Triage
+Waiting Room
+Doctor Queue
+Consultation Status
+Referral
+Discharge Summary
+Follow-up
+Admission
+Transfer
+Bed Assignment
+Care Plan
+
+
+PRIVACY
+
+Consent
+Medical Record Access
+Data Sharing
+Privacy Notice
+Access Audit
+Patient Consent
+Record History
+
+
+====================================================
+45 — PHARMACY
+====================================================
+
+Medicine
+Medicine Card
+Prescription
+Prescription Item
+Dosage
+Frequency
+Medication Schedule
+Refill
+Refill Reminder
+Drug Interaction
+Allergy Warning
+Stock Status
+Pharmacy Locator
+Pickup
+Delivery
+Pharmacist
+Order
+Order Status
+Prescription Upload
+
+
+====================================================
+46 — E-COMMERCE
+====================================================
+
+PRODUCT
+
+Product Card
+Product Gallery
+Product Variant
+Product Options
+Product Specification
+Price
+Discount
+Stock Status
+Rating
+Review
+Wishlist
+Compare Product
+Product Recommendation
+Recently Viewed
+Related Product
+Bundle
+Product Badge
+
+
+SHOPPING
+
+Cart
+Cart Item
+Quantity Selector
+Coupon
+Promotion
+Bundle
+Wishlist
+Save For Later
+Gift Option
+Recommended Product
+
+
+CHECKOUT
+
+Shipping Address
+Billing Address
+Delivery Method
+Payment Method
+Order Summary
+Tax
+Shipping Fee
+Discount
+Total
+Order Review
+Order Confirmation
+
+
+ORDER
+
+Order Card
+Order Status
+Order Timeline
+Shipment Tracking
+Delivery Status
+Return Request
+Refund Status
+Replacement
+Cancellation
+Order History
+Invoice
+
+
+====================================================
+47 — RETAIL
+====================================================
+
+Store Locator
+Store Card
+Store Hours
+Product Availability
+Stock Level
+Pickup Location
+Click & Collect
+POS Cart
+POS Product Search
+Barcode Scanner
+Receipt
+Refund
+Exchange
+Discount
+Loyalty Account
+Membership
+Customer Profile
+Staff Mode
+Store Inventory
+Store Transfer
+Product Scanner
+Price Checker
+
+
+====================================================
+48 — SAAS / B2B
+====================================================
+
+WORKSPACE
+
+Workspace Selector
+Organisation
+Team
+Member
+Role
+Permission
+Subscription
+Plan
+Usage
+Billing
+API Key
+
+
+PRODUCT
+
+Feature
+Feature Flag
+Integration
+API
+Webhook
+Automation
+Rule
+Workflow
+Activity Log
+Usage Limit
+Quota
+
+
+ADMIN
+
+Admin Dashboard
+User Management
+Permission Matrix
+Role Builder
+Audit Log
+Usage Analytics
+Billing History
+System Settings
+Organisation Settings
+Security Settings
+Integration Settings
+
+
+====================================================
+49 — SALES / CRM
+====================================================
+
+Lead
+Lead Card
+Lead Profile
+Contact
+Account
+Opportunity
+Deal
+Deal Card
+Pipeline
+Pipeline Stage
+Deal Value
+Probability
+Forecast
+Activity
+Call Log
+Email Log
+Meeting
+Task
+Follow-up
+Quote
+Proposal
+Contract
+Sales Team
+Account Owner
+Customer Timeline
+Sales Forecast
+Revenue Target
+
+
+====================================================
+50 — MARKETING
+====================================================
+
+Campaign
+Campaign Card
+Audience
+Segment
+Persona
+Customer Segment
+Content
+Creative Asset
+Ad
+Channel
+Campaign Budget
+Spend
+Conversion
+Attribution
+Funnel
+A/B Test
+Experiment
+Marketing Calendar
+Email Campaign
+Social Post
+Performance Dashboard
+Marketing Goal
+Campaign Status
+Campaign Timeline
+Content Calendar
+
+
+====================================================
+51 — CUSTOMER SUPPORT
+====================================================
+
+Support Ticket
+Case
+Case Status
+Priority
+SLA
+Queue
+Agent
+Customer Profile
+Conversation
+Contact History
+Knowledge Article
+Suggested Answer
+Macro
+Escalation
+Assignment
+Internal Note
+Customer Reply
+Resolution
+CSAT
+NPS
+AI Copilot
+Ticket Timeline
+Ticket Category
+Ticket Tag
+SLA Timer
+Escalation Timer
+
+
+====================================================
+52 — HR / RECRUITING
+====================================================
+
+EMPLOYEE
+
+Employee Profile
+Employee Card
+Organisation
+Department
+Job Role
+Manager
+Employment Status
+Employee Timeline
+Employee Directory
+Employee Documents
+
+
+RECRUITMENT
+
+Job Listing
+Candidate Card
+Candidate Profile
+Application
+Resume
+Interview
+Interview Panel
+Interview Scorecard
+Candidate Stage
+Offer
+Hiring Decision
+Recruitment Pipeline
+Candidate Timeline
+Candidate Communication
+
+
+EMPLOYEE LIFECYCLE
+
+Onboarding
+Offboarding
+Leave Request
+Attendance
+Performance Review
+Goals
+Feedback
+Learning
+Compensation
+Promotion
+Employee Benefits
+Expense Claim
+
+
+====================================================
+53 — FINANCE / ACCOUNTING
+====================================================
+
+Account
+Ledger
+Journal Entry
+Invoice
+Bill
+Receipt
+Payment
+Expense
+Reimbursement
+Purchase Order
+Vendor
+Customer
+Tax
+Budget
+Forecast
+Actual
+Variance
+Profit & Loss
+Balance Sheet
+Cash Flow
+Reconciliation
+Approval
+Audit Trail
+Cost Centre
+General Ledger
+Accounts Payable
+Accounts Receivable
+Financial Statement
+Expense Report
+Budget Allocation
+
+
+====================================================
+54 — LEGAL / COMPLIANCE
+====================================================
+
+Case
+Matter
+Client
+Contact
+Lawyer
+Document
+Contract
+Clause
+Obligation
+Deadline
+Hearing
+Court
+Evidence
+Approval
+Review
+Version
+Signature
+Compliance Status
+Risk
+Audit Trail
+Legal Timeline
+Case Assignment
+Case Status
+Contract Status
+Renewal
+Expiration
+
+
+====================================================
+55 — GOVERNMENT
+====================================================
+
+Citizen Profile
+Citizen ID
+Application
+Application Status
+Case
+Case Officer
+Service Request
+Eligibility
+Document Submission
+Verification
+Appointment
+Queue
+Permit
+Licence
+Tax
+Benefit
+Payment
+Complaint
+Appeal
+Case History
+Government Service
+Application Timeline
+Officer Assignment
+
+
+====================================================
+56 — EDUCATION
+====================================================
+
+Student Profile
+Student ID
+Course
+Programme
+Class
+Teacher
+Semester
+Enrollment
+Academic History
+Lesson
+Assignment
+Quiz
+Exam
+Grade
+Submission
+Feedback
+Attendance
+Progress
+Certificate
+Learning Path
+Course Progress
+Class Schedule
+Timetable
+Student Result
+
+
+====================================================
+57 — LOGISTICS / SUPPLY CHAIN
+====================================================
+
+SHIPMENT
+
+Shipment Card
+Shipment Status
+Tracking Number
+Tracking Timeline
+Origin
+Destination
+ETA
+Delivery Status
+Proof of Delivery
+Exception
+Shipment History
+Shipment Route
+
+
+WAREHOUSE
+
+Warehouse
+Inventory
+Stock Level
+SKU
+Bin Location
+Picking
+Packing
+Dispatch
+Receiving
+Stock Movement
+Warehouse Map
+Inventory Adjustment
+Stock Transfer
+
+
+FLEET
+
+Vehicle
+Driver
+Route
+GPS Location
+Trip
+Stop
+Delivery Queue
+Vehicle Status
+Driver Status
+Driver Assignment
+Vehicle Tracking
+Fleet Dashboard
+
+
+====================================================
+58 — MANUFACTURING
+====================================================
+
+Machine
+Machine Status
+Production Line
+Production Order
+Work Order
+Workstation
+Operator
+Material
+Inventory
+Batch
+Lot
+Quality Check
+Inspection
+Defect
+Maintenance
+Downtime
+Production Target
+Production Output
+OEE
+Safety Alert
+Factory Dashboard
+Production Schedule
+Machine Monitoring
+Maintenance Schedule
+Work Instruction
+
+
+====================================================
+59 — AUTOMOTIVE
+====================================================
+
+VEHICLE
+
+Vehicle Card
+Vehicle Profile
+VIN
+Mileage
+Vehicle Status
+Fuel
+Battery
+Charging Status
+Service History
+Warranty
+Recall
+Vehicle Health
+Vehicle Location
+
+
+SERVICE
+
+Service Booking
+Workshop
+Technician
+Service Package
+Service Estimate
+Repair Status
+Parts
+Labour
+Service Invoice
+Service History
+Maintenance Reminder
+
+
+EV
+
+Battery Status
+Range
+Charging
+Charging Station
+Charging History
+Energy Usage
+Charging Schedule
+Charging Cost
+
+
+====================================================
+60 — REAL ESTATE
+====================================================
+
+Property Card
+Property Gallery
+Property Type
+Property Price
+Availability
+Unit Selector
+Floor Plan
+Location
+Facilities
+Property Comparison
+Viewing Booking
+Agent
+Inquiry
+Application
+Tenancy
+Lease
+Rental Payment
+Property Maintenance
+Property Status
+Property Listing
+Unit Availability
+Mortgage Calculator
+
+
+====================================================
+61 — TRAVEL / HOSPITALITY
+====================================================
+
+BOOKING
+
+Booking Card
+Reservation
+Guest
+Room
+Room Type
+Availability
+Check-in
+Check-out
+Booking Modification
+Cancellation
+Confirmation
+Booking History
+Guest Request
+
+
+TRAVEL
+
+Flight
+Passenger
+Boarding Pass
+Seat Selector
+Baggage
+Gate
+Departure
+Arrival
+Travel Timeline
+Trip Itinerary
+Travel Document
+Flight Status
+
+
+HOTEL
+
+Hotel Card
+Room Selector
+Amenities
+Rate
+Guest Request
+Housekeeping Status
+Service Request
+Room Status
+Hotel Check-in
+Hotel Check-out
+Guest Profile
+
+
+====================================================
+62 — TELECOM
+====================================================
+
+Customer Account
+Mobile Number
+SIM
+eSIM
+Plan
+Add-on
+Usage
+Data Usage
+Voice Usage
+SMS Usage
+Billing
+Invoice
+Payment
+Network Status
+Coverage Map
+Outage
+Service Request
+Device
+Upgrade
+Contract
+Plan Comparison
+Usage Alert
+Data Package
+
+
+====================================================
+63 — ENERGY / UTILITIES
+====================================================
+
+Customer Account
+Meter
+Meter Reading
+Usage
+Consumption
+Tariff
+Bill
+Payment
+Outage
+Service Area
+Service Request
+Energy Goal
+Usage Comparison
+Carbon Footprint
+Solar Generation
+Consumption Forecast
+Energy Dashboard
+Usage Alert
+Meter History
+Bill Breakdown
+
+
+====================================================
+64 — CONSTRUCTION
+====================================================
+
+Project
+Site
+Building
+Floor
+Work Package
+Contractor
+Subcontractor
+Worker
+Material
+Equipment
+Drawing
+Revision
+Inspection
+Safety Incident
+Permit
+Task
+Progress
+Milestone
+Variation Order
+Cost
+Site Report
+Project Schedule
+Construction Timeline
+Site Photo
+Defect
+RFI
+Change Order
+
+
+====================================================
+65 — RESTAURANT / F&B
+====================================================
+
+Menu
+Menu Item
+Category
+Modifier
+Add-on
+Dietary Tag
+Table
+Table Availability
+Reservation
+Waitlist
+Queue
+Order
+Order Status
+Kitchen Order
+Kitchen Display
+Delivery
+Pickup
+Loyalty
+Promotion
+Payment
+Receipt
+Table Assignment
+Order Modification
+Kitchen Status
+Food Preparation Status
+
+
+====================================================
+66 — MEDIA / ENTERTAINMENT
+====================================================
+
+Content
+Content Card
+Episode
+Season
+Video
+Audio
+Playlist
+Watchlist
+Subscription
+Creator
+Channel
+Follower
+Comment
+Reaction
+Rating
+Review
+Media Player
+Playback Controls
+Transcript
+Content Recommendation
+Continue Watching
+Download
+Content Status
+
+
+====================================================
+67 — PROFESSIONAL SERVICES
+====================================================
+
+Client
+Project
+Engagement
+Consultant
+Team
+Resource
+Task
+Deliverable
+Milestone
+Timesheet
+Billing
+Invoice
+Expense
+Proposal
+Statement of Work
+Contract
+Approval
+Client Review
+Project Status
+Project Timeline
+Utilisation
+Capacity
+
+
+====================================================
+68 — MARINE / SHIPPING
+====================================================
+
+Vessel
+Vessel Profile
+Vessel Status
+Voyage
+Port
+Port Call
+Route
+Cargo
+Container
+Shipment
+Crew
+Crew Member
+Manifest
+ETA
+ETD
+AIS Position
+Weather
+Fuel
+Engine Status
+Maintenance
+Inspection
+Safety Incident
+Compliance
+Certificate
+Docking
+Berth
+Port Schedule
+
+
+====================================================
+69 — AVIATION
+====================================================
+
+Aircraft
+Flight
+Passenger
+Crew
+Airport
+Terminal
+Gate
+Boarding Pass
+Seat
+Baggage
+Check-in
+Boarding
+Departure
+Arrival
+Flight Status
+Delay
+Cancellation
+Aircraft Status
+Crew Schedule
+Maintenance
+Safety Alert
+Route
+Airport Map
+
+
+====================================================
+70 — AGRICULTURE
+====================================================
+
+Farm
+Field
+Crop
+Crop Cycle
+Planting
+Harvest
+Yield
+Weather
+Soil
+Irrigation
+Fertiliser
+Pesticide
+Equipment
+Livestock
+Animal
+Health Status
+Farm Worker
+Task
+Inventory
+Market Price
+Production Forecast
+Farm Dashboard
+
+
+====================================================
+71 — SECURITY
+====================================================
+
+Incident
+Security Alert
+Threat
+Risk
+Access Request
+Access Control
+Visitor
+Visitor Pass
+Guard
+Patrol
+Checkpoint
+Camera
+Device
+Alarm
+Event
+Investigation
+Case
+Evidence
+Audit Log
+Security Status
+Emergency Alert
+
+
+====================================================
+72 — PROPERTY MANAGEMENT
+====================================================
+
+Property
+Building
+Unit
+Tenant
+Lease
+Rent
+Payment
+Maintenance Request
+Work Order
+Contractor
+Inspection
+Utility
+Meter
+Notice
+Move In
+Move Out
+Amenity
+Facility
+Visitor
+Parking
+Access Card
+Property Dashboard
+
+
+====================================================
+73 — UNIVERSAL INDUSTRY PATTERNS
+====================================================
+
+Search
+Browse
+Filter
+Compare
+Select
+Create
+Edit
+Delete
+Submit
+Review
+Approve
+Reject
+Pay
+Transfer
+Book
+Reserve
+Track
+Upload
+Download
+Share
+Invite
+Assign
+Escalate
+Resolve
+Report
+Export
+Import
+Configure
+Manage
+Monitor
+Analyse
+Notify
+Verify
+Authenticate
+Onboard
+Offboard
+Schedule
+Cancel
+Reschedule
+Renew
+Refund
+Return
+Dispute
+Appeal
+
+
+====================================================
+74 — COMMON ENTERPRISE OBJECTS
+====================================================
+
+User
+Customer
+Employee
+Organisation
+Team
+Department
+Account
+Product
+Service
+Order
+Transaction
+Payment
+Document
+Case
+Ticket
+Task
+Project
+Workflow
+Approval
+Request
+Application
+Contract
+Asset
+Location
+Event
+Appointment
+Booking
+Subscription
+Policy
+Claim
+Invoice
+Report
+Notification
+Message
+Activity
+Audit
+Risk
+Compliance
+Permission
+
+
+====================================================
+75 — COMPONENT → PATTERN → INDUSTRY MAPPING
+====================================================
+
+BUTTON
+→ Action Pattern
+→ Banking Transfer
+→ Healthcare Appointment
+→ E-commerce Checkout
+
+FORM
+→ Form Submission Pattern
+→ Loan Application
+→ Insurance Claim
+→ Government Application
+
+DATE PICKER
+→ Scheduling Pattern
+→ Doctor Appointment
+→ Hotel Booking
+→ Service Booking
+
+TABLE
+→ Data Management Pattern
+→ Financial Transactions
+→ Patient Records
+→ Inventory Management
+
+CARD
+→ Summary Pattern
+→ Bank Account
+→ Insurance Policy
+→ Product
+→ Property
+
+STATUS
+→ Status Workflow
+→ Loan Application
+→ Insurance Claim
+→ Shipment
+→ Support Ticket
+
+TIMELINE
+→ Activity Pattern
+→ Banking Transaction
+→ Shipment Tracking
+→ Patient Journey
+→ Legal Case
+
+SEARCH
+→ Discovery Pattern
+→ Banking Product Search
+→ Product Search
+→ Knowledge Base
+→ Property Search
+
+FILTER
+→ Data Exploration Pattern
+→ Transaction Filter
+→ Product Filter
+→ Candidate Filter
+→ Shipment Filter
+
+APPROVAL
+→ Approval Workflow
+→ Banking Approval
+→ Expense Approval
+→ HR Approval
+→ Contract Approval
+
+UPLOAD
+→ Document Submission Pattern
+→ KYC
+→ Insurance Claim
+→ Loan Application
+→ Government Application
+
+CHART
+→ Analytics Pattern
+→ Wealth Portfolio
+→ Sales Pipeline
+→ Energy Usage
+→ Manufacturing Performance
+
+NOTIFICATION
+→ Alert Pattern
+→ Fraud Alert
+→ Healthcare Reminder
+→ Shipment Alert
+→ Security Alert
+
+AI ASSISTANT
+→ Conversational Pattern
+→ Banking Assistant
+→ Healthcare Assistant
+→ Customer Support AI
+→ Sales Copilot
+
+QUEUE
+→ Queue Management Pattern
+→ Banking Branch
+→ Healthcare
+→ Restaurant
+→ Government Service
+
+LOCATION
+→ Location Pattern
+→ Branch Locator
+→ Store Locator
+→ Delivery Tracking
+→ Property Search
+
+
+====================================================
+76 — DESIGN SYSTEM HIERARCHY
+====================================================
+
+FOUNDATIONS
+
+Color
+Typography
+Spacing
+Grid
+Layout
+Icon
+Motion
+Tokens
+
+
+↓
+
+
+CORE COMPONENTS
+
+Button
+Input
+Select
+Checkbox
+Radio
+Switch
+Tabs
+Card
+Table
+Modal
+Toast
+Badge
+Avatar
+Tooltip
+Pagination
+Date Picker
+File Upload
+Search
+Filter
+Chart
+
+
+↓
+
+
+ENTERPRISE COMPONENTS
+
+Approval
+Audit Trail
+Activity Timeline
+Status Workflow
+Case
+Task
+Assignment
+User Selector
+Organisation
+Document
+Comment
+Notification
+Dashboard
+Bulk Action
+Advanced Search
+Filter Builder
+Rule Builder
+Workflow Builder
+Report Builder
+
+
+↓
+
+
+UNIVERSAL PATTERNS
+
+Search
+Browse
+Create
+Edit
+Submit
+Review
+Approve
+Pay
+Book
+Track
+Upload
+Share
+Invite
+Assign
+Escalate
+Resolve
+Report
+Export
+Import
+Configure
+Monitor
+
+
+↓
+
+
+INDUSTRY COMPONENTS
+
+Banking
+Fintech
+Insurance
+Healthcare
+Pharmacy
+E-commerce
+Retail
+SaaS
+B2B
+Sales
+CRM
+Marketing
+Customer Support
+HR
+Recruiting
+Finance
+Accounting
+Legal
+Government
+Education
+Logistics
+Manufacturing
+Automotive
+Real Estate
+Travel
+Hospitality
+Telecom
+Energy
+Utilities
+Construction
+F&B
+Media
+Aviation
+Marine
+Agriculture
+Security
+Property Management
+
+
+↓
+
+
+INDUSTRY PATTERNS
+
+Bank Transfer
+Loan Application
+Investment Journey
+Insurance Claim
+Patient Appointment
+Medication Refill
+E-commerce Checkout
+Retail POS
+CRM Pipeline
+Support Case
+Employee Onboarding
+Financial Reconciliation
+Shipment Tracking
+Warehouse Picking
+Production Monitoring
+Vehicle Service
+Property Booking
+Hotel Reservation
+Flight Check-in
+Telecom Plan Upgrade
+Energy Usage Monitoring
+Construction Site Management
+
+
+↓
+
+
+TEMPLATES
+
+Dashboard
+Admin Console
+Customer Portal
+Employee Portal
+Agent Workspace
+Operations Console
+Analytics
+Checkout
+Application Form
+Booking
+Account Management
+Profile
+Settings
+Search Results
+Detail Page
+List Page
+Workflow Page
+Ekyc end to end
+Ekyb end to end
+Loan appication
+Social media
+
+
+
+↓
+
+
+PRODUCT EXPERIENCE
+
+Homepage
+Onboarding
+Authentication
+Dashboard
+Search
+Detail
+Transaction
+Confirmation
+History
+Profile
+Settings
+Notifications
+Support
+Analytics
+Administration
+Checkout page
+Ecommerce
+T&C page
+Data protection page
+Social media

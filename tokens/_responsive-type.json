@@ -1,0 +1,20 @@
+{
+  "responsive/hero": [
+    "display/xl",
+    "type/hero-size",
+    "type/hero-line",
+    "Hero headline: 44 Mobile, 56 Tablet and Laptop, 64 Desktop."
+  ],
+  "responsive/section": [
+    "headline/lg",
+    "type/section-size",
+    "type/section-line",
+    "Section headline: 32, 40, 44, 48."
+  ],
+  "responsive/lead": [
+    "body/lg",
+    "type/lead-size",
+    "type/lead-line",
+    "Lead paragraph: 16 Mobile and Tablet, 18 Laptop and Desktop."
+  ]
+}

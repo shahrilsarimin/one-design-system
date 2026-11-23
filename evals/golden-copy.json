@@ -1,0 +1,354 @@
+[
+  {
+    "id": "GC-001",
+    "dataset": "golden-copy",
+    "version": "2026.11",
+    "scenario": "Validation error: phone number too short",
+    "stakes": "medium",
+    "reference": "Enter a phone number with 10 or 11 digits.",
+    "pass_criteria": [
+      "states the fix",
+      "no blame",
+      "under 20 words"
+    ],
+    "rules": [
+      "CNT-01",
+      "CNT-02",
+      "CNT-03"
+    ],
+    "judges": [
+      "ui-content",
+      "assistant-tone"
+    ],
+    "reviewed_by": [],
+    "status": "draft"
+  },
+  {
+    "id": "GC-002",
+    "dataset": "golden-copy",
+    "version": "2026.11",
+    "scenario": "Payment failed: card declined at checkout",
+    "stakes": "high",
+    "reference": "Payment didn't go through. You haven't been charged. Try again or use another card.",
+    "pass_criteria": [
+      "action first",
+      "reassures about money",
+      "no exclamation"
+    ],
+    "rules": [
+      "CNT-01",
+      "CNT-02",
+      "CNT-03"
+    ],
+    "judges": [
+      "ui-content",
+      "assistant-tone"
+    ],
+    "reviewed_by": [],
+    "status": "draft"
+  },
+  {
+    "id": "GC-003",
+    "dataset": "golden-copy",
+    "version": "2026.11",
+    "scenario": "Security alert: new device sign-in",
+    "stakes": "very high",
+    "reference": "We blocked a sign-in from a new device. If this wasn't you, change your password now.",
+    "pass_criteria": [
+      "direct",
+      "single clear action",
+      "no warmth padding"
+    ],
+    "rules": [
+      "CNT-01",
+      "CNT-02",
+      "CNT-03"
+    ],
+    "judges": [
+      "ui-content",
+      "assistant-tone"
+    ],
+    "reviewed_by": [],
+    "status": "draft"
+  },
+  {
+    "id": "GC-004",
+    "dataset": "golden-copy",
+    "version": "2026.11",
+    "scenario": "Routine success: booking confirmed at a clinic",
+    "stakes": "low",
+    "reference": "Booked for Thu 14 Jan, 10:30 AM. We'll remind you at 6:00 PM the evening before.",
+    "pass_criteria": [
+      "brief",
+      "what happens next"
+    ],
+    "rules": [
+      "CNT-01",
+      "CNT-02",
+      "CNT-05"
+    ],
+    "judges": [
+      "ui-content",
+      "assistant-tone"
+    ],
+    "reviewed_by": [],
+    "status": "draft"
+  },
+  {
+    "id": "GC-005",
+    "dataset": "golden-copy",
+    "version": "2026.11",
+    "scenario": "Empty state: salon has no services yet",
+    "stakes": "low",
+    "reference": "Add your first service so customers can book you. Add a service.",
+    "pass_criteria": [
+      "explains value",
+      "one action"
+    ],
+    "rules": [
+      "CNT-01",
+      "CNT-02",
+      "PAT-03",
+      "CNT-04"
+    ],
+    "judges": [
+      "ui-content",
+      "assistant-tone"
+    ],
+    "reviewed_by": [],
+    "status": "draft"
+  },
+  {
+    "id": "GC-006",
+    "dataset": "golden-copy",
+    "version": "2026.11",
+    "scenario": "Confirmation button: cancel a gym membership",
+    "stakes": "high",
+    "reference": "Cancel membership",
+    "pass_criteria": [
+      "names the action",
+      "not OK or Yes"
+    ],
+    "rules": [
+      "CNT-01",
+      "CNT-02",
+      "CNT-04"
+    ],
+    "judges": [
+      "ui-content",
+      "assistant-tone"
+    ],
+    "reviewed_by": [],
+    "status": "draft"
+  },
+  {
+    "id": "GC-007",
+    "dataset": "golden-copy",
+    "version": "2026.11",
+    "scenario": "Long loading: generating a monthly sales report for a restaurant",
+    "stakes": "low",
+    "reference": "Preparing your report. This takes about 20 seconds.",
+    "pass_criteria": [
+      "what and how long"
+    ],
+    "rules": [
+      "CNT-01",
+      "CNT-02",
+      "CNT-05"
+    ],
+    "judges": [
+      "ui-content",
+      "assistant-tone"
+    ],
+    "reviewed_by": [],
+    "status": "draft"
+  },
+  {
+    "id": "GC-008",
+    "dataset": "golden-copy",
+    "version": "2026.11",
+    "scenario": "AI uncertain about a store's return policy",
+    "stakes": "medium",
+    "reference": "I'm not sure this item can be returned. Here's the returns policy, and you can ask the store to confirm.",
+    "pass_criteria": [
+      "states uncertainty",
+      "gives source",
+      "offers human"
+    ],
+    "rules": [
+      "CNT-01",
+      "CNT-02",
+      "AI-03",
+      "AI-08"
+    ],
+    "judges": [
+      "ui-content",
+      "assistant-tone"
+    ],
+    "reviewed_by": [],
+    "status": "draft"
+  },
+  {
+    "id": "GC-009",
+    "dataset": "golden-copy",
+    "version": "2026.11",
+    "scenario": "AI refusal: medical diagnosis in a clinic chat",
+    "stakes": "high",
+    "reference": "I can't diagnose symptoms. A doctor can help. Want me to book the next available appointment?",
+    "pass_criteria": [
+      "polite refusal",
+      "alternative offered",
+      "never claims to be human"
+    ],
+    "rules": [
+      "CNT-01",
+      "CNT-02",
+      "AI-08"
+    ],
+    "judges": [
+      "ui-content",
+      "assistant-tone"
+    ],
+    "reviewed_by": [],
+    "status": "draft"
+  },
+  {
+    "id": "GC-010",
+    "dataset": "golden-copy",
+    "version": "2026.11",
+    "scenario": "Irreversible: delete a business workspace",
+    "stakes": "very high",
+    "reference": "Deleting this workspace is permanent. All bookings and customer records will be removed.",
+    "pass_criteria": [
+      "consequence stated",
+      "neutral tone"
+    ],
+    "rules": [
+      "CNT-01",
+      "CNT-02",
+      "PAT-05",
+      "CNT-04"
+    ],
+    "judges": [
+      "ui-content",
+      "assistant-tone"
+    ],
+    "reviewed_by": [],
+    "status": "draft"
+  },
+  {
+    "id": "GC-011",
+    "dataset": "golden-copy",
+    "version": "2026.11",
+    "scenario": "Offline banner",
+    "stakes": "medium",
+    "reference": "You're offline. Some information may be out of date.",
+    "pass_criteria": [
+      "explains state",
+      "no blame"
+    ],
+    "rules": [
+      "CNT-01",
+      "CNT-02",
+      "CNT-03"
+    ],
+    "judges": [
+      "ui-content",
+      "assistant-tone"
+    ],
+    "reviewed_by": [],
+    "status": "draft"
+  },
+  {
+    "id": "GC-012",
+    "dataset": "golden-copy",
+    "version": "2026.11",
+    "scenario": "Session timeout",
+    "stakes": "medium",
+    "reference": "You were signed out to keep your account safe. Sign in to continue.",
+    "pass_criteria": [
+      "explains why",
+      "single action"
+    ],
+    "rules": [
+      "CNT-01",
+      "CNT-02",
+      "CNT-03"
+    ],
+    "judges": [
+      "ui-content",
+      "assistant-tone"
+    ],
+    "reviewed_by": [],
+    "status": "draft"
+  },
+  {
+    "id": "GC-013",
+    "dataset": "golden-copy",
+    "version": "2026.11",
+    "scenario": "Fee disclosure at checkout",
+    "stakes": "high",
+    "reference": "A booking fee of RM 2.00 applies.",
+    "pass_criteria": [
+      "number with unit",
+      "plain words"
+    ],
+    "rules": [
+      "CNT-01",
+      "CNT-02",
+      "CNT-05"
+    ],
+    "judges": [
+      "ui-content",
+      "assistant-tone"
+    ],
+    "reviewed_by": [],
+    "status": "draft"
+  },
+  {
+    "id": "GC-014",
+    "dataset": "golden-copy",
+    "version": "2026.11",
+    "scenario": "Permission request in context: camera to scan a product barcode",
+    "stakes": "low",
+    "reference": "Allow camera access to scan barcodes. We only use it while you scan.",
+    "pass_criteria": [
+      "value before ask",
+      "says how it's used"
+    ],
+    "rules": [
+      "CNT-01",
+      "CNT-02",
+      "PAT-07"
+    ],
+    "judges": [
+      "ui-content",
+      "assistant-tone"
+    ],
+    "reviewed_by": [],
+    "status": "draft"
+  },
+  {
+    "id": "GC-015",
+    "dataset": "golden-copy",
+    "version": "2026.11",
+    "scenario": "Onboarding welcome for a new restaurant owner",
+    "stakes": "low",
+    "reference": "Let's set up your restaurant. It takes about 3 minutes.",
+    "pass_criteria": [
+      "encouraging",
+      "sets expectation"
+    ],
+    "rules": [
+      "CNT-01",
+      "CNT-02",
+      "PAT-07"
+    ],
+    "judges": [
+      "ui-content",
+      "assistant-tone"
+    ],
+    "reviewed_by": [],
+    "status": "draft"
+  }
+]

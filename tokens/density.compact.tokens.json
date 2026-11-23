@@ -1,0 +1,29 @@
+{
+  "$extensions": {
+    "one.version": "1.5.0"
+  },
+  "size": {
+    "control-height": {
+      "md": {
+        "$type": "dimension",
+        "$value": "40px"
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "32px"
+      }
+    }
+  },
+  "space": {
+    "density": {
+      "inset": {
+        "$type": "dimension",
+        "$value": "12px"
+      },
+      "stack": {
+        "$type": "dimension",
+        "$value": "12px"
+      }
+    }
+  }
+}
