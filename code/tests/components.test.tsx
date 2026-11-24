@@ -5,7 +5,7 @@ import { render, cleanup, fireEvent } from "@testing-library/react";
 import axe from "axe-core";
 import * as React from "react";
 import { CalendarCheck } from "lucide-react";
-import { Badge, BrowserBar, Button, Card, Gradient, HomeIndicator, ImagePlaceholder, Kbd, NavItem, SegmentedControl, StatTile, StatusBar, TextField } from "../react";
+import { Badge, Button, Card, Gradient, ImagePlaceholder, Kbd, NavItem, SegmentedControl, StatTile, TextField } from "../react";
 
 afterEach(cleanup);
 
@@ -29,17 +29,10 @@ const cases: [string, React.ReactElement][] = [
   ["TextField no visible label", <TextField aria-label="Search bookings" />],
   ["Gradient", <div style={{ position: "relative" }}><Gradient tone="lilac" /><h2>Book in seconds</h2></div>],
   ["ImagePlaceholder", <ImagePlaceholder ratio="4:3" alt="Treatment room" />],
-  ["StatusBar", <StatusBar platform="android" />],
-  ["HomeIndicator", <HomeIndicator device="ipad" />],
-  ["BrowserBar chrome", <BrowserBar url="klinik.example" />],
-  ["BrowserBar chrome Windows", <BrowserBar url="klinik.example" os="windows" />],
-  ["BrowserBar safari iOS", <BrowserBar browser="safari-ios" glass={false} />],
   ["Card disabled", <Card title="Waitlist" body="Turn on to fill gaps" disabled />],
   ["StatTile icon", <StatTile label="Bookings" value="184" delta="+12" trend="up" icon={<CalendarCheck aria-hidden />} />],
   ["Gradient no accent", <div style={{ position: "relative" }}><Gradient tone="mist" accent={false} /><p>Calm</p></div>],
   ["ImagePlaceholder no icon", <ImagePlaceholder ratio="1:1" showIcon={false} />],
-  ["BrowserBar safari iOS glass", <BrowserBar browser="safari-ios" glass />],
-  ["BrowserBar safari macOS", <BrowserBar browser="safari-macos" url="salon.example" />],
   ["TextField disabled", <TextField label="Business name" defaultValue="Seri Studio" disabled />],
 ];
 
@@ -137,7 +130,7 @@ describe("behaviour", () => {
   });
 });
 
-describe("media and chrome", () => {
+describe("media", () => {
   it("Gradient is decorative and carries its tone", () => {
     const { container } = render(<Gradient tone="ember" />);
     const el = container.querySelector(".one-gradient")!;
@@ -150,23 +143,8 @@ describe("media and chrome", () => {
     expect(img.getAttribute("aria-label")).toBe("Image placeholder 1:1");
     expect(img.getAttribute("data-label")).toBe("Image · 1:1");
   });
-  it("device chrome is hidden from assistive tech and dark tone sets the theme", () => {
-    const { container } = render(<StatusBar tone="dark" time="10:30" />);
-    const bar = container.querySelector('[data-one-chrome="status-bar"]')!;
-    expect(bar.getAttribute("aria-hidden")).toBe("true");
-    expect(bar.getAttribute("data-theme")).toBe("dark");
-    expect(bar.textContent).toContain("10:30");
-  });
 });
 
-describe("BrowserBar OS", () => {
-  it("draws traffic lights on macOS and caption buttons on Windows", () => {
-    const mac = render(<BrowserBar />).container;
-    expect(mac.querySelector('[data-one-chrome-controls="windows"]')).toBeNull();
-    const win = render(<BrowserBar os="windows" />).container;
-    expect(win.querySelector('[data-one-chrome-controls="windows"]')).not.toBeNull();
-  });
-});
 
 describe("Card disabled", () => {
   it("makes only the footer action unreachable when the card is disabled", () => {

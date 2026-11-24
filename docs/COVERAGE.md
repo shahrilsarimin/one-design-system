@@ -134,7 +134,7 @@ Document AI references (intelligent document processing: upload, classify, extra
 | Password Input | Auth screen, OTP input, Text field |
 | Search Input | Search field (Large, Medium), Command palette, Empty state |
 | OTP Input | Auth screen, OTP input, Text field |
-| PIN Input | Keypad key, iOS keyboard, OTP input |
+| PIN Input | Keypad key, Keypad, OTP input |
 | Code Input | Auth screen, OTP input, Text field |
 | Masked Input | Masked value, Description list |
 | Autocomplete Input | Select, Combobox, Multi-select tags |
@@ -806,7 +806,7 @@ Document AI references (intelligent document processing: upload, classify, extra
 | Push Notification | Notification item, Badge, Toast |
 | Email Notification | Notification item, Badge, Toast |
 | SMS Notification | Notification item, Badge, Toast |
-| System Notification | System notification, Notification item |
+| System Notification | Notification item, Golden screens (OS chrome from the official Apple and Material 3 kits) |
 | Security Notification | Notification item, Badge, Toast |
 | Reminder | Notification item, Badge, Toast |
 | Announcement | Spec (specs/03 Accessibility baseline: roles, live regions, labels), Inline validation |
@@ -979,7 +979,7 @@ Document AI references (intelligent document processing: upload, classify, extra
 | Signup | Auth screen, OTP input, Text field |
 | Logout | Auth screen, OTP input, Text field |
 | Password | Auth screen, OTP input, Text field |
-| PIN | Keypad key, iOS keyboard, OTP input |
+| PIN | Keypad key, Keypad, OTP input |
 | OTP | Auth screen, OTP input, Text field |
 | Verification | Status timeline, Field review row, Status pill |
 | Passkey | Auth screen, Button, Dialog |
@@ -993,7 +993,7 @@ Document AI references (intelligent document processing: upload, classify, extra
 | CAPTCHA | Auth screen, OTP input, Text field |
 | Account Recovery | Auth screen, OTP input, Text field |
 | Password Reset | Auth screen, OTP input, Text field |
-| PIN Reset | Keypad key, iOS keyboard, OTP input |
+| PIN Reset | Keypad key, Keypad, OTP input |
 | Email Verification | Auth screen, OTP input, Text field |
 | Phone Verification | Auth screen, OTP input, Text field |
 | Identity Verification | Camera viewfinder (Document, Face), Status timeline, Field review row |

@@ -1,4 +1,4 @@
-# Tokens (v1.7.0)
+# Tokens (v1.9.0)
 
 Hierarchy: **Primitives** (raw values, hidden) → **Brand** (One) → **Theme** roles (Light default · Dark · High contrast) → **Component** tokens. Modifiers: **Viewport** (Mobile · Tablet · Laptop · Desktop), **Platform** (iOS · Android · Web), **Density**, **Typography** (Default · Large text), **Motion** (Standard · Expressive · Reduced).
 Use the highest tier that fits: component token → theme role → never a primitive. CSS variable = token path with `/` replaced by `-` and a `--` prefix (`color/surface/base` → `--color-surface-base`).
@@ -147,27 +147,40 @@ Sequential (heatmaps): `--color-dataviz-sequential-1…5` (sky ramp, low → hig
 
 ## Viewport (responsive)
 
-| CSS variable | Mobile | Tablet | Laptop | Desktop | Use |
-|---|---|---|---|---|---|
-| `--layout-margin` | 20 | 32 | 32 | 40 | Page side margin (ElevenLabs uses 20 on mobile, 32 on laptop). |
-| `--layout-gutter` | 16 | 16 | 24 | 24 | Grid gutter and card-grid gap. |
-| `--layout-columns` | 4 | 8 | 12 | 12 | Grid columns. |
-| `--layout-content-max` | 600 | 960 | 1200 | 1280 | Max content width; centre the container. |
-| `--layout-section-y` | 48 | 64 | 96 | 120 | Vertical padding between page sections. |
-| `--layout-hero-y` | 64 | 96 | 128 | 160 | Top padding of a hero (ElevenLabs 160 on desktop). |
-| `--layout-nav-height` | 56 | 64 | 64 | 64 | Top navigation bar height. |
-| `--layout-sidebar-width` | 0 | 240 | 256 | 280 | App sidebar width; mobile collapses to a tab bar or drawer. |
-| `--type-hero-size` | 36 | 56 | 56 | 64 | Hero headline size per viewport: 36 Mobile, 56 Tablet and Laptop, 64 Desktop (style responsive/hero; expressive/xl 72 stays for centred statements). |
-| `--type-hero-line` | 40 | 60 | 60 | 68 | Hero headline line height. |
-| `--type-section-size` | 32 | 40 | 44 | 48 | Section headline size. |
-| `--type-section-line` | 36 | 44 | 48 | 52 | Section headline line height. |
-| `--type-title-size` | 28 | 32 | 36 | 40 | Page and screen title size per viewport (style responsive/title). |
-| `--type-title-line` | 32 | 38 | 42 | 46 | Page and screen title line height per viewport. |
-| `--type-lead-size` | 16 | 16 | 18 | 18 | Lead paragraph size per viewport (style responsive/lead). |
-| `--type-lead-line` | 24 | 24 | 28 | 28 | Lead paragraph line height per viewport. |
-| `--layout-card-padding` | 16 | 20 | 24 | 24 | Card padding per viewport (16 mobile, 20 tablet, 24 laptop and desktop). |
+| CSS variable | Mobile | Tablet | Laptop | Desktop | Foldable | Use |
+|---|---|---|---|---|---|---|
+| `--layout-margin` | 20 | 32 | 32 | 40 | 24 | Page side margin (ElevenLabs uses 20 on mobile, 32 on laptop). |
+| `--layout-gutter` | 16 | 16 | 24 | 24 | 16 | Grid gutter and card-grid gap. |
+| `--layout-columns` | 4 | 8 | 12 | 12 | 8 | Grid columns. |
+| `--layout-content-max` | 600 | 960 | 1200 | 1280 | 621 | Max content width; centre the container. |
+| `--layout-section-y` | 48 | 64 | 96 | 120 | 56 | Vertical padding between page sections. |
+| `--layout-hero-y` | 64 | 96 | 128 | 160 | 80 | Top padding of a hero (ElevenLabs 160 on desktop). |
+| `--layout-nav-height` | 56 | 64 | 64 | 64 | 64 | Top navigation bar height. |
+| `--layout-sidebar-width` | 0 | 240 | 256 | 280 | 0 | App sidebar width; mobile collapses to a tab bar or drawer. |
+| `--type-hero-size` | 36 | 56 | 56 | 64 | 44 | Hero headline size per viewport: 36 Mobile, 56 Tablet and Laptop, 64 Desktop (style responsive/hero; expressive/xl 72 stays for centred statements). |
+| `--type-hero-line` | 40 | 60 | 60 | 68 | 48 | Hero headline line height. |
+| `--type-section-size` | 32 | 40 | 44 | 48 | 36 | Section headline size. |
+| `--type-section-line` | 36 | 44 | 48 | 52 | 40 | Section headline line height. |
+| `--type-title-size` | 28 | 32 | 36 | 40 | 30 | Page and screen title size per viewport (style responsive/title). |
+| `--type-title-line` | 32 | 38 | 42 | 46 | 36 | Page and screen title line height per viewport. |
+| `--type-lead-size` | 16 | 16 | 18 | 18 | 16 | Lead paragraph size per viewport (style responsive/lead). |
+| `--type-lead-line` | 24 | 24 | 28 | 28 | 24 | Lead paragraph line height per viewport. |
+| `--layout-card-padding` | 16 | 20 | 24 | 24 | 20 | Card padding per viewport (16 mobile, 20 tablet, 24 laptop and desktop). |
 
-Breakpoints: Tablet ≥ 640, Laptop ≥ 1024, Desktop ≥ 1440 (the stylesheet switches these variables in media queries).
+Breakpoints: Tablet ≥ 640, Laptop ≥ 1024, Desktop ≥ 1440 (the stylesheet switches these variables in media queries). Foldable (iPhone Duo inner display, 669) is opt-in: `data-viewport="foldable"`.
+
+### Variant switching (Figma)
+
+| Variable | Mobile | Tablet | Laptop | Desktop | Foldable | Use |
+|---|---|---|---|---|---|---|
+| `viewport/variant/2-step` | Mobile | Desktop | Desktop | Desktop | Mobile | For sets with Viewport Mobile/Desktop: Mobile below the 834 Tablet breakpoint (Mobile and Foldable), Desktop from Tablet up. |
+| `viewport/variant/3-step` | Mobile | Tablet | Desktop | Desktop | Tablet | For sets with Viewport Mobile/Tablet/Desktop. |
+| `viewport/variant/4-step` | Mobile | Tablet | Laptop | Desktop | Tablet | For sets with Viewport Mobile/Tablet/Laptop/Desktop. |
+| `viewport/variant/5-step` | Mobile | Tablet | Desktop | Desktop | Foldable | For sets with a Foldable variant (Bottom navigation, Keypad). |
+| `viewport/frame-width` | 390 | 834 | 1280 | 1440 | 669 | Screen frame width per mode; bind a screen frame's width to resize it with the mode. Mobile aliases platform/phone-width (iOS 402, Android 412, Web 390; 390 listed here is the Web value), Tablet 834, Laptop 1280, Desktop 1440, Foldable 669. |
+| `platform/name` (Platform) | iOS / Android / Web | | | | | Platform collection: bind a Platform variant property to this so it follows the frame's Platform mode. |
+
+Bind an instance's Viewport property to a `viewport/variant/*` variable, then set the instance's own Viewport mode to Auto (clear it): templates and sections carry an explicit mode on each variant, and an instance inherits it unless cleared.
 
 ## Platform
 
@@ -179,6 +192,7 @@ Breakpoints: Tablet ≥ 640, Laptop ≥ 1024, Desktop ≥ 1440 (the stylesheet s
 | `--platform-nav-bar-height` | 44 | 64 | 64 | Top app bar height (excluding status bar). |
 | `--platform-tab-bar-height` | 83 | 80 | 0 | Bottom tab bar incl. home indicator. Web uses top nav instead. |
 | `--platform-sheet-radius` | 24 | 28 | 24 | Top radius of bottom sheets and dialogs. |
+| `--platform-phone-width` | 402 | 412 | 390 | Phone screen width per platform: iOS 402 (iPhone 17 Pro), Android 412, Web 390. viewport/frame-width uses it in Mobile mode. |
 | `--platform-keyboard-height` | 291 | 280 | 0 | Numeric keyboard height used in layouts (reference: iOS numeric keyboard 291). |
 
 ## Type (class = style name with `/` → `-`)

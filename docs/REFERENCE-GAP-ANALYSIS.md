@@ -51,7 +51,7 @@ Code/Code snippet/Code block -> Code block, Code display; Keyboard key/Keybindin
 Tabs/Tab list/Underline nav/Underline panels/Scoped tabs/Tab view -> Tabs; Tree/Tree view/Outline view/Table tree (nav) -> Tree view
 Toolbar/Action bar/Bottom app bar/Docked utility bar -> Toolbar, Action bar; Command palette -> Command palette
 Cookie banner -> Cookie consent; Announcement/Trial bar -> Announcement bar; Map -> Map; Calendar -> Calendar
-Charts (HIG, SLDS, Spectrum, Ant charts) -> 24 chart sets; Status bars, keyboards, web views, windows -> Platform chrome
+Charts (HIG, SLDS, Spectrum, Ant charts) -> 24 chart sets; Status bars, keyboards, web views, windows -> the official Apple and Material 3 kits (Platform chrome left Core in 1.9.0)
 Navigation system/Page layout/Split page layout/Layout/Grid/Flex/Stack/Box/Space/Bleed/Inline -> layout tokens + Sections (not components)
 
 ## Gaps to build (One version, in the One language)
@@ -76,9 +76,9 @@ Navigation system/Page layout/Split page layout/Layout/Grid/Flex/Stack/Box/Space
 19. Setup checklist (SLDS Setup assistant, Polaris setup guide)
 20. App launcher (SLDS App launcher)
 21. Watermark (Ant Watermark)
-22. System notification (HIG Notifications, Android heads-up) -> Platform chrome
-23. Home screen widget (HIG Widgets, Android widgets) -> Platform chrome
-24. macOS menu bar (HIG Menu bar) -> Platform chrome
+22. System notification (HIG Notifications, Android heads-up) -> the official Apple and Material 3 kits (left Core in 1.9.0)
+23. Home screen widget (HIG Widgets, Android widgets) -> the official Apple and Material 3 kits (left Core in 1.9.0)
+24. macOS menu bar (HIG Menu bar) -> the official Apple and Material 3 kits (left Core in 1.9.0)
 
 ## VOIT collection (follow-up request, 23 Nov 2026)
 Source: voit.io Full Collection, read component by component. One builds its own version of each: invented names, the One language, no third-party marks.
@@ -90,7 +90,7 @@ Built in 1.6.0 to close the gaps (12 sets, Mobile and Desktop where the layout c
 2. Index bar (A to Z scrubber): iOS, Android × Default, Scrubbing
 3. Hover card: Person, Booking
 4. Payment card (invented issuer, last four digits): Front, Back × Default, Frozen
-5. Text selection menu (Platform chrome): iOS, Android
+5. Text selection menu (official Apple and Material 3 kits since 1.9.0): iOS, Android
 6. Date range picker, flight style: Date and time, Range, Range and time × Desktop, Mobile
 7. to 12. Sections: Contact section, Blog section, Gallery section, Event list, Product detail, Profile header (Desktop, Mobile)
 

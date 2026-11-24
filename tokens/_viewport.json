@@ -5,7 +5,8 @@
     32,
     40,
     "GAP",
-    "Page side margin (ElevenLabs uses 20 on mobile, 32 on laptop)."
+    "Page side margin (ElevenLabs uses 20 on mobile, 32 on laptop).",
+    24
   ],
   "layout/gutter": [
     16,
@@ -13,7 +14,8 @@
     24,
     24,
     "GAP",
-    "Grid gutter and card-grid gap."
+    "Grid gutter and card-grid gap.",
+    16
   ],
   "layout/columns": [
     4,
@@ -21,7 +23,8 @@
     12,
     12,
     "",
-    "Grid columns."
+    "Grid columns.",
+    8
   ],
   "layout/content-max": [
     600,
@@ -29,7 +32,8 @@
     1200,
     1280,
     "WIDTH_HEIGHT",
-    "Max content width; centre the container."
+    "Max content width; centre the container.",
+    621
   ],
   "layout/section-y": [
     48,
@@ -37,7 +41,8 @@
     96,
     120,
     "GAP",
-    "Vertical padding between page sections."
+    "Vertical padding between page sections.",
+    56
   ],
   "layout/hero-y": [
     64,
@@ -45,7 +50,8 @@
     128,
     160,
     "GAP",
-    "Top padding of a hero (ElevenLabs 160 on desktop)."
+    "Top padding of a hero (ElevenLabs 160 on desktop).",
+    80
   ],
   "layout/nav-height": [
     56,
@@ -53,7 +59,8 @@
     64,
     64,
     "WIDTH_HEIGHT",
-    "Top navigation bar height."
+    "Top navigation bar height.",
+    64
   ],
   "layout/sidebar-width": [
     0,
@@ -61,7 +68,8 @@
     256,
     280,
     "WIDTH_HEIGHT",
-    "App sidebar width; mobile collapses to a tab bar or drawer."
+    "App sidebar width; mobile collapses to a tab bar or drawer.",
+    0
   ],
   "type/hero-size": [
     36,
@@ -69,7 +77,8 @@
     56,
     64,
     "FONT_SIZE",
-    "Hero headline size per viewport: 36 Mobile, 56 Tablet and Laptop, 64 Desktop (style responsive/hero; expressive/xl 72 stays for centred statements)."
+    "Hero headline size per viewport: 36 Mobile, 56 Tablet and Laptop, 64 Desktop (style responsive/hero; expressive/xl 72 stays for centred statements).",
+    44
   ],
   "type/hero-line": [
     40,
@@ -77,7 +86,8 @@
     60,
     68,
     "LINE_HEIGHT",
-    "Hero headline line height."
+    "Hero headline line height.",
+    48
   ],
   "type/section-size": [
     32,
@@ -85,7 +95,8 @@
     44,
     48,
     "FONT_SIZE",
-    "Section headline size."
+    "Section headline size.",
+    36
   ],
   "type/section-line": [
     36,
@@ -93,7 +104,8 @@
     48,
     52,
     "LINE_HEIGHT",
-    "Section headline line height."
+    "Section headline line height.",
+    40
   ],
   "type/title-size": [
     28,
@@ -101,7 +113,8 @@
     36,
     40,
     "FONT_SIZE",
-    "Page and screen title size per viewport (style responsive/title)."
+    "Page and screen title size per viewport (style responsive/title).",
+    30
   ],
   "type/title-line": [
     32,
@@ -109,7 +122,8 @@
     42,
     46,
     "LINE_HEIGHT",
-    "Page and screen title line height per viewport."
+    "Page and screen title line height per viewport.",
+    36
   ],
   "type/lead-size": [
     16,
@@ -117,7 +131,8 @@
     18,
     18,
     "FONT_SIZE",
-    "Lead paragraph size per viewport (style responsive/lead)."
+    "Lead paragraph size per viewport (style responsive/lead).",
+    16
   ],
   "type/lead-line": [
     24,
@@ -125,7 +140,8 @@
     28,
     28,
     "LINE_HEIGHT",
-    "Lead paragraph line height per viewport."
+    "Lead paragraph line height per viewport.",
+    24
   ],
   "layout/card-padding": [
     16,
@@ -133,6 +149,7 @@
     24,
     24,
     "GAP",
-    "Card padding per viewport (16 mobile, 20 tablet, 24 laptop and desktop)."
+    "Card padding per viewport (16 mobile, 20 tablet, 24 laptop and desktop).",
+    20
   ]
 }

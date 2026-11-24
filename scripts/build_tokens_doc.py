@@ -51,10 +51,19 @@ for k, v in comp.items():
     else:
         shown = val
     L.append(f"| `{css(k)}` | {shown} | {v[2]} |")
-L += ["", "## Viewport (responsive)", "", "| CSS variable | Mobile | Tablet | Laptop | Desktop | Use |", "|---|---|---|---|---|---|"]
+L += ["", "## Viewport (responsive)", "", "| CSS variable | Mobile | Tablet | Laptop | Desktop | Foldable | Use |", "|---|---|---|---|---|---|---|"]
 for k, v in vp.items():
-    L.append(f"| `{css(k)}` | {v[0]} | {v[1]} | {v[2]} | {v[3]} | {v[5]} |")
-L += ["", "Breakpoints: Tablet ≥ 640, Laptop ≥ 1024, Desktop ≥ 1440 (the stylesheet switches these variables in media queries).", "",
+    L.append(f"| `{css(k)}` | {v[0]} | {v[1]} | {v[2]} | {v[3]} | {v[6] if len(v) > 6 else '–'} | {v[5]} |")
+L += ["", "Breakpoints: Tablet ≥ 640, Laptop ≥ 1024, Desktop ≥ 1440 (the stylesheet switches these variables in media queries). Foldable (iPhone Duo inner display, 669) is opt-in: `data-viewport=\"foldable\"`.", "",
+      "### Variant switching (Figma)", "", "| Variable | Mobile | Tablet | Laptop | Desktop | Foldable | Use |", "|---|---|---|---|---|---|---|"]
+import json as _json, os as _os
+_vsw = _json.load(open(_os.path.join(_os.path.dirname(__file__), "..", "tokens", "_viewport-switch.json")))
+for k, (_vt, vals, d) in _vsw.items():
+    if k.startswith("platform/"):
+        L.append(f"| `{k}` (Platform) | {' / '.join(map(str, vals))} | | | | | {d} |")
+    else:
+        L.append(f"| `{k}` | " + " | ".join(map(str, vals)) + f" | {d} |")
+L += ["", "Bind an instance's Viewport property to a `viewport/variant/*` variable, then set the instance's own Viewport mode to Auto (clear it): templates and sections carry an explicit mode on each variant, and an instance inherits it unless cleared.", "",
       "## Platform", "", "| CSS variable | iOS | Android | Web | Use |", "|---|---|---|---|---|"]
 for k, v in plat.items():
     L.append(f"| `{css(k)}` | {v[0]} | {v[1]} | {v[2]} | {v[4]} |")

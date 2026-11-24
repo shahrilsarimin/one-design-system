@@ -1,6 +1,6 @@
 {
   "$extensions": {
-    "one.version": "1.7.0"
+    "one.version": "1.9.0"
   },
   "motion": {
     "enter": {

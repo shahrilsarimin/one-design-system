@@ -1,6 +1,6 @@
 # Design System
 
-This project uses the **One** design system (v1.7). Read every file listed here in full before writing code.
+This project uses the **One** design system (v1.9). Read every file listed here in full before writing code.
 
 ## Rule 1: ask before you build (no exceptions)
 Your first reply to a new request is the checklist in "Before you build: confirm first" (in the Guidelines): one short question per line, each with a suggested default, and nothing else. Do not create or edit files, install packages, run builds or create versions until the person answers. Skip the questions only when their message says "use defaults" or "just build", or already answers every line; then say in one line which defaults you used.
@@ -15,7 +15,7 @@ Sample data never uses a real bank, e-wallet, fintech, card or payment network, 
 - `/guidelines/setup.md`: do this first, every time
 - `/guidelines/styles.md`: the One CSS (light default, dark and high-contrast themes, viewport breakpoints, type and motion classes)
 - `/guidelines/tokens.md`: every token with Light and Dark values, component tokens, viewport and platform tables
-- `/guidelines/components.md`: the 211 components (exact Figma variant and property names), page recipes, flows, how to build a component that does not exist, and 106 industries in 13 frameworks
+- `/guidelines/components.md`: the 217 components (exact Figma variant and property names), page recipes, flows, how to build a component that does not exist, and 106 industries in 13 frameworks
 
 ## Step 0 (required before the first screen)
 Follow `/guidelines/setup.md`. The package stylesheet is the One CSS: in a Make file add `import "@make-kits/one-ds/style.css";` last in `src/main.tsx`. Leave the theme **light** (ElevenLabs white and stone); dark only when asked. One black pill per view, Geist Light headlines with a tertiary second sentence, Inter for UI, Lucide icons at 1.5 stroke, 8 px inside a decision and 24 px between decisions.
@@ -32,7 +32,7 @@ You are designing with **One**, a product design system in the visual language o
 1. `Guidelines.md` (this file): the rules
 2. `/guidelines/setup.md`: do this before the first screen
 3. `/guidelines/tokens.md` + `/guidelines/styles.md`: every colour, type, space, radius, elevation, motion and viewport token (CSS variables in the package stylesheet, imported in Make files as `@make-kits/one-ds/style.css`)
-4. `/guidelines/components.md`: the 211 components with anatomy, variants, states, Figma property names, patterns, industry frameworks, and how to build a component that does not exist yet
+4. `/guidelines/components.md`: the 230 components with anatomy, variants, states, Figma property names, patterns, industry frameworks, and how to build a component that does not exist yet
 
 ## Before you build: confirm first (always)
 Do not generate anything on the first message. Reply with one short checklist, offer a default for each line, and wait for the person to confirm or change it:

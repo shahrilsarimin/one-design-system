@@ -1,0 +1,66 @@
+{
+  "viewport/variant/2-step": [
+    "STRING",
+    [
+      "Mobile",
+      "Desktop",
+      "Desktop",
+      "Desktop",
+      "Mobile"
+    ],
+    "For sets with Viewport Mobile/Desktop: Mobile below the 834 Tablet breakpoint (Mobile and Foldable), Desktop from Tablet up."
+  ],
+  "viewport/variant/3-step": [
+    "STRING",
+    [
+      "Mobile",
+      "Tablet",
+      "Desktop",
+      "Desktop",
+      "Tablet"
+    ],
+    "For sets with Viewport Mobile/Tablet/Desktop."
+  ],
+  "viewport/variant/4-step": [
+    "STRING",
+    [
+      "Mobile",
+      "Tablet",
+      "Laptop",
+      "Desktop",
+      "Tablet"
+    ],
+    "For sets with Viewport Mobile/Tablet/Laptop/Desktop."
+  ],
+  "viewport/variant/5-step": [
+    "STRING",
+    [
+      "Mobile",
+      "Tablet",
+      "Desktop",
+      "Desktop",
+      "Foldable"
+    ],
+    "For sets with a Foldable variant (Bottom navigation, Keypad)."
+  ],
+  "viewport/frame-width": [
+    "FLOAT",
+    [
+      390,
+      834,
+      1280,
+      1440,
+      669
+    ],
+    "Screen frame width per mode; bind a screen frame's width to resize it with the mode. Mobile aliases platform/phone-width (iOS 402, Android 412, Web 390; 390 listed here is the Web value), Tablet 834, Laptop 1280, Desktop 1440, Foldable 669."
+  ],
+  "platform/name": [
+    "STRING",
+    [
+      "iOS",
+      "Android",
+      "Web"
+    ],
+    "Platform collection: bind a Platform variant property to this so it follows the frame's Platform mode."
+  ]
+}

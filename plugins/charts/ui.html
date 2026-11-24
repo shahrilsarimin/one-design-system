@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+<head>
+<style>
+html,body{margin:0;padding:0;height:auto;min-height:0}body{display:block}#plugin-root{height:auto}
+body>#plugin-root>fig-footer{background-color:var(--figma-color-bg);box-shadow:inset 0 1px 0 0 var(--figma-color-border);border-radius:0 0 var(--radius-large) var(--radius-large)}
+.hint{margin:0;color:var(--figma-color-text-secondary);font-size:11px;line-height:16px}
+.rows{display:grid;gap:4px 6px;align-items:center}
+.colhead{color:var(--figma-color-text-secondary);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rows fig-input-text{min-width:0}
+#status{flex:1;color:var(--figma-color-text-secondary)}#status.error{color:var(--figma-color-text-danger)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div id="plugin-root">
+<fig-content>
+<fig-group name="Data">
+<div class="rows" id="rows"></div>
+<fig-button id="add" variant="secondary">Add row</fig-button>
+<p class="hint" id="hint"></p>
+</fig-group>
+<fig-group name="Chart">
+<fig-field id="f-type"><label>Type</label><fig-dropdown id="type"></fig-dropdown></fig-field>
+<fig-field id="f-viewport"><label>Viewport</label><fig-options id="viewport" options="Desktop, Tablet, Mobile" value="Desktop"></fig-options></fig-field>
+<fig-field><label>Title</label><fig-input-text id="title"></fig-input-text></fig-field>
+<fig-field><label>Subtitle</label><fig-input-text id="subtitle" placeholder="Optional"></fig-input-text></fig-field>
+<fig-field id="f-series"><label>Series names (comma separated)</label><fig-input-text id="series"></fig-input-text></fig-field>
+<fig-field id="f-unit"><label>Unit</label><fig-input-text id="unit" placeholder="RM, %, visits"></fig-input-text></fig-field>
+<fig-field id="f-unitPos"><label>Unit position</label><fig-options id="unitPos" options="Before, After" value="After"></fig-options></fig-field>
+<fig-field id="f-show"><label>Show on the chart</label><fig-options id="show" options="Nothing, Value, %, Both" value="Value"></fig-options></fig-field>
+<fig-field id="f-endLabel"><label>Closing total label</label><fig-input-text id="endLabel" value="Total"></fig-input-text></fig-field>
+<fig-field id="f-today"><label>Today marker at (week or day)</label><fig-input-text id="today" placeholder="Optional"></fig-input-text></fig-field>
+<fig-field id="f-scale"><label>Scale max</label><fig-input-text id="scale" placeholder="Auto"></fig-input-text></fig-field>
+</fig-group>
+</fig-content>
+<fig-footer sticky>
+<label id="status">Fill in the rows, then generate.</label>
+<fig-button id="update" variant="secondary" disabled>Update selected</fig-button>
+<fig-button id="insert" type="submit">Generate</fig-button>
+</fig-footer>
+</div>
+<script>
+const post=m=>parent.postMessage({pluginMessage:m},'*'),$=id=>document.getElementById(id)
+let spec=null,rows=[]
+const MAX=60
+function sv(el,v){el.value=v;el.setAttribute('value',v)}
+function val(id){return String($(id).value||'').trim()}
+function input(v,ph,on){const el=document.createElement('fig-input-text');sv(el,v==null?'':String(v));if(ph)el.setAttribute('placeholder',ph);const h=()=>on(String(el.value||''));el.addEventListener('change',h);el.addEventListener('input',h);return el}
+function render(){const box=$('rows');box.innerHTML='';const cols=spec.cols;box.style.gridTemplateColumns=cols.map((c,i)=>i===0&&c.t==='text'?'minmax(0,1.6fr)':c.k==='vals'?'minmax(0,3fr)':'minmax(0,1fr)').join(' ')+' 24px'
+for(const c of cols){const h=document.createElement('span');h.className='colhead';h.textContent=c.l+(c.opt?' (opt.)':'');h.title=h.textContent;box.append(h)}box.append(document.createElement('span'))
+rows.forEach((r,i)=>{cols.forEach(c=>box.append(input(r[c.k],c.t==='num'?'0':c.l,v=>{r[c.k]=v})));const d=document.createElement('fig-button');d.setAttribute('variant','ghost');d.setAttribute('aria-label','Remove row '+(i+1));d.textContent='×';if(rows.length<=1)d.setAttribute('disabled','');d.addEventListener('click',()=>{if(rows.length>1){rows.splice(i,1);render()}});box.append(d)})
+const max=spec.maxRows||MAX;if(rows.length>=max)$('add').setAttribute('disabled','');else $('add').removeAttribute('disabled')}
+function setup(s){spec=s;rows=s.rows.map(r=>{const o={};s.cols.forEach((c,i)=>o[c.k]=r[i]==null?'':String(r[i]));return o})
+$('hint').textContent=s.hint||'';const t=$('type');t.innerHTML='';for(const x of s.types){const o=document.createElement('option');o.value=x;o.textContent=x;t.append(o)}sv(t,s.types[0])
+const show=(id,on)=>$('f-'+id).classList.toggle('hide',!on)
+show('type',s.types.length>1&&!s.auto);show('viewport',!s.noViewport);show('series',!!s.series);show('show',!!s.show);show('endLabel',!!s.endLabel);show('today',!!s.today);show('scale',!!s.scale)
+const nums=s.cols.some(c=>c.t==='num')&&!['heatmap','calendar','gantt'].includes(s.id);show('unit',nums);show('unitPos',nums)
+if(s.series)sv($('series'),s.series);if(s.today)sv($('today'),'4');sv($('title'),s.name);render()}
+$('add').addEventListener('click',()=>{const max=spec.maxRows||MAX;if(rows.length<max){const o={};spec.cols.forEach(c=>o[c.k]='');rows.push(o);render()}})
+function status(t,e){const s=$('status');s.textContent=t;s.className=e?'error':''}
+const SHOW={'Nothing':'none','Value':'value','%':'percent','Both':'both'},BACK={none:'Nothing',value:'Value',percent:'%',both:'Both'}
+function num(x){const s=String(x).replace(/[^0-9.\-]/g,'');return s===''?NaN:Number(s)}
+function payload(){const out=[];for(let i=0;i<rows.length;i++){const r=rows[i];if(spec.cols.every(c=>String(r[c.k]).trim()===''))continue;const o={};for(const c of spec.cols){const raw=String(r[c.k]==null?'':r[c.k]).trim();if(c.t==='num'){if(raw===''){o[c.k]=null;continue}const n=num(raw);if(!isFinite(n)){status('Row '+(i+1)+': '+c.l+' must be a number.',true);return null}o[c.k]=n}else o[c.k]=raw}out.push(o)}
+if(!out.length){status('Add at least one row.',true);return null}
+const sc=num(val('scale')),td=num(val('today'))
+return{rows:out,type:$('type').value||spec.types[0],viewport:$('viewport').value||'Desktop',title:val('title'),subtitle:val('subtitle'),series:val('series'),unit:val('unit'),unitPos:$('unitPos').value==='Before'?'before':'after',show:spec.show?SHOW[$('show').value]||'value':'none',endLabel:val('endLabel')||'Total',today:isFinite(td)?td:null,scale:isFinite(sc)&&sc>0?sc:null}}
+function load(p){if(!p||!p.rows)return;rows=p.rows.map(r=>{const o={};spec.cols.forEach(c=>o[c.k]=r[c.k]==null?'':String(r[c.k]));return o});render()
+sv($('type'),p.type||spec.types[0]);sv($('viewport'),p.viewport||'Desktop');sv($('unitPos'),p.unitPos==='before'?'Before':'After');sv($('show'),BACK[p.show]||'Value')
+for(const k of['title','subtitle','series','unit','endLabel'])if(p[k]!=null)sv($(k),p[k]);sv($('today'),p.today==null?'':String(p.today));sv($('scale'),p.scale==null?'':String(p.scale))}
+$('insert').addEventListener('click',()=>{const p=payload();if(p){status('Generating…');post({type:'insert',payload:p})}})
+$('update').addEventListener('click',()=>{if($('update').hasAttribute('disabled'))return;const p=payload();if(p){status('Updating…');post({type:'update',payload:p})}})
+window.onmessage=e=>{const m=e.data.pluginMessage;if(!m)return;if(m.type==='spec')setup(m.spec);if(m.type==='status')status(m.text,m.error)
+if(m.type==='selection'){if(m.updatable)$('update').removeAttribute('disabled');else $('update').setAttribute('disabled','');if(m.updatable&&m.saved)load(m.saved)}}
+post({type:'ready'})
+let last=0,raf=0;const root=$('plugin-root');new ResizeObserver(()=>{if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const h=Math.ceil(root.getBoundingClientRect().height);if(h&&h!==last){last=h;post({type:'resize',height:h})}})}).observe(root)
+</script>
+</body>
+</html>

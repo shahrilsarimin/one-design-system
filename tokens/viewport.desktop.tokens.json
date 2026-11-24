@@ -1,8 +1,8 @@
 {
   "$extensions": {
-    "one.version": "1.7.0"
+    "one.version": "1.9.0"
   },
-  "$description": "One DS viewport tier \u00b7 desktop (breakpoints 640 / 1024 / 1440)",
+  "$description": "One DS viewport tier \u00b7 desktop (breakpoints 640 / 1024 / 1440; foldable = iPhone Duo inner display, 669)",
   "layout": {
     "margin": {
       "$type": "dimension",
@@ -90,6 +90,35 @@
       "$type": "dimension",
       "$value": "28px",
       "$description": "Lead paragraph line height per viewport."
+    }
+  },
+  "viewport": {
+    "variant": {
+      "2-step": {
+        "$type": "string",
+        "$value": "Desktop",
+        "$description": "For sets with Viewport Mobile/Desktop: Mobile below the 834 Tablet breakpoint (Mobile and Foldable), Desktop from Tablet up."
+      },
+      "3-step": {
+        "$type": "string",
+        "$value": "Desktop",
+        "$description": "For sets with Viewport Mobile/Tablet/Desktop."
+      },
+      "4-step": {
+        "$type": "string",
+        "$value": "Desktop",
+        "$description": "For sets with Viewport Mobile/Tablet/Laptop/Desktop."
+      },
+      "5-step": {
+        "$type": "string",
+        "$value": "Desktop",
+        "$description": "For sets with a Foldable variant (Bottom navigation, Keypad)."
+      }
+    },
+    "frame-width": {
+      "$type": "dimension",
+      "$value": "1440px",
+      "$description": "Screen frame width per mode; bind a screen frame's width to resize it with the mode. Mobile aliases platform/phone-width (iOS 402, Android 412, Web 390; 390 listed here is the Web value), Tablet 834, Laptop 1280, Desktop 1440, Foldable 669."
     }
   }
 }

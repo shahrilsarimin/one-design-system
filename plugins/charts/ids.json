@@ -1,0 +1,23 @@
+{
+"bar": "c6be03a9-a60f-4c5c-b234-ebc2e5228651",
+"line": "9df4a163-23ef-490a-a468-43333f636d13",
+"area": "e57d779f-1581-4414-b20b-32de16dd0e4d",
+"donut": "a56e1672-4829-482e-9553-108d13a8cf8f",
+"spark": "1dc3ace1-0da6-4828-ab3e-59f9ec035d65",
+"funnel": "101ae9e6-fa3c-4962-b5a5-982b15e1ed76",
+"heatmap": "9fdf5ba1-5178-405c-87a9-c505ee086443",
+"stacked": "8dd97332-8845-42fe-9b7a-2c41a3655c76",
+"combo": "ea8537dd-c6b6-442a-94e7-14452c0a6417",
+"scatter": "f240a60b-38d8-4917-9bad-0e803633546a",
+"histogram": "3c08be38-29fa-4b75-955e-a796daecc5e6",
+"waterfall": "790b06d3-198a-4a24-8c1b-1d75fb54b717",
+"gauge": "b44f4025-011e-40bb-a490-28bf3edca6c6",
+"bullet": "9fc910c0-8c17-4225-9ea0-729dd5d41ffc",
+"calendar": "0dd5db4c-1475-47c4-8839-cf86fa9e3db1",
+"treemap": "b6361fbb-4487-40e4-8b55-b1bef89f6df7",
+"radar": "d40782ee-678d-4eb1-90c9-44b4857ff3a1",
+"box": "c7bcb3f1-4404-44b8-8c09-0c0cb0abd8ab",
+"sankey": "1ab85833-d4ac-4a07-a599-cf8ef21751e3",
+"gantt": "a9dfa386-04d8-4ade-8090-bf0fb102f002",
+"candle": "2064c80d-48c8-4cb2-93a3-c5828ae9b6bf"
+}

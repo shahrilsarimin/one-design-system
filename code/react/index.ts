@@ -1,7 +1,6 @@
 export { Badge } from "./Badge";
 export { Button } from "./Button";
 export { Card } from "./Card";
-export { BrowserBar, HomeIndicator, StatusBar } from "./DeviceChrome";
 export { Gradient } from "./Gradient";
 export { ImagePlaceholder } from "./ImagePlaceholder";
 export { Kbd } from "./Kbd";
@@ -19,4 +18,3 @@ export type { NavItemProps } from "./NavItem";
 export type { SegmentedControlProps } from "./SegmentedControl";
 export type { GradientProps } from "./Gradient";
 export type { ImagePlaceholderProps } from "./ImagePlaceholder";
-export type { BrowserBarProps, HomeIndicatorProps, StatusBarProps } from "./DeviceChrome";

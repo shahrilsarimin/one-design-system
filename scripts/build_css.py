@@ -149,6 +149,9 @@ BP = [("Mobile", None), ("Tablet", 640), ("Laptop", 1024), ("Desktop", 1440)]
 for idx, (_name, minw) in enumerate(BP):
     body = "\n".join(f"  --{k.replace('/', '-')}: {px(v[idx]) if not k.endswith('columns') else v[idx]};" for k, v in view.items())
     lines.append((":root {\n" + body + "\n}") if minw is None else (f"@media (min-width: {minw}px) {{\n  :root {{\n" + body.replace("  --", "    --") + "\n  }\n}"))
+# Foldable (iPhone Duo inner display, 669 px): opt in with data-viewport="foldable" on <html> or a container
+_fold = "\n".join(f"  --{k.replace('/', '-')}: {px(v[6]) if not k.endswith('columns') else v[6]};" for k, v in view.items() if len(v) > 6)
+lines.append('[data-viewport="foldable"] {\n' + _fold + "\n}")
 lines.append('''/* Motion library (ElevenLabs hover, Revolut movement, Mudah AI reveals) */
 @keyframes one-reveal { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes one-fade { from { opacity: 0; } to { opacity: 1; } }

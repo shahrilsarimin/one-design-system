@@ -4,7 +4,7 @@ You are designing with **One**, a product design system in the visual language o
 1. `Guidelines.md` (this file): the rules
 2. `setup.md`: do this before the first screen
 3. `tokens.md` + `styles.md`: every colour, type, space, radius, elevation, motion and viewport token (CSS variables in the package stylesheet, imported in Make files as `@make-kits/one-ds/style.css`)
-4. `components.md`: the 211 components with anatomy, variants, states, Figma property names, patterns, industry frameworks, and how to build a component that does not exist yet
+4. `components.md`: the 230 components with anatomy, variants, states, Figma property names, patterns, industry frameworks, and how to build a component that does not exist yet
 
 ## Before you build: confirm first (always)
 Do not generate anything on the first message. Reply with one short checklist, offer a default for each line, and wait for the person to confirm or change it:

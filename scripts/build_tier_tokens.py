@@ -41,14 +41,25 @@ for i, mode in enumerate(["ios", "android", "web"]):
         leaf = dim(v[i], v[3])
         leaf["$description"] = v[4]
         put(tree, k, leaf)
+    _psw = json.load(open(os.path.join(T, "_viewport-switch.json"))).get("platform/name")
+    if _psw:
+        put(tree, "platform/name", {"$type": "string", "$value": _psw[1][i], "$description": _psw[2]})
     write(f"platform.{mode}.tokens.json", tree)
 
 vp = json.load(open(os.path.join(T, "_viewport.json")))
-for i, mode in enumerate(["mobile", "tablet", "laptop", "desktop"]):
-    tree = {"$description": f"One DS viewport tier · {mode} (breakpoints 640 / 1024 / 1440)"}
+vsw = json.load(open(os.path.join(T, "_viewport-switch.json")))
+for i, mode in enumerate(["mobile", "tablet", "laptop", "desktop", "foldable"]):
+    tree = {"$description": f"One DS viewport tier · {mode} (breakpoints 640 / 1024 / 1440; foldable = iPhone Duo inner display, 669)"}
+    col = 6 if mode == "foldable" else i
     for k, v in vp.items():
-        leaf = dim(v[i], v[4])
+        leaf = dim(v[col], v[4])
         leaf["$description"] = v[5]
+        put(tree, k, leaf)
+    for k, (typ, vals, desc) in vsw.items():
+        if k.startswith("platform/"):
+            continue
+        leaf = {"$type": "string", "$value": vals[i]} if typ == "STRING" else dim(vals[i], "WIDTH_HEIGHT")
+        leaf["$description"] = desc
         put(tree, k, leaf)
     write(f"viewport.{mode}.tokens.json", tree)
 
@@ -75,4 +86,4 @@ rtype = json.load(open(os.path.join(T, "_responsive-type.json")))
 for k, (base, size, line, desc) in rtype.items():
     put(tree, k, {"$type": "typography", "$value": {"fontFamily": "{font.display}" if base != "body/lg" else "{font.body}", "fontSize": "{" + size.replace("/", ".") + "}", "lineHeight": "{" + line.replace("/", ".") + "}"}, "$description": desc + f" Base style {base}; size and line height follow the Viewport tier."})
 write("type.platform-responsive.tokens.json", tree)
-print("tier tokens: 3 platform, 4 viewport, 1 component, 1 platform and responsive type file")
+print("tier tokens: 3 platform, 5 viewport, 1 component, 1 platform and responsive type file")

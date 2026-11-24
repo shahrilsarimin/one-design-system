@@ -1,0 +1,124 @@
+{
+  "$extensions": {
+    "one.version": "1.9.0"
+  },
+  "$description": "One DS viewport tier \u00b7 foldable (breakpoints 640 / 1024 / 1440; foldable = iPhone Duo inner display, 669)",
+  "layout": {
+    "margin": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$description": "Page side margin (ElevenLabs uses 20 on mobile, 32 on laptop)."
+    },
+    "gutter": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$description": "Grid gutter and card-grid gap."
+    },
+    "columns": {
+      "$type": "number",
+      "$value": 8,
+      "$description": "Grid columns."
+    },
+    "content-max": {
+      "$type": "dimension",
+      "$value": "621px",
+      "$description": "Max content width; centre the container."
+    },
+    "section-y": {
+      "$type": "dimension",
+      "$value": "56px",
+      "$description": "Vertical padding between page sections."
+    },
+    "hero-y": {
+      "$type": "dimension",
+      "$value": "80px",
+      "$description": "Top padding of a hero (ElevenLabs 160 on desktop)."
+    },
+    "nav-height": {
+      "$type": "dimension",
+      "$value": "64px",
+      "$description": "Top navigation bar height."
+    },
+    "sidebar-width": {
+      "$type": "dimension",
+      "$value": "0px",
+      "$description": "App sidebar width; mobile collapses to a tab bar or drawer."
+    },
+    "card-padding": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$description": "Card padding per viewport (16 mobile, 20 tablet, 24 laptop and desktop)."
+    }
+  },
+  "type": {
+    "hero-size": {
+      "$type": "dimension",
+      "$value": "44px",
+      "$description": "Hero headline size per viewport: 36 Mobile, 56 Tablet and Laptop, 64 Desktop (style responsive/hero; expressive/xl 72 stays for centred statements)."
+    },
+    "hero-line": {
+      "$type": "dimension",
+      "$value": "48px",
+      "$description": "Hero headline line height."
+    },
+    "section-size": {
+      "$type": "dimension",
+      "$value": "36px",
+      "$description": "Section headline size."
+    },
+    "section-line": {
+      "$type": "dimension",
+      "$value": "40px",
+      "$description": "Section headline line height."
+    },
+    "title-size": {
+      "$type": "dimension",
+      "$value": "30px",
+      "$description": "Page and screen title size per viewport (style responsive/title)."
+    },
+    "title-line": {
+      "$type": "dimension",
+      "$value": "36px",
+      "$description": "Page and screen title line height per viewport."
+    },
+    "lead-size": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$description": "Lead paragraph size per viewport (style responsive/lead)."
+    },
+    "lead-line": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$description": "Lead paragraph line height per viewport."
+    }
+  },
+  "viewport": {
+    "variant": {
+      "2-step": {
+        "$type": "string",
+        "$value": "Mobile",
+        "$description": "For sets with Viewport Mobile/Desktop: Mobile below the 834 Tablet breakpoint (Mobile and Foldable), Desktop from Tablet up."
+      },
+      "3-step": {
+        "$type": "string",
+        "$value": "Tablet",
+        "$description": "For sets with Viewport Mobile/Tablet/Desktop."
+      },
+      "4-step": {
+        "$type": "string",
+        "$value": "Tablet",
+        "$description": "For sets with Viewport Mobile/Tablet/Laptop/Desktop."
+      },
+      "5-step": {
+        "$type": "string",
+        "$value": "Foldable",
+        "$description": "For sets with a Foldable variant (Bottom navigation, Keypad)."
+      }
+    },
+    "frame-width": {
+      "$type": "dimension",
+      "$value": "669px",
+      "$description": "Screen frame width per mode; bind a screen frame's width to resize it with the mode. Mobile aliases platform/phone-width (iOS 402, Android 412, Web 390; 390 listed here is the Web value), Tablet 834, Laptop 1280, Desktop 1440, Foldable 669."
+    }
+  }
+}

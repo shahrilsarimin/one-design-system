@@ -1,6 +1,6 @@
 {
   "$extensions": {
-    "one.version": "1.7.0"
+    "one.version": "1.9.0"
   },
   "$description": "One DS platform tier \u00b7 web (DEC-15)",
   "platform": {
@@ -34,10 +34,20 @@
       "$value": "24px",
       "$description": "Top radius of bottom sheets and dialogs."
     },
+    "phone-width": {
+      "$type": "dimension",
+      "$value": "390px",
+      "$description": "Phone screen width per platform: iOS 402 (iPhone 17 Pro), Android 412, Web 390. viewport/frame-width uses it in Mobile mode."
+    },
     "keyboard-height": {
       "$type": "dimension",
       "$value": "0px",
       "$description": "Numeric keyboard height used in layouts (reference: iOS numeric keyboard 291)."
+    },
+    "name": {
+      "$type": "string",
+      "$value": "Web",
+      "$description": "Platform collection: bind a Platform variant property to this so it follows the frame's Platform mode."
     }
   }
 }

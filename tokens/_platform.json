@@ -41,6 +41,13 @@
     "CORNER_RADIUS",
     "Top radius of bottom sheets and dialogs."
   ],
+  "platform/phone-width": [
+    402,
+    412,
+    390,
+    "WIDTH_HEIGHT",
+    "Phone screen width per platform: iOS 402 (iPhone 17 Pro), Android 412, Web 390. viewport/frame-width uses it in Mobile mode."
+  ],
   "platform/keyboard-height": [
     291,
     280,

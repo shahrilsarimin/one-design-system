@@ -1,6 +1,6 @@
 # One Design System
 
-> AI-ready product design system (v1.7.0) in the One visual language (led by ElevenLabs, disciplined by Revolut): white and stone surfaces, black pill primary actions, Geist Light headlines, Inter UI, Lucide icons, 8 px inside a decision and 24 px between decisions. One brand across iOS, Android and Web, design frames Mobile 390 / Tablet 834 / Laptop 1280 / Desktop 1440 (breakpoints 640 / 1024 / 1440), 211 components, 106 industries in 13 business frameworks.
+> AI-ready product design system (v1.9.0) in the One visual language (led by ElevenLabs, disciplined by Revolut): white and stone surfaces, black pill primary actions, Geist Light headlines, Inter UI, Lucide icons, 8 px inside a decision and 24 px between decisions. One brand across iOS, Android and Web, design frames Mobile 390 / Tablet 834 / Laptop 1280 / Desktop 1440 (breakpoints 640 / 1024 / 1440; Mobile frames follow the platform: iOS 402, Android 412, web 390), 217 components, 106 industries in 13 business frameworks.
 
 Everything below in one file: [llms-full.txt](llms-full.txt) (generated). Links are relative to the repository root (the repository is private, so work from a clone or the bundle).
 

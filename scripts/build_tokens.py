@@ -567,29 +567,41 @@ PLATFORM = {  # name: (iOS, Android, Web, scope, description)
     "platform/nav-bar-height": (44, 64, 64, "WIDTH_HEIGHT", "Top app bar height (excluding status bar)."),
     "platform/tab-bar-height": (83, 80, 0, "WIDTH_HEIGHT", "Bottom tab bar incl. home indicator. Web uses top nav instead."),
     "platform/sheet-radius": (24, 28, 24, "CORNER_RADIUS", "Top radius of bottom sheets and dialogs."),
+    "platform/phone-width": (402, 412, 390, "WIDTH_HEIGHT", "Phone screen width per platform: iOS 402 (iPhone 17 Pro), Android 412, Web 390. viewport/frame-width uses it in Mobile mode."),
     "platform/keyboard-height": (291, 280, 0, "WIDTH_HEIGHT", "Numeric keyboard height used in layouts (reference: iOS numeric keyboard 291)."),
 }
 # ---------- viewport tier (v1.0, DEC-16): responsive layout as variable modes ----------
-VIEWPORT = {  # name: (Mobile 0-639, Tablet 640-1023, Laptop 1024-1439, Desktop 1440+, scope, description)
-    "layout/margin": (20, 32, 32, 40, "GAP", "Page side margin (ElevenLabs uses 20 on mobile, 32 on laptop)."),
-    "layout/gutter": (16, 16, 24, 24, "GAP", "Grid gutter and card-grid gap."),
-    "layout/columns": (4, 8, 12, 12, "", "Grid columns."),
-    "layout/content-max": (600, 960, 1200, 1280, "WIDTH_HEIGHT", "Max content width; centre the container."),
-    "layout/section-y": (48, 64, 96, 120, "GAP", "Vertical padding between page sections."),
-    "layout/hero-y": (64, 96, 128, 160, "GAP", "Top padding of a hero (ElevenLabs 160 on desktop)."),
-    "layout/nav-height": (56, 64, 64, 64, "WIDTH_HEIGHT", "Top navigation bar height."),
-    "layout/sidebar-width": (0, 240, 256, 280, "WIDTH_HEIGHT", "App sidebar width; mobile collapses to a tab bar or drawer."),
-    "type/hero-size": (36, 56, 56, 64, "FONT_SIZE", "Hero headline size per viewport: 36 Mobile, 56 Tablet and Laptop, 64 Desktop (style responsive/hero; expressive/xl 72 stays for centred statements)."),
-    "type/hero-line": (40, 60, 60, 68, "LINE_HEIGHT", "Hero headline line height."),
-    "type/section-size": (32, 40, 44, 48, "FONT_SIZE", "Section headline size."),
-    "type/section-line": (36, 44, 48, 52, "LINE_HEIGHT", "Section headline line height."),
-    "type/title-size": (28, 32, 36, 40, "FONT_SIZE", "Page and screen title size per viewport (style responsive/title)."),
-    "type/title-line": (32, 38, 42, 46, "LINE_HEIGHT", "Page and screen title line height per viewport."),
-    "type/lead-size": (16, 16, 18, 18, "FONT_SIZE", "Lead paragraph size per viewport (style responsive/lead)."),
-    "type/lead-line": (24, 24, 28, 28, "LINE_HEIGHT", "Lead paragraph line height per viewport."),
-    "layout/card-padding": (16, 20, 24, 24, "GAP", "Card padding per viewport (16 mobile, 20 tablet, 24 laptop and desktop)."),
+VIEWPORT = {  # name: (Mobile 0-639, Tablet 640-1023, Laptop 1024-1439, Desktop 1440+, scope, description, Foldable 669 v1.8)
+    "layout/margin": (20, 32, 32, 40, "GAP", "Page side margin (ElevenLabs uses 20 on mobile, 32 on laptop).", 24),
+    "layout/gutter": (16, 16, 24, 24, "GAP", "Grid gutter and card-grid gap.", 16),
+    "layout/columns": (4, 8, 12, 12, "", "Grid columns.", 8),
+    "layout/content-max": (600, 960, 1200, 1280, "WIDTH_HEIGHT", "Max content width; centre the container.", 621),
+    "layout/section-y": (48, 64, 96, 120, "GAP", "Vertical padding between page sections.", 56),
+    "layout/hero-y": (64, 96, 128, 160, "GAP", "Top padding of a hero (ElevenLabs 160 on desktop).", 80),
+    "layout/nav-height": (56, 64, 64, 64, "WIDTH_HEIGHT", "Top navigation bar height.", 64),
+    "layout/sidebar-width": (0, 240, 256, 280, "WIDTH_HEIGHT", "App sidebar width; mobile collapses to a tab bar or drawer.", 0),
+    "type/hero-size": (36, 56, 56, 64, "FONT_SIZE", "Hero headline size per viewport: 36 Mobile, 56 Tablet and Laptop, 64 Desktop (style responsive/hero; expressive/xl 72 stays for centred statements).", 44),
+    "type/hero-line": (40, 60, 60, 68, "LINE_HEIGHT", "Hero headline line height.", 48),
+    "type/section-size": (32, 40, 44, 48, "FONT_SIZE", "Section headline size.", 36),
+    "type/section-line": (36, 44, 48, 52, "LINE_HEIGHT", "Section headline line height.", 40),
+    "type/title-size": (28, 32, 36, 40, "FONT_SIZE", "Page and screen title size per viewport (style responsive/title).", 30),
+    "type/title-line": (32, 38, 42, 46, "LINE_HEIGHT", "Page and screen title line height per viewport.", 36),
+    "type/lead-size": (16, 16, 18, 18, "FONT_SIZE", "Lead paragraph size per viewport (style responsive/lead).", 16),
+    "type/lead-line": (24, 24, 28, 28, "LINE_HEIGHT", "Lead paragraph line height per viewport.", 24),
+    "layout/card-padding": (16, 20, 24, 24, "GAP", "Card padding per viewport (16 mobile, 20 tablet, 24 laptop and desktop).", 20),
 }
 dump("_viewport.json", VIEWPORT)
+# Variant switching (v1.8): bind a component's Viewport property to one of these STRING variables and the
+# variant follows the frame's Viewport mode. Order: Mobile, Tablet, Laptop, Desktop, Foldable.
+VIEWPORT_SWITCH = {
+    "viewport/variant/2-step": ("STRING", ["Mobile", "Desktop", "Desktop", "Desktop", "Mobile"], "For sets with Viewport Mobile/Desktop: Mobile below the 834 Tablet breakpoint (Mobile and Foldable), Desktop from Tablet up."),
+    "viewport/variant/3-step": ("STRING", ["Mobile", "Tablet", "Desktop", "Desktop", "Tablet"], "For sets with Viewport Mobile/Tablet/Desktop."),
+    "viewport/variant/4-step": ("STRING", ["Mobile", "Tablet", "Laptop", "Desktop", "Tablet"], "For sets with Viewport Mobile/Tablet/Laptop/Desktop."),
+    "viewport/variant/5-step": ("STRING", ["Mobile", "Tablet", "Desktop", "Desktop", "Foldable"], "For sets with a Foldable variant (Bottom navigation, Keypad)."),
+    "viewport/frame-width": ("FLOAT", [390, 834, 1280, 1440, 669], "Screen frame width per mode; bind a screen frame's width to resize it with the mode. Mobile aliases platform/phone-width (iOS 402, Android 412, Web 390; 390 listed here is the Web value), Tablet 834, Laptop 1280, Desktop 1440, Foldable 669."),
+    "platform/name": ("STRING", ["iOS", "Android", "Web"], "Platform collection: bind a Platform variant property to this so it follows the frame's Platform mode."),
+}
+dump("_viewport-switch.json", VIEWPORT_SWITCH)
 
 # ---------- component tier ----------
 # Component tokens alias semantic roles. Components bind ONLY to these; designers rarely touch them.
