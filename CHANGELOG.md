@@ -18,7 +18,7 @@
   - 105 Mobile containers move from 20 to `space/inset/md` (16); 28 stale `platform/screen-margin` copies rebound; Bottom navigation labels use `label/2xs` and `caption/2xs`.
   - Fixed: stretched Scatter dots, Index bar width, Error and Empty state overflow, Kanban card title width, Drawer Mobile Body slot, Announcement bar unused property.
 - Icons 1.2.0 → 1.3.0: `icon/thumbs-down` (241 icons).
-- Golden 1.12 → 1.13: library refresh; Bottom navigation Mobile on `viewport/variant/3-step`; Toast and Logo strip as one component; last 20 px chip padding and a stale `nav/bg` copy rebound. Brand accepts the library updates.
+- Golden 1.12 → 1.13: library refresh; Bottom navigation Mobile on `viewport/variant/3-step`; Toast and Logo strip as one component; last 20 px chip padding and a stale `nav/bg` copy rebound. 16 nested parts that a library update does not reach (they were swapped to old copies) now point at the current parts: Home and Bookings tabs on three iOS screens (labels 10 px), five Settings sidebar items and a Kbd, and four Bottom navigations inside Overlay templates. Brand accepts the library updates.
 - Plugins: One · Stepper (2 to 10 named steps, Desktop, Mobile or Both, labels, error and all-done states; every state is a linked Stepper (wizard) instance; source in `plugins/stepper`). All 21 chart plugins accept a typed % in any value. Chart plugins still draw a detached frame (a plugin cannot move layers inside an instance), with colours, text styles and tokens bound.
 - Repo: `figma/core-components.tsv` from Figma (223 rows); COMPONENTS.md entries for the new and changed components and a Deprecated section; tokens for the new variables; plugins README.
 
