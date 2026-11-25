@@ -226,7 +226,7 @@ roles = {
     "icon/tertiary": ("neutral.450", "neutral.500", "neutral.700", "SHAPE_FILL,STROKE_COLOR", "Placeholder icons inside empty inputs and decorative glyphs."),
     "icon/on-action": ("role.on-primary", "role.on-primary", "role.on-primary", "SHAPE_FILL,STROKE_COLOR", "Icons on the primary pill or a filled icon button."),
     "icon/inverse": ("neutral.0", "neutral.1000", "neutral.0", "SHAPE_FILL,STROKE_COLOR", "Icons on inverse surfaces."),
-    "icon/disabled": ("neutral.300", "neutral.700", "neutral.500", "SHAPE_FILL,STROKE_COLOR", "Disabled icons."),
+    "icon/disabled": ("neutral.400", "neutral.600", "neutral.500", "SHAPE_FILL,STROKE_COLOR", "Disabled icons. Same value as color/text/disabled so a disabled icon reads like its disabled label; exempt from contrast rules."),
     "border/default": ("neutral.300", "neutral.750", "neutral.600", "STROKE_COLOR", "Hairlines, dividers, card edges (#E5E2DD on light)."),
     "border/subtle": ("neutral.200", "neutral.800", "neutral.300", "STROKE_COLOR", "Section guide lines and table row dividers."),
     "border/strong": ("neutral.450", "neutral.500", "neutral.900", "STROKE_COLOR", "Outlined controls, checkbox and radio edges (3:1)."),

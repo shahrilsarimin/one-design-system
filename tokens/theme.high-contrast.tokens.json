@@ -289,7 +289,7 @@
       "disabled": {
         "$type": "color",
         "$value": "{color.neutral.500}",
-        "$description": "Disabled icons.",
+        "$description": "Disabled icons. Same value as color/text/disabled so a disabled icon reads like its disabled label; exempt from contrast rules.",
         "$extensions": {
           "figma": {
             "scopes": [

@@ -212,14 +212,14 @@
     "description": "Icons on inverse surfaces."
   },
   "icon/disabled": {
-    "light": "neutral.300",
-    "dark": "neutral.700",
+    "light": "neutral.400",
+    "dark": "neutral.600",
     "high-contrast": "neutral.500",
     "scopes": [
       "SHAPE_FILL",
       "STROKE_COLOR"
     ],
-    "description": "Disabled icons."
+    "description": "Disabled icons. Same value as color/text/disabled so a disabled icon reads like its disabled label; exempt from contrast rules."
   },
   "border/default": {
     "light": "neutral.300",

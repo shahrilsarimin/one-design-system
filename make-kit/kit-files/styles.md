@@ -32,7 +32,7 @@ Type classes (read from the stylesheet): `.expressive-xl`, `.display-xl`, `.disp
   --color-icon-tertiary: #8C867E;
   --color-icon-on-action: #FFFFFF;
   --color-icon-inverse: #FFFFFF;
-  --color-icon-disabled: #E5E2DD;
+  --color-icon-disabled: #A59F97;
   --color-border-default: #E5E2DD;
   --color-border-subtle: #EBE8E4;
   --color-border-strong: #8C867E;
@@ -119,7 +119,7 @@ Type classes (read from the stylesheet): `.expressive-xl`, `.display-xl`, `.disp
   --color-icon-tertiary: #777169;
   --color-icon-on-action: #000000;
   --color-icon-inverse: #000000;
-  --color-icon-disabled: #44403B;
+  --color-icon-disabled: #57534E;
   --color-border-default: #2E2B28;
   --color-border-subtle: #1F1F1F;
   --color-border-strong: #777169;

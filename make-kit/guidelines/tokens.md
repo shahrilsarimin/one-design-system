@@ -29,7 +29,7 @@ Use the highest tier that fits: component token → theme role → never a primi
 | `--color-icon-tertiary` | #8C867E | #777169 | Placeholder icons inside empty inputs and decorative glyphs. |
 | `--color-icon-on-action` | #FFFFFF | #000000 | Icons on the primary pill or a filled icon button. |
 | `--color-icon-inverse` | #FFFFFF | #000000 | Icons on inverse surfaces. |
-| `--color-icon-disabled` | #E5E2DD | #44403B | Disabled icons. |
+| `--color-icon-disabled` | #A59F97 | #57534E | Disabled icons. Same value as color/text/disabled so a disabled icon reads like its disabled label; exempt from contrast rules. |
 | `--color-border-default` | #E5E2DD | #2E2B28 | Hairlines, dividers, card edges (#E5E2DD on light). |
 | `--color-border-subtle` | #EBE8E4 | #1F1F1F | Section guide lines and table row dividers. |
 | `--color-border-strong` | #8C867E | #777169 | Outlined controls, checkbox and radio edges (3:1). |
