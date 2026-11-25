@@ -113,7 +113,7 @@
   {
    "category": "Inputs",
    "name": "Prompt composer",
-   "purpose": "AI input (ElevenLabs text-to-speech, agent chat).",
+   "purpose": "AI input (text-to-speech, agent chat).",
    "anatomy": "raised card radius 20 with ring \u00b7 prompt body/lg \u00b7 toolbar (attach, mic, model pill, black 32 submit)",
    "variants": "Text-to-speech, Chat, Search-with-AI",
    "states": "empty, focus, generating (pulse), error, disabled",
@@ -203,7 +203,7 @@
    "name": "Segmented control",
    "purpose": "Switch between 2-4 views.",
    "anatomy": "stone track pill \u00b7 white selected pill with ring",
-   "variants": "Text, Icon, With dot (ElevenLabs product tabs)",
+   "variants": "Text, Icon, With dot (product tabs)",
    "states": "default, hover, pressed, focus, disabled, selected",
    "tokens": "surface/sunken, elevation/1",
    "do": "Equal widths",
@@ -311,7 +311,7 @@
   {
    "category": "Inputs",
    "name": "Voice recorder",
-   "purpose": "Record audio (ElevenLabs voice cloning).",
+   "purpose": "Record audio (voice cloning).",
    "anatomy": "big record button \u00b7 live waveform \u00b7 timer",
    "variants": "Record, Re-record",
    "states": "idle, recording (pulse), recorded, error, disabled",
@@ -509,10 +509,10 @@
   {
    "category": "Navigation",
    "name": "Top navigation",
-   "purpose": "Site header (ElevenLabs).",
+   "purpose": "Site header.",
    "anatomy": "logo and links (start group) \u00b7 actions group (ghost Log in, Secondary Sign up; the hero keeps the Primary) spread apart, no bottom line \u00b7 64 high",
    "variants": "Marketing, App, Transparent on media",
-   "states": "default, scrolled (capsule, Mudah AI)",
+   "states": "default, scrolled (capsule)",
    "tokens": "nav/*",
    "do": "Max 6 links",
    "dont": "Mega content in plain dropdowns"
@@ -641,7 +641,7 @@
   {
    "category": "Navigation",
    "name": "Footer",
-   "purpose": "Site footer (Mudah AI + ElevenLabs).",
+   "purpose": "Site footer .",
    "anatomy": "brand blurb \u00b7 3-5 link columns \u00b7 socials \u00b7 legal row with status dot, 24 above and below",
    "variants": "Light tone, Dark tone (columns stack on mobile)",
    "states": "link hover",
@@ -652,7 +652,7 @@
   {
    "category": "Navigation",
    "name": "Floating capsule nav",
-   "purpose": "Compact sticky nav after scroll (Mudah AI).",
+   "purpose": "Compact sticky nav after scroll.",
    "anatomy": "glass pill \u00b7 logo \u00b7 2-3 links \u00b7 CTA",
    "variants": "Default",
    "states": "hidden, shown",
@@ -774,12 +774,12 @@
    "category": "Navigation",
    "name": "Bottom navigation",
    "purpose": "Primary app navigation that becomes a rail and a sidebar as the screen grows.",
-   "anatomy": "Mobile, Tablet and Foldable: one floating capsule with four labelled _Nav tab parts (4) and a separate round _Nav action for search (+1), centred on wider screens \u00b7 Desktop: Sidebar \u00b7 transparent bottom safe-area spacer",
-   "variants": "Viewport Mobile, Tablet, Foldable, Desktop; Show bottom safe area",
-   "states": "tabs: default, active, pressed, disabled",
-   "tokens": "surface/raised, elevation/2, icon/*, viewport/variant/5-step",
-   "do": "Bind Viewport to viewport/variant/5-step and clear the instance Viewport mode",
-   "dont": "More than 5 destinations"
+   "anatomy": "Mobile and Foldable: one floating capsule with four labelled _Nav tab parts (labels caption/xs at rest, label/xs when active) \u00b7 Tabs and search adds a separate round _Nav action for search \u00b7 Centre action puts a Primary _Nav action (plus) in the middle of five slots \u00b7 Tablet: a floating vertical rail on the leading edge \u00b7 Desktop: Sidebar (Centre action adds a primary New booking button) \u00b7 transparent bottom safe-area spacer",
+   "variants": "Layout Tabs and search, Centre action \u00d7 Viewport Mobile, Tablet, Foldable, Desktop; Show bottom safe area",
+   "states": "tabs: default, active, pressed, disabled; action: Neutral, Primary \u00d7 default, pressed",
+   "tokens": "surface/raised, elevation/2, icon/*, button/primary/*, caption/xs, label/xs, viewport/variant/5-step",
+   "do": "Bind Viewport to viewport/variant/5-step and clear the instance Viewport mode; use Centre action only for the one task people start most",
+   "dont": "More than 5 destinations; a centre action that only navigates"
   },
   {
    "category": "Data display",
@@ -795,7 +795,7 @@
   {
    "category": "Data display",
    "name": "Feature card",
-   "purpose": "Explain a capability (ElevenLabs grid).",
+   "purpose": "Explain a capability (grid).",
    "anatomy": "stone card \u00b7 32 icon tile \u00b7 heading/sm \u00b7 body/xs secondary \u00b7 optional link",
    "variants": "Default, With media",
    "states": "default, hover",
@@ -806,7 +806,7 @@
   {
    "category": "Data display",
    "name": "Media card",
-   "purpose": "Image or video led card (Revolut).",
+   "purpose": "Image or video led card.",
    "anatomy": "radius 20 \u00b7 media \u00b7 overlay text white \u00b7 glass chip",
    "variants": "Photo, Gradient, Video",
    "states": "default, hover, playing",
@@ -873,8 +873,8 @@
    "category": "Data display",
    "name": "Data table",
    "purpose": "Compare records.",
-   "anatomy": "header 13/18 Medium secondary \u00b7 rows 40-52 \u00b7 selection \u00b7 sort \u00b7 sticky header \u00b7 pagination \u00b7 Mobile (under 640) stacks each row: name and amount, service and time, status",
-   "variants": "Default, Dense, With expandable rows",
+   "anatomy": "header 13/18 Medium secondary \u00b7 rows 40-52 \u00b7 selection \u00b7 sort \u00b7 sticky header \u00b7 pagination \u00b7 Mobile (under 640) stacks each row: name and amount, service and time, status \u00b7 Rankings content: No., Institution, Holdings value, signed Change, Stocks held, signed Change, Updated",
+   "variants": "Default, Dense, With expandable rows; Content Bookings, Orders, Team, Payments, Rankings",
    "states": "row hover, selected, loading, empty",
    "tokens": "table/*",
    "do": "Right-align numbers",
@@ -993,7 +993,7 @@
   {
    "category": "Data display",
    "name": "Timeline",
-   "purpose": "Events in order (Mudah AI agent log).",
+   "purpose": "Events in order (agent log).",
    "anatomy": "dot \u00b7 connector \u00b7 title \u00b7 time \u00b7 detail",
    "variants": "Activity, Status (Sending \u2192 Sent), Audit log",
    "states": "done, current, upcoming, failed",
@@ -1015,7 +1015,7 @@
   {
    "category": "Data display",
    "name": "Booking slot grid",
-   "purpose": "Pick an available slot (Mudah AI).",
+   "purpose": "Pick an available slot.",
    "anatomy": "date strip \u00b7 slot pills 40 \u00b7 unavailable struck",
    "variants": "Staff \u00d7 time, Single staff",
    "states": "available, selected, held, booked",
@@ -1059,7 +1059,7 @@
   {
    "category": "Data display",
    "name": "Code block",
-   "purpose": "Show code (ElevenLabs API).",
+   "purpose": "Show code (API).",
    "anatomy": "stone panel radius 16 \u00b7 Geist Mono 13/22 \u00b7 language tabs \u00b7 copy",
    "variants": "Default, With tabs",
    "states": "default, copied",
@@ -1070,7 +1070,7 @@
   {
    "category": "Data display",
    "name": "Audio player",
-   "purpose": "Play a voice or track (ElevenLabs).",
+   "purpose": "Play a voice or track.",
    "anatomy": "play circle \u00b7 waveform bars \u00b7 time \u00b7 speed",
    "variants": "Inline, Card, Mini",
    "states": "idle, playing, buffering",
@@ -1116,7 +1116,7 @@
    "name": "Revenue hero",
    "purpose": "The headline figure of a business home screen: today's revenue or bookings.",
    "anatomy": "label \u00b7 numeric/xl \u00b7 hide toggle \u00b7 sync status",
-   "variants": "Plain, Gradient (Revolut phone card)",
+   "variants": "Plain, Gradient (phone card)",
    "states": "default, hidden, stale",
    "tokens": "numeric/xl",
    "do": "Sync status visible",
@@ -1431,6 +1431,39 @@
    "dont": "Real bank or card network names or logos"
   },
   {
+   "category": "Data display",
+   "name": "Change indicator",
+   "purpose": "Show how much a number moved and in which direction.",
+   "anatomy": "arrow icon 16 \u00b7 signed value (caption, tabular) \u00b7 Pill adds a tinted rounded background",
+   "variants": "Up, Down, Flat \u00d7 Pill, Plain",
+   "states": "static (Up success tone, Down error tone, Flat neutral)",
+   "tokens": "color/feedback/success|error/surface|text, color/surface/sunken, color/text/secondary, caption, size/icon/sm, radius/pill",
+   "do": "Write the sign and the unit and say the period",
+   "dont": "Colour alone; flipping colours per screen"
+  },
+  {
+   "category": "Data display",
+   "name": "Holding chip",
+   "purpose": "Name one holding and its weight or change.",
+   "anatomy": "ticker (caption) \u00b7 weight or change (caption, tabular) \u00b7 tinted pill",
+   "variants": "Neutral, Up, Down",
+   "states": "static",
+   "tokens": "color/surface/sunken, color/feedback/success|error/surface|text, caption, radius/pill",
+   "do": "Made-up tickers in examples; one unit per group",
+   "dont": "Real tickers or logos in DS examples; chips as buttons"
+  },
+  {
+   "category": "Data display",
+   "name": "Institution card",
+   "purpose": "Summarise one institution's holdings, its change and the positions it added.",
+   "anatomy": "logo (Avatar swap) \u00b7 name heading/sm \u00b7 meta caption \u00b7 Change indicator \u00b7 Top holding (Holding chip) \u00b7 Increased positions (Holdings slot of Holding chips)",
+   "variants": "Desktop (320), Mobile (358); Viewport follows viewport/variant/2-step",
+   "states": "default, loading (Skeleton), empty slot (Show increased off)",
+   "tokens": "card/bg, card/padding, card/radius, elevation/1, heading/sm, caption, space/stack/sm|2xs",
+   "do": "Say the period of the change; 3 to 5 chips",
+   "dont": "Real fund names or logos in examples; colouring the whole card"
+  },
+  {
    "category": "Feedback & overlays",
    "name": "Alert",
    "purpose": "Inline message in a page.",
@@ -1587,7 +1620,7 @@
   {
    "category": "Feedback & overlays",
    "name": "Agent status",
-   "purpose": "AI agent online/offline (Mudah AI).",
+   "purpose": "AI agent online/offline.",
    "anatomy": "dot (pulse when active) \u00b7 label \u00b7 since time",
    "variants": "Online, Busy, Needs you, Paused",
    "states": "online, busy, needs you, paused",
@@ -1731,11 +1764,11 @@
    "category": "Charts",
    "name": "Donut",
    "purpose": "Parts of a whole (max 5).",
-   "anatomy": "ring 16 \u00b7 centre value \u00b7 legend",
-   "variants": "Donut (centre value), Pie",
+   "anatomy": "ring 16 \u00b7 centre value \u00b7 legend (beside the plot on Full Desktop and Tablet, under it on Mobile and Half)",
+   "variants": "Donut (centre value), Pie \u00d7 Full, Half (Half: 272 Desktop, 377 Tablet, 169 Mobile, so two fit side by side on a 390 phone)",
    "states": "default, hover",
    "tokens": "dataviz/categorical/*",
-   "do": "Legend with values",
+   "do": "Legend with values; a single share (25%) draws one slice and leaves the rest as an empty track",
    "dont": "More than 5 slices"
   },
   {
@@ -1743,7 +1776,7 @@
    "name": "Sparkline",
    "purpose": "Tiny trend in a tile or row.",
    "anatomy": "1.5px line \u00b7 end dot",
-   "variants": "Line, Bar",
+   "variants": "One fluid size (120 \u00d7 36 default) that stretches with its parent tile or cell",
    "states": "default",
    "tokens": "dataviz/*",
    "do": "No axes",
@@ -1963,7 +1996,7 @@
    "name": "Chart header",
    "purpose": "Controls above any chart: title, period, overflow.",
    "anatomy": "title block \u00b7 Segmented control 7D/30D/12M \u00b7 Ghost icon button",
-   "variants": "Desktop, Mobile; Title text",
+   "variants": "Desktop (560), Tablet (770), Mobile (350); Title text",
    "states": "default",
    "tokens": "headline/sm, caption, Segmented control, Icon button",
    "do": "Keep the period in the URL",
@@ -1972,7 +2005,7 @@
   {
    "category": "Sections",
    "name": "Hero split",
-   "purpose": "ElevenLabs landing hero.",
+   "purpose": "Landing hero with a split headline.",
    "anatomy": "headline left display/xl \u00b7 subcopy right body/md secondary \u00b7 2 pills \u00b7 media below",
    "variants": "Split, Centred, With form",
    "states": "default",
@@ -1983,7 +2016,7 @@
   {
    "category": "Sections",
    "name": "Hero statement band",
-   "purpose": "Revolut full-bleed statement.",
+   "purpose": "Full-bleed centred statement.",
    "anatomy": "black or photo band \u00b7 centred headline/lg \u00b7 one pill \u00b7 chips",
    "variants": "Black, Photo, Gradient",
    "states": "default",
@@ -2040,7 +2073,7 @@
    "name": "Pricing section",
    "purpose": "Compare plans.",
    "anatomy": "header \u00b7 Pricing cards (Standard stone, Featured black) \u00b7 footnote",
-   "variants": "3-tier, Audit\u2192Build\u2192Managed (studied from Mudah AI)",
+   "variants": "3-tier, Audit\u2192Build\u2192Managed (from service-business research)",
    "states": "default",
    "tokens": "card/*",
    "do": "One featured plan",
@@ -2060,7 +2093,7 @@
   {
    "category": "Sections",
    "name": "CTA band",
-   "purpose": "Final conversion (Mudah AI gradient).",
+   "purpose": "Final conversion (gradient).",
    "anatomy": "gradient or black band radius 24 \u00b7 headline \u00b7 pill \u00b7 reassurance caption",
    "variants": "Gradient, Black, Stone",
    "states": "default",
@@ -2082,7 +2115,7 @@
   {
    "category": "Sections",
    "name": "Integration orbit",
-   "purpose": "Tools we connect (Mudah AI).",
+   "purpose": "Tools we connect.",
    "anatomy": "centre logo \u00b7 rings \u00b7 orbiting tool icons",
    "variants": "Orbit, Grid",
    "states": "default, paused (reduced motion)",
@@ -2104,7 +2137,7 @@
   {
    "category": "Sections",
    "name": "Booking dashboard",
-   "purpose": "Owner view for appointment businesses (pattern studied from Mudah AI).",
+   "purpose": "Owner view for appointment businesses (service-business pattern).",
    "anatomy": "sidebar counts (Today, Upcoming, Reminders, No-shows, Waitlist) \u00b7 agent status \u00b7 list with search + week segment \u00b7 detail with timeline + chat",
    "variants": "Studio, Salon, Workshop, Class",
    "states": "default",
@@ -2464,11 +2497,11 @@
    "Customer support",
    "Marketing automation",
    "Security",
-   "AI agents and automation (Mudah AI)",
+   "AI agents and automation",
    "Documents and e-signature"
   ],
   "Media, creators and AI": [
-   "AI voice and audio (ElevenLabs)",
+   "AI voice and audio",
    "Podcasts",
    "Video streaming",
    "Music",
@@ -2523,7 +2556,7 @@
   ]
  },
  "frameworks": {
-  "Booking and appointment services": "Audit \u2192 Build \u2192 Managed (studied from Mudah AI). Screens: booking dashboard, slot grid, reminders timeline, chat inbox, waitlist, deposit status, monthly report.",
+  "Booking and appointment services": "Audit \u2192 Build \u2192 Managed (from service-business research). Screens: booking dashboard, slot grid, reminders timeline, chat inbox, waitlist, deposit status, monthly report.",
   "Commerce and retail": "Browse \u2192 Cart \u2192 Checkout \u2192 Track. Screens: product grid, product detail, cart sheet, checkout, order status timeline, returns.",
   "Food and beverage": "Menu \u2192 Order \u2192 Pay \u2192 Track / Reserve. Screens: menu with product cards, modifiers sheet, slot grid for tables, order timeline.",
   "Finance": "Onboard (KYC) \u2192 Connect \u2192 See \u2192 Move \u2192 Grow. Screens: balance hero, transactions, transfer flow with status timeline, cards, insights charts.",

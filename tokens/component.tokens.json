@@ -1,6 +1,6 @@
 {
   "$extensions": {
-    "one.version": "1.9.0"
+    "one.version": "1.10.0"
   },
   "$description": "One DS component tier: colour values alias Theme roles; sizes alias Radius and Space tokens where one exists, otherwise px values",
   "button": {
@@ -61,17 +61,17 @@
       "lg": {
         "$type": "dimension",
         "$value": "{size.control-height.md}",
-        "$description": "Hero and mobile primary CTA (Revolut 10/24 padding at 16/22 Medium). Follows Density: 48 comfortable, 40 compact."
+        "$description": "Hero and mobile primary CTA (10/24 padding at 16/22 Medium). Follows Density: 48 comfortable, 40 compact."
       },
       "md": {
         "$type": "dimension",
         "$value": "{size.control-height.sm}",
-        "$description": "Default button (ElevenLabs Sign up). Follows Density: 40 comfortable, 32 compact."
+        "$description": "Default button (Sign up). Follows Density: 40 comfortable, 32 compact."
       },
       "sm": {
         "$type": "dimension",
         "$value": "32px",
-        "$description": "Compact actions in toolbars, rows, nav (ElevenLabs Log in)."
+        "$description": "Compact actions in toolbars, rows, nav (Log in)."
       },
       "xs": {
         "$type": "dimension",
@@ -82,7 +82,7 @@
     "padding-x": {
       "$type": "dimension",
       "$value": "{space.inset.card}",
-      "$description": "Horizontal padding md (ElevenLabs 0 20px); lg 24, sm 12, xs 10."
+      "$description": "Horizontal padding md; lg 24, sm 12, xs 10."
     },
     "gap": {
       "$type": "dimension",
@@ -203,17 +203,17 @@
     "bg-muted": {
       "$type": "color",
       "$value": "{color.surface.sunken}",
-      "$description": "Stone feature card (ElevenLabs #F5F3F1)."
+      "$description": "Stone feature card."
     },
     "radius": {
       "$type": "dimension",
       "$value": "{radius.lg}",
-      "$description": "Card radius (ElevenLabs 16). Large media cards 20 (Revolut), hero panels 24."
+      "$description": "Card radius. Large media cards 20, hero panels 24."
     },
     "padding": {
       "$type": "dimension",
       "$value": "{space.inset.card}",
-      "$description": "Default card padding (ElevenLabs 20). For padding that follows the viewport use layout/card-padding."
+      "$description": "Default card padding. For padding that follows the viewport use layout/card-padding."
     }
   },
   "row": {
@@ -254,7 +254,7 @@
     "radius": {
       "$type": "dimension",
       "$value": "{radius.sm}",
-      "$description": "Badges and tags are small squares (ElevenLabs radius 4); status pills use 9999."
+      "$description": "Badges and tags are small squares; status pills use 9999."
     }
   },
   "tabbar": {

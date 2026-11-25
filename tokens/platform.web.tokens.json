@@ -1,6 +1,6 @@
 {
   "$extensions": {
-    "one.version": "1.9.0"
+    "one.version": "1.10.0"
   },
   "$description": "One DS platform tier \u00b7 web (DEC-15)",
   "platform": {
@@ -12,7 +12,7 @@
     "screen-margin": {
       "$type": "dimension",
       "$value": "32px",
-      "$description": "Horizontal page margin (ElevenLabs 20 on mobile, 32 on web)."
+      "$description": "Horizontal page margin (20 on mobile, 32 on web)."
     },
     "content-max": {
       "$type": "dimension",

@@ -3,7 +3,7 @@
 Run: python3 scripts/build_tokens.py
 Outputs tokens/*.tokens.json, tokens/_*.json (inputs for the Figma sync) and tokens/contrast-report.md
 
-The version comes from the VERSION file. Language: ElevenLabs-led, Revolut-disciplined, light first (DEC-16):
+The version comes from the VERSION file. Language: calm, disciplined, light first (DEC-16):
 white and stone surfaces, black pill primary, Geist / Inter, electric for live state and focus, sky for info,
 Lucide icons (DEC-17). Exits non-zero when any contrast pair fails. History is in CHANGELOG.md.
 """
@@ -91,18 +91,18 @@ def ramp_from(anchor, pin=None):
 
 # ---------- primitives: the One palette ----------
 PALETTE = {
-    # v1.0.0 (DEC-16): ElevenLabs-led warm stone neutrals + Revolut black for dark. Sampled from elevenlabs.io and
-    # revolut.com computed styles: text #000, secondary #777169, tertiary #A59F97, stone #F5F3F1 / #EBE8E4,
-    # hairline #E5E5E5, Revolut ink #1F1F1F / #191C1F.
+    # v1.0.0 (DEC-16): calm warm stone neutrals + true black for dark. Chosen values:
+    # text #000, secondary #777169, tertiary #A59F97, stone #F5F3F1 / #EBE8E4,
+    # hairline #E5E5E5, ink #1F1F1F / #191C1F.
     "neutral": {0: "#FFFFFF", 50: "#FDFCFC", 100: "#F5F3F1", 200: "#EBE8E4", 300: "#E5E2DD", 400: "#A59F97",
                 450: "#8C867E", 500: "#777169", 550: "#68635C", 600: "#57534E", 650: "#4A4641", 700: "#44403B",
                 750: "#2E2B28", 800: "#1F1F1F", 850: "#191C1F", 900: "#141414", 950: "#0B0B0B", 975: "#050505",
                 1000: "#000000"},
     "green": ramp_from("#1FA35B", 600),    # success, synced, money in
-    "red": ramp_from("#F41A2F", 500),      # ElevenLabs red: real failure only
+    "red": ramp_from("#F41A2F", 500),      # One red: real failure only
     "amber": ramp_from("#F5A524", 400),    # attention
-    "electric": ramp_from("#0447FF", 600), # ElevenLabs electric blue: live states and the focus ring
-    "ember": ramp_from("#FF4704", 500),    # ElevenLabs ember orange: brand moments, gradients
+    "electric": ramp_from("#0447FF", 600), # One electric blue: live states and the focus ring
+    "ember": ramp_from("#FF4704", 500),    # One ember orange: brand moments, gradients
     "cyan": ramp_from("#4CC9F0", 300),
     "magenta": ramp_from("#F72585", 500),
     "blue": ramp_from("#0A59D2", 600),
@@ -131,7 +131,7 @@ def hue_roles(r, a):
 BRANDS = {
     "One": {"ramp": "neutral", "accent": "electric", "display": "Geist", "body": "Inter", "expressive": "Geist",
             "radius": 16, "control": 9999,
-            "desc": "Master brand. ElevenLabs-led language (warm stone, black pills, Geist Light display, Inter UI) with Revolut product discipline. Pixel 1 mark.",
+            "desc": "Master brand. Calm language (warm stone, black pills, Geist Light display, Inter UI) with disciplined product patterns. Pixel 1 mark.",
             "roles": {"primary": ("neutral.1000", "neutral.0", "neutral.1000"), "primary-hover": ("neutral.800", "neutral.200", "neutral.900"),
                       "primary-pressed": ("neutral.700", "neutral.300", "neutral.800"), "on-primary": ("neutral.0", "neutral.1000", "neutral.0"),
                       "link": ("neutral.1000", "neutral.0", "neutral.1000"), "focus": ("electric.600", "electric.400", "electric.800"),
@@ -162,10 +162,10 @@ primitives["radius"] = {k: tok(f"{v}px", "dimension") for k, v in
 primitives["font-size"] = {str(v): tok(f"{v}px", "dimension") for v in [12, 13, 14, 16, 18, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64]}
 primitives["duration"] = {str(v): tok(f"{v}ms", "duration") for v in [0, 50, 100, 150, 200, 300, 400, 500, 700, 1000]}
 primitives["easing"] = {
-    "standard": tok([0.4, 0.0, 0.2, 1.0], "cubicBezier", "Hover, colour and small state changes (ElevenLabs, 150ms)"),
+    "standard": tok([0.4, 0.0, 0.2, 1.0], "cubicBezier", "Hover, colour and small state changes"),
     "decelerate": tok([0.0, 0.0, 0.2, 1.0], "cubicBezier", "Elements entering, scroll reveals"),
     "accelerate": tok([0.4, 0.0, 1.0, 1.0], "cubicBezier", "Elements leaving"),
-    "emphasized": tok([0.15, 0.5, 0.5, 1.0], "cubicBezier", "Revolut curve: page transitions, sheets, carousels (300ms)"),
+    "emphasized": tok([0.15, 0.5, 0.5, 1.0], "cubicBezier", "standard curve: page transitions, sheets, carousels (300ms)"),
     "linear": tok([0.0, 0.0, 1.0, 1.0], "cubicBezier", "Progress and loaders only"),
 }
 
@@ -204,16 +204,16 @@ def resolve_brand(prim, brand="One", theme_idx=0):
 # ---------- semantic colour roles: (light, dark, high contrast, scopes, description) ----------
 SURF = "FRAME_FILL,SHAPE_FILL"
 roles = {
-    "surface/base": ("neutral.0", "neutral.1000", "neutral.0", SURF, "Page canvas. Light: white (ElevenLabs). Dark: true black (Revolut)."),
+    "surface/base": ("neutral.0", "neutral.1000", "neutral.0", SURF, "Page canvas. Light: white. Dark: true black."),
     "surface/raised": ("neutral.0", "neutral.850", "neutral.0", SURF, "Cards on the canvas, list rows, inputs. Light cards carry elevation/ring; dark cards #191C1F."),
     "surface/sunken": ("neutral.100", "neutral.800", "neutral.100", SURF, "Stone wells and feature cards (#F5F3F1), segmented tracks, code blocks."),
     "surface/overlay": ("neutral.0", "neutral.800", "neutral.0", SURF, "Menus, popovers, dialogs, sheets."),
-    "surface/inverse": ("neutral.1000", "neutral.0", "neutral.1000", SURF, "Inverse bands (Revolut black sections on light pages), tooltips, toasts."),
+    "surface/inverse": ("neutral.1000", "neutral.0", "neutral.1000", SURF, "Inverse bands (true black sections on light pages), tooltips, toasts."),
     "surface/brand": ("role.surface-brand", "role.surface-brand", "role.surface-brand", SURF, "Muted brand band: stone on light, graphite on dark."),
     "surface/hover": ("neutral.100", "neutral.800", "neutral.100", SURF, "Row and ghost-button hover fill (rgba black 5% equivalent)."),
     "surface/selected": ("neutral.200", "neutral.750", "neutral.200", SURF, "Selected row, active nav item, pressed ghost button."),
     "surface/hover-on-sunken": ("neutral.200", "neutral.750", "neutral.200", SURF, "Hover and pressed fill for controls that sit on stone (sunken) surfaces: segmented tracks, stone cards, code blocks."),
-    "text/primary": ("neutral.1000", "neutral.0", "neutral.1000", "TEXT_FILL", "Headings, body, amounts. Pure black on light (ElevenLabs)."),
+    "text/primary": ("neutral.1000", "neutral.0", "neutral.1000", "TEXT_FILL", "Headings, body, amounts. Pure black on light."),
     "text/secondary": ("neutral.550", "neutral.400", "neutral.800", "TEXT_FILL", "Subtitles, meta, descriptions, second line of a headline (warm grey)."),
     "text/tertiary": ("neutral.450", "neutral.500", "neutral.700", "TEXT_FILL", "Decorative meta and the grey half of a split headline. Large or non-essential text only (placeholders use text/secondary)."),
     "text/disabled": ("neutral.400", "neutral.600", "neutral.500", "TEXT_FILL", "Disabled labels. Exempt from contrast rules."),
@@ -234,7 +234,7 @@ roles = {
     "action/primary/bg": ("role.primary", "role.primary", "role.primary", SURF, "Primary pill: black on light, white on dark. One per view."),
     "action/primary/bg-hover": ("role.primary-hover", "role.primary-hover", "role.primary-hover", SURF, "Primary hover (pointer devices)."),
     "action/primary/bg-pressed": ("role.primary-pressed", "role.primary-pressed", "role.primary-pressed", SURF, "Primary pressed."),
-    "action/secondary/bg": ("neutral.0", "neutral.850", "neutral.0", SURF, "Secondary pill: white with elevation/ring on light (ElevenLabs Contact sales); graphite on dark."),
+    "action/secondary/bg": ("neutral.0", "neutral.850", "neutral.0", SURF, "Secondary pill: white with elevation/ring on light (Contact sales); graphite on dark."),
     "action/secondary/text": ("neutral.1000", "neutral.0", "neutral.1000", "TEXT_FILL", "Secondary label."),
     "action/secondary/bg-hover": ("neutral.100", "neutral.800", "neutral.100", SURF, "Secondary hover."),
     "action/secondary/bg-pressed": ("neutral.200", "neutral.750", "neutral.200", SURF, "Secondary pressed."),
@@ -364,35 +364,37 @@ lines += ["", f"Failures: {fails}"]
 # ---------- typography ----------
 # role: (font var, weight, size default, lh default, size large, lh large, tracking %, description)
 TYPE = {
-    # v1.0.0 (DEC-16): ElevenLabs type system. Display = Geist Light (stand-in for Waldenburg Light 300, tracking -2%);
-    # headline = Geist Medium (stand-in for Revolut Aeonik Pro 500); UI and body = Inter with +1% tracking; code = Geist Mono.
+    # v1.0.0 (DEC-16): One type system. Display = Geist Light (tracking -2%);
+    # headline = Geist Medium (stand-in for a geometric grotesk 500); UI and body = Inter with +1% tracking; code = Geist Mono.
     # Existing style names are kept so every component binding survives; new names are additive.
-    "expressive/xl": ("expressive", "Light", 72, 76, 80, 84, -2.5, "Hero headline on desktop marketing pages (ElevenLabs 'Bringing technology to life' at full size). Geist Light."),
+    "expressive/xl": ("expressive", "Light", 72, 76, 80, 84, -2.5, "Hero headline on desktop marketing pages (at full size). Geist Light."),
     "display/xl": ("display", "Light", 56, 60, 64, 68, -2.2, "Hero headline on laptop and tablet; page title on desktop. Geist Light."),
-    "display/lg": ("display", "Light", 44, 48, 52, 56, -2, "Fixed 44/48 headline for section heroes on desktop (ElevenLabs 44/48 at -0.88px); page heroes use responsive/hero. Geist Light."),
-    "display": ("display", "Light", 32, 36, 40, 44, -1.5, "Screen and section title (ElevenLabs 32/36 Light). Pair with a second line in text/tertiary for the split headline."),
+    "display/lg": ("display", "Light", 44, 48, 52, 56, -2, "Fixed 44/48 headline for section heroes on desktop (44/48 at -0.88px); page heroes use responsive/hero. Geist Light."),
+    "display": ("display", "Light", 32, 36, 40, 44, -1.5, "Screen and section title (32/36 Light). Pair with a second line in text/tertiary for the split headline."),
     "display-thin": ("display", "ExtraLight", 32, 36, 40, 44, -1.5, "Deprecated (removed in 2.0): use display with color/text/tertiary for the second line of a split headline."),
-    "headline/lg": ("display", "Medium", 48, 48, 56, 56, -1.25, "Revolut-style section statement: centred, black or white band ('Your salary, reimagined'). Geist Medium."),
-    "heading/lg": ("display", "Medium", 28, 32, 34, 38, -1, "Sheet, dialog and card-group titles; pricing plan names (Revolut 28/32). Geist Medium."),
-    "headline/sm": ("display", "Medium", 22, 26, 26, 30, -1, "Card titles in feature grids, plan names in compact cards (Revolut 22/26). Geist Medium."),
-    "title/lg": ("body", "Medium", 20, 27, 24, 32, -1, "News and article titles, large list headers (ElevenLabs 20/27). Inter Medium."),
-    "heading/md": ("body", "Medium", 17, 25, 20, 28, 1, "Group headers, product names in mega menus (ElevenLabs 17/25). Inter Medium."),
+    "headline/lg": ("display", "Medium", 48, 48, 56, 56, -1.25, "Bold section statement, centred on a black or white band. Geist Medium."),
+    "heading/lg": ("display", "Medium", 28, 32, 34, 38, -1, "Sheet, dialog and card-group titles; pricing plan names. Geist Medium."),
+    "headline/sm": ("display", "Medium", 22, 26, 26, 30, -1, "Card titles in feature grids, plan names in compact cards. Geist Medium."),
+    "title/lg": ("body", "Medium", 20, 27, 24, 32, -1, "News and article titles, large list headers. Inter Medium."),
+    "heading/md": ("body", "Medium", 17, 25, 20, 28, 1, "Group headers, product names in mega menus. Inter Medium."),
     "heading/sm": ("body", "Medium", 15, 22, 18, 26, 1, "Card and row titles. Inter Medium."),
     "body/lg": ("body", "Regular", 16, 24, 20, 30, 1, "Lead paragraphs, input values. Inter, +1% tracking."),
-    "body/md": ("body", "Regular", 15, 22, 19, 28, 1, "Default reading text and hero subcopy (ElevenLabs 15/22). Inter."),
-    "body/strong": ("body", "Medium", 15, 22, 19, 28, 1, "Emphasis inside body. Inter Medium (ElevenLabs never uses Bold in body)."),
+    "body/md": ("body", "Regular", 15, 22, 19, 28, 1, "Default reading text and hero subcopy. Inter."),
+    "body/strong": ("body", "Medium", 15, 22, 19, 28, 1, "Emphasis inside body. Inter Medium (never Bold in body)."),
     "body/light": ("body", "Regular", 15, 22, 19, 28, 1, "Deprecated (removed in 2.0): identical to body/md; use body/md with color/text/secondary."),
-    "body/sm": ("body", "Regular", 14, 21, 18, 26, 1, "Most UI text: descriptions, table cells, menu items (ElevenLabs 14/21, its most used style). Inter."),
-    "body/xs": ("body", "Regular", 13, 18, 16, 22, 1, "Dense meta, card descriptions (ElevenLabs 13/18). Inter."),
-    "label/lg": ("body", "Medium", 16, 24, 19, 28, 0, "Large button and segmented labels (Revolut 16/22 Medium)."),
+    "body/sm": ("body", "Regular", 14, 21, 18, 26, 1, "Most UI text: descriptions, table cells, menu items (14/21, its most used style). Inter."),
+    "body/xs": ("body", "Regular", 13, 18, 16, 22, 1, "Dense meta, card descriptions. Inter."),
+    "label/lg": ("body", "Medium", 16, 24, 19, 28, 0, "Large button and segmented labels (16/22 Medium)."),
     "label/md": ("body", "Medium", 14, 20, 17, 24, 0, "Default button, tab, chip and nav labels. Inter Medium."),
     "label/sm": ("body", "Medium", 13, 18, 16, 22, 1, "Small buttons, badges, tags, filter chips. Inter Medium."),
     "caption": ("body", "Regular", 12, 16, 15, 20, 1, "Helper text, legal, timestamps, chart ticks."),
+    "label/xs": ("body", "Medium", 11, 14, 14, 18, 1, "Active navigation tab labels and dense chips: 11/14 Medium. Fits Bookings in a 60 px tab."),
+    "caption/xs": ("body", "Regular", 11, 14, 14, 18, 1, "Navigation tab labels at rest: 11/14 Regular."),
     "overline": ("body", "Medium", 12, 16, 15, 20, 2, "Eyebrow above a title. Sentence case, text/brand colour."),
-    "numeric/xl": ("display", "Medium", 40, 44, 48, 52, -2, "Hero figures: balance, KPI headline, price (Revolut '6.012 EUR'). Geist Medium, tabular."),
+    "numeric/xl": ("display", "Medium", 40, 44, 48, 52, -2, "Hero figures: balance, KPI headline, price (for example RM 3,420.00). Geist Medium, tabular."),
     "numeric/lg": ("display", "Medium", 28, 32, 34, 38, -1, "Secondary figures: chart centres, stat tiles, plan prices. Geist Medium, tabular."),
     "numeric/md": ("display", "Medium", 15, 22, 19, 28, 0, "Amounts in rows and tables. Geist Medium, tabular."),
-    "code/sm": ("mono", "Regular", 13, 22, 16, 26, 0, "Code, API snippets, token names (ElevenLabs Geist Mono 13/22)."),
+    "code/sm": ("mono", "Regular", 13, 22, 16, 26, 0, "Code, API snippets, token names (Geist Mono 13/22)."),
 }
 # Platform system styles: device chrome only (status bars, keyboards, browser bars), never product UI.
 PLATFORM_TYPE = {  # name: (family, weight, size, line height, letter-spacing px, description)
@@ -431,7 +433,7 @@ for name, (fam, wt, fs, lh, fsl, lhl, tr, d) in TYPE.items():
 
 # ---------- space, density, system ----------
 space_semantic = {"space": {
-    # v1.0.0 spacing architecture (see DESIGN-LANGUAGE.md): 4px base, values measured on elevenlabs.io / revolut.com / mudahai.com
+    # v1.0.0 spacing architecture (see DESIGN-LANGUAGE.md): 4px base
     "inset": {k: tok(ref(f"space.{v}"), "dimension") for k, v in {"2xs": 2, "xs": 4, "sm": 8, "compact": 12, "md": 16, "card": 20, "lg": 24, "xl": 32}.items()},
     "stack": {k: tok(ref(f"space.{v}"), "dimension") for k, v in {"2xs": 2, "xs": 4, "tight": 6, "sm": 8, "related": 12, "md": 16, "lg": 24, "group": 32, "xl": 40, "2xl": 48}.items()},
     "inline": {k: tok(ref(f"space.{v}"), "dimension") for k, v in {"xs": 4, "icon": 6, "sm": 8, "md": 12, "lg": 16, "xl": 24}.items()},
@@ -497,7 +499,7 @@ for k, (v, d) in SYSTEM.items():
 
 # ---------- motion ----------
 MOTION = {
-    # v1.0.0: ElevenLabs 150ms (0.4,0,0.2,1) for hover/colour; Revolut (0.15,0.5,0.5,1) at 300ms for movement.
+    # v1.0.0: standard 150ms (0.4,0,0.2,1) for hover/colour; emphasized (0.15,0.5,0.5,1) at 300ms for movement.
     "standard": {"enter": (200, "decelerate"), "exit": (150, "accelerate"), "expand": (300, "emphasized"),
                  "collapse": (200, "standard"), "feedback": (150, "standard"), "page-transition": (300, "emphasized"),
                  "attention": (400, "emphasized"), "ai-thinking": (1000, "linear")},
@@ -562,7 +564,7 @@ dump("_semantic-roles.json", {role: {"light": s[0], "dark": s[1], "high-contrast
 # One brand, three platforms. Only values that genuinely differ by platform live here.
 PLATFORM = {  # name: (iOS, Android, Web, scope, description)
     "platform/touch-target": (44, 48, 40, "WIDTH_HEIGHT", "Minimum hit area. HIG 44pt, Material 48dp, web 40px (WCAG 2.2 target size 24px minimum)."),
-    "platform/screen-margin": (20, 20, 32, "GAP", "Horizontal page margin (ElevenLabs 20 on mobile, 32 on web)."),
+    "platform/screen-margin": (20, 20, 32, "GAP", "Horizontal page margin (20 on mobile, 32 on web)."),
     "platform/content-max": (402, 600, 1280, "WIDTH_HEIGHT", "Max content width."),
     "platform/nav-bar-height": (44, 64, 64, "WIDTH_HEIGHT", "Top app bar height (excluding status bar)."),
     "platform/tab-bar-height": (83, 80, 0, "WIDTH_HEIGHT", "Bottom tab bar incl. home indicator. Web uses top nav instead."),
@@ -572,12 +574,12 @@ PLATFORM = {  # name: (iOS, Android, Web, scope, description)
 }
 # ---------- viewport tier (v1.0, DEC-16): responsive layout as variable modes ----------
 VIEWPORT = {  # name: (Mobile 0-639, Tablet 640-1023, Laptop 1024-1439, Desktop 1440+, scope, description, Foldable 669 v1.8)
-    "layout/margin": (20, 32, 32, 40, "GAP", "Page side margin (ElevenLabs uses 20 on mobile, 32 on laptop).", 24),
+    "layout/margin": (20, 32, 32, 40, "GAP", "Page side margin (20 on mobile, 32 on laptop).", 24),
     "layout/gutter": (16, 16, 24, 24, "GAP", "Grid gutter and card-grid gap.", 16),
     "layout/columns": (4, 8, 12, 12, "", "Grid columns.", 8),
     "layout/content-max": (600, 960, 1200, 1280, "WIDTH_HEIGHT", "Max content width; centre the container.", 621),
     "layout/section-y": (48, 64, 96, 120, "GAP", "Vertical padding between page sections.", 56),
-    "layout/hero-y": (64, 96, 128, 160, "GAP", "Top padding of a hero (ElevenLabs 160 on desktop).", 80),
+    "layout/hero-y": (64, 96, 128, 160, "GAP", "Top padding of a hero (160 on desktop).", 80),
     "layout/nav-height": (56, 64, 64, 64, "WIDTH_HEIGHT", "Top navigation bar height.", 64),
     "layout/sidebar-width": (0, 240, 256, 280, "WIDTH_HEIGHT", "App sidebar width; mobile collapses to a tab bar or drawer.", 0),
     "type/hero-size": (36, 56, 56, 64, "FONT_SIZE", "Hero headline size per viewport: 36 Mobile, 56 Tablet and Laptop, 64 Desktop (style responsive/hero; expressive/xl 72 stays for centred statements).", 44),
@@ -615,11 +617,11 @@ COMPONENT = {  # name: (type, value-or-alias, description)
     "button/disabled/bg": ("COLOR", "color/action/disabled/bg", "Disabled fill."),
     "button/disabled/label": ("COLOR", "color/text/disabled", "Disabled label."),
     "button/radius": ("FLOAT", "radius/control", "Pill (9999)."),
-    "button/height/lg": ("FLOAT", "size/control-height/md", "Hero and mobile primary CTA (Revolut 10/24 padding at 16/22 Medium). Follows Density: 48 comfortable, 40 compact."),
-    "button/height/md": ("FLOAT", "size/control-height/sm", "Default button (ElevenLabs Sign up). Follows Density: 40 comfortable, 32 compact."),
-    "button/height/sm": ("FLOAT", 32, "Compact actions in toolbars, rows, nav (ElevenLabs Log in)."),
+    "button/height/lg": ("FLOAT", "size/control-height/md", "Hero and mobile primary CTA (10/24 padding at 16/22 Medium). Follows Density: 48 comfortable, 40 compact."),
+    "button/height/md": ("FLOAT", "size/control-height/sm", "Default button (Sign up). Follows Density: 40 comfortable, 32 compact."),
+    "button/height/sm": ("FLOAT", 32, "Compact actions in toolbars, rows, nav (Log in)."),
     "button/height/xs": ("FLOAT", 28, "Inline table and tag actions."),
-    "button/padding-x": ("FLOAT", "space/inset/card", "Horizontal padding md (ElevenLabs 0 20px); lg 24, sm 12, xs 10."),
+    "button/padding-x": ("FLOAT", "space/inset/card", "Horizontal padding md; lg 24, sm 12, xs 10."),
     "button/gap": ("FLOAT", "space/inline/icon", "Icon-to-label gap inside buttons and chips."),
     "spinner/stroke/md": ("FLOAT", 2.4, "Spinner Medium (24 px) track and arc stroke weight."),
     "spinner/stroke/lg": ("FLOAT", 4, "Spinner Large (40 px) track and arc stroke weight."),
@@ -640,16 +642,16 @@ COMPONENT = {  # name: (type, value-or-alias, description)
     "search/bg": ("COLOR", "color/surface/sunken", "Search pill fill (stone), no border until focus."),
     "search/radius": ("FLOAT", "radius/pill", "Search is a pill."),
     "card/bg": ("COLOR", "color/surface/raised", "Card fill (white + ring) or use card/bg-muted for stone feature cards."),
-    "card/bg-muted": ("COLOR", "color/surface/sunken", "Stone feature card (ElevenLabs #F5F3F1)."),
-    "card/radius": ("FLOAT", "radius/lg", "Card radius (ElevenLabs 16). Large media cards 20 (Revolut), hero panels 24."),
-    "card/padding": ("FLOAT", "space/inset/card", "Default card padding (ElevenLabs 20). For padding that follows the viewport use layout/card-padding."),
+    "card/bg-muted": ("COLOR", "color/surface/sunken", "Stone feature card."),
+    "card/radius": ("FLOAT", "radius/lg", "Card radius. Large media cards 20, hero panels 24."),
+    "card/padding": ("FLOAT", "space/inset/card", "Default card padding. For padding that follows the viewport use layout/card-padding."),
     "row/height": ("FLOAT", 64, "List row with avatar and two lines; 48 single line, 40 dense table row."),
     "row/divider": ("COLOR", "color/border/subtle", "Row hairline."),
     "chip/bg": ("COLOR", "color/action/secondary/bg", "Unselected chip: white + ring on light."),
     "chip/bg-selected": ("COLOR", "color/action/primary/bg", "Selected chip: black on light, white on dark."),
     "chip/label-selected": ("COLOR", "color/text/on-action", "Selected chip label."),
     "chip/height": ("FLOAT", 32, "Chip and filter pill height."),
-    "badge/radius": ("FLOAT", "radius/sm", "Badges and tags are small squares (ElevenLabs radius 4); status pills use 9999."),
+    "badge/radius": ("FLOAT", "radius/sm", "Badges and tags are small squares; status pills use 9999."),
     "tabbar/bg": ("COLOR", "color/surface/overlay", "Floating tab bar fill (glass on dark, white + ring on light)."),
     "tabbar/icon-active": ("COLOR", "color/icon/primary", "Active tab icon."),
     "tabbar/icon-inactive": ("COLOR", "color/icon/secondary", "Inactive tab icon."),

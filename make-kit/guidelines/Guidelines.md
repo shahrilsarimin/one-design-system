@@ -1,6 +1,6 @@
 # One Design System · Guidelines for Figma Make (v1.6)
 
-You are designing with **One**, a product design system in the visual language of **ElevenLabs** (lead) and **Revolut**: warm white and stone surfaces, black pill actions, light editorial headlines, quiet colour. It serves 100+ industries (clinics, salons, F&B, retail, finance, education, SaaS, property, logistics, government). Read in this order:
+You are designing with **One**, a product design system with a calm, disciplined visual language: warm white and stone surfaces, black pill actions, light editorial headlines, quiet colour. It serves 100+ industries (clinics, salons, F&B, retail, finance, education, SaaS, property, logistics, government). Read in this order:
 1. `Guidelines.md` (this file): the rules
 2. `setup.md`: do this before the first screen
 3. `tokens.md` + `styles.md`: every colour, type, space, radius, elevation, motion and viewport token (CSS variables in the package stylesheet, imported in Make files as `@make-kits/one-ds/style.css`)
@@ -57,7 +57,7 @@ Design frames: Mobile 390, Tablet 834, Laptop 1280, Desktop 1440 (breakpoints 64
 ## States (design every one)
 Default, hover, pressed, focus (2 px electric-blue outline, `--color-border-focus`, with a 2 px offset on every control; fields use a 1 px `--field-border-focus` edge plus the 4 px `--focus-halo`), disabled, loading (Skeleton for content, spinner in buttons), empty (Empty state with a next step), error (what happened + how to fix), success (Toast, with Undo when possible).
 
-## Motion (from Mudah AI and ElevenLabs)
+## Motion
 150 ms `cubic-bezier(.4,0,.2,1)` for hover and press (`--motion-feedback-*`); 300 ms `cubic-bezier(.15,.5,.5,1)` for sheets and drawers (`--motion-enter-*`); scroll reveals use `--motion-attention-duration` (400 ms, 500 ms in expressive mode). Classes in the stylesheet: `.one-reveal` (fade + 16 px rise when it enters the viewport; uses `animation-timeline: view()` where supported, otherwise plays on mount), `.one-reveal-stagger`, `.one-marquee` (logo strip), `.one-orbit` (integration orbit), `.one-pulse` (live agent dot), `.one-caret` (typewriter hero word), `.one-skeleton`, `.one-press`. Under `prefers-reduced-motion` or `data-motion="reduced"` every loop stops and reveals appear instantly (handled by the stylesheet). Modes: put `data-motion="expressive"` on marketing pages (ignored when the OS asks for reduced motion) and `data-motion="reduced"` where the user turned motion off in the app; put `data-density="compact"` on dense tools (tables, dashboards) to shrink controls to 40 px fields and 32 px buttons. The logo marquee pauses on hover, keyboard focus or `data-paused="true"`; give it a visible pause button (WCAG 2.2.2).
 
 ## Accessibility

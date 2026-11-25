@@ -1,6 +1,6 @@
 {
   "$extensions": {
-    "one.version": "1.9.0"
+    "one.version": "1.10.0"
   },
   "typography": {
     "expressive": {
@@ -13,7 +13,7 @@
           "lineHeight": 1.056,
           "letterSpacing": "-1.8px"
         },
-        "$description": "Hero headline on desktop marketing pages (ElevenLabs 'Bringing technology to life' at full size). Geist Light."
+        "$description": "Hero headline on desktop marketing pages (at full size). Geist Light."
       }
     },
     "display": {
@@ -37,7 +37,7 @@
           "lineHeight": 1.091,
           "letterSpacing": "-0.88px"
         },
-        "$description": "Fixed 44/48 headline for section heroes on desktop (ElevenLabs 44/48 at -0.88px); page heroes use responsive/hero. Geist Light."
+        "$description": "Fixed 44/48 headline for section heroes on desktop (44/48 at -0.88px); page heroes use responsive/hero. Geist Light."
       },
       "default": {
         "$type": "typography",
@@ -48,7 +48,7 @@
           "lineHeight": 1.125,
           "letterSpacing": "-0.48px"
         },
-        "$description": "Screen and section title (ElevenLabs 32/36 Light). Pair with a second line in text/tertiary for the split headline."
+        "$description": "Screen and section title (32/36 Light). Pair with a second line in text/tertiary for the split headline."
       }
     },
     "display-thin": {
@@ -72,7 +72,7 @@
           "lineHeight": 1.0,
           "letterSpacing": "-0.6px"
         },
-        "$description": "Revolut-style section statement: centred, black or white band ('Your salary, reimagined'). Geist Medium."
+        "$description": "Bold section statement, centred on a black or white band. Geist Medium."
       },
       "sm": {
         "$type": "typography",
@@ -83,7 +83,7 @@
           "lineHeight": 1.182,
           "letterSpacing": "-0.22px"
         },
-        "$description": "Card titles in feature grids, plan names in compact cards (Revolut 22/26). Geist Medium."
+        "$description": "Card titles in feature grids, plan names in compact cards. Geist Medium."
       }
     },
     "heading": {
@@ -96,7 +96,7 @@
           "lineHeight": 1.143,
           "letterSpacing": "-0.28px"
         },
-        "$description": "Sheet, dialog and card-group titles; pricing plan names (Revolut 28/32). Geist Medium."
+        "$description": "Sheet, dialog and card-group titles; pricing plan names. Geist Medium."
       },
       "md": {
         "$type": "typography",
@@ -107,7 +107,7 @@
           "lineHeight": 1.471,
           "letterSpacing": "0.17px"
         },
-        "$description": "Group headers, product names in mega menus (ElevenLabs 17/25). Inter Medium."
+        "$description": "Group headers, product names in mega menus. Inter Medium."
       },
       "sm": {
         "$type": "typography",
@@ -131,7 +131,7 @@
           "lineHeight": 1.35,
           "letterSpacing": "-0.2px"
         },
-        "$description": "News and article titles, large list headers (ElevenLabs 20/27). Inter Medium."
+        "$description": "News and article titles, large list headers. Inter Medium."
       }
     },
     "body": {
@@ -155,7 +155,7 @@
           "lineHeight": 1.467,
           "letterSpacing": "0.15px"
         },
-        "$description": "Default reading text and hero subcopy (ElevenLabs 15/22). Inter."
+        "$description": "Default reading text and hero subcopy. Inter."
       },
       "strong": {
         "$type": "typography",
@@ -166,7 +166,7 @@
           "lineHeight": 1.467,
           "letterSpacing": "0.15px"
         },
-        "$description": "Emphasis inside body. Inter Medium (ElevenLabs never uses Bold in body)."
+        "$description": "Emphasis inside body. Inter Medium (never Bold in body)."
       },
       "light": {
         "$type": "typography",
@@ -188,7 +188,7 @@
           "lineHeight": 1.5,
           "letterSpacing": "0.14px"
         },
-        "$description": "Most UI text: descriptions, table cells, menu items (ElevenLabs 14/21, its most used style). Inter."
+        "$description": "Most UI text: descriptions, table cells, menu items (14/21, its most used style). Inter."
       },
       "xs": {
         "$type": "typography",
@@ -199,7 +199,7 @@
           "lineHeight": 1.385,
           "letterSpacing": "0.13px"
         },
-        "$description": "Dense meta, card descriptions (ElevenLabs 13/18). Inter."
+        "$description": "Dense meta, card descriptions. Inter."
       }
     },
     "label": {
@@ -212,7 +212,7 @@
           "lineHeight": 1.5,
           "letterSpacing": "0px"
         },
-        "$description": "Large button and segmented labels (Revolut 16/22 Medium)."
+        "$description": "Large button and segmented labels (16/22 Medium)."
       },
       "md": {
         "$type": "typography",
@@ -235,18 +235,42 @@
           "letterSpacing": "0.13px"
         },
         "$description": "Small buttons, badges, tags, filter chips. Inter Medium."
+      },
+      "xs": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.body}",
+          "fontWeight": 500,
+          "fontSize": "11px",
+          "lineHeight": 1.273,
+          "letterSpacing": "0.11px"
+        },
+        "$description": "Active navigation tab labels and dense chips: 11/14 Medium. Fits Bookings in a 60 px tab."
       }
     },
     "caption": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.body}",
-        "fontWeight": 400,
-        "fontSize": "12px",
-        "lineHeight": 1.333,
-        "letterSpacing": "0.12px"
+      "default": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.body}",
+          "fontWeight": 400,
+          "fontSize": "12px",
+          "lineHeight": 1.333,
+          "letterSpacing": "0.12px"
+        },
+        "$description": "Helper text, legal, timestamps, chart ticks."
       },
-      "$description": "Helper text, legal, timestamps, chart ticks."
+      "xs": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.body}",
+          "fontWeight": 400,
+          "fontSize": "11px",
+          "lineHeight": 1.273,
+          "letterSpacing": "0.11px"
+        },
+        "$description": "Navigation tab labels at rest: 11/14 Regular."
+      }
     },
     "overline": {
       "$type": "typography",
@@ -269,7 +293,7 @@
           "lineHeight": 1.1,
           "letterSpacing": "-0.8px"
         },
-        "$description": "Hero figures: balance, KPI headline, price (Revolut '6.012 EUR'). Geist Medium, tabular."
+        "$description": "Hero figures: balance, KPI headline, price (for example RM 3,420.00). Geist Medium, tabular."
       },
       "lg": {
         "$type": "typography",
@@ -304,7 +328,7 @@
           "lineHeight": 1.692,
           "letterSpacing": "0px"
         },
-        "$description": "Code, API snippets, token names (ElevenLabs Geist Mono 13/22)."
+        "$description": "Code, API snippets, token names (Geist Mono 13/22)."
       }
     }
   }

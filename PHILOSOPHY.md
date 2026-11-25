@@ -3,10 +3,10 @@
 ## Vision
 Anyone building a product, in any of 100+ industries, can ship a screen that feels calm, trustworthy and finished on the first try, on every platform, from one design language.
 
-## Two references, one language
-One borrows the warmth of **ElevenLabs** (white and stone canvases, light display type, quiet black pill actions, soft mesh gradients) and the discipline of **Revolut** (numbers as the interface, one dominant thing per screen, visible status, fast and reversible flows). See DEC-16.
+## Two halves, one language
+One pairs **calm craft** (white and stone canvases, light display type, quiet black pill actions, soft mesh gradients) with **product discipline** (numbers as the interface, one dominant thing per screen, visible status, fast and reversible flows). See DEC-16.
 
-| | ElevenLabs gives us | Revolut gives us |
+| | Calm craft gives us | Product discipline gives us |
 |---|---|---|
 | Canvas | White and stone #F5F3F1, generous space | Dense data that still breathes |
 | Type | Geist Light headlines with a tertiary second sentence | Geist Medium tabular numbers as headlines |

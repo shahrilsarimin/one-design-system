@@ -1,6 +1,6 @@
 # Design System
 
-This project uses the **One** design system (v1.9). Read every file listed here in full before writing code.
+This project uses the **One** design system (v1.10). Read every file listed here in full before writing code.
 
 ## Rule 1: ask before you build (no exceptions)
 Your first reply to a new request is the checklist in "Before you build: confirm first" (in the Guidelines): one short question per line, each with a suggested default, and nothing else. Do not create or edit files, install packages, run builds or create versions until the person answers. Skip the questions only when their message says "use defaults" or "just build", or already answers every line; then say in one line which defaults you used.
@@ -15,10 +15,10 @@ Sample data never uses a real bank, e-wallet, fintech, card or payment network, 
 - `/guidelines/setup.md`: do this first, every time
 - `/guidelines/styles.md`: the One CSS (light default, dark and high-contrast themes, viewport breakpoints, type and motion classes)
 - `/guidelines/tokens.md`: every token with Light and Dark values, component tokens, viewport and platform tables
-- `/guidelines/components.md`: the 217 components (exact Figma variant and property names), page recipes, flows, how to build a component that does not exist, and 106 industries in 13 frameworks
+- `/guidelines/components.md`: the 220 components (exact Figma variant and property names), page recipes, flows, how to build a component that does not exist, and 106 industries in 13 frameworks
 
 ## Step 0 (required before the first screen)
-Follow `/guidelines/setup.md`. The package stylesheet is the One CSS: in a Make file add `import "@make-kits/one-ds/style.css";` last in `src/main.tsx`. Leave the theme **light** (ElevenLabs white and stone); dark only when asked. One black pill per view, Geist Light headlines with a tertiary second sentence, Inter for UI, Lucide icons at 1.5 stroke, 8 px inside a decision and 24 px between decisions.
+Follow `/guidelines/setup.md`. The package stylesheet is the One CSS: in a Make file add `import "@make-kits/one-ds/style.css";` last in `src/main.tsx`. Leave the theme **light** (white and stone); dark only when asked. One black pill per view, Geist Light headlines with a tertiary second sentence, Inter for UI, Lucide icons at 1.5 stroke, 8 px inside a decision and 24 px between decisions.
 Use `--color-*`, `--space-*`, `--radius-*`, `--elevation-*`, `--layout-*`, `--motion-*` and the component tokens (`--button-*`, `--field-*`, `--card-*` …) plus the type classes (`.display-xl`, `.display-lg`, `.body-md`, `.numeric-xl` …). Never hardcode a value.
 
 ## Logo (use exactly this, never a text wordmark)
@@ -28,7 +28,7 @@ The One logo is the pixel “1”. Use this SVG (fill follows `color`: black `--
 <svg width="20" height="32" role="img" aria-label="One" viewBox="0 0 126 201" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50.25 0H75.375V25.125H50.25V0Z" fill="currentColor"/><path d="M75.375 25.125H100.5V50.25H75.375V25.125Z" fill="currentColor"/><path d="M75.375 50.25H100.5V75.375H75.375V50.25Z" fill="currentColor"/><path d="M25.125 75.375H50.25V100.5H25.125V75.375Z" fill="currentColor"/><path d="M75.375 75.375H100.5V100.5H75.375V75.375Z" fill="currentColor"/><path d="M25.125 100.5H50.25V125.625H25.125V100.5Z" fill="currentColor"/><path d="M75.375 100.5H100.5V125.625H75.375V100.5Z" fill="currentColor"/><path d="M75.375 125.625H100.5V150.75H75.375V125.625Z" fill="currentColor"/><path d="M25.125 125.625H50.25V150.75H25.125V125.625Z" fill="currentColor"/><path d="M0 150.75H25.125V175.875H0V150.75Z" fill="currentColor"/><path d="M25.125 175.875C25.125 175.875 40.4381 175.875 50.25 175.875C50.25 185.687 50.25 201 50.25 201H37.6875H25.125V175.875Z" fill="currentColor"/><path d="M50.25 175.875C60.0619 175.875 75.375 175.875 75.375 175.875V201H50.25C50.25 201 50.25 185.687 50.25 175.875Z" fill="currentColor"/><path d="M75.375 175.875H100.5V201H75.375V175.875Z" fill="currentColor"/><path d="M100.5 150.75H125.625V175.875H100.5V150.75Z" fill="currentColor"/><path d="M25.125 50.25H12.5625C19.5006 50.25 25.125 44.6256 25.125 37.6875V50.25Z" fill="currentColor"/><path d="M50.25 37.6875C50.25 58.5017 33.3767 75.375 12.5625 75.375H0V50.25H25.125V25.125H50.25V37.6875Z" fill="currentColor"/><path d="M25.125 73.2272C21.1954 74.6162 16.9677 75.375 12.5625 75.375H0V50.25H25.125V73.2272Z" fill="currentColor"/><path d="M50.25 37.6875C50.25 42.0927 49.4912 46.3204 48.1022 50.25H25.125V25.125H50.25V37.6875Z" fill="currentColor"/></svg>
 ```
 
-You are designing with **One**, a product design system in the visual language of **ElevenLabs** (lead) and **Revolut**: warm white and stone surfaces, black pill actions, light editorial headlines, quiet colour. It serves 100+ industries (clinics, salons, F&B, retail, finance, education, SaaS, property, logistics, government). Read in this order:
+You are designing with **One**, a product design system with a calm, disciplined visual language: warm white and stone surfaces, black pill actions, light editorial headlines, quiet colour. It serves 100+ industries (clinics, salons, F&B, retail, finance, education, SaaS, property, logistics, government). Read in this order:
 1. `Guidelines.md` (this file): the rules
 2. `/guidelines/setup.md`: do this before the first screen
 3. `/guidelines/tokens.md` + `/guidelines/styles.md`: every colour, type, space, radius, elevation, motion and viewport token (CSS variables in the package stylesheet, imported in Make files as `@make-kits/one-ds/style.css`)
@@ -85,7 +85,7 @@ Design frames: Mobile 390, Tablet 834, Laptop 1280, Desktop 1440 (breakpoints 64
 ## States (design every one)
 Default, hover, pressed, focus (2 px electric-blue outline, `--color-border-focus`, with a 2 px offset on every control; fields use a 1 px `--field-border-focus` edge plus the 4 px `--focus-halo`), disabled, loading (Skeleton for content, spinner in buttons), empty (Empty state with a next step), error (what happened + how to fix), success (Toast, with Undo when possible).
 
-## Motion (from Mudah AI and ElevenLabs)
+## Motion
 150 ms `cubic-bezier(.4,0,.2,1)` for hover and press (`--motion-feedback-*`); 300 ms `cubic-bezier(.15,.5,.5,1)` for sheets and drawers (`--motion-enter-*`); scroll reveals use `--motion-attention-duration` (400 ms, 500 ms in expressive mode). Classes in the stylesheet: `.one-reveal` (fade + 16 px rise when it enters the viewport; uses `animation-timeline: view()` where supported, otherwise plays on mount), `.one-reveal-stagger`, `.one-marquee` (logo strip), `.one-orbit` (integration orbit), `.one-pulse` (live agent dot), `.one-caret` (typewriter hero word), `.one-skeleton`, `.one-press`. Under `prefers-reduced-motion` or `data-motion="reduced"` every loop stops and reveals appear instantly (handled by the stylesheet). Modes: put `data-motion="expressive"` on marketing pages (ignored when the OS asks for reduced motion) and `data-motion="reduced"` where the user turned motion off in the app; put `data-density="compact"` on dense tools (tables, dashboards) to shrink controls to 40 px fields and 32 px buttons. The logo marquee pauses on hover, keyboard focus or `data-paused="true"`; give it a visible pause button (WCAG 2.2.2).
 
 ## Accessibility

@@ -152,7 +152,7 @@ for idx, (_name, minw) in enumerate(BP):
 # Foldable (iPhone Duo inner display, 669 px): opt in with data-viewport="foldable" on <html> or a container
 _fold = "\n".join(f"  --{k.replace('/', '-')}: {px(v[6]) if not k.endswith('columns') else v[6]};" for k, v in view.items() if len(v) > 6)
 lines.append('[data-viewport="foldable"] {\n' + _fold + "\n}")
-lines.append('''/* Motion library (ElevenLabs hover, Revolut movement, Mudah AI reveals) */
+lines.append('''/* Motion library (hover, movement, reveals) */
 @keyframes one-reveal { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @keyframes one-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes one-pulse { 50% { opacity: .5; } }
@@ -235,7 +235,7 @@ for k, (fam, sty, fs, lh, fsl, lhl, ls, desc) in g["TYPE"].items():
 
 lines.insert(type_start, ":root {\n" + "\n".join(type_vars) + "\n}\n[data-text-size=\"large\"] {\n" + "\n".join(type_vars_large) + "\n}")
 
-# Bridge: Figma Make / shadcn + Tailwind variables -> One roles, so Make's default UI renders as One.
+# Bridge: Figma Make / + Tailwind variables -> One roles, so Make's default UI renders as One.
 BRIDGE = {
     "background": "color-surface-base", "foreground": "color-text-primary",
     "card": "color-surface-raised", "card-foreground": "color-text-primary",
@@ -256,7 +256,7 @@ BRIDGE = {
     "sidebar-border": "color-border-default", "sidebar-ring": "color-border-focus",
 }
 bridge = "\n".join(f"  --{k}: var(--{v});" for k, v in BRIDGE.items())
-lines.append("/* Make / shadcn bridge: maps Make default UI variables to One roles */\n"
+lines.append("/* Make / bridge: maps Make default UI variables to One roles */\n"
              ":root, [data-theme] {\n" + bridge + "\n  --radius: var(--radius-field);\n  --font-size: 0.875rem;\n}")
 
 lines.append("html { font-size: 100%; }\n"

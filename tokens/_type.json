@@ -7,7 +7,7 @@
     "sizeL": 80,
     "lhL": 84,
     "tracking": -2.5,
-    "desc": "Hero headline on desktop marketing pages (ElevenLabs 'Bringing technology to life' at full size). Geist Light."
+    "desc": "Hero headline on desktop marketing pages (at full size). Geist Light."
   },
   "display/xl": {
     "font": "display",
@@ -27,7 +27,7 @@
     "sizeL": 52,
     "lhL": 56,
     "tracking": -2,
-    "desc": "Fixed 44/48 headline for section heroes on desktop (ElevenLabs 44/48 at -0.88px); page heroes use responsive/hero. Geist Light."
+    "desc": "Fixed 44/48 headline for section heroes on desktop (44/48 at -0.88px); page heroes use responsive/hero. Geist Light."
   },
   "display": {
     "font": "display",
@@ -37,7 +37,7 @@
     "sizeL": 40,
     "lhL": 44,
     "tracking": -1.5,
-    "desc": "Screen and section title (ElevenLabs 32/36 Light). Pair with a second line in text/tertiary for the split headline."
+    "desc": "Screen and section title (32/36 Light). Pair with a second line in text/tertiary for the split headline."
   },
   "display-thin": {
     "font": "display",
@@ -57,7 +57,7 @@
     "sizeL": 56,
     "lhL": 56,
     "tracking": -1.25,
-    "desc": "Revolut-style section statement: centred, black or white band ('Your salary, reimagined'). Geist Medium."
+    "desc": "Bold section statement, centred on a black or white band. Geist Medium."
   },
   "heading/lg": {
     "font": "display",
@@ -67,7 +67,7 @@
     "sizeL": 34,
     "lhL": 38,
     "tracking": -1,
-    "desc": "Sheet, dialog and card-group titles; pricing plan names (Revolut 28/32). Geist Medium."
+    "desc": "Sheet, dialog and card-group titles; pricing plan names. Geist Medium."
   },
   "headline/sm": {
     "font": "display",
@@ -77,7 +77,7 @@
     "sizeL": 26,
     "lhL": 30,
     "tracking": -1,
-    "desc": "Card titles in feature grids, plan names in compact cards (Revolut 22/26). Geist Medium."
+    "desc": "Card titles in feature grids, plan names in compact cards. Geist Medium."
   },
   "title/lg": {
     "font": "body",
@@ -87,7 +87,7 @@
     "sizeL": 24,
     "lhL": 32,
     "tracking": -1,
-    "desc": "News and article titles, large list headers (ElevenLabs 20/27). Inter Medium."
+    "desc": "News and article titles, large list headers. Inter Medium."
   },
   "heading/md": {
     "font": "body",
@@ -97,7 +97,7 @@
     "sizeL": 20,
     "lhL": 28,
     "tracking": 1,
-    "desc": "Group headers, product names in mega menus (ElevenLabs 17/25). Inter Medium."
+    "desc": "Group headers, product names in mega menus. Inter Medium."
   },
   "heading/sm": {
     "font": "body",
@@ -127,7 +127,7 @@
     "sizeL": 19,
     "lhL": 28,
     "tracking": 1,
-    "desc": "Default reading text and hero subcopy (ElevenLabs 15/22). Inter."
+    "desc": "Default reading text and hero subcopy. Inter."
   },
   "body/strong": {
     "font": "body",
@@ -137,7 +137,7 @@
     "sizeL": 19,
     "lhL": 28,
     "tracking": 1,
-    "desc": "Emphasis inside body. Inter Medium (ElevenLabs never uses Bold in body)."
+    "desc": "Emphasis inside body. Inter Medium (never Bold in body)."
   },
   "body/light": {
     "font": "body",
@@ -157,7 +157,7 @@
     "sizeL": 18,
     "lhL": 26,
     "tracking": 1,
-    "desc": "Most UI text: descriptions, table cells, menu items (ElevenLabs 14/21, its most used style). Inter."
+    "desc": "Most UI text: descriptions, table cells, menu items (14/21, its most used style). Inter."
   },
   "body/xs": {
     "font": "body",
@@ -167,7 +167,7 @@
     "sizeL": 16,
     "lhL": 22,
     "tracking": 1,
-    "desc": "Dense meta, card descriptions (ElevenLabs 13/18). Inter."
+    "desc": "Dense meta, card descriptions. Inter."
   },
   "label/lg": {
     "font": "body",
@@ -177,7 +177,7 @@
     "sizeL": 19,
     "lhL": 28,
     "tracking": 0,
-    "desc": "Large button and segmented labels (Revolut 16/22 Medium)."
+    "desc": "Large button and segmented labels (16/22 Medium)."
   },
   "label/md": {
     "font": "body",
@@ -209,6 +209,26 @@
     "tracking": 1,
     "desc": "Helper text, legal, timestamps, chart ticks."
   },
+  "label/xs": {
+    "font": "body",
+    "weight": "Medium",
+    "size": 11,
+    "lh": 14,
+    "sizeL": 14,
+    "lhL": 18,
+    "tracking": 1,
+    "desc": "Active navigation tab labels and dense chips: 11/14 Medium. Fits Bookings in a 60 px tab."
+  },
+  "caption/xs": {
+    "font": "body",
+    "weight": "Regular",
+    "size": 11,
+    "lh": 14,
+    "sizeL": 14,
+    "lhL": 18,
+    "tracking": 1,
+    "desc": "Navigation tab labels at rest: 11/14 Regular."
+  },
   "overline": {
     "font": "body",
     "weight": "Medium",
@@ -227,7 +247,7 @@
     "sizeL": 48,
     "lhL": 52,
     "tracking": -2,
-    "desc": "Hero figures: balance, KPI headline, price (Revolut '6.012 EUR'). Geist Medium, tabular."
+    "desc": "Hero figures: balance, KPI headline, price (for example RM 3,420.00). Geist Medium, tabular."
   },
   "numeric/lg": {
     "font": "display",
@@ -257,6 +277,6 @@
     "sizeL": 16,
     "lhL": 26,
     "tracking": 0,
-    "desc": "Code, API snippets, token names (ElevenLabs Geist Mono 13/22)."
+    "desc": "Code, API snippets, token names (Geist Mono 13/22)."
   }
 }

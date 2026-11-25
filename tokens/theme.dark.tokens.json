@@ -1,13 +1,13 @@
 {
   "$extensions": {
-    "one.version": "1.9.0"
+    "one.version": "1.10.0"
   },
   "color": {
     "surface": {
       "base": {
         "$type": "color",
         "$value": "{color.neutral.1000}",
-        "$description": "Page canvas. Light: white (ElevenLabs). Dark: true black (Revolut).",
+        "$description": "Page canvas. Light: white. Dark: true black.",
         "$extensions": {
           "figma": {
             "scopes": [
@@ -59,7 +59,7 @@
       "inverse": {
         "$type": "color",
         "$value": "{color.neutral.0}",
-        "$description": "Inverse bands (Revolut black sections on light pages), tooltips, toasts.",
+        "$description": "Inverse bands (true black sections on light pages), tooltips, toasts.",
         "$extensions": {
           "figma": {
             "scopes": [
@@ -126,7 +126,7 @@
       "primary": {
         "$type": "color",
         "$value": "{color.neutral.0}",
-        "$description": "Headings, body, amounts. Pure black on light (ElevenLabs).",
+        "$description": "Headings, body, amounts. Pure black on light.",
         "$extensions": {
           "figma": {
             "scopes": [
@@ -396,7 +396,7 @@
         "bg": {
           "$type": "color",
           "$value": "{color.neutral.850}",
-          "$description": "Secondary pill: white with elevation/ring on light (ElevenLabs Contact sales); graphite on dark.",
+          "$description": "Secondary pill: white with elevation/ring on light (Contact sales); graphite on dark.",
           "$extensions": {
             "figma": {
               "scopes": [

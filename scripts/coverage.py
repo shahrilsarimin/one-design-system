@@ -86,7 +86,7 @@ RULES = [
     (r"contextual help|help icon|info tip|field help|inline help", ["Contextual help", "Popover"]),
     (r"result page|success page|outcome page|404|not found page|no access|permission denied page", ["Result", "Empty state (Page, Inline)"]),
     (r"save bar|unsaved changes|contextual save", ["Save bar", "Button"]),
-    # VOIT gap sets (v1.6): overlays, A to Z lists, previews, saved cards, text selection, flight-style ranges, sections.
+    # a community collection gap sets (v1.6): overlays, A to Z lists, previews, saved cards, text selection, flight-style ranges, sections.
     (r"\bscrim\b|dimming overlay|backdrop|modal overlay", ["Scrim", "Dialog"]),
     (r"index bar|a.?to.?z (list|index|scrubber)|alphabet (index|scroll)|fast scroll", ["Index bar", "List item"]),
     (r"hover card|hover preview|profile preview|peek card", ["Hover card", "Popover"]),

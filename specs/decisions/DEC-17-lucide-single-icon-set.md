@@ -13,7 +13,7 @@ icons on the "Lucide (One set)" page: 24 px grid, 1.5 px stroke, round caps and 
 **Sizes.** 16 (inline, badges), 20 (buttons, inputs, rows), 24 (navigation, empty states). Scale the instance.
 
 **Why.**
-- ElevenLabs and Revolut both use thin, geometric, single-weight line icons; Lucide at 1.5 px matches.
+- The One language calls for thin, geometric, single-weight line icons; Lucide at 1.5 px matches.
 - Figma Make has `lucide-react` built in, so Make output and the Figma library show the same glyphs with no setup.
 - 2,400+ icons in the family cover 100+ industries (clinic, salon, F&B, logistics, education, legal, farming).
   Anything outside the curated 239 is used from lucide-react directly with `strokeWidth={1.5}`.

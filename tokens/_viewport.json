@@ -5,7 +5,7 @@
     32,
     40,
     "GAP",
-    "Page side margin (ElevenLabs uses 20 on mobile, 32 on laptop).",
+    "Page side margin (20 on mobile, 32 on laptop).",
     24
   ],
   "layout/gutter": [
@@ -50,7 +50,7 @@
     128,
     160,
     "GAP",
-    "Top padding of a hero (ElevenLabs 160 on desktop).",
+    "Top padding of a hero (160 on desktop).",
     80
   ],
   "layout/nav-height": [

@@ -59,9 +59,9 @@ A text or boolean property never reuses the name of a variant axis (Figma reject
 ## Description template (paste into every component)
 
 ```
-<Purpose in one sentence.> Use: <situations>. Avoid: <situation> (use <alternative component>). Tokens: <component tokens>. Make: <shadcn / Tailwind equivalent>.
+<Purpose in one sentence.> Use: <situations>. Avoid: <situation> (use <alternative component>). Tokens: <component tokens>. Make: </ Tailwind equivalent>.
 ```
 
 ## Where components live
 
-All 217 sets are built and published in DS · 02 Core Components across Actions, Inputs, Navigation, Data display, Feedback & overlays, Charts and Sections; OS and browser chrome comes from the official Apple kits (Apple-platform mock-ups only) or the Material 3 kit. Industry needs are met by composing these shared sets, never by an industry-specific component; `docs/COVERAGE.md` maps every item of the master inventory. New components follow the contribution path in `specs/08-governance.md`; Figma Make builds missing ones from `make-kit/kit-files/components.md` → "Building a component that does not exist".
+All 220 sets are built and published in DS · 02 Core Components across Actions, Inputs, Navigation, Data display, Feedback & overlays, Charts and Sections; OS and browser chrome comes from the official Apple kits (Apple-platform mock-ups only) or the Material 3 kit. Industry needs are met by composing these shared sets, never by an industry-specific component; `docs/COVERAGE.md` maps every item of the master inventory. New components follow the contribution path in `specs/08-governance.md`; Figma Make builds missing ones from `make-kit/kit-files/components.md` → "Building a component that does not exist".

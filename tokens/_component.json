@@ -47,17 +47,17 @@
   "button/height/lg": [
     "FLOAT",
     "size/control-height/md",
-    "Hero and mobile primary CTA (Revolut 10/24 padding at 16/22 Medium). Follows Density: 48 comfortable, 40 compact."
+    "Hero and mobile primary CTA (10/24 padding at 16/22 Medium). Follows Density: 48 comfortable, 40 compact."
   ],
   "button/height/md": [
     "FLOAT",
     "size/control-height/sm",
-    "Default button (ElevenLabs Sign up). Follows Density: 40 comfortable, 32 compact."
+    "Default button (Sign up). Follows Density: 40 comfortable, 32 compact."
   ],
   "button/height/sm": [
     "FLOAT",
     32,
-    "Compact actions in toolbars, rows, nav (ElevenLabs Log in)."
+    "Compact actions in toolbars, rows, nav (Log in)."
   ],
   "button/height/xs": [
     "FLOAT",
@@ -67,7 +67,7 @@
   "button/padding-x": [
     "FLOAT",
     "space/inset/card",
-    "Horizontal padding md (ElevenLabs 0 20px); lg 24, sm 12, xs 10."
+    "Horizontal padding md; lg 24, sm 12, xs 10."
   ],
   "button/gap": [
     "FLOAT",
@@ -172,17 +172,17 @@
   "card/bg-muted": [
     "COLOR",
     "color/surface/sunken",
-    "Stone feature card (ElevenLabs #F5F3F1)."
+    "Stone feature card."
   ],
   "card/radius": [
     "FLOAT",
     "radius/lg",
-    "Card radius (ElevenLabs 16). Large media cards 20 (Revolut), hero panels 24."
+    "Card radius. Large media cards 20, hero panels 24."
   ],
   "card/padding": [
     "FLOAT",
     "space/inset/card",
-    "Default card padding (ElevenLabs 20). For padding that follows the viewport use layout/card-padding."
+    "Default card padding. For padding that follows the viewport use layout/card-padding."
   ],
   "row/height": [
     "FLOAT",
@@ -217,7 +217,7 @@
   "badge/radius": [
     "FLOAT",
     "radius/sm",
-    "Badges and tags are small squares (ElevenLabs radius 4); status pills use 9999."
+    "Badges and tags are small squares; status pills use 9999."
   ],
   "tabbar/bg": [
     "COLOR",

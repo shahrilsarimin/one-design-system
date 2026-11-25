@@ -11,7 +11,7 @@
     20,
     32,
     "GAP",
-    "Horizontal page margin (ElevenLabs 20 on mobile, 32 on web)."
+    "Horizontal page margin (20 on mobile, 32 on web)."
   ],
   "platform/content-max": [
     402,

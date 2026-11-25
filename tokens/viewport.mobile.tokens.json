@@ -1,13 +1,13 @@
 {
   "$extensions": {
-    "one.version": "1.9.0"
+    "one.version": "1.10.0"
   },
   "$description": "One DS viewport tier \u00b7 mobile (breakpoints 640 / 1024 / 1440; foldable = iPhone Duo inner display, 669)",
   "layout": {
     "margin": {
       "$type": "dimension",
       "$value": "20px",
-      "$description": "Page side margin (ElevenLabs uses 20 on mobile, 32 on laptop)."
+      "$description": "Page side margin (20 on mobile, 32 on laptop)."
     },
     "gutter": {
       "$type": "dimension",
@@ -32,7 +32,7 @@
     "hero-y": {
       "$type": "dimension",
       "$value": "64px",
-      "$description": "Top padding of a hero (ElevenLabs 160 on desktop)."
+      "$description": "Top padding of a hero (160 on desktop)."
     },
     "nav-height": {
       "$type": "dimension",

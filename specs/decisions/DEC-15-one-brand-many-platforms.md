@@ -9,7 +9,7 @@ A **Component** tier sits above Theme so components bind to their own tokens (bu
 
 **Hierarchy.** Primitives (hidden) → Brand (One) → Theme roles → Component tokens. Modifiers: Platform, Density,
 Typography, Motion, Space, System. Code reads the same tree: build_tokens.py → tokens/*.json (DTCG), build_css.py →
-styles.css (light on :root since v1.0, dark, high-contrast, data-platform (iOS values on :root; "android" and "web" overrides), data-text-size, reduced motion, shadcn bridge for Make).
+styles.css (light on :root since v1.0, dark, high-contrast, data-platform (iOS values on :root; "android" and "web" overrides), data-text-size, reduced motion, bridge for Make).
 
 **Why.** A multibrand layer added cost with no product behind it. Platforms are where One genuinely differs
 (touch target 44/48/40, sheet radius 24/28/24, screen margin 20/20/32 for iOS/Android/Web, values as of v1.0.1). One source of truth, global changes at speed.

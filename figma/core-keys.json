@@ -1,5 +1,5 @@
 {
-  "version": "1.9.0",
+  "version": "1.10.0",
   "note": "Component set keys from DS · 02 Core Components (N3Vi9ZgJbnfcNKDOgpXxJY), generated from figma/core-components.tsv by scripts/catalog.py. Use figma.importComponentSetByKeyAsync(key), then pick a variant by name (see the variants column in the TSV). Icons live in DS · 07 Icons (WljZagDSMq7wZqcpVvWbkz) as icon/<lucide-name>; find them with search_design_system or swap through each component's Icon property.",
   "componentSets": {
     "Button": "f448911d44c37e901f7e4cc044c233040670829a",
@@ -132,6 +132,9 @@
     "Tree table": "a44ed6acfc6c689354f0e8a868a4b6d3e6911aee",
     "Hover card": "b0b1b4fe060750c44db9dda1959e9005df19dcdb",
     "Payment card": "00acf31e162b1d7dceacb06b7f0b6b120e778494",
+    "Change indicator": "cefdf598c6b215f1a5c07fc45459ff971b391625",
+    "Holding chip": "00c9e4946600bdca88f143a340f87ecdc0948320",
+    "Institution card": "c91d465fd11d549594d0d4ad3885ffc09885e225",
     "Alert": "c3eb6d1104369f4e54f3865779a04a2ab1d4f027",
     "Banner": "8036dd4cfea308919d293d201717a490c096637e",
     "Toast": "eeb09e9bffe5fc62f27fe070dcc1ccaf4c911a19",

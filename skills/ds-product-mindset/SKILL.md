@@ -1,6 +1,6 @@
 ---
 name: ds-product-mindset
-description: Use before designing or reviewing any One screen, flow or Make prompt. Applies the One philosophy (Revolut-level product thinking plus the calm, visible trust of ElevenLabs and Mudah AI) so every screen has one job, one number, visible status and a recovery path.
+description: Use before designing or reviewing any One screen, flow or Make prompt. Applies the One philosophy (disciplined product thinking plus calm, visible trust) so every screen has one job, one number, visible status and a recovery path.
 ---
 
 # One product mindset
@@ -34,4 +34,4 @@ Empty = activation. Error = recovery (what, why, what to do, did money move, one
 Run the five-second test. Run the One rules in `make-kit/guidelines/Guidelines.md`. Build only from library components; log gaps as DS proposals.
 
 ## Benchmarks studied
-The owner's named references are ElevenLabs and Revolut (visual language: pill actions, big numbers, staged flows, calm light surfaces) and Mudah AI (service-business patterns: booking, agents, owner dashboards). From the wider category we keep patterns, never names: plain-language status, fees shown before confirm, calm motion, one primary action per view. One adds data freshness and consent across many accounts.
+The language combines calm craft and product discipline (pill actions, big numbers, staged flows, calm light surfaces) with service-business patterns (booking, agents, owner dashboards). From the wider category we keep patterns, never names: plain-language status, fees shown before confirm, calm motion, one primary action per view. One adds data freshness and consent across many accounts.

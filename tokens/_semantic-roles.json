@@ -7,7 +7,7 @@
       "FRAME_FILL",
       "SHAPE_FILL"
     ],
-    "description": "Page canvas. Light: white (ElevenLabs). Dark: true black (Revolut)."
+    "description": "Page canvas. Light: white. Dark: true black."
   },
   "surface/raised": {
     "light": "neutral.0",
@@ -47,7 +47,7 @@
       "FRAME_FILL",
       "SHAPE_FILL"
     ],
-    "description": "Inverse bands (Revolut black sections on light pages), tooltips, toasts."
+    "description": "Inverse bands (true black sections on light pages), tooltips, toasts."
   },
   "surface/brand": {
     "light": "role.surface-brand",
@@ -96,7 +96,7 @@
     "scopes": [
       "TEXT_FILL"
     ],
-    "description": "Headings, body, amounts. Pure black on light (ElevenLabs)."
+    "description": "Headings, body, amounts. Pure black on light."
   },
   "text/secondary": {
     "light": "neutral.550",
@@ -295,7 +295,7 @@
       "FRAME_FILL",
       "SHAPE_FILL"
     ],
-    "description": "Secondary pill: white with elevation/ring on light (ElevenLabs Contact sales); graphite on dark."
+    "description": "Secondary pill: white with elevation/ring on light (Contact sales); graphite on dark."
   },
   "action/secondary/text": {
     "light": "neutral.1000",

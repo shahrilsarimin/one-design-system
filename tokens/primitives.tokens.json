@@ -1,6 +1,6 @@
 {
   "$extensions": {
-    "one.version": "1.9.0"
+    "one.version": "1.10.0"
   },
   "color": {
     "neutral": {
@@ -1033,7 +1033,7 @@
         0.2,
         1.0
       ],
-      "$description": "Hover, colour and small state changes (ElevenLabs, 150ms)"
+      "$description": "Hover, colour and small state changes"
     },
     "decelerate": {
       "$type": "cubicBezier",
@@ -1063,7 +1063,7 @@
         0.5,
         1.0
       ],
-      "$description": "Revolut curve: page transitions, sheets, carousels (300ms)"
+      "$description": "standard curve: page transitions, sheets, carousels (300ms)"
     },
     "linear": {
       "$type": "cubicBezier",

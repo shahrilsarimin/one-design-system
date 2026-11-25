@@ -1,4 +1,4 @@
-# Tokens (v1.9.0)
+# Tokens (v1.10.0)
 
 Hierarchy: **Primitives** (raw values, hidden) → **Brand** (One) → **Theme** roles (Light default · Dark · High contrast) → **Component** tokens. Modifiers: **Viewport** (Mobile · Tablet · Laptop · Desktop), **Platform** (iOS · Android · Web), **Density**, **Typography** (Default · Large text), **Motion** (Standard · Expressive · Reduced).
 Use the highest tier that fits: component token → theme role → never a primitive. CSS variable = token path with `/` replaced by `-` and a `--` prefix (`color/surface/base` → `--color-surface-base`).
@@ -7,16 +7,16 @@ Use the highest tier that fits: component token → theme role → never a primi
 
 | CSS variable | Light | Dark | Use |
 |---|---|---|---|
-| `--color-surface-base` | #FFFFFF | #000000 | Page canvas. Light: white (ElevenLabs). Dark: true black (Revolut). |
+| `--color-surface-base` | #FFFFFF | #000000 | Page canvas. Light: white. Dark: true black. |
 | `--color-surface-raised` | #FFFFFF | #191C1F | Cards on the canvas, list rows, inputs. Light cards carry elevation/ring; dark cards #191C1F. |
 | `--color-surface-sunken` | #F5F3F1 | #1F1F1F | Stone wells and feature cards (#F5F3F1), segmented tracks, code blocks. |
 | `--color-surface-overlay` | #FFFFFF | #1F1F1F | Menus, popovers, dialogs, sheets. |
-| `--color-surface-inverse` | #000000 | #FFFFFF | Inverse bands (Revolut black sections on light pages), tooltips, toasts. |
+| `--color-surface-inverse` | #000000 | #FFFFFF | Inverse bands (true black sections on light pages), tooltips, toasts. |
 | `--color-surface-brand` | #F5F3F1 | #191C1F | Muted brand band: stone on light, graphite on dark. |
 | `--color-surface-hover` | #F5F3F1 | #1F1F1F | Row and ghost-button hover fill (rgba black 5% equivalent). |
 | `--color-surface-selected` | #EBE8E4 | #2E2B28 | Selected row, active nav item, pressed ghost button. |
 | `--color-surface-hover-on-sunken` | #EBE8E4 | #2E2B28 | Hover and pressed fill for controls that sit on stone (sunken) surfaces: segmented tracks, stone cards, code blocks. |
-| `--color-text-primary` | #000000 | #FFFFFF | Headings, body, amounts. Pure black on light (ElevenLabs). |
+| `--color-text-primary` | #000000 | #FFFFFF | Headings, body, amounts. Pure black on light. |
 | `--color-text-secondary` | #68635C | #A59F97 | Subtitles, meta, descriptions, second line of a headline (warm grey). |
 | `--color-text-tertiary` | #8C867E | #777169 | Decorative meta and the grey half of a split headline. Large or non-essential text only (placeholders use text/secondary). |
 | `--color-text-disabled` | #A59F97 | #57534E | Disabled labels. Exempt from contrast rules. |
@@ -37,7 +37,7 @@ Use the highest tier that fits: component token → theme role → never a primi
 | `--color-action-primary-bg` | #000000 | #FFFFFF | Primary pill: black on light, white on dark. One per view. |
 | `--color-action-primary-bg-hover` | #1F1F1F | #EBE8E4 | Primary hover (pointer devices). |
 | `--color-action-primary-bg-pressed` | #44403B | #E5E2DD | Primary pressed. |
-| `--color-action-secondary-bg` | #FFFFFF | #191C1F | Secondary pill: white with elevation/ring on light (ElevenLabs Contact sales); graphite on dark. |
+| `--color-action-secondary-bg` | #FFFFFF | #191C1F | Secondary pill: white with elevation/ring on light (Contact sales); graphite on dark. |
 | `--color-action-secondary-text` | #000000 | #FFFFFF | Secondary label. |
 | `--color-action-secondary-bg-hover` | #F5F3F1 | #1F1F1F | Secondary hover. |
 | `--color-action-secondary-bg-pressed` | #EBE8E4 | #2E2B28 | Secondary pressed. |
@@ -88,11 +88,11 @@ Sequential (heatmaps): `--color-dataviz-sequential-1…5` (sky ramp, low → hig
 | `--button-disabled-bg` | var(--color-action-disabled-bg) | Disabled fill. |
 | `--button-disabled-label` | var(--color-text-disabled) | Disabled label. |
 | `--button-radius` | var(--radius-pill) | Pill (9999). |
-| `--button-height-lg` | var(--size-control-height-md) | Hero and mobile primary CTA (Revolut 10/24 padding at 16/22 Medium). Follows Density: 48 comfortable, 40 compact. |
-| `--button-height-md` | var(--size-control-height-sm) | Default button (ElevenLabs Sign up). Follows Density: 40 comfortable, 32 compact. |
-| `--button-height-sm` | 32 | Compact actions in toolbars, rows, nav (ElevenLabs Log in). |
+| `--button-height-lg` | var(--size-control-height-md) | Hero and mobile primary CTA (10/24 padding at 16/22 Medium). Follows Density: 48 comfortable, 40 compact. |
+| `--button-height-md` | var(--size-control-height-sm) | Default button (Sign up). Follows Density: 40 comfortable, 32 compact. |
+| `--button-height-sm` | 32 | Compact actions in toolbars, rows, nav (Log in). |
 | `--button-height-xs` | 28 | Inline table and tag actions. |
-| `--button-padding-x` | var(--space-inset-card) | Horizontal padding md (ElevenLabs 0 20px); lg 24, sm 12, xs 10. |
+| `--button-padding-x` | var(--space-inset-card) | Horizontal padding md; lg 24, sm 12, xs 10. |
 | `--button-gap` | var(--space-inline-icon) | Icon-to-label gap inside buttons and chips. |
 | `--spinner-stroke-md` | 2.4 | Spinner Medium (24 px) track and arc stroke weight. |
 | `--spinner-stroke-lg` | 4 | Spinner Large (40 px) track and arc stroke weight. |
@@ -113,16 +113,16 @@ Sequential (heatmaps): `--color-dataviz-sequential-1…5` (sky ramp, low → hig
 | `--search-bg` | var(--color-surface-sunken) | Search pill fill (stone), no border until focus. |
 | `--search-radius` | var(--radius-pill) | Search is a pill. |
 | `--card-bg` | var(--color-surface-raised) | Card fill (white + ring) or use card/bg-muted for stone feature cards. |
-| `--card-bg-muted` | var(--color-surface-sunken) | Stone feature card (ElevenLabs #F5F3F1). |
-| `--card-radius` | var(--radius-lg) | Card radius (ElevenLabs 16). Large media cards 20 (Revolut), hero panels 24. |
-| `--card-padding` | var(--space-inset-card) | Default card padding (ElevenLabs 20). For padding that follows the viewport use layout/card-padding. |
+| `--card-bg-muted` | var(--color-surface-sunken) | Stone feature card. |
+| `--card-radius` | var(--radius-lg) | Card radius. Large media cards 20, hero panels 24. |
+| `--card-padding` | var(--space-inset-card) | Default card padding. For padding that follows the viewport use layout/card-padding. |
 | `--row-height` | 64 | List row with avatar and two lines; 48 single line, 40 dense table row. |
 | `--row-divider` | var(--color-border-subtle) | Row hairline. |
 | `--chip-bg` | var(--color-action-secondary-bg) | Unselected chip: white + ring on light. |
 | `--chip-bg-selected` | var(--color-action-primary-bg) | Selected chip: black on light, white on dark. |
 | `--chip-label-selected` | var(--color-text-on-action) | Selected chip label. |
 | `--chip-height` | 32 | Chip and filter pill height. |
-| `--badge-radius` | var(--radius-sm) | Badges and tags are small squares (ElevenLabs radius 4); status pills use 9999. |
+| `--badge-radius` | var(--radius-sm) | Badges and tags are small squares; status pills use 9999. |
 | `--tabbar-bg` | var(--color-surface-overlay) | Floating tab bar fill (glass on dark, white + ring on light). |
 | `--tabbar-icon-active` | var(--color-icon-primary) | Active tab icon. |
 | `--tabbar-icon-inactive` | var(--color-icon-secondary) | Inactive tab icon. |
@@ -149,12 +149,12 @@ Sequential (heatmaps): `--color-dataviz-sequential-1…5` (sky ramp, low → hig
 
 | CSS variable | Mobile | Tablet | Laptop | Desktop | Foldable | Use |
 |---|---|---|---|---|---|---|
-| `--layout-margin` | 20 | 32 | 32 | 40 | 24 | Page side margin (ElevenLabs uses 20 on mobile, 32 on laptop). |
+| `--layout-margin` | 20 | 32 | 32 | 40 | 24 | Page side margin (20 on mobile, 32 on laptop). |
 | `--layout-gutter` | 16 | 16 | 24 | 24 | 16 | Grid gutter and card-grid gap. |
 | `--layout-columns` | 4 | 8 | 12 | 12 | 8 | Grid columns. |
 | `--layout-content-max` | 600 | 960 | 1200 | 1280 | 621 | Max content width; centre the container. |
 | `--layout-section-y` | 48 | 64 | 96 | 120 | 56 | Vertical padding between page sections. |
-| `--layout-hero-y` | 64 | 96 | 128 | 160 | 80 | Top padding of a hero (ElevenLabs 160 on desktop). |
+| `--layout-hero-y` | 64 | 96 | 128 | 160 | 80 | Top padding of a hero (160 on desktop). |
 | `--layout-nav-height` | 56 | 64 | 64 | 64 | 64 | Top navigation bar height. |
 | `--layout-sidebar-width` | 0 | 240 | 256 | 280 | 0 | App sidebar width; mobile collapses to a tab bar or drawer. |
 | `--type-hero-size` | 36 | 56 | 56 | 64 | 44 | Hero headline size per viewport: 36 Mobile, 56 Tablet and Laptop, 64 Desktop (style responsive/hero; expressive/xl 72 stays for centred statements). |
@@ -187,7 +187,7 @@ Bind an instance's Viewport property to a `viewport/variant/*` variable, then se
 | CSS variable | iOS | Android | Web | Use |
 |---|---|---|---|---|
 | `--platform-touch-target` | 44 | 48 | 40 | Minimum hit area. HIG 44pt, Material 48dp, web 40px (WCAG 2.2 target size 24px minimum). |
-| `--platform-screen-margin` | 20 | 20 | 32 | Horizontal page margin (ElevenLabs 20 on mobile, 32 on web). |
+| `--platform-screen-margin` | 20 | 20 | 32 | Horizontal page margin (20 on mobile, 32 on web). |
 | `--platform-content-max` | 402 | 600 | 1280 | Max content width. |
 | `--platform-nav-bar-height` | 44 | 64 | 64 | Top app bar height (excluding status bar). |
 | `--platform-tab-bar-height` | 83 | 80 | 0 | Bottom tab bar incl. home indicator. Web uses top nav instead. |
@@ -199,32 +199,34 @@ Bind an instance's Viewport property to a `viewport/variant/*` variable, then se
 
 | Class | Font | Weight | Size / line | Use |
 |---|---|---|---|---|
-| `.expressive-xl` | Geist | Light | 72/76 | Hero headline on desktop marketing pages (ElevenLabs 'Bringing technology to life' at full size). Geist Light. |
+| `.expressive-xl` | Geist | Light | 72/76 | Hero headline on desktop marketing pages (at full size). Geist Light. |
 | `.display-xl` | Geist | Light | 56/60 | Hero headline on laptop and tablet; page title on desktop. Geist Light. |
-| `.display-lg` | Geist | Light | 44/48 | Fixed 44/48 headline for section heroes on desktop (ElevenLabs 44/48 at -0.88px); page heroes use responsive/hero. Geist Light. |
-| `.display` | Geist | Light | 32/36 | Screen and section title (ElevenLabs 32/36 Light). Pair with a second line in text/tertiary for the split headline. |
+| `.display-lg` | Geist | Light | 44/48 | Fixed 44/48 headline for section heroes on desktop (44/48 at -0.88px); page heroes use responsive/hero. Geist Light. |
+| `.display` | Geist | Light | 32/36 | Screen and section title (32/36 Light). Pair with a second line in text/tertiary for the split headline. |
 | `.display-thin` | Geist | ExtraLight | 32/36 | Deprecated (removed in 2.0): use display with color/text/tertiary for the second line of a split headline. |
-| `.headline-lg` | Geist | Medium | 48/48 | Revolut-style section statement: centred, black or white band ('Your salary, reimagined'). Geist Medium. |
-| `.heading-lg` | Geist | Medium | 28/32 | Sheet, dialog and card-group titles; pricing plan names (Revolut 28/32). Geist Medium. |
-| `.headline-sm` | Geist | Medium | 22/26 | Card titles in feature grids, plan names in compact cards (Revolut 22/26). Geist Medium. |
-| `.title-lg` | Inter | Medium | 20/27 | News and article titles, large list headers (ElevenLabs 20/27). Inter Medium. |
-| `.heading-md` | Inter | Medium | 17/25 | Group headers, product names in mega menus (ElevenLabs 17/25). Inter Medium. |
+| `.headline-lg` | Geist | Medium | 48/48 | Bold section statement, centred on a black or white band. Geist Medium. |
+| `.heading-lg` | Geist | Medium | 28/32 | Sheet, dialog and card-group titles; pricing plan names. Geist Medium. |
+| `.headline-sm` | Geist | Medium | 22/26 | Card titles in feature grids, plan names in compact cards. Geist Medium. |
+| `.title-lg` | Inter | Medium | 20/27 | News and article titles, large list headers. Inter Medium. |
+| `.heading-md` | Inter | Medium | 17/25 | Group headers, product names in mega menus. Inter Medium. |
 | `.heading-sm` | Inter | Medium | 15/22 | Card and row titles. Inter Medium. |
 | `.body-lg` | Inter | Regular | 16/24 | Lead paragraphs, input values. Inter, +1% tracking. |
-| `.body-md` | Inter | Regular | 15/22 | Default reading text and hero subcopy (ElevenLabs 15/22). Inter. |
-| `.body-strong` | Inter | Medium | 15/22 | Emphasis inside body. Inter Medium (ElevenLabs never uses Bold in body). |
+| `.body-md` | Inter | Regular | 15/22 | Default reading text and hero subcopy. Inter. |
+| `.body-strong` | Inter | Medium | 15/22 | Emphasis inside body. Inter Medium (never Bold in body). |
 | `.body-light` | Inter | Regular | 15/22 | Deprecated (removed in 2.0): identical to body/md; use body/md with color/text/secondary. |
-| `.body-sm` | Inter | Regular | 14/21 | Most UI text: descriptions, table cells, menu items (ElevenLabs 14/21, its most used style). Inter. |
-| `.body-xs` | Inter | Regular | 13/18 | Dense meta, card descriptions (ElevenLabs 13/18). Inter. |
-| `.label-lg` | Inter | Medium | 16/24 | Large button and segmented labels (Revolut 16/22 Medium). |
+| `.body-sm` | Inter | Regular | 14/21 | Most UI text: descriptions, table cells, menu items (14/21, its most used style). Inter. |
+| `.body-xs` | Inter | Regular | 13/18 | Dense meta, card descriptions. Inter. |
+| `.label-lg` | Inter | Medium | 16/24 | Large button and segmented labels (16/22 Medium). |
 | `.label-md` | Inter | Medium | 14/20 | Default button, tab, chip and nav labels. Inter Medium. |
 | `.label-sm` | Inter | Medium | 13/18 | Small buttons, badges, tags, filter chips. Inter Medium. |
 | `.caption` | Inter | Regular | 12/16 | Helper text, legal, timestamps, chart ticks. |
+| `.label-xs` | Inter | Medium | 11/14 | Active navigation tab labels and dense chips: 11/14 Medium. Fits Bookings in a 60 px tab. |
+| `.caption-xs` | Inter | Regular | 11/14 | Navigation tab labels at rest: 11/14 Regular. |
 | `.overline` | Inter | Medium | 12/16 | Eyebrow above a title. Sentence case, text/brand colour. |
-| `.numeric-xl` | Geist | Medium | 40/44 | Hero figures: balance, KPI headline, price (Revolut '6.012 EUR'). Geist Medium, tabular. |
+| `.numeric-xl` | Geist | Medium | 40/44 | Hero figures: balance, KPI headline, price (for example RM 3,420.00). Geist Medium, tabular. |
 | `.numeric-lg` | Geist | Medium | 28/32 | Secondary figures: chart centres, stat tiles, plan prices. Geist Medium, tabular. |
 | `.numeric-md` | Geist | Medium | 15/22 | Amounts in rows and tables. Geist Medium, tabular. |
-| `.code-sm` | Geist Mono | Regular | 13/22 | Code, API snippets, token names (ElevenLabs Geist Mono 13/22). |
+| `.code-sm` | Geist Mono | Regular | 13/22 | Code, API snippets, token names (Geist Mono 13/22). |
 
 ## System (layering, opacity, borders)
 

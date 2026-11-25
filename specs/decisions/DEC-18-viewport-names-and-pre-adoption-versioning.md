@@ -29,7 +29,7 @@ viewport rename above, new variants, the List item `Leading icon` property and n
 - Three naming schemes (Material compact/medium/expanded, product mobile/tablet, and pixel widths) confused Make
   prompts and audits. One vocabulary across tokens, modes, variants and docs removes the translation step.
 - 1024 is the common laptop breakpoint, but most laptops render 1280 wide, so frames are drawn at 1280 to show the
-  layout people actually see; 1440 stays the desktop reference used by ElevenLabs and Revolut marketing pages.
+  layout people actually see; 1440 stays the desktop reference used by most marketing pages.
 - A major version for a library nobody consumes yet would signal breakage that does not exist.
 
 **Consequences.** `scripts/build_tokens.py` emits only the new names; `figma/js/10-sync-primitives-brand-system.js`
