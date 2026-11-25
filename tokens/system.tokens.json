@@ -1,6 +1,6 @@
 {
   "$extensions": {
-    "one.version": "1.10.0"
+    "one.version": "1.11.0"
   },
   "opacity": {
     "disabled": {
@@ -114,8 +114,8 @@
       },
       "margin": {
         "$type": "dimension",
-        "$value": "20px",
-        "$description": "Outer page margin, px for the Mobile layout grid (390 frame)."
+        "$value": "16px",
+        "$description": "Outer page margin, px for the Mobile layout grid (390 frame). 16 since 1.11."
       },
       "gutter": {
         "$type": "dimension",

@@ -7,11 +7,11 @@
     "Minimum hit area. HIG 44pt, Material 48dp, web 40px (WCAG 2.2 target size 24px minimum)."
   ],
   "platform/screen-margin": [
-    20,
-    20,
+    16,
+    16,
     32,
     "GAP",
-    "Horizontal page margin (20 on mobile, 32 on web)."
+    "Horizontal page margin (16 on iOS and Android, 32 on web)."
   ],
   "platform/content-max": [
     402,

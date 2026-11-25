@@ -12,7 +12,7 @@ const N = (k, l, o) => Object.assign({ k, l, t: 'num' }, o || {})
 const L = (k, l, o) => Object.assign({ k, l, t: 'text' }, o || {})
 const SPECS = {
   bar: { name: 'Bar chart', axis: 'Orientation', types: ['Vertical', 'Horizontal'], cols: [L('label', 'Label'), N('value', 'Value', { alt: 'pct' }), N('pct', '%', { opt: 1 })], show: 1,
-    rows: [['Mon', 26], ['Tue', 32], ['Wed', 29], ['Thu', 35], ['Fri', 38], ['Sat', 28], ['Sun', 17]], hint: 'One bar per row. Leave % empty to use each row\'s share of the total. Fill Value, or only % on every row (25 means 25%).' },
+    rows: [['Mon', 26], ['Tue', 32], ['Wed', 29], ['Thu', 35], ['Fri', 38], ['Sat', 28], ['Sun', 17]], hint: 'One bar per row. Leave % empty to use each row\'s share of the total. Any row can take a % instead of a value (type 15 or 15%).' },
   histogram: { name: 'Histogram', axis: 'Type', types: ['Count', 'Density'], cols: [L('label', 'Bin'), N('value', 'Count')], show: 1,
     rows: [['0', 4], ['5', 9], ['10', 16], ['15', 22], ['20', 18], ['25', 12], ['30', 7], ['35', 4], ['40', 2], ['45', 1]], hint: 'One bin per row, in order. Bars touch, as a histogram should.' },
   line: { name: 'Line chart', axis: 'Series', types: ['Single', 'Compare'], cols: [L('label', 'Label'), N('value', 'Value'), N('b', 'Compare', { opt: 1 })], series: 'This month, Last month',
@@ -20,11 +20,11 @@ const SPECS = {
   area: { name: 'Area chart', axis: 'Type', types: ['Single', 'Stacked'], cols: [L('label', 'Label'), N('value', 'Series 1'), N('b', 'Series 2', { opt: 1 })], series: 'Walk-in, Online',
     rows: [['Jan', 40, 22], ['Feb', 46, 30], ['Mar', 52, 34], ['Apr', 49, 41], ['May', 60, 46], ['Jun', 66, 52]], hint: 'Fill Series 2 to stack a second area on top.' },
   donut: { name: 'Donut and pie', axis: 'Type', sizes: ['Full', 'Half'], types: ['Donut', 'Pie'], cols: [L('label', 'Label'), N('value', 'Value', { alt: 'pct' }), N('pct', '%', { opt: 1 })], show: 1,
-    rows: [['Chat', 52], ['Website', 25], ['Social', 14], ['Phone', 9]], hint: 'One slice per row, largest first. Leave % empty to work it out from the values. Fill Value, or only % on every row: 25 draws a 25% slice and the rest stays empty. Size Half fits two side by side on mobile.' },
+    rows: [['Chat', 52], ['Website', 25], ['Social', 14], ['Phone', 9]], hint: 'One slice per row, largest first. Leave % empty to work it out from the values. Any row can take its own % (15%, 30%, 25%): % rows keep their share, value-only rows share the rest, and if the % rows add up to less than 100 the rest stays empty. Size Half fits two side by side on mobile.' },
   spark: { name: 'Sparkline', axis: 'Trend', types: ['Auto'], cols: [L('label', 'Label', { opt: 1 }), N('value', 'Value')], noViewport: 1,
     rows: [['', 12], ['', 14], ['', 13], ['', 17], ['', 16], ['', 21]], hint: 'Values in order. Trend (up or down) follows the first and last value.' },
   funnel: { name: 'Funnel', axis: 'Type', types: ['Horizontal', 'Vertical'], cols: [L('label', 'Step'), N('value', 'Value', { alt: 'pct' }), N('pct', '%', { opt: 1 })],
-    rows: [['Enquiries', 1200], ['Chats answered by AI', 1140], ['Bookings', 212], ['Showed up', 180]], hint: 'Steps from widest to narrowest. % defaults to share of the first step. Fill Value, or only % on every row.' },
+    rows: [['Enquiries', 1200], ['Chats answered by AI', 1140], ['Bookings', 212], ['Showed up', 180]], hint: 'Steps from widest to narrowest. % defaults to share of the first step. Any step can take a % instead of a value (type 15 or 15%).' },
   heatmap: { name: 'Heatmap', axis: 'Type', types: ['Week × hour', 'Weekdays × hour'], cols: [L('label', 'Row'), L('vals', 'Values (comma separated)')],
     rows: [['Mon', '1,2,4,6,8,7,5,3,2,1'], ['Tue', '2,3,5,7,8,6,4,3,2,1'], ['Wed', '1,3,4,6,9,8,6,4,2,1'], ['Thu', '2,2,5,7,8,7,5,4,3,2'], ['Fri', '3,4,6,8,9,9,7,6,4,3'], ['Sat', '4,6,8,9,9,8,7,6,5,4'], ['Sun', '2,3,5,6,6,5,4,3,2,1']], hint: 'One row per day; one value per column, separated by commas. Shades follow the legend from Fewer to More.' },
   stacked: { name: 'Stacked bar chart', axis: 'Mode', types: ['Stacked', 'Grouped', '100%'], cols: [L('label', 'Label'), N('a', 'Series 1'), N('b', 'Series 2', { opt: 1 }), N('c', 'Series 3', { opt: 1 })], series: 'Walk-in, Online, Partner',
@@ -67,6 +67,7 @@ async function loadFonts(root) {
 function setT(t, s) { if (t && t.type === 'TEXT') t.characters = String(s) }
 function niceStep(raw) { if (raw <= 0) return 1; const e = Math.pow(10, Math.floor(Math.log10(raw))); const f = raw / e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * e }
 function niceMax(v, ticks) { ticks = ticks || 4; return niceStep(Math.max(v, 1e-9) / ticks) * ticks }
+function fmtRaw(P, v) { return fmtMaker(Object.assign({}, P, { unit: P.unit === '%' ? '' : P.unit }))(v) }
 function pctT(v) { return (Math.round(v * 10) / 10).toString().replace(/\.0$/, '') + '%' }
 function fmtMaker(P) {
   const dec = P.rows.some(r => Object.values(r).some(v => typeof v === 'number' && Math.round(v) !== v)) ? 1 : 0
@@ -250,10 +251,10 @@ DRAW.donut = (frame, P, fmt) => {
   if (lg) {
     const items = kids(lg).filter(n => n.name === 'item')
     while (items.length < rows.length) { const c = items[items.length - 1].clone(); lg.appendChild(c); items.push(c) }
-    items.forEach((it, i) => { it.visible = i < rows.length; if (i >= rows.length) return; const t = it.findAll(n => n.type === 'TEXT'); setT(t[0], rows[i].label); setT(t[1], P.pctOnly ? pctT(sh[i]) : P.show === 'value' ? fmt(rows[i].value) : P.show === 'both' ? fmt(rows[i].value) + ' · ' + pctT(sh[i]) : pctT(sh[i])); const s = it.findOne(n => n.type !== 'TEXT' && n.type !== 'FRAME'); if (s) { s.fills = rows[i].rest ? pal[0] : pal[i % pal.length]; s.opacity = rows[i].rest ? 0.2 : 1 } })
+    items.forEach((it, i) => { it.visible = i < rows.length; if (i >= rows.length) return; const t = it.findAll(n => n.type === 'TEXT'); setT(t[0], rows[i].label); setT(t[1], P.pctRows ? (P.show === 'both' && rows[i].raw != null ? fmtRaw(P, rows[i].raw) + ' · ' + pctT(sh[i]) : pctT(sh[i])) : P.pctOnly ? pctT(sh[i]) : P.show === 'value' ? fmt(rows[i].value) : P.show === 'both' ? fmt(rows[i].value) + ' · ' + pctT(sh[i]) : pctT(sh[i])); const s = it.findOne(n => n.type !== 'TEXT' && n.type !== 'FRAME'); if (s) { s.fills = rows[i].rest ? pal[0] : pal[i % pal.length]; s.opacity = rows[i].rest ? 0.2 : 1 } })
   }
   const c = donut.findOne(n => n.type === 'TEXT' && n.name === 'center'); if (c) setT(c, pctT(sh[0]))
-  header(frame, P, P.pctOnly ? pctT(rows.filter(r => !r.rest).reduce((s, r) => s + r.value, 0)) : fmt(tot))
+  header(frame, P, P.pctOnly ? pctT(rows.filter(r => !r.rest).reduce((s, r) => s + r.value, 0)) : P.pctRows ? pctT(100) : fmt(tot))
 }
 //@ funnel
 DRAW.funnel = (frame, P, fmt) => {
@@ -525,9 +526,22 @@ async function build(chart, P) {
 }
 async function apply(chart, frame, P) {
   detachAll(frame); await loadFonts(frame)
-  if (SPECS[chart].cols.some(c => c.alt) && P.rows.length && P.rows.every(r => r.value == null && r.pct != null)) {
-    P = Object.assign({}, P, { pctOnly: 1, rows: P.rows.map(r => Object.assign({}, r, { value: r.pct })) })
-    if (!P.unit) P.unit = '%', P.unitPos = 'after'
+  if (SPECS[chart].cols.some(c => c.alt) && P.rows.some(r => r.pct != null)) {
+    // % on any row: every row can carry its own %. On a donut, rows with only a value share what is left of 100
+    // by their values, and when the % rows add up to less than 100 the rest is an empty Remaining slice.
+    // On bars and funnels a row without a value uses its % as the value.
+    const rows = P.rows.map(r => Object.assign({}, r))
+    if (chart === 'donut') {
+      const fixed = rows.filter(r => r.pct != null), free = rows.filter(r => r.pct == null)
+      const left = Math.max(0, 100 - fixed.reduce((s, r) => s + r.pct, 0)), freeSum = free.reduce((s, r) => s + (r.value || 0), 0)
+      free.forEach(r => { r.pct = freeSum > 0 ? (r.value / freeSum) * left : 0 })
+      rows.forEach(r => { r.raw = r.value; r.value = r.pct })
+      P = Object.assign({}, P, { pctOnly: free.length ? 0 : 1, pctRows: 1, rows })
+    } else {
+      rows.forEach(r => { if (r.value == null) r.value = r.pct })
+      P = Object.assign({}, P, { pctOnly: P.rows.every(r => r.value == null) ? 1 : 0, rows })
+    }
+    if (!P.unit && (P.pctOnly || chart === 'donut')) P.unit = '%', P.unitPos = 'after'
   }
   const fmt = fmtMaker(P)
   DRAW[chart](frame, P, fmt)

@@ -1,6 +1,6 @@
 {
   "$extensions": {
-    "one.version": "1.10.0"
+    "one.version": "1.11.0"
   },
   "typography": {
     "expressive": {
@@ -245,7 +245,18 @@
           "lineHeight": 1.273,
           "letterSpacing": "0.11px"
         },
-        "$description": "Active navigation tab labels and dense chips: 11/14 Medium. Fits Bookings in a 60 px tab."
+        "$description": "Dense chips, badges and compact labels: 11/14 Medium (14/18 in Large text). Bottom-navigation tab labels use label/2xs."
+      },
+      "2xs": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.body}",
+          "fontWeight": 500,
+          "fontSize": "10px",
+          "lineHeight": 1.2,
+          "letterSpacing": "0.1px"
+        },
+        "$description": "Active bottom-navigation tab labels: 10/12 Medium (13/16 in Large text)."
       }
     },
     "caption": {
@@ -269,7 +280,18 @@
           "lineHeight": 1.273,
           "letterSpacing": "0.11px"
         },
-        "$description": "Navigation tab labels at rest: 11/14 Regular."
+        "$description": "Dense captions and chart axis labels: 11/14 Regular (14/18 in Large text). Bottom-navigation tab labels at rest use caption/2xs."
+      },
+      "2xs": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.body}",
+          "fontWeight": 400,
+          "fontSize": "10px",
+          "lineHeight": 1.2,
+          "letterSpacing": "0.1px"
+        },
+        "$description": "Bottom-navigation tab labels at rest: 10/12 Regular (13/16 in Large text)."
       }
     },
     "overline": {

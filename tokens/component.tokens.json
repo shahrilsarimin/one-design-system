@@ -1,6 +1,6 @@
 {
   "$extensions": {
-    "one.version": "1.10.0"
+    "one.version": "1.11.0"
   },
   "$description": "One DS component tier: colour values alias Theme roles; sizes alias Radius and Space tokens where one exists, otherwise px values",
   "button": {

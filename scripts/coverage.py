@@ -126,7 +126,7 @@ RULES = [
     (r"full.?screen chart|expanded chart", ["Line chart (Single, Compare)", "Dialog"]),
     # Priority rules: specific UI names that contain a generic word ("bar", "state", "message", "picker", "source")
     # and must win before the generic rules below.
-    (r"tab bar", ["Tab bar", "Tabs"]),
+    (r"tab bar", ["Bottom navigation", "Tabs"]),
     (r"\bai (summary|decision|insight)", ["Chat message (AI agent)", "Citation", "Confidence indicator"]),
     (r"summary( pattern)?$", ["Description list", "Stat tile"]),
     (r"\bdecision$", ["Status pill", "Field review row", "Status timeline"]),
@@ -364,7 +364,7 @@ RULES = [
     (r"breadcrumb", ["Breadcrumbs"]),
     (r"pagination|load more", ["Pagination"]),
     (r"stepper|wizard|step\b|progress navigation|onboarding|import wizard|export wizard|application form|loan appl|apply loan|open account", ["Stepper (wizard)", "Onboarding flow", "Form section"]),
-    (r"\btabs?\b|tab bar", ["Tabs", "Tab bar"]),
+    (r"\btabs?\b|tab bar", ["Tabs", "Bottom navigation"]),
     (r"sidebar|side navigation|navigation drawer|section navigation|anchor navigation", ["Sidebar", "Nav item"]),
     (r"header|navbar|top navigation|page header|dashboard header|back navigation", ["Top navigation", "Top app bar", "Section header"]),
     (r"footer", ["Footer"]),
@@ -410,7 +410,7 @@ RULES = [
 SECTION_DEFAULT = {
     0: ["Tokens (Foundations: Primitives, Theme, Space, Density, Motion, Typography, Brand, System, Platform, Component, Viewport)"],
     1: ["Button (Primary, Secondary, Ghost, Danger)", "Icon button"], 2: ["Text field", "Form section"], 3: ["Checkbox", "Radio", "Select"],
-    4: ["Date picker", "Select", "Combobox"], 5: ["Top navigation", "Sidebar", "Tab bar"], 6: ["Menu", "Command palette"], 7: ["Card (Outlined, Stone, Elevated)"],
+    4: ["Date picker", "Select", "Combobox"], 5: ["Top navigation", "Sidebar", "Bottom navigation"], 6: ["Menu", "Command palette"], 7: ["Card (Outlined, Stone, Elevated)"],
     8: ["List item (Navigation, Value, Toggle)"], 9: ["Data table (Default, Compact)"], 10: ["Status pill", "Badge"], 11: ["Alert", "Banner", "Toast"],
     12: ["Skeleton", "Spinner", "Progress bar"], 13: ["Empty state", "Error state"], 14: ["Dialog", "Bottom sheet", "Drawer"], 15: ["Tooltip", "Popover", "Coachmark"],
     16: ["Search field", "Command palette"], 17: ["Filter chip", "Menu", "Drawer"], 18: ["Line chart", "Bar chart"], 19: ["Chart header", "Chart legend", "Chart tooltip"],

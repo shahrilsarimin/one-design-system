@@ -1,4 +1,4 @@
-# Tokens (v1.10.0)
+# Tokens (v1.11.0)
 
 Hierarchy: **Primitives** (raw values, hidden) → **Brand** (One) → **Theme** roles (Light default · Dark · High contrast) → **Component** tokens. Modifiers: **Viewport** (Mobile · Tablet · Laptop · Desktop), **Platform** (iOS · Android · Web), **Density**, **Typography** (Default · Large text), **Motion** (Standard · Expressive · Reduced).
 Use the highest tier that fits: component token → theme role → never a primitive. CSS variable = token path with `/` replaced by `-` and a `--` prefix (`color/surface/base` → `--color-surface-base`).
@@ -149,7 +149,7 @@ Sequential (heatmaps): `--color-dataviz-sequential-1…5` (sky ramp, low → hig
 
 | CSS variable | Mobile | Tablet | Laptop | Desktop | Foldable | Use |
 |---|---|---|---|---|---|---|
-| `--layout-margin` | 20 | 32 | 32 | 40 | 24 | Page side margin (20 on mobile, 32 on laptop). |
+| `--layout-margin` | 16 | 32 | 32 | 40 | 24 | Page side margin (16 on mobile, 32 on tablet and laptop, 40 on desktop, 24 on foldable). |
 | `--layout-gutter` | 16 | 16 | 24 | 24 | 16 | Grid gutter and card-grid gap. |
 | `--layout-columns` | 4 | 8 | 12 | 12 | 8 | Grid columns. |
 | `--layout-content-max` | 600 | 960 | 1200 | 1280 | 621 | Max content width; centre the container. |
@@ -166,6 +166,8 @@ Sequential (heatmaps): `--color-dataviz-sequential-1…5` (sky ramp, low → hig
 | `--type-lead-size` | 16 | 16 | 18 | 18 | 16 | Lead paragraph size per viewport (style responsive/lead). |
 | `--type-lead-line` | 24 | 24 | 28 | 28 | 24 | Lead paragraph line height per viewport. |
 | `--layout-card-padding` | 16 | 20 | 24 | 24 | 20 | Card padding per viewport (16 mobile, 20 tablet, 24 laptop and desktop). |
+| `--layout-bubble-max-width` | 280 | 440 | 520 | 560 | 320 | Max width of a chat bubble stack (Chat message): 280 mobile, 440 tablet, 520 laptop, 560 desktop, 320 foldable. Text wraps past it. |
+| `--layout-pane-width` | 300 | 300 | 360 | 360 | 300 | Side pane width (Split view list pane): 300 on mobile, tablet and foldable, 360 on laptop and desktop. |
 
 Breakpoints: Tablet ≥ 640, Laptop ≥ 1024, Desktop ≥ 1440 (the stylesheet switches these variables in media queries). Foldable (iPhone Duo inner display, 669) is opt-in: `data-viewport="foldable"`.
 
@@ -174,7 +176,7 @@ Breakpoints: Tablet ≥ 640, Laptop ≥ 1024, Desktop ≥ 1440 (the stylesheet s
 | Variable | Mobile | Tablet | Laptop | Desktop | Foldable | Use |
 |---|---|---|---|---|---|---|
 | `viewport/variant/2-step` | Mobile | Desktop | Desktop | Desktop | Mobile | For sets with Viewport Mobile/Desktop: Mobile below the 834 Tablet breakpoint (Mobile and Foldable), Desktop from Tablet up. |
-| `viewport/variant/3-step` | Mobile | Tablet | Desktop | Desktop | Tablet | For sets with Viewport Mobile/Tablet/Desktop. |
+| `viewport/variant/3-step` | Mobile | Tablet | Desktop | Desktop | Mobile | For sets with Viewport Mobile/Tablet/Desktop (Bottom navigation). Foldable reads Mobile. |
 | `viewport/variant/4-step` | Mobile | Tablet | Laptop | Desktop | Tablet | For sets with Viewport Mobile/Tablet/Laptop/Desktop. |
 | `viewport/variant/5-step` | Mobile | Tablet | Desktop | Desktop | Foldable | For sets with a Foldable variant (Bottom navigation, Keypad). |
 | `viewport/frame-width` | 390 | 834 | 1280 | 1440 | 669 | Screen frame width per mode; bind a screen frame's width to resize it with the mode. Mobile aliases platform/phone-width (iOS 402, Android 412, Web 390; 390 listed here is the Web value), Tablet 834, Laptop 1280, Desktop 1440, Foldable 669. |
@@ -187,7 +189,7 @@ Bind an instance's Viewport property to a `viewport/variant/*` variable, then se
 | CSS variable | iOS | Android | Web | Use |
 |---|---|---|---|---|
 | `--platform-touch-target` | 44 | 48 | 40 | Minimum hit area. HIG 44pt, Material 48dp, web 40px (WCAG 2.2 target size 24px minimum). |
-| `--platform-screen-margin` | 20 | 20 | 32 | Horizontal page margin (20 on mobile, 32 on web). |
+| `--platform-screen-margin` | 16 | 16 | 32 | Horizontal page margin (16 on iOS and Android, 32 on web). |
 | `--platform-content-max` | 402 | 600 | 1280 | Max content width. |
 | `--platform-nav-bar-height` | 44 | 64 | 64 | Top app bar height (excluding status bar). |
 | `--platform-tab-bar-height` | 83 | 80 | 0 | Bottom tab bar incl. home indicator. Web uses top nav instead. |
@@ -220,8 +222,10 @@ Bind an instance's Viewport property to a `viewport/variant/*` variable, then se
 | `.label-md` | Inter | Medium | 14/20 | Default button, tab, chip and nav labels. Inter Medium. |
 | `.label-sm` | Inter | Medium | 13/18 | Small buttons, badges, tags, filter chips. Inter Medium. |
 | `.caption` | Inter | Regular | 12/16 | Helper text, legal, timestamps, chart ticks. |
-| `.label-xs` | Inter | Medium | 11/14 | Active navigation tab labels and dense chips: 11/14 Medium. Fits Bookings in a 60 px tab. |
-| `.caption-xs` | Inter | Regular | 11/14 | Navigation tab labels at rest: 11/14 Regular. |
+| `.label-xs` | Inter | Medium | 11/14 | Dense chips, badges and compact labels: 11/14 Medium (14/18 in Large text). Bottom-navigation tab labels use label/2xs. |
+| `.caption-xs` | Inter | Regular | 11/14 | Dense captions and chart axis labels: 11/14 Regular (14/18 in Large text). Bottom-navigation tab labels at rest use caption/2xs. |
+| `.label-2xs` | Inter | Medium | 10/12 | Active bottom-navigation tab labels: 10/12 Medium (13/16 in Large text). |
+| `.caption-2xs` | Inter | Regular | 10/12 | Bottom-navigation tab labels at rest: 10/12 Regular (13/16 in Large text). |
 | `.overline` | Inter | Medium | 12/16 | Eyebrow above a title. Sentence case, text/brand colour. |
 | `.numeric-xl` | Geist | Medium | 40/44 | Hero figures: balance, KPI headline, price (for example RM 3,420.00). Geist Medium, tabular. |
 | `.numeric-lg` | Geist | Medium | 28/32 | Secondary figures: chart centres, stat tiles, plan prices. Geist Medium, tabular. |

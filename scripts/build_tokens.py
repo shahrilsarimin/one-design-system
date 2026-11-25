@@ -388,8 +388,10 @@ TYPE = {
     "label/md": ("body", "Medium", 14, 20, 17, 24, 0, "Default button, tab, chip and nav labels. Inter Medium."),
     "label/sm": ("body", "Medium", 13, 18, 16, 22, 1, "Small buttons, badges, tags, filter chips. Inter Medium."),
     "caption": ("body", "Regular", 12, 16, 15, 20, 1, "Helper text, legal, timestamps, chart ticks."),
-    "label/xs": ("body", "Medium", 11, 14, 14, 18, 1, "Active navigation tab labels and dense chips: 11/14 Medium. Fits Bookings in a 60 px tab."),
-    "caption/xs": ("body", "Regular", 11, 14, 14, 18, 1, "Navigation tab labels at rest: 11/14 Regular."),
+    "label/xs": ("body", "Medium", 11, 14, 14, 18, 1, "Dense chips, badges and compact labels: 11/14 Medium (14/18 in Large text). Bottom-navigation tab labels use label/2xs."),
+    "caption/xs": ("body", "Regular", 11, 14, 14, 18, 1, "Dense captions and chart axis labels: 11/14 Regular (14/18 in Large text). Bottom-navigation tab labels at rest use caption/2xs."),
+    "label/2xs": ("body", "Medium", 10, 12, 13, 16, 1, "Active bottom-navigation tab labels: 10/12 Medium (13/16 in Large text)."),
+    "caption/2xs": ("body", "Regular", 10, 12, 13, 16, 1, "Bottom-navigation tab labels at rest: 10/12 Regular (13/16 in Large text)."),
     "overline": ("body", "Medium", 12, 16, 15, 20, 2, "Eyebrow above a title. Sentence case, text/brand colour."),
     "numeric/xl": ("display", "Medium", 40, 44, 48, 52, -2, "Hero figures: balance, KPI headline, price (for example RM 3,420.00). Geist Medium, tabular."),
     "numeric/lg": ("display", "Medium", 28, 32, 34, 38, -1, "Secondary figures: chart centres, stat tiles, plan prices. Geist Medium, tabular."),
@@ -467,7 +469,7 @@ SYSTEM = {
     "z/overlay": (300, "Scrims."), "z/modal": (400, "Dialogs, sheets."), "z/toast": (500, "Toasts, snackbars."),
     "breakpoint/mobile": (0, "Phones (0 to 639)."), "breakpoint/tablet": (640, "Tablets and foldables (640 to 1023)."),
     "breakpoint/laptop": (1024, "Laptops (1024 to 1439)."), "breakpoint/desktop": (1440, "Desktop (1440 and up)."),
-    "grid/mobile/columns": (4, "Number of layout columns for the Mobile layout grid (390 frame)."), "grid/mobile/margin": (20, "Outer page margin, px for the Mobile layout grid (390 frame)."), "grid/mobile/gutter": (16, "Gutter between columns, px for the Mobile layout grid (390 frame)."),
+    "grid/mobile/columns": (4, "Number of layout columns for the Mobile layout grid (390 frame)."), "grid/mobile/margin": (16, "Outer page margin, px for the Mobile layout grid (390 frame). 16 since 1.11."), "grid/mobile/gutter": (16, "Gutter between columns, px for the Mobile layout grid (390 frame)."),
     "grid/tablet/columns": (8, "Number of layout columns for the Tablet layout grid (834 frame)."), "grid/tablet/margin": (32, "Outer page margin, px for the Tablet layout grid (834 frame)."), "grid/tablet/gutter": (16, "Gutter between columns, px for the Tablet layout grid (834 frame)."),
     "grid/laptop/columns": (12, "Number of layout columns for the Laptop layout grid (1280 frame)."), "grid/laptop/margin": (32, "Outer page margin, px for the Laptop layout grid (1280 frame)."), "grid/laptop/gutter": (24, "Gutter between columns, px for the Laptop layout grid (1280 frame)."),
     "grid/desktop/columns": (12, "Number of layout columns for the Desktop layout grid (1440 frame)."), "grid/desktop/margin": (40, "Outer page margin, px for the Desktop layout grid (1440 frame)."), "grid/desktop/gutter": (24, "Gutter between columns, px for the Desktop layout grid (1440 frame)."),
@@ -564,7 +566,7 @@ dump("_semantic-roles.json", {role: {"light": s[0], "dark": s[1], "high-contrast
 # One brand, three platforms. Only values that genuinely differ by platform live here.
 PLATFORM = {  # name: (iOS, Android, Web, scope, description)
     "platform/touch-target": (44, 48, 40, "WIDTH_HEIGHT", "Minimum hit area. HIG 44pt, Material 48dp, web 40px (WCAG 2.2 target size 24px minimum)."),
-    "platform/screen-margin": (20, 20, 32, "GAP", "Horizontal page margin (20 on mobile, 32 on web)."),
+    "platform/screen-margin": (16, 16, 32, "GAP", "Horizontal page margin (16 on iOS and Android, 32 on web)."),
     "platform/content-max": (402, 600, 1280, "WIDTH_HEIGHT", "Max content width."),
     "platform/nav-bar-height": (44, 64, 64, "WIDTH_HEIGHT", "Top app bar height (excluding status bar)."),
     "platform/tab-bar-height": (83, 80, 0, "WIDTH_HEIGHT", "Bottom tab bar incl. home indicator. Web uses top nav instead."),
@@ -574,7 +576,7 @@ PLATFORM = {  # name: (iOS, Android, Web, scope, description)
 }
 # ---------- viewport tier (v1.0, DEC-16): responsive layout as variable modes ----------
 VIEWPORT = {  # name: (Mobile 0-639, Tablet 640-1023, Laptop 1024-1439, Desktop 1440+, scope, description, Foldable 669 v1.8)
-    "layout/margin": (20, 32, 32, 40, "GAP", "Page side margin (20 on mobile, 32 on laptop).", 24),
+    "layout/margin": (16, 32, 32, 40, "GAP", "Page side margin (16 on mobile, 32 on tablet and laptop, 40 on desktop, 24 on foldable).", 24),
     "layout/gutter": (16, 16, 24, 24, "GAP", "Grid gutter and card-grid gap.", 16),
     "layout/columns": (4, 8, 12, 12, "", "Grid columns.", 8),
     "layout/content-max": (600, 960, 1200, 1280, "WIDTH_HEIGHT", "Max content width; centre the container.", 621),
@@ -591,13 +593,15 @@ VIEWPORT = {  # name: (Mobile 0-639, Tablet 640-1023, Laptop 1024-1439, Desktop 
     "type/lead-size": (16, 16, 18, 18, "FONT_SIZE", "Lead paragraph size per viewport (style responsive/lead).", 16),
     "type/lead-line": (24, 24, 28, 28, "LINE_HEIGHT", "Lead paragraph line height per viewport.", 24),
     "layout/card-padding": (16, 20, 24, 24, "GAP", "Card padding per viewport (16 mobile, 20 tablet, 24 laptop and desktop).", 20),
+    "layout/bubble-max-width": (280, 440, 520, 560, "WIDTH_HEIGHT", "Max width of a chat bubble stack (Chat message): 280 mobile, 440 tablet, 520 laptop, 560 desktop, 320 foldable. Text wraps past it.", 320),
+    "layout/pane-width": (300, 300, 360, 360, "WIDTH_HEIGHT", "Side pane width (Split view list pane): 300 on mobile, tablet and foldable, 360 on laptop and desktop.", 300),
 }
 dump("_viewport.json", VIEWPORT)
 # Variant switching (v1.8): bind a component's Viewport property to one of these STRING variables and the
 # variant follows the frame's Viewport mode. Order: Mobile, Tablet, Laptop, Desktop, Foldable.
 VIEWPORT_SWITCH = {
     "viewport/variant/2-step": ("STRING", ["Mobile", "Desktop", "Desktop", "Desktop", "Mobile"], "For sets with Viewport Mobile/Desktop: Mobile below the 834 Tablet breakpoint (Mobile and Foldable), Desktop from Tablet up."),
-    "viewport/variant/3-step": ("STRING", ["Mobile", "Tablet", "Desktop", "Desktop", "Tablet"], "For sets with Viewport Mobile/Tablet/Desktop."),
+    "viewport/variant/3-step": ("STRING", ["Mobile", "Tablet", "Desktop", "Desktop", "Mobile"], "For sets with Viewport Mobile/Tablet/Desktop (Bottom navigation). Foldable reads Mobile."),
     "viewport/variant/4-step": ("STRING", ["Mobile", "Tablet", "Laptop", "Desktop", "Tablet"], "For sets with Viewport Mobile/Tablet/Laptop/Desktop."),
     "viewport/variant/5-step": ("STRING", ["Mobile", "Tablet", "Desktop", "Desktop", "Foldable"], "For sets with a Foldable variant (Bottom navigation, Keypad)."),
     "viewport/frame-width": ("FLOAT", [390, 834, 1280, 1440, 669], "Screen frame width per mode; bind a screen frame's width to resize it with the mode. Mobile aliases platform/phone-width (iOS 402, Android 412, Web 390; 390 listed here is the Web value), Tablet 834, Laptop 1280, Desktop 1440, Foldable 669."),

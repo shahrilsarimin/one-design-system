@@ -1,3 +1,27 @@
+## 1.11.0 · 25 Nov 2026 · Slots you drag into, one component per screen, customer right and AI left, 16 px phone insets
+**Why:** the owner asked for every open Core comment fixed and removed, consistent 16 px phone insets, slots (drag to add more) on Tabs, Tree view, App launcher and Stepper (wizard), a Stepper plugin that builds any number of named steps from the library, one component wherever a size can follow variables, the AI chat rebuilt on the reference desktop layout, and chats where the customer always sits on the right and the AI on the left with a bubble width for every viewport.
+
+**Migration** (pre-adoption minor release, DEC-18; machine-readable in `figma/rename-map.json`)
+- Tabs: Tab 1 to Tab 4 become the Tabs slot. App launcher: Show labels moves to each tile in the Apps slot. Tree view rows live in the Items slot.
+- Announcement bar, Hero statement band, Logo strip, Institution card, Split view, Toast and Calendar lose Viewport: one component, set the instance to Fill container.
+- Bottom navigation loses Foldable (use Mobile, bind Viewport to `viewport/variant/3-step`). Tab bar is deprecated (use Bottom navigation).
+- Chat message loses Side: Sender fixes the side (Customer right; AI agent, Business and Typing left). New Viewport (Mobile, Tablet, Desktop) sets the row width; set the instance to Fill its thread.
+
+**Changes**
+- Foundations 1.10.1 → 1.12.0: `layout/margin` Mobile, `grid/mobile/margin` and `platform/screen-margin` (iOS, Android) are 16 (were 20); text styles `label/2xs` and `caption/2xs` (10/12, 13/16 in Large text) with Typography variables; `layout/pane-width` (300, 300, 360, 360, 300); `layout/bubble-max-width` (280, 440, 520, 560, 320); `viewport/variant/3-step` reads Mobile in Foldable.
+- Core 1.14.1 → 1.16.0 (223 components: 219 sets, 997 variants, 4 single components, 46 parts; 50 with slots):
+  - Slots: Tabs, Tree view (Items of `_Tree view / row` parts, new State Filtered with a Results line and bold matches), App launcher (Apps of `_App launcher / app` tiles), Stepper (wizard) Steps (Desktop) and Segments (Mobile, one continuous bar).
+  - New: Kanban board, AI answer (plain-text answers with sources, Show more, Thinking… and Stop), Message actions, Suggested prompts. Citation gains Excerpt; Chat message gains Time.
+  - AI chat template Desktop follows the reference: sidebar, 720 reading column with the customer's questions on the right and plain-text AI answers on the left, Sources panel, Share and Hide sources, model label and disclaimer under the composer.
+  - Chat message: one side per sender, Viewport axis binds the bubble max width to `layout/bubble-max-width`, so long text wraps and short text hugs. Inbox and AI chat templates, Hero split and App promo follow it; the Inbox thread sits on surface/base so customer bubbles stay visible.
+  - One component for every screen: Announcement bar, Hero statement band, Logo strip, Institution card, Split view (list width bound to `layout/pane-width`), Toast, Calendar. Every set that keeps Viewport variants says why in its Breakpoint note.
+  - 105 Mobile containers move from 20 to `space/inset/md` (16); 28 stale `platform/screen-margin` copies rebound; Bottom navigation labels use `label/2xs` and `caption/2xs`.
+  - Fixed: stretched Scatter dots, Index bar width, Error and Empty state overflow, Kanban card title width, Drawer Mobile Body slot, Announcement bar unused property.
+- Icons 1.2.0 → 1.3.0: `icon/thumbs-down` (241 icons).
+- Golden 1.12 → 1.13: library refresh; Bottom navigation Mobile on `viewport/variant/3-step`; Toast and Logo strip as one component; last 20 px chip padding and a stale `nav/bg` copy rebound. Brand accepts the library updates.
+- Plugins: One · Stepper (2 to 10 named steps, Desktop, Mobile or Both, labels, error and all-done states; every state is a linked Stepper (wizard) instance; source in `plugins/stepper`). All 21 chart plugins accept a typed % in any value. Chart plugins still draw a detached frame (a plugin cannot move layers inside an instance), with colours, text styles and tokens bound.
+- Repo: `figma/core-components.tsv` from Figma (223 rows); COMPONENTS.md entries for the new and changed components and a Deprecated section; tokens for the new variables; plugins README.
+
 ## 1.10.0 · 25 Nov 2026 · No third-party brand names, percentage charts, side-by-side donuts, holdings components
 **Why:** the owner asked for every mention of other companies' brands removed, 38 Golden frames, every open comment checked and removed once addressed, every chart plugin working (entering 25% on a pie draws a 25% slice), every chart in every size with the two smallest pies side by side on a phone, and One versions of the components on a public institutional-holdings tracker page, each built with properties, slots, variables, AI-readable descriptions, modes and responsive variants.
 

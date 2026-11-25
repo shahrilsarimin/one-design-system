@@ -1,11 +1,11 @@
 {
   "layout/margin": [
-    20,
+    16,
     32,
     32,
     40,
     "GAP",
-    "Page side margin (20 on mobile, 32 on laptop).",
+    "Page side margin (16 on mobile, 32 on tablet and laptop, 40 on desktop, 24 on foldable).",
     24
   ],
   "layout/gutter": [
@@ -151,5 +151,23 @@
     "GAP",
     "Card padding per viewport (16 mobile, 20 tablet, 24 laptop and desktop).",
     20
+  ],
+  "layout/bubble-max-width": [
+    280,
+    440,
+    520,
+    560,
+    "WIDTH_HEIGHT",
+    "Max width of a chat bubble stack (Chat message): 280 mobile, 440 tablet, 520 laptop, 560 desktop, 320 foldable. Text wraps past it.",
+    320
+  ],
+  "layout/pane-width": [
+    300,
+    300,
+    360,
+    360,
+    "WIDTH_HEIGHT",
+    "Side pane width (Split view list pane): 300 on mobile, tablet and foldable, 360 on laptop and desktop.",
+    300
   ]
 }

@@ -1,0 +1,63 @@
+<!doctype html>
+<html>
+<head>
+<style>
+html,body{margin:0;padding:0;height:auto;min-height:0}body{display:block}#plugin-root{height:auto}
+body>#plugin-root>fig-footer{background-color:var(--figma-color-bg);box-shadow:inset 0 1px 0 0 var(--figma-color-border);border-radius:0 0 var(--radius-large) var(--radius-large)}
+.hint{margin:0;color:var(--figma-color-text-secondary);font-size:11px;line-height:16px}
+.rows{display:grid;grid-template-columns:20px minmax(0,1fr) 24px;gap:4px 6px;align-items:center}
+.num{color:var(--figma-color-text-secondary);font-size:11px;text-align:right}
+.rows fig-input-text{min-width:0}
+#status{flex:1;color:var(--figma-color-text-secondary)}#status.error{color:var(--figma-color-text-danger)}
+</style>
+</head>
+<body>
+<div id="plugin-root">
+<fig-content>
+<fig-group name="Steps">
+<div class="rows" id="rows"></div>
+<fig-button id="add" variant="secondary">Add step</fig-button>
+<p class="hint">2 to 10 steps, up to 24 characters each. The plugin makes one stepper per step so every state is ready to drop into your screens.</p>
+</fig-group>
+<fig-group name="Output">
+<fig-field><label>Flow name</label><fig-input-text id="flow" value="Booking"></fig-input-text></fig-field>
+<fig-field><label>Viewport</label><fig-options id="viewport" options="Desktop, Mobile, Both" value="Both"></fig-options></fig-field>
+<fig-field direction="horizontal"><label>Show step labels</label><fig-switch id="labels" checked></fig-switch></fig-field>
+<fig-field direction="horizontal"><label>Add an error state per step</label><fig-switch id="error"></fig-switch></fig-field>
+<fig-field direction="horizontal"><label>Add an all-done state</label><fig-switch id="done" checked></fig-switch></fig-field>
+</fig-group>
+</fig-content>
+<fig-footer sticky>
+<label id="status">Name your steps, then generate.</label>
+<fig-button id="update" variant="secondary" disabled>Update selected</fig-button>
+<fig-button id="insert" type="submit">Generate</fig-button>
+</fig-footer>
+</div>
+<script>
+const post=m=>parent.postMessage({pluginMessage:m},'*'),$=id=>document.getElementById(id)
+const MAX=10,MIN=2
+let steps=['Service','Time','Details','Payment']
+function sv(el,v){el.value=v;el.setAttribute('value',v)}
+function on(el){return el.hasAttribute('checked')||el.checked===true||el.value==='true'}
+function setOn(el,v){if(v){el.setAttribute('checked','');el.checked=true}else{el.removeAttribute('checked');el.checked=false}}
+function render(){const box=$('rows');box.innerHTML=''
+steps.forEach((s,i)=>{const n=document.createElement('span');n.className='num';n.textContent=String(i+1);box.append(n)
+const t=document.createElement('fig-input-text');sv(t,s);t.setAttribute('placeholder','Step name');t.setAttribute('aria-label','Step '+(i+1)+' name')
+const h=()=>{steps[i]=String(t.value||'')};t.addEventListener('change',h);t.addEventListener('input',h);box.append(t)
+const d=document.createElement('fig-button');d.setAttribute('variant','ghost');d.setAttribute('aria-label','Remove step '+(i+1));d.textContent='×'
+if(steps.length<=MIN)d.setAttribute('disabled','');d.addEventListener('click',()=>{if(steps.length>MIN){steps.splice(i,1);render()}});box.append(d)})
+if(steps.length>=MAX)$('add').setAttribute('disabled','');else $('add').removeAttribute('disabled')}
+$('add').addEventListener('click',()=>{if(steps.length<MAX){steps.push('');render()}})
+function status(t,e){const s=$('status');s.textContent=t;s.className=e?'error':''}
+function cfg(){return{flow:String($('flow').value||'').trim()||'Flow',steps:steps.slice(),viewport:$('viewport').value||'Both',labels:on($('labels')),error:on($('error')),done:on($('done'))}}
+function load(c){if(!c)return;steps=(c.steps||steps).slice();render();sv($('flow'),c.flow||'');sv($('viewport'),c.viewport||'Both');setOn($('labels'),!!c.labels);setOn($('error'),!!c.error);setOn($('done'),!!c.done)}
+$('insert').addEventListener('click',()=>{status('Generating…');post({type:'insert',cfg:cfg()})})
+$('update').addEventListener('click',()=>{if($('update').hasAttribute('disabled'))return;status('Updating…');post({type:'update',cfg:cfg()})})
+window.onmessage=e=>{const m=e.data.pluginMessage;if(!m)return
+if(m.type==='status')status(m.text,m.error)
+if(m.type==='selection'){if(m.updatable)$('update').removeAttribute('disabled');else $('update').setAttribute('disabled','');if(m.updatable&&m.saved)load(m.saved)}}
+render();post({type:'ready'})
+let last=0,raf=0;const root=$('plugin-root');new ResizeObserver(()=>{if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const h=Math.ceil(root.getBoundingClientRect().height);if(h&&h!==last){last=h;post({type:'resize',height:h})}})}).observe(root)
+</script>
+</body>
+</html>

@@ -20,7 +20,7 @@ One source of truth for brand, product UI, content and AI behaviour. It serves t
 | --- | --- | --- |
 | DS · 00 Foundations | Variables (Primitives, Brand, Theme, Component, Viewport, Platform, Space, Density, Typography, Motion, System), text and effect styles, doc boards | Monthly |
 | DS · 01 Brand | Logo, Grid pattern, glass illustrations, brand boards, applications | Per season |
-| DS · 02 Core Components | 220 component sets: actions, inputs, navigation, data display, feedback & overlays, charts and sections (page-level patterns in Mobile, Tablet, Laptop and Desktop; the six added in 1.6 in Desktop and Mobile); OS and browser chrome comes from the official platform kits | Fortnightly |
+| DS · 02 Core Components | 223 components (219 sets, 4 single components): actions, inputs, navigation, data display, feedback & overlays, charts and sections (page-level patterns in Mobile, Tablet, Laptop and Desktop; the six added in 1.6 in Desktop and Mobile); OS and browser chrome comes from the official platform kits | Fortnightly |
 | DS · 07 Icons | Lucide icons at 1.5 stroke, Brand mark placeholder | As needed |
 | DS · Golden Screens | Reference screens for evals and onboarding | Each release |
 | Make kit `@make-kits/one-ds` | Guidelines, tokens, components and the One CSS for Figma Make | Each release |

@@ -10,11 +10,7 @@ function check(P) {
   const min = { line: 2, area: 2, spark: 2, radar: 3 }[CHART] || 1
   if (P.rows.length < min) return 'Add at least ' + min + ' rows.'
   if (s.maxRows && P.rows.length > s.maxRows) return 'This chart takes ' + s.maxRows + ' row.'
-  if (s.cols.some(c => c.alt)) {
-    const pctOnly = P.rows.filter(r => r.value == null && r.pct != null).length
-    if (pctOnly && pctOnly !== P.rows.length) return 'Fill Value on every row, or only % on every row.'
-    if (pctOnly && CHART === 'donut' && P.rows.reduce((t, r) => t + r.pct, 0) > 100.05) return 'The % rows add up to more than 100.'
-  }
+  if (CHART === 'donut' && P.rows.reduce((t, r) => t + (r.pct || 0), 0) > 100.05) return 'The % values add up to more than 100.'
   for (let i = 0; i < P.rows.length; i++) {
     const r = P.rows[i], at = 'Row ' + (i + 1) + ': '
     for (const c of s.cols) { const v = r[c.k]; if (!c.opt && (v == null || v === '') && !(c.alt && r[c.alt] != null)) return at + c.l + (c.alt ? ' or % is needed.' : ' is needed.'); if (c.t === 'num' && v != null && !isFinite(v)) return at + c.l + ' must be a number.' }

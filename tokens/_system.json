@@ -80,8 +80,8 @@
     "desc": "Number of layout columns for the Mobile layout grid (390 frame)."
   },
   "grid/mobile/margin": {
-    "value": 20,
-    "desc": "Outer page margin, px for the Mobile layout grid (390 frame)."
+    "value": 16,
+    "desc": "Outer page margin, px for the Mobile layout grid (390 frame). 16 since 1.11."
   },
   "grid/mobile/gutter": {
     "value": 16,

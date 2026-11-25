@@ -1,13 +1,13 @@
 {
   "$extensions": {
-    "one.version": "1.10.0"
+    "one.version": "1.11.0"
   },
   "$description": "One DS viewport tier \u00b7 laptop (breakpoints 640 / 1024 / 1440; foldable = iPhone Duo inner display, 669)",
   "layout": {
     "margin": {
       "$type": "dimension",
       "$value": "32px",
-      "$description": "Page side margin (20 on mobile, 32 on laptop)."
+      "$description": "Page side margin (16 on mobile, 32 on tablet and laptop, 40 on desktop, 24 on foldable)."
     },
     "gutter": {
       "$type": "dimension",
@@ -48,6 +48,16 @@
       "$type": "dimension",
       "$value": "24px",
       "$description": "Card padding per viewport (16 mobile, 20 tablet, 24 laptop and desktop)."
+    },
+    "bubble-max-width": {
+      "$type": "dimension",
+      "$value": "520px",
+      "$description": "Max width of a chat bubble stack (Chat message): 280 mobile, 440 tablet, 520 laptop, 560 desktop, 320 foldable. Text wraps past it."
+    },
+    "pane-width": {
+      "$type": "dimension",
+      "$value": "360px",
+      "$description": "Side pane width (Split view list pane): 300 on mobile, tablet and foldable, 360 on laptop and desktop."
     }
   },
   "type": {
@@ -102,7 +112,7 @@
       "3-step": {
         "$type": "string",
         "$value": "Desktop",
-        "$description": "For sets with Viewport Mobile/Tablet/Desktop."
+        "$description": "For sets with Viewport Mobile/Tablet/Desktop (Bottom navigation). Foldable reads Mobile."
       },
       "4-step": {
         "$type": "string",

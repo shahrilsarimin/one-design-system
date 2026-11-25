@@ -147,7 +147,7 @@ screens = [
      "iPhone Duo · Foldable / Inner · 02 Customers, list and detail",
      "Unfolding should add a pane, not stretch a phone layout across the crease."),
     ("GS-DUO-003", "form", "Reply to a customer with the keyboard on the inner display", "foldable", "medium",
-     ['Detail template', 'Keyboard (Apple iOS 27 kit)'], ['AI-03', 'CNT-02'], ['composer stays above the keyboard', 'conversation remains visible', 'send names the action'],
+     ['Detail template', 'Prompt composer'], ['AI-03', 'CNT-02'], ['composer stays above the keyboard', 'conversation remains visible', 'send names the action'],
      "iPhone Duo · Foldable / Inner · 03 Reply with keyboard (Apple kit)",
      "Typing on a wide screen must keep context visible above the keyboard."),
     ("GS-DUO-004", "confirm", "Confirm a deposit with a PIN keypad on the inner display", "foldable", "high",

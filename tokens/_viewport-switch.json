@@ -17,9 +17,9 @@
       "Tablet",
       "Desktop",
       "Desktop",
-      "Tablet"
+      "Mobile"
     ],
-    "For sets with Viewport Mobile/Tablet/Desktop."
+    "For sets with Viewport Mobile/Tablet/Desktop (Bottom navigation). Foldable reads Mobile."
   ],
   "viewport/variant/4-step": [
     "STRING",

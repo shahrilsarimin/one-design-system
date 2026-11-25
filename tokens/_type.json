@@ -217,7 +217,7 @@
     "sizeL": 14,
     "lhL": 18,
     "tracking": 1,
-    "desc": "Active navigation tab labels and dense chips: 11/14 Medium. Fits Bookings in a 60 px tab."
+    "desc": "Dense chips, badges and compact labels: 11/14 Medium (14/18 in Large text). Bottom-navigation tab labels use label/2xs."
   },
   "caption/xs": {
     "font": "body",
@@ -227,7 +227,27 @@
     "sizeL": 14,
     "lhL": 18,
     "tracking": 1,
-    "desc": "Navigation tab labels at rest: 11/14 Regular."
+    "desc": "Dense captions and chart axis labels: 11/14 Regular (14/18 in Large text). Bottom-navigation tab labels at rest use caption/2xs."
+  },
+  "label/2xs": {
+    "font": "body",
+    "weight": "Medium",
+    "size": 10,
+    "lh": 12,
+    "sizeL": 13,
+    "lhL": 16,
+    "tracking": 1,
+    "desc": "Active bottom-navigation tab labels: 10/12 Medium (13/16 in Large text)."
+  },
+  "caption/2xs": {
+    "font": "body",
+    "weight": "Regular",
+    "size": 10,
+    "lh": 12,
+    "sizeL": 13,
+    "lhL": 16,
+    "tracking": 1,
+    "desc": "Bottom-navigation tab labels at rest: 10/12 Regular (13/16 in Large text)."
   },
   "overline": {
     "font": "body",

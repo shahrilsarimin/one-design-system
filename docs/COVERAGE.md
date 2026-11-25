@@ -267,10 +267,10 @@ Document AI references (intelligent document processing: upload, classify, extra
 | Sidebar | Sidebar, Nav item |
 | Side Navigation | Sidebar, Nav item |
 | Navigation Rail | Navigation rail |
-| Bottom Navigation | Top navigation, Sidebar, Tab bar † |
-| Bottom Tab Bar | Tab bar, Tabs |
-| Tabs | Tabs, Tab bar |
-| Tab Bar | Tab bar, Tabs |
+| Bottom Navigation | Top navigation, Sidebar, Bottom navigation † |
+| Bottom Tab Bar | Bottom navigation, Tabs |
+| Tabs | Tabs, Bottom navigation |
+| Tab Bar | Bottom navigation, Tabs |
 | Breadcrumb | Breadcrumbs |
 | Pagination | Pagination |
 | Stepper | Stepper (wizard), Onboarding flow, Form section |
@@ -2643,7 +2643,7 @@ Document AI references (intelligent document processing: upload, classify, extra
 | Core Components · Checkbox | Checkbox, List item (Toggle) |
 | Core Components · Radio | Radio |
 | Core Components · Switch | Switch, Consent row |
-| Core Components · Tabs | Tabs, Tab bar |
+| Core Components · Tabs | Tabs, Bottom navigation |
 | Core Components · Card | Card (Outlined, Stone, Elevated), Product card, List item |
 | Core Components · Table | Data table (Default, Compact) |
 | Core Components · Modal | Dialog (Confirm, Destructive, Form) |
