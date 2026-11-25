@@ -859,8 +859,6 @@
   --line-height-display-lg: 48px;
   --font-size-display: 32px;
   --line-height-display: 36px;
-  --font-size-display-thin: 32px;
-  --line-height-display-thin: 36px;
   --font-size-headline-lg: 48px;
   --line-height-headline-lg: 48px;
   --font-size-heading-lg: 28px;
@@ -879,8 +877,6 @@
   --line-height-body-md: 22px;
   --font-size-body-strong: 15px;
   --line-height-body-strong: 22px;
-  --font-size-body-light: 15px;
-  --line-height-body-light: 22px;
   --font-size-body-sm: 14px;
   --line-height-body-sm: 21px;
   --font-size-body-xs: 13px;
@@ -921,8 +917,6 @@
   --line-height-display-lg: 56px;
   --font-size-display: 40px;
   --line-height-display: 44px;
-  --font-size-display-thin: 40px;
-  --line-height-display-thin: 44px;
   --font-size-headline-lg: 56px;
   --line-height-headline-lg: 56px;
   --font-size-heading-lg: 34px;
@@ -941,8 +935,6 @@
   --line-height-body-md: 28px;
   --font-size-body-strong: 19px;
   --line-height-body-strong: 28px;
-  --font-size-body-light: 19px;
-  --line-height-body-light: 28px;
   --font-size-body-sm: 18px;
   --line-height-body-sm: 26px;
   --font-size-body-xs: 16px;
@@ -983,8 +975,6 @@
 
 .display { font-family: var(--font-display); font-weight: 300; font-size: var(--font-size-display); line-height: var(--line-height-display); letter-spacing: -0.015em; }
 
-.display-thin { font-family: var(--font-display); font-weight: 200; font-size: var(--font-size-display-thin); line-height: var(--line-height-display-thin); letter-spacing: -0.015em; }
-
 .headline-lg { font-family: var(--font-display); font-weight: 500; font-size: var(--font-size-headline-lg); line-height: var(--line-height-headline-lg); letter-spacing: -0.013em; }
 
 .heading-lg { font-family: var(--font-display); font-weight: 500; font-size: var(--font-size-heading-lg); line-height: var(--line-height-heading-lg); letter-spacing: -0.010em; }
@@ -1002,8 +992,6 @@
 .body-md { font-family: var(--font-body); font-weight: 400; font-size: var(--font-size-body-md); line-height: var(--line-height-body-md); letter-spacing: 0.010em; }
 
 .body-strong { font-family: var(--font-body); font-weight: 500; font-size: var(--font-size-body-strong); line-height: var(--line-height-body-strong); letter-spacing: 0.010em; }
-
-.body-light { font-family: var(--font-body); font-weight: 400; font-size: var(--font-size-body-light); line-height: var(--line-height-body-light); letter-spacing: 0.010em; }
 
 .body-sm { font-family: var(--font-body); font-weight: 400; font-size: var(--font-size-body-sm); line-height: var(--line-height-body-sm); letter-spacing: 0.010em; }
 

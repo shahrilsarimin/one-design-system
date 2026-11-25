@@ -14,19 +14,19 @@ Search field	Inputs	Size:Large/Medium; State:Default/Focus/Filled/Disabled	Place
 Select	Inputs	State:Default/Focus/Error/Disabled	Label (text), Value (text)	ac7cd11c74c38be2df05189604fd8ed28751ff80	4
 Combobox	Inputs	State:Closed/Open/Disabled	Label (text), Icon (swap), End icon (swap)	e26c4b0ac9da2e68f1c42f7c6b2e395e577b190d	3
 Multi-select tags	Inputs	State:Default/Focus/Disabled	Label (text), Tags (slot)	faed95fa27bead8cc661dcdfc0070de735392f4e	3
-Prompt composer	Inputs	State:Empty/Focus/Generating/Disabled	Prompt (text), Model icon (swap), Model label (text)	2c6c74f73a9e3125bd7029c21766b8c3763b9a92	4
+Prompt composer	Inputs	State:Empty/Focus/Generating/Disabled	Prompt (text), Model icon (swap), Model label (text), Prompt sample (text)	2c6c74f73a9e3125bd7029c21766b8c3763b9a92	4
 Checkbox	Inputs	Value:Off/On/Mixed; State:Default/Disabled	Label (text), Description (text), Show description (boolean)	87b361b1563a38903b855c637d9de96547aafba5	6
 Radio	Inputs	Value:Off/On; State:Default/Disabled	Label (text), Description (text), Show description (boolean)	fbcdd27c47dee9ece9c7746601866e80519691fe	4
 Switch	Inputs	Value:Off/On; State:Default/Disabled	Show icon (boolean), Icon (swap)	8ad742b8378a51a91eceeb07b44ba034cd941fcb	4
 Segmented control	Inputs	Selection:1 of 2/2 of 2/1 of 3/2 of 3/3 of 3/1 of 4/2 of 4/3 of 4/4 of 4; State:Default/Disabled	Option 1 (text), Option 2 (text), Option 3 (text), Option 4 (text)	fbd24a18f7846a864b7c6e807c23f6ef12e4124b	18
 Slider	Inputs	Type:Single/Range; State:Default/Disabled	Label (text)	66e0cac56827ea97b99908ad782f5ea399e0c133	4
-Stepper	Inputs	State:Default/Min/Disabled	Value (text)	fa209bae70d75d8206bd19318bd53103468c2aed	3
+Stepper	Inputs	State:Default/Min/Disabled	Value (text), Min value (text)	fa209bae70d75d8206bd19318bd53103468c2aed	3
 Phone field	Inputs	State:Default/Focus/Error/Disabled	Label (text), Country code (text), Chevron icon (swap)	098008774c0af725a81c6a87d1508d0ace921c0d	4
 OTP input	Inputs	State:Empty/Partial/Complete/Error/Disabled	Digit (text), Show helper (boolean)	412e253f637496977620d6171f36bd48457bfa81	5
-Amount input	Inputs	State:Empty/Default/Error/Disabled	Amount (text), Icon (swap), Currency code (text), Balance (text)	5aa7ab0122a54f9b34565877b4658d7c3f7c6735	4
-Date picker	Inputs	State:Closed/Open/Disabled	Label (text), Show icon (boolean), Icon (swap)	7eaff80637c35eac0cb73ef9d60eb6617c6071f7	3
-Time picker	Inputs	Type:Slots/Field; State:Default/Disabled	Group label (text), Slots (slot)	714db319174c2e75c0d14f6bdd4063650cfae0ad	4
-File upload	Inputs	State:Default/Dragover/Uploading/Done/Disabled	Title (text), Show icon (boolean), Icon (swap)	ef039101264b3b04349e91e743ebe6da98868f7c	5
+Amount input	Inputs	State:Empty/Default/Error/Disabled	Amount (text), Icon (swap), Currency code (text), Balance (text), Amount placeholder (text)	5aa7ab0122a54f9b34565877b4658d7c3f7c6735	4
+Date picker	Inputs	State:Closed/Open/Disabled	Label (text), Show icon (boolean), Icon (swap), Month (text)	7eaff80637c35eac0cb73ef9d60eb6617c6071f7	3
+Time picker	Inputs	Type:Slots/Field; State:Default/Disabled	Group label (text), Slots (slot), Label (text), Value (text)	714db319174c2e75c0d14f6bdd4063650cfae0ad	4
+File upload	Inputs	State:Default/Dragover/Uploading/Done/Disabled	Title (text), Show icon (boolean), Icon (swap), Hint (text), Filename (text)	ef039101264b3b04349e91e743ebe6da98868f7c	5
 Rating	Inputs	Value:0/1/2/3/4/5; State:Default/Disabled	-	970204e6141f82435830b5456ea9e879f1e1c794	12
 Voice recorder	Inputs	State:Idle/Recording/Recorded/Disabled	Hint (text), Show icon (boolean), Icon (swap)	7a55718a98da94a93f3ba8169426940e4faf7bbf	4
 Colour swatch picker	Inputs	State:Default/Selected/Disabled	Label (text), Swatches (slot)	408599dd1482bb0eb3c364465b050d3cf06748d3	3
@@ -34,40 +34,41 @@ Form section	Inputs	Layout:Stacked/Side by side	Title (text), Description (text)
 Keypad key	Inputs	Type:Digit/Delete; State:Default/Disabled	Digit (text)	b50c792a22cded58d401a91561b48b5b91f97a1f	4
 Option card	Inputs	Control:Radio/Checkbox; State:Default/Selected/Disabled	Title (text), Description (text), Show meta (boolean), Meta (text)	eaf37b596b43efc542c97b5c018a5f3cf25ba276	6
 Masked value	Inputs	State:Masked/Revealed; Size:Medium/Large	Label (text), Show copy (boolean), Copy icon (swap)	7820ef5649de6168e30f658a4e9fe725ff1699ba	4
-Signature field	Inputs	State:Empty/Signed/Error	Helper (text), Label (text), Action (text)	07b0f42cb188f1b3301f37b029e1ddcfec975643	3
-Condition builder	Inputs	Type:Single/Group	Show add (boolean), Add icon (swap), Field prefix (text), Amount (text), Operator (text), Value (text), Add rule label (text)	c64cbf4d57b2b14f5c37026dc48ff9b9e3b74c57	2
+Signature field	Inputs	State:Empty/Signed/Error	Helper (text), Label (text), Clear label (text), Placeholder (text)	07b0f42cb188f1b3301f37b029e1ddcfec975643	3
+Condition builder	Inputs	Type:Single/Group	Show add (boolean), Add icon (swap), Field prefix (text), Amount (text), Operator (text), Value (text), Add rule label (text), And label (text), Or label (text)	c64cbf4d57b2b14f5c37026dc48ff9b9e3b74c57	2
 Seat map	Inputs	Layout:Rows/Tables	Show legend (boolean), Available (text), Selected (text), Taken (text)	ea31e058b1b57ce1522b968d0a1f9e22a3e2a0f5	2
 Rich text editor	Inputs	State:Default/Focus/Disabled	Label (text), Content (text), Helper (text)	4d9846092263196f1f679eadb76249f199d05d78	3
 Cascader	Inputs	State:Closed/Open/Disabled	Label (text), Value (text)	5abfc194063417ce0dc8f38555fb356c22401790	3
 Transfer list	Inputs	State:Default/Disabled	Show counts (boolean)	b701a639ccf9ee99af9d10ff0d74b87fe235eeb4	2
-Mention input	Inputs	State:Default/Suggesting	Label (text), Helper (text), Leading text (text)	cd317d24813f90807bebae01b1585545dc17130e	2
-Colour picker	Inputs	State:Closed/Open/Disabled	Label (text), Icon (swap), Value (text)	b0817a940bd94d0fe0631613ff01e06df6e24e3a	3
-Inline edit	Inputs	State:Read/Hover/Edit/Saving	Label (text)	cb7aafaeab219337ce3386a1bc40926bce829d9a	4
+Mention input	Inputs	State:Default/Suggesting	Label (text), Helper (text), Text before (text), Text after (text)	cd317d24813f90807bebae01b1585545dc17130e	2
+Colour picker	Inputs	State:Closed/Open/Disabled	Label (text), Icon (swap), Value (text), Hex label (text), Hex value (text)	b0817a940bd94d0fe0631613ff01e06df6e24e3a	3
+Inline edit	Inputs	State:Read/Hover/Edit/Saving	Label (text), Value (text), Field value (text), Status (text)	cb7aafaeab219337ce3386a1bc40926bce829d9a	4
 Filter bar	Inputs	Viewport:Desktop/Mobile	Result count (text), Filters (slot)	4c0de6d5e0378bea824cd4c4b47deceb225b6f5b	2
-Date range picker	Inputs	Mode:Date and time/Range/Range and time; Viewport:Desktop/Mobile	Show summary (boolean)	b27985888ad88e51509e0140b2475b8a1dc4c884	6
+Date range picker	Inputs	Mode:Date and time/Range/Range and time; Viewport:Desktop/Mobile	Show summary (boolean), Start day (text), End day (text)	b27985888ad88e51509e0140b2475b8a1dc4c884	6
+Wheel picker	Inputs	Type:12-hour/24-hour/Date	Show title (boolean)	534c5f2ad948804cacc9fc44bee904fe8749862d	3
 Top navigation	Navigation	Viewport:Mobile/Tablet/Laptop/Desktop	Icon (swap)	fc6223b9bdb1cce9c21ec60ff89e40f6ea2dfbd0	4
 Announcement bar	Navigation	Tone:Dark/Stone	Message (text), Chevron icon (swap), Link label (text)	810a74e78df40c89dd0bc9f2b0d3ae6482d0fe47	2
-Mega menu	Navigation	Type:Columns + feature/Columns	Label (text), Show icon (boolean), Icon (swap), Featured (slot)	e40a0de4d9f95ee257492b5d2520e01134fd9571	2
+Mega menu	Navigation	Type:Columns + feature/Columns	Feature eyebrow (text), Show icon (boolean), Icon (swap), Featured (slot)	e40a0de4d9f95ee257492b5d2520e01134fd9571	2
 Floating capsule nav	Navigation	Tone:Light/Dark	Link label (text)	0a99154af4f071bd1effcde55056fda1fc637887	2
 Tabs	Navigation	Style:Underline/Pill; State:Default/Disabled; Viewport:Mobile/Desktop	Tabs (slot)	589d0d9aaf629187291735ef34e83dc1f4d2065d	8
-Breadcrumbs	Navigation	Viewport:Desktop/Mobile	Crumb label (text), Icon (swap)	b886f3bc76d88bb5f6aa09d2c29578183b09d687	2
-Pagination	Navigation	Viewport:Desktop/Mobile; State:Default/Disabled	Show icon (boolean), Icon (swap)	9016b8327741401b378cff9eaa160c4ea6b3bd44	4
-Sidebar	Navigation	State:Expanded/Collapsed	Label (text), Show icon (boolean), Show avatar (boolean), Icon (swap), Nav items (slot)	dbdd298ef42e39fa3704a6e482a11a439f7a67cf	2
+Breadcrumbs	Navigation	Viewport:Desktop/Mobile	Parent crumb (text), Icon (swap), Current page (text)	b886f3bc76d88bb5f6aa09d2c29578183b09d687	2
+Pagination	Navigation	Viewport:Desktop/Mobile; State:Default/Disabled	Show icon (boolean), Icon (swap), Range (text)	9016b8327741401b378cff9eaa160c4ea6b3bd44	4
+Sidebar	Navigation	State:Expanded/Collapsed	Workspace label (text), Show icon (boolean), Show avatar (boolean), Icon (swap), Nav items (slot), Agent label (text), Agent meta (text), User name (text), User role (text)	dbdd298ef42e39fa3704a6e482a11a439f7a67cf	2
 Top app bar	Navigation	Type:Standard/Large	Title (text), Show leading (boolean), Show trailing (boolean), Icon (swap), Trailing actions (slot), Subtitle (text), Show subtitle (boolean)	9639b40489d5b042b3a13a4c08a67d66847164e1	2
 Stepper (wizard)	Navigation	Viewport:Desktop/Mobile; Current:1/2/3/4; Status:Default/Error	Steps (slot), Segments (slot)	95dfff416aa0ff933d9b73b2c06ccdceb717e1fd	16
 Command palette	Navigation	State:Open/Empty	Show icon (boolean), Icon (swap), Results (slot)	1386aeaff9bac9f09d085dca97182b984fabc864	2
-Footer	Navigation	Tone:Light/Dark; Viewport:Mobile/Tablet/Laptop/Desktop	Label (text), Legal (text), Columns (slot)	3adf2cf11455c621ef7c64212875cbfa35e4dc9a	8
+Footer	Navigation	Tone:Light/Dark; Viewport:Mobile/Tablet/Laptop/Desktop	Status (text), Legal (text), Columns (slot)	3adf2cf11455c621ef7c64212875cbfa35e4dc9a	8
 Nav item	Navigation	State:Default/Hover/Active/Disabled	Label (text), Count (text), Show count (boolean), Icon (swap)	36866c3f511e35719529472f9b9e1613c829bed0	4
 Navigation rail	Navigation	Style:Default/With labels	Show fifth item (boolean), Home icon (swap), Calendar icon (swap), Inbox icon (swap), User icon (swap), Settings icon (swap), Items (slot)	772bda8be112be3667e315554bf59bdbc410d8f4	2
 Tree view	Navigation	State:Collapsed/Expanded/Filtered; Selection:None/Selected	Root label (text), Expand icon (swap), Folder icon (swap), Items (slot), Results (text)	5348d44a0af1f7bab2ff79af95a61dcab8e326f5	6
 Action bar	Navigation	Viewport:Desktop/Mobile	Count (text), Actions (slot), Clear selection icon (swap)	5a907e9fbeb268962c79a70bdbaf1eb4a873d65a	2
 Toolbar	Navigation	Type:Formatting/Compact	Show dividers (boolean), Bold icon (swap), Italic icon (swap), List icon (swap), Link icon (swap), Tools (slot)	5cbd0c12c98717744897524101028f58bb11ef72	2
 Skip link	Navigation	State:Hidden/Focused	Label (text)	dc6127636d1818401492b84e8e5b414a242c835c	2
-Page header	Navigation	Viewport:Desktop/Mobile	Title (text), Description (text), Show breadcrumbs (boolean), Show description (boolean), Show actions (boolean), Actions (slot)	f1d8b3fd523cd808ed00534d09e12886eb9554b5	2
+Page header	Navigation	Viewport:Desktop/Mobile	Title (text), Description (text), Show breadcrumbs (boolean), Show description (boolean), Show actions (boolean), Actions (slot), Back label (text)	f1d8b3fd523cd808ed00534d09e12886eb9554b5	2
 Anchor nav	Navigation	Orientation:Vertical/Horizontal	Heading (text), Show heading (boolean), Items (slot)	aa52fdac917978dfbb443344aaecc83983fb6c72	2
 Page control	Navigation	Count:3/4/5; Style:On light/On dark	Counter (text), Show counter (boolean)	44de917397e651e0855a652e07a459594411b33c	6
 App launcher	Navigation	State:Closed/Open	Apps (slot)	5a89fe0c074dbd957434295bd85394e77c58113a	2
-Index bar	Navigation	Platform:iOS/Android; State:Default/Scrubbing	Show bubble (boolean)	218ca245adf48033b0924c52db3e5923e18a21a8	4
+Index bar	Navigation	Platform:iOS/Android; State:Default/Scrubbing	Show bubble (boolean), Bubble letter (text)	218ca245adf48033b0924c52db3e5923e18a21a8	4
 Bottom navigation	Navigation	Layout:Tabs and search/Centre action; Viewport:Mobile/Desktop/Tablet	Show bottom safe area (boolean)	a693ebd6aadeca997958e143393e5a3ee74a0f6f	6
 Card	Data display	Style:Outlined/Stone/Elevated; State:Default/Hover/Disabled	Eyebrow (text), Title (text), Body (text), Meta (text), Action (text), Show eyebrow (boolean), Show footer (boolean), Show content (boolean), Content (slot), Action icon (swap)	538377412339c66b51233f2793da03433434f20b	9
 Feature card	Data display	Media:Gradient/None	Title (text), Body (text), Icon (swap)	2b2e476b542dcaffaed128e55656f0906c7fc504	2
@@ -76,8 +77,8 @@ Product card	Data display	State:Default/Added	Title (text), Price (text), Show b
 Pricing card	Data display	Tier:Standard/Featured	Price (text), Show description (boolean), Icon (swap), Features (slot)	1fc99bcd0fb032c8b73900c6c479b906c9e4fcf7	2
 Testimonial card	Data display	Style:Outlined/Stone	Quote (text), Name (text), Role (text), Quote icon (swap)	0e9ffffff4f0d356d5ee0cda05b7f9cc209a4c7e	2
 Stat tile	Data display	Trend:Up/Down/Neutral	Label (text), Value (text), Icon (swap)	13105c4d965d505eec1def037fcffc631a732910	3
-List item	Data display	Type:Navigation/Value/Toggle; State:Default/Pressed/Disabled	Title (text), Subtitle (text), Show leading (boolean), Show subtitle (boolean), Leading icon (swap)	5bd37684239446307c7802fc61532114ccdfc64e	9
-Description list	Data display	Layout:Horizontal/Stacked	Term (text), Rows (slot)	c7e0f55153684f6eb0afdf116a84d2ebae0fa6ff	2
+List item	Data display	Type:Navigation/Value/Toggle; State:Default/Pressed/Disabled	Title (text), Subtitle (text), Show leading (boolean), Show subtitle (boolean), Leading icon (swap), Value (text), Show divider (boolean)	5bd37684239446307c7802fc61532114ccdfc64e	9
+Description list	Data display	Layout:Horizontal/Stacked	Term (text), Rows (slot), Detail (text)	c7e0f55153684f6eb0afdf116a84d2ebae0fa6ff	2
 Badge	Data display	Tone:Neutral/Inverse/Accent/Success/Warning/Error/Info	Label (text)	24bcceaaf1eff1d6d087984594e1c8f107c2e7e1	7
 Status pill	Data display	Status:Confirmed/Pending/Checked in/Cancelled/No-show	Show dot (boolean)	4122e1204f3bf5e2a01d579a0656e4af5edfe329	5
 Tag	Data display	Size:Medium/Small	Label (text), Show remove (boolean), Remove icon (swap)	8759b0c2504e4e043fcbc8eefee065a82524e589	2
@@ -88,13 +89,13 @@ Tooltip	Data display	Placement:Top/Bottom	Label (text)	4fca2e3d990a20fe2d32b8def
 Popover	Data display	Type:Confirm/Info	Title (text), Body (text), Actions (slot)	9a5a7cec2a667ac14a3be4f501395f8a645a646a	2
 Accordion	Data display	State:Closed/Open/Disabled	Question (text), Answer (text)	79908baa3a902a6cf55b71b5cb88cfa3ecff01a0	3
 Timeline	Data display	Type:Activity/Compact	Events (slot)	3f80e9bd8123f657636c26a4ec6063e4c60d2f03	2
-Calendar	Data display	View:Week/Month	Label (text)	2a0e7dfe64db6ab1c63862924a7a773fac444b35	2
-Booking slot grid	Data display	Viewport:Desktop/Mobile	Label (text), Show avatar (boolean)	c0dd02c7c040f1a8b83e7c5cf4183f460bdf6cf1	2
-Kanban card	Data display	State:Default/Dragging	Title (text), Icon (swap)	95e809e23d277271d837eb11ddeaf636f3c6c181	2
+Calendar	Data display	View:Week/Month	Weekday label (text), Day label (text), Month (text)	2a0e7dfe64db6ab1c63862924a7a773fac444b35	2
+Booking slot grid	Data display	Viewport:Desktop/Mobile	Staff name (text), Show avatar (boolean)	c0dd02c7c040f1a8b83e7c5cf4183f460bdf6cf1	2
+Kanban card	Data display	State:Default/Dragging	Title (text), Icon (swap), Due label (text), Comment count (text)	95e809e23d277271d837eb11ddeaf636f3c6c181	2
 Chat message	Data display	Sender:Customer/AI agent/Business/Typing; Viewport:Mobile/Tablet/Desktop	Message (text), Show meta (boolean), Time (text)	c0cd997489f53c63222dc56bb9e12ff59a072986	12
 Notification item	Data display	State:Unread/Read	Title (text), Body (text), Icon (swap), Time (text)	69823b90f8a1210f421b371024554280eefa38da	2
-Code block	Data display	Theme:Stone/Dark	Code (text), Language (text), Copy icon (swap), Label (text)	4b9e64e88432b508f0d8aa6d28f7ef1765ea4cc0	2
-Audio player	Data display	State:Paused/Playing	Label (text), Show icon (boolean), Icon (swap), Download icon (swap)	2475cd20a4ef5a13805a803c8004c4c63ea1bee3	2
+Code block	Data display	Theme:Stone/Dark	Code (text), Language (text), Copy icon (swap), Copy label (text)	4b9e64e88432b508f0d8aa6d28f7ef1765ea4cc0	2
+Audio player	Data display	State:Paused/Playing	Speed (text), Show icon (boolean), Icon (swap), Download icon (swap)	2475cd20a4ef5a13805a803c8004c4c63ea1bee3	2
 Video player	Data display	State:Paused/Playing	Time (text), Icon (swap), Volume icon (swap), Fullscreen icon (swap)	b5af05365855dd6ac9291d42f26d98ff776371ae	2
 Carousel	Data display	Viewport:Mobile/Desktop	Title (text), Slides (slot)	3fe8e7a3a8ffba931748e8010f6c0e6a9c6f105e	2
 Logo cloud	Data display	Type:Static/Marquee	Title (text)	6e1988add67a8c526a88c54f2528bc467ba37e32	2
@@ -102,9 +103,9 @@ Revenue hero	Data display	Tone:Plain/Gradient	Account label (text), Show icon (b
 Payment row	Data display	Type:Debit/Credit/Pending	Show leading (boolean), Show icon (boolean)	8723e47c7b2e3d00378acedeee7730d0495629b9	3
 Sync badge	Data display	State:Fresh/Syncing/Stale/Failed	-	f52e2317d3937e43731dbaa491149c7c9f204a76	4
 Payout account row	Data display	State:Fresh/Stale	Title (text), Balance (text), Logo initials (text)	2e1ec3913820fac3b67c78a49f03ac651c2b7dfa	2
-Provider row	Data display	State:Available/Connected	Title (text), Subtitle (text), Icon (swap)	6a83910c1e30fb14c1c40ef9ad5b1c238cd8f2aa	2
+Provider row	Data display	State:Available/Connected	Title (text), Subtitle (text), Icon (swap), Status (text)	6a83910c1e30fb14c1c40ef9ad5b1c238cd8f2aa	2
 Consent row	Data display	Value:Off/On	Title (text), Description (text), Icon (swap)	54917f2f10601b880e1849608805f2c8c8543cee	2
-Section header	Data display	Size:Large/Medium	Title (text), Show action (boolean), Show icon (boolean), Icon (swap), Eyebrow (text), Description (text), Show eyebrow (boolean), Show description (boolean)	7b62c4591a7ac05a2cb52089277aeb97df794c42	2
+Section header	Data display	Size:Large/Medium	Title (text), Show action (boolean), Show icon (boolean), Icon (swap), Eyebrow (text), Description (text), Show eyebrow (boolean), Show description (boolean), Action label (text)	7b62c4591a7ac05a2cb52089277aeb97df794c42	2
 Empty state	Data display	Context:Page/Inline	Title (text), Body (text), Icon (swap), Actions (slot)	bdae087ec2711e841bef594aa9babf9537056f7b	2
 Error state	Data display	Type:Load failed/Offline	Title (text), Show icon (boolean), Show actions (boolean), Icon (swap)	e7bd09211346970cb8ab43f45f9bd9820381b67d	2
 Kbd	Data display	Size:Medium/Small	Keys (text)	154149058938d6f4d4d73a62042d7829e0e1bb10	2
@@ -112,28 +113,28 @@ Gradient	Data display	Tone:Dusk/Ember/Lilac/Mist	-	a60aa9aae544744e9ddcfe8d0da33
 Image placeholder	Data display	Ratio:16:9/4:3/1:1/3:4/9:16	Show label (boolean), Show icon (boolean), Icon (swap)	33a92e4a27ac25e45c041a2a07f74690570db441	5
 File item	Data display	State:Uploading/Done/Error	File name (text), File icon (swap)	e628520dd80e07fe36d931f8d6fe292202419bbc	3
 Comment	Data display	Type:Comment/Reply/Internal note	Author (text), Show actions (boolean), Reply (text), Resolve (text)	8fc58eab5c42ff6e4123932375e94f1ea41be480	3
-Countdown	Data display	Tone:Neutral/Warning/Critical; Size:Inline/Block	Time (text)	59de7b2d038bdc994765de963c874d161e0e83ba	6
+Countdown	Data display	Tone:Neutral/Warning/Critical; Size:Inline/Block	Time (text), Label (text)	59de7b2d038bdc994765de963c874d161e0e83ba	6
 Code display	Data display	Type:QR/Barcode	Value (text), Hint (text)	6894ee81861c2999e46a7120631f143c80eb591f	2
-Map	Data display	Type:Markers/Route/Area	Show controls (boolean), Zoom in icon (swap), Zoom out icon (swap), Locate icon (swap)	985fd0d0aa098e24075a64cc1e116cf20d492b72	3
+Map	Data display	Type:Markers/Route/Area	Show controls (boolean), Zoom in icon (swap), Zoom out icon (swap), Locate icon (swap), Placeholder (text)	985fd0d0aa098e24075a64cc1e116cf20d492b72	3
 Confidence indicator	Data display	Level:High/Medium/Low	Label (text)	b3b4078cfff9090398120b3f54932aa08ee7b8ed	3
-Citation	Data display	Type:Inline/Card	Source (text), Excerpt (text)	f07fa318968ebafcc142b4cbd9cfa5e37ec21476	2
-Field review row	Data display	State:Verified/Needs review/Edited	Label (text), Show citation (boolean)	e631a06399ca079eb1610c4c0b1dc36b9e700475	3
-Document viewer	Data display	Mode:Page/Extraction	File name (text), File icon (swap), Zoom out icon (swap), Zoom in icon (swap), Previous page icon (swap), Next page icon (swap), Pages (text)	e4d5a51eb9e2003230a743ec03d4140e2bbc7b1b	2
-Flow node	Data display	Type:Trigger/Condition/Action/Approval; State:Default/Error	Show menu (boolean), Menu icon (swap)	16512c61c0e47b4acae4920c4de602b247c1160c	8
+Citation	Data display	Type:Inline/Card	Source (text), Excerpt (text), Index (text)	f07fa318968ebafcc142b4cbd9cfa5e37ec21476	2
+Field review row	Data display	State:Verified/Needs review/Edited	Label (text), Show citation (boolean), Status (text)	e631a06399ca079eb1610c4c0b1dc36b9e700475	3
+Document viewer	Data display	Mode:Page/Extraction	File name (text), File icon (swap), Zoom out icon (swap), Zoom in icon (swap), Previous page icon (swap), Next page icon (swap), Page count (text), Zoom level (text)	e4d5a51eb9e2003230a743ec03d4140e2bbc7b1b	2
+Flow node	Data display	Type:Trigger/Condition/Action/Approval; State:Default/Error	Show menu (boolean), Menu icon (swap), Error (text)	16512c61c0e47b4acae4920c4de602b247c1160c	8
 Divider	Data display	Orientation:Horizontal/Vertical; Emphasis:Subtle/Default	Label (text), Show label (boolean)	33cf8d0c4efb67596408bcb45492e8ceb3622c1f	4
 Persona	Data display	Size:Small/Medium/Large	Name (text), Detail (text), Show detail (boolean)	0995759cbbe79559aebe6dca1347f02bc0c3b673	3
 AI label	Data display	Style:Subtle/Solid; Size:Medium/Small	Label (text), Show icon (boolean), Icon (swap)	fb36d862b76aff1255f114ab8f7b96b837f8f729	4
 Setup checklist	Data display	State:In progress/Complete	Title (text), Steps (slot)	98daae38a79ab938d9051744f68c15c5a4cab70b	2
-QR code	Data display	Size:Medium/Small; State:Default/Expired	Caption (text), Show caption (boolean)	4c1bdea15391d7abde664a7474e76b482ed44df4	4
+QR code	Data display	Size:Medium/Small; State:Default/Expired	Caption (text), Show caption (boolean), Expired label (text)	4c1bdea15391d7abde664a7474e76b482ed44df4	4
 Tree table	Data display	Density:Default/Compact	Show header (boolean), Rows (slot)	a44ed6acfc6c689354f0e8a868a4b6d3e6911aee	2
 Hover card	Data display	Type:Person/Booking	Show actions (boolean), Actions (slot)	b0b1b4fe060750c44db9dda1959e9005df19dcdb	2
-Payment card	Data display	Side:Front/Back; State:Default/Frozen	Cardholder (text)	00acf31e162b1d7dceacb06b7f0b6b120e778494	4
+Payment card	Data display	Side:Front/Back; State:Default/Frozen	Cardholder (text), Brand (text), Number (text), Expiry (text), Type (text), CVV (text), Note (text), Frozen label (text)	00acf31e162b1d7dceacb06b7f0b6b120e778494	4
 Change indicator	Data display	Direction:Up/Down/Flat; Style:Pill/Plain	Value (text), Show icon (boolean)	cefdf598c6b215f1a5c07fc45459ff971b391625	6
 Holding chip	Data display	Tone:Neutral/Up/Down	Ticker (text), Weight (text), Show weight (boolean)	00c9e4946600bdca88f143a340f87ecdc0948320	3
-Institution card	Data display	-	Holdings (slot), Name (text), Meta (text), Show change (boolean), Show top holding (boolean), Show increased (boolean), Logo (swap)	2505d254fc6dac370761b67901b39c10c66f5b04	1
+Institution card	Data display	-	Holdings (slot), Name (text), Meta (text), Show change (boolean), Show top holding (boolean), Show increased (boolean), Logo (swap), Section label (text), Increased section label (text)	2505d254fc6dac370761b67901b39c10c66f5b04	1
 Message actions	Data display	State:Default/Rated good/Rated bad	Show read aloud (boolean), Show share (boolean)	43fbb0e9075e1743ea3fb3d2e8e370195278e891	3
 Suggested prompts	Data display	-	Title (text), Show title (boolean), Prompts (slot)	f0a6c874989f03fb78851bb018d4fab3309fac3b	1
-AI answer	Data display	State:Complete/Collapsed/Generating	Content (slot), Sources (slot), Answer (text), Meta (text), Show meta (boolean), Show sources (boolean), Show actions (boolean), Show follow-ups (boolean)	6c4fe6caa4d45e2260a2f50d345db5e31984aa18	3
+AI answer	Data display	State:Complete/Collapsed/Generating	Content (slot), Sources (slot), Answer (text), Meta (text), Show meta (boolean), Show sources (boolean), Show actions (boolean), Show follow-ups (boolean), Status (text)	6c4fe6caa4d45e2260a2f50d345db5e31984aa18	3
 Alert	Feedback & overlays	Tone:Info/Success/Warning/Error	Show action (boolean), Show close (boolean), Dismiss icon (swap)	c3eb6d1104369f4e54f3865779a04a2ab1d4f027	4
 Banner	Feedback & overlays	Tone:Info/Success/Warning/Error	Show icon (boolean), Show action (boolean), Icon (swap)	8036dd4cfea308919d293d201717a490c096637e	4
 Toast	Feedback & overlays	Type:Success/Error/With undo/Loading	Message (text), Show icon (boolean), Icon (swap)	eeb09e9bffe5fc62f27fe070dcc1ccaf4c911a19	4
@@ -148,43 +149,43 @@ Loader	Feedback & overlays	Type:Dots/Bar/Pull to refresh/Page/Inline	Label (text
 Loading screen	Feedback & overlays	Platform:iOS/Android/iPhone Duo/Tablet/Web mobile/Web desktop; Layout:List/Dashboard	-	8ca094334fe9d0d0068d035d804078928cca365b	12
 Drawer	Feedback & overlays	Size:Large/Medium; Viewport:Mobile/Desktop	Title (text), Show close (boolean), Icon (swap), Body (slot)	69f3974394b5c2481d0b89236f01890f072ec625	4
 Menu	Feedback & overlays	Type:Dropdown/Compact	Items (slot)	9e8ef3aaa32464a0d8020866e661ad6c58bdc30d	2
-Cookie consent	Feedback & overlays	Type:Card/Bar	Title (text), Show actions (boolean)	b2b5333d7a93c086cb8c2a5f8658fe7cde7b49d5	2
+Cookie consent	Feedback & overlays	Type:Card/Bar	Title (text), Show actions (boolean), Secondary action (text), Settings link (text)	b2b5333d7a93c086cb8c2a5f8658fe7cde7b49d5	2
 Status timeline	Feedback & overlays	Progress:In progress/Done/Failed	Step title (text), Show icon (boolean), Icon (swap), Steps (slot)	ceb0ffad317d2d47f9467ca7f45cdc2c3792ed6b	3
 Agent status	Feedback & overlays	State:Online/Busy/Needs you/Paused	Status (text), Show meta (boolean)	3a36871175df4678c497fde851a8516675343ac3	4
-Coachmark	Feedback & overlays	Placement:Below/Above; Step:First/Last	Title (text), Show skip (boolean), Body (text), Skip (text)	c4f61bc3abff6a40e70d1736ba663f355ae6e377	4
-Media viewer	Feedback & overlays	Viewport:Desktop/Mobile	Caption (text), Show thumbnails (boolean), Download icon (swap), Close icon (swap), Image icon (swap)	fe2fe22f1266e9222cdcf7494a6b47b371330c59	2
+Coachmark	Feedback & overlays	Placement:Below/Above; Step:First/Last	Title (text), Show skip (boolean), Body (text), Skip label (text)	c4f61bc3abff6a40e70d1736ba663f355ae6e377	4
+Media viewer	Feedback & overlays	Viewport:Desktop/Mobile	Caption (text), Show thumbnails (boolean), Download icon (swap), Close icon (swap), Image icon (swap), Image label (text)	fe2fe22f1266e9222cdcf7494a6b47b371330c59	2
 Camera viewfinder	Feedback & overlays	Mode:Scan code/Document/Face	Show shutter (boolean), Close icon (swap)	295f70a2caf3935fda33b36fc94ae0798fa04dcb	3
-Contextual help	Feedback & overlays	State:Closed/Open	Label (text), Title (text), Body (text), Show link (boolean)	631491d8c8c0e307daafe3202a07677ca136c57c	2
+Contextual help	Feedback & overlays	State:Closed/Open	Label (text), Title (text), Body (text), Show link (boolean), Link label (text)	631491d8c8c0e307daafe3202a07677ca136c57c	2
 Result	Feedback & overlays	Type:Success/Info/Warning/Error/Not found/No access	Show actions (boolean)	f64c481c7a8737520fac15ad29f8cdaa4e41e90c	6
 Save bar	Feedback & overlays	State:Unsaved/Saving/Error; Viewport:Desktop/Mobile	Message (text)	6261b6d55fdc363183d5d27d1e24e9c5dd9ec811	6
 Watermark	Feedback & overlays	Text:Draft/Sample/Confidential	Document title (text), Content body (text)	4101543f24e32c9a64b8790c6279e6747d8eb5ba	3
 Scrim	Feedback & overlays	Tone:Dark/Light	Show spinner (boolean)	e56d8b4c852ef50b76fc35184a858fa74635344d	2
-Area chart	Charts	Type:Single/Stacked; Viewport:Desktop/Tablet/Mobile	Title (text)	6d4e8364f6e006ea65d864f44cf363de76269454	6
-Stacked bar chart	Charts	Mode:Stacked/Grouped/100%; Viewport:Desktop/Tablet/Mobile	Title (text)	7a489714bd5f3d012f35849ebe63d479acb7697e	9
-Combo chart	Charts	Type:Bar and line/Target vs actual; Viewport:Desktop/Tablet/Mobile	Title (text)	4edb87d8c215a0efc7fc6ec489ae2cb236d53b39	6
-Scatter plot	Charts	Type:Scatter/Bubble; Viewport:Desktop/Tablet/Mobile	Title (text)	4477fe007a59f4ffcedd42ba6a424c812820972a	6
+Area chart	Charts	Type:Single/Stacked; Viewport:Desktop/Tablet/Mobile	Title (text), Meta (text)	6d4e8364f6e006ea65d864f44cf363de76269454	6
+Stacked bar chart	Charts	Mode:Stacked/Grouped/100%; Viewport:Desktop/Tablet/Mobile	Title (text), Meta (text)	7a489714bd5f3d012f35849ebe63d479acb7697e	9
+Combo chart	Charts	Type:Bar and line/Target vs actual; Viewport:Desktop/Tablet/Mobile	Title (text), Meta (text)	4edb87d8c215a0efc7fc6ec489ae2cb236d53b39	6
+Scatter plot	Charts	Type:Scatter/Bubble; Viewport:Desktop/Tablet/Mobile	Title (text), Meta (text)	4477fe007a59f4ffcedd42ba6a424c812820972a	6
 Histogram	Charts	Type:Count/Density; Viewport:Desktop/Tablet/Mobile	Title (text)	58f533bf99ab24a20962901c8eaa688985615b09	6
-Waterfall	Charts	Type:Vertical/Horizontal; Viewport:Desktop/Tablet/Mobile	Title (text)	50b842930d3dbce803e8b2a63efdb6f407e58408	6
-Gauge	Charts	Type:Arc/Meter; Viewport:Desktop/Tablet/Mobile	Title (text)	791eca365342b8176ba6983fa73ff0f17a25d315	6
-Bullet chart	Charts	Type:Horizontal/Vertical; Viewport:Desktop/Tablet/Mobile	Title (text)	5d7c3b86efbf5d54bf1d6c519d14d73ba31d058e	6
+Waterfall	Charts	Type:Vertical/Horizontal; Viewport:Desktop/Tablet/Mobile	Title (text), Meta (text)	50b842930d3dbce803e8b2a63efdb6f407e58408	6
+Gauge	Charts	Type:Arc/Meter; Viewport:Desktop/Tablet/Mobile	Title (text), Meta (text)	791eca365342b8176ba6983fa73ff0f17a25d315	6
+Bullet chart	Charts	Type:Horizontal/Vertical; Viewport:Desktop/Tablet/Mobile	Title (text), Meta (text)	5d7c3b86efbf5d54bf1d6c519d14d73ba31d058e	6
 Calendar heatmap	Charts	Type:Year/Month; Viewport:Desktop/Tablet/Mobile	Title (text)	c1f5009d2804dd51da067c45e96a45a1be98aef9	6
-Treemap	Charts	Type:Flat/Grouped; Viewport:Desktop/Tablet/Mobile	Title (text)	21395e7cdd6e31517539acd0957f5f3e90a337fd	6
-Radar	Charts	Type:Single/Compare; Viewport:Desktop/Tablet/Mobile	Title (text)	845e15b8356af1cc103903724ca75389f281c881	6
-Box plot	Charts	Type:Vertical/Horizontal; Viewport:Desktop/Tablet/Mobile	Title (text)	4af5ba28031fba5ec3319c277fae7df98b5fabcb	6
-Sankey	Charts	Type:Flow/Funnel flow; Viewport:Desktop/Tablet/Mobile	Title (text)	a41eaf5147fd4e1737c30f33c8587fad0958dbfd	6
-Gantt	Charts	Type:Weeks/Days; Viewport:Desktop/Tablet/Mobile	Title (text)	04daab0a0000fe0aeac666f834c9cd1596a065b2	6
-Candlestick	Charts	Type:Candlestick/OHLC; Viewport:Desktop/Tablet/Mobile	Title (text)	c1d1ec8efc99dd08dd7a3886a522877d18900d5b	6
+Treemap	Charts	Type:Flat/Grouped; Viewport:Desktop/Tablet/Mobile	Title (text), Meta (text)	21395e7cdd6e31517539acd0957f5f3e90a337fd	6
+Radar	Charts	Type:Single/Compare; Viewport:Desktop/Tablet/Mobile	Title (text), Meta (text)	845e15b8356af1cc103903724ca75389f281c881	6
+Box plot	Charts	Type:Vertical/Horizontal; Viewport:Desktop/Tablet/Mobile	Title (text), Meta (text)	4af5ba28031fba5ec3319c277fae7df98b5fabcb	6
+Sankey	Charts	Type:Flow/Funnel flow; Viewport:Desktop/Tablet/Mobile	Title (text), Meta (text)	a41eaf5147fd4e1737c30f33c8587fad0958dbfd	6
+Gantt	Charts	Type:Weeks/Days; Viewport:Desktop/Tablet/Mobile	Title (text), Meta (text)	04daab0a0000fe0aeac666f834c9cd1596a065b2	6
+Candlestick	Charts	Type:Candlestick/OHLC; Viewport:Desktop/Tablet/Mobile	Title (text), Meta (text)	c1d1ec8efc99dd08dd7a3886a522877d18900d5b	6
 Chart legend	Charts	Layout:Horizontal/Vertical; State:Default/Toggled off	Items (slot)	003d2bf7e030b6b6caf574e2f25e3e2e716f1a1d	4
 Chart tooltip	Charts	Type:Single/Multi series	Date (text)	b7555d4dcd00b5fb6b860c935d0505afb63214a2	2
 Chart header	Charts	Viewport:Desktop/Mobile/Tablet	Title (text)	b582ec44c84ea4ac070b7d65f68842364886818d	3
-Line chart	Charts	Series:Single/Compare; Viewport:Desktop/Tablet/Mobile	Label (text), Icon (swap)	34eb44fcfa6ac49073538ffce74d4b857cdce463	6
-Bar chart	Charts	Orientation:Vertical/Horizontal; Viewport:Desktop/Tablet/Mobile	Label (text)	213ea7f8d3a11d71862e3a9f7b564ba0518c2734	6
-Donut	Charts	Type:Donut/Pie; Viewport:Desktop/Tablet/Mobile; Size:Full/Half	Label (text), Show legend (boolean)	abfa2b686a1d1cbe260a0a3645e0f2fea6e59eac	12
+Line chart	Charts	Series:Single/Compare; Viewport:Desktop/Tablet/Mobile	Change (text), Icon (swap), Title (text), Value (text)	34eb44fcfa6ac49073538ffce74d4b857cdce463	6
+Bar chart	Charts	Orientation:Vertical/Horizontal; Viewport:Desktop/Tablet/Mobile	Title (text), Value (text)	213ea7f8d3a11d71862e3a9f7b564ba0518c2734	6
+Donut	Charts	Type:Donut/Pie; Viewport:Desktop/Tablet/Mobile; Size:Full/Half	Legend label (text), Show legend (boolean), Title (text), Value (text)	abfa2b686a1d1cbe260a0a3645e0f2fea6e59eac	12
 Sparkline	Charts	Trend:Up/Down	Show end (boolean)	531527da3d808bc611a8e13d9bc7b099d316a5b7	2
-Funnel	Charts	Type:Horizontal/Vertical; Viewport:Desktop/Tablet/Mobile	Steps (slot)	85c50f333ffb0125a7f9235a30f99a7f69ed2091	6
-Heatmap	Charts	Type:Week × hour/Weekdays × hour; Viewport:Desktop/Tablet/Mobile	Label (text), Show legend (boolean)	71286cea97a647bdca71aac0e469fa38f3865525	6
-Hero split	Sections	Viewport:Mobile/Tablet/Laptop/Desktop	Headline (text), Show badge (boolean), Show actions (boolean), Body (text), Label (text)	df1d1d442a909f80ed364d9824d0d8540c2e67ca	4
-Hero statement band	Sections	-	Headline (text), Show actions (boolean), Label (text), Body (text)	db6aec6ffd5cc602ad86df3a44ecfb1a37cd01a8	1
+Funnel	Charts	Type:Horizontal/Vertical; Viewport:Desktop/Tablet/Mobile	Steps (slot), Title (text), Value (text)	85c50f333ffb0125a7f9235a30f99a7f69ed2091	6
+Heatmap	Charts	Type:Week × hour/Weekdays × hour; Viewport:Desktop/Tablet/Mobile	Hour label (text), Show legend (boolean), Title (text), Value (text)	71286cea97a647bdca71aac0e469fa38f3865525	6
+Hero split	Sections	Viewport:Mobile/Tablet/Laptop/Desktop	Headline (text), Show badge (boolean), Show actions (boolean), Body (text), Social proof (text)	df1d1d442a909f80ed364d9824d0d8540c2e67ca	4
+Hero statement band	Sections	-	Headline (text), Show actions (boolean), Eyebrow (text), Body (text)	db6aec6ffd5cc602ad86df3a44ecfb1a37cd01a8	1
 Stone showcase	Sections	Viewport:Mobile/Tablet/Laptop/Desktop	Show audio player (boolean)	307175ac444bd8c6e1e1058a512cfb1bc7b6a9ab	4
 Feature grid	Sections	Viewport:Mobile/Tablet/Laptop/Desktop	Cards (slot)	cb894295a5869503ff6b8c3d21287f00d861f377	4
 Logo strip	Sections	-	Show logo cloud (boolean)	eef8539c950648374b353ce3b6ce1da7f55910f6	1
@@ -194,31 +195,31 @@ FAQ section	Sections	Viewport:Mobile/Tablet/Laptop/Desktop	Title (text), Body (t
 CTA band	Sections	Viewport:Mobile/Tablet/Laptop/Desktop	Headline (text), Body (text)	9d02ab42a46cba693efafb327e18273a023935f7	4
 Testimonial wall	Sections	Viewport:Mobile/Tablet/Laptop/Desktop	Headline (text)	4f29e298ef06688604d38044170fa5e4fde99235	4
 Integration orbit	Sections	Viewport:Mobile/Tablet/Laptop/Desktop	Headline (text), Message icon (swap), Camera icon (swap), Calendar icon (swap), Credit card icon (swap), Store icon (swap), Mail icon (swap), Phone icon (swap), Globe icon (swap), Database icon (swap)	f65ff6b639fc538b7d21892ec3ba313941e53466	4
-Dashboard shell	Sections	Viewport:Mobile/Tablet/Laptop/Desktop	Label (text), Page title (text)	f4d9250803d9964622d7f347807bfe5a4a8ad38f	4
-Booking dashboard	Sections	Viewport:Mobile/Tablet/Laptop/Desktop	Show floating action button (boolean)	690eb6a64fdd7a8368216655475eb65316d2cfa7	4
+Dashboard shell	Sections	Viewport:Mobile/Tablet/Laptop/Desktop	Date (text), Page title (text)	f4d9250803d9964622d7f347807bfe5a4a8ad38f	4
+Booking dashboard	Sections	Viewport:Mobile/Tablet/Laptop/Desktop	Show floating action button (boolean), Page title (text), Page subtitle (text), Side panel title (text)	690eb6a64fdd7a8368216655475eb65316d2cfa7	4
 Settings page	Sections	Viewport:Mobile/Tablet/Laptop/Desktop	Title (text)	e8713bd960649a4925dff8fa5ad26a79cebce46e	4
-Auth screen	Sections	Viewport:Mobile/Tablet/Laptop/Desktop	Title (text)	a854ba50d425795725c71a0b3c4dbde9e5705cdc	4
-Onboarding flow	Sections	Step:Business type/Services/Opening hours; Viewport:Mobile/Tablet/Laptop/Desktop	Label (text), Check icon (swap)	405a87d72983750466e78abd980c548a16b794ee	12
-Checkout	Sections	Viewport:Mobile/Tablet/Laptop/Desktop	Label (text), Credit card icon (swap), Landmark icon (swap), Wallet icon (swap), Shield check icon (swap)	4067d0b4322b024f6f25983c2993514002d7c186	4
+Auth screen	Sections	Viewport:Mobile/Tablet/Laptop/Desktop	Title (text), Divider label (text)	a854ba50d425795725c71a0b3c4dbde9e5705cdc	4
+Onboarding flow	Sections	Step:Business type/Services/Opening hours; Viewport:Mobile/Tablet/Laptop/Desktop	Step description (text), Check icon (swap)	405a87d72983750466e78abd980c548a16b794ee	12
+Checkout	Sections	Viewport:Mobile/Tablet/Laptop/Desktop	Pay button (text), Credit card icon (swap), Landmark icon (swap), Wallet icon (swap), Shield check icon (swap), Summary title (text), Secure note (text)	4067d0b4322b024f6f25983c2993514002d7c186	4
 Split view	Sections	State:Default/Resizing	Detail title (text), Show grip (boolean), Icon (swap), Pane title (text), Detail body (text), List (slot)	d0392accfd9a0fcc1d5522a2054fa0b01606d088	2
 Contact section	Sections	Viewport:Desktop/Mobile	Show eyebrow (boolean), Eyebrow (text), Title (text), Lead (text), Form title (text), Helper (text)	74947fd0f3d96959d2c57659e4147b58d86bf385	2
 Blog section	Sections	Viewport:Desktop/Mobile	Show eyebrow (boolean), Eyebrow (text), Title (text)	637df2f7617fc9625e3c43e638a1d09815e8559d	2
 Gallery section	Sections	Viewport:Desktop/Mobile	Show eyebrow (boolean), Eyebrow (text), Title (text)	975e19ea69b6442209eba6c95eeacec74e7db632	2
 Event list	Sections	Viewport:Desktop/Mobile	Show eyebrow (boolean), Eyebrow (text), Title (text)	7746e53bf8da9b88272c55227ddf40cdf519a82b	2
-Product detail	Sections	Viewport:Desktop/Mobile	Show eyebrow (boolean), Eyebrow (text), Title (text), Reviews (text), Price (text), Description (text), Option label (text)	fc68835c7de89562415c45dbe728902f2592c14e	2
+Product detail	Sections	Viewport:Desktop/Mobile	Show eyebrow (boolean), Eyebrow (text), Title (text), Reviews (text), Price (text), Description (text), Option label (text), Rating (text)	fc68835c7de89562415c45dbe728902f2592c14e	2
 Profile header	Sections	Viewport:Desktop/Mobile	Show tabs (boolean), Name (text), Role (text)	0a01365f52f6270245696bd75672d5b5822ea6aa	2
 How it works section	Sections	Viewport:Desktop/Mobile	-	825a2e1f64cf9092029fda8ddea0870471ed9bf4	2
 Team section	Sections	Viewport:Desktop/Mobile	-	4e43173446fdbeb1a1a1ca3763a5a2990488cbce	2
 Comparison section	Sections	Viewport:Desktop/Mobile	-	782fb4d8ca942c47ef18a8ce37975378fa03f383	2
-Newsletter section	Sections	Viewport:Desktop/Mobile	-	9d3bc53c249127dc6d8395307edea905e21dce0d	2
-App promo section	Sections	Viewport:Desktop/Mobile	-	c7face8af246b6a0acaaaba08f9cf0c2394fb7aa	2
-Location section	Sections	Viewport:Desktop/Mobile	-	574a26b88cd362c4b1cc9a1990bac4af0d06f60a	2
-Booking widget section	Sections	Viewport:Desktop/Mobile	-	792e37806168a0ceeff19f6111f8b7ab9828c42f	2
-App home template	Sections	Viewport:Mobile/Desktop	-	9e502a5c1a47027d649dc35d229925cd6e4ef72e	2
-List and search template	Sections	Viewport:Mobile/Desktop	-	07885d5ab93fa5523dd3df5837421fc2bdd8f72c	2
-Detail template	Sections	Viewport:Mobile/Desktop	-	c5d15a3ef14075b1eddc668af0dd16d99cdb3d66	2
-Inbox template	Sections	Viewport:Mobile/Desktop	-	e96e805b23b587133b9129357f356580cc30b9c0	2
-AI chat template	Sections	Viewport:Mobile/Desktop	-	ed3da3b28929c8ddac53b442a8a4d55f806461c8	2
+Newsletter section	Sections	Viewport:Desktop/Mobile	Title (text), Body (text)	9d3bc53c249127dc6d8395307edea905e21dce0d	2
+App promo section	Sections	Viewport:Desktop/Mobile	Eyebrow (text), Title (text), Body (text)	c7face8af246b6a0acaaaba08f9cf0c2394fb7aa	2
+Location section	Sections	Viewport:Desktop/Mobile	Address (text), Phone (text), Hours title (text)	574a26b88cd362c4b1cc9a1990bac4af0d06f60a	2
+Booking widget section	Sections	Viewport:Desktop/Mobile	Amount label (text), Amount (text)	792e37806168a0ceeff19f6111f8b7ab9828c42f	2
+App home template	Sections	Viewport:Mobile/Desktop	Title (text), Subtitle (text)	9e502a5c1a47027d649dc35d229925cd6e4ef72e	2
+List and search template	Sections	Viewport:Mobile/Desktop	Title (text)	07885d5ab93fa5523dd3df5837421fc2bdd8f72c	2
+Detail template	Sections	Viewport:Mobile/Desktop	Title (text), Section title (text)	c5d15a3ef14075b1eddc668af0dd16d99cdb3d66	2
+Inbox template	Sections	Viewport:Mobile/Desktop	Title (text)	e96e805b23b587133b9129357f356580cc30b9c0	2
+AI chat template	Sections	Viewport:Mobile/Desktop	Title (text), Disclaimer (text), Sources title (text), Sources caption (text)	ed3da3b28929c8ddac53b442a8a4d55f806461c8	2
 Profile template	Sections	Viewport:Mobile/Desktop	-	a0698d03020227d3335a0383a198477975a5cc42	2
-System states template	Sections	State:Empty/Error/Offline; Viewport:Mobile/Desktop	-	0c9b7c871793feb7e59f464c9036129ac22f0764	6
-Kanban board	Sections	Viewport:Desktop/Mobile	Columns (slot), Title (text), Show action (boolean)	2bb6b019078cfab0c19f3f32cf2da0a3138cc8f6	2
+System states template	Sections	State:Empty/Error/Offline; Viewport:Mobile/Desktop	Title (text)	0c9b7c871793feb7e59f464c9036129ac22f0764	6
+Kanban board	Sections	Viewport:Desktop/Mobile	Columns (slot), Title (text), Show action (boolean), Swipe hint (text)	2bb6b019078cfab0c19f3f32cf2da0a3138cc8f6	2

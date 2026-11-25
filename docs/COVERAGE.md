@@ -235,8 +235,8 @@ Document AI references (intelligent document processing: upload, classify, extra
 | Date Range Picker | Date range picker, Calendar (Week, Month) |
 | Month Picker | Date picker, Time picker, Booking slot grid, Calendar |
 | Year Picker | Date picker, Time picker, Booking slot grid, Calendar |
-| Time Picker | Time picker, Date picker |
-| Date-Time Picker | Time picker, Date picker |
+| Time Picker | Time picker, Wheel picker, Date picker |
+| Date-Time Picker | Time picker, Wheel picker, Date picker |
 | Calendar Picker | Date picker, Time picker, Booking slot grid, Calendar |
 | Color Picker | Colour picker, Select |
 | Country Picker | Select, Combobox, Multi-select tags |

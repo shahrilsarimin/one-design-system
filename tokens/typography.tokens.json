@@ -51,17 +51,6 @@
         "$description": "Screen and section title (32/36 Light). Pair with a second line in text/tertiary for the split headline."
       }
     },
-    "display-thin": {
-      "$type": "typography",
-      "$value": {
-        "fontFamily": "{font.display}",
-        "fontWeight": 200,
-        "fontSize": "32px",
-        "lineHeight": 1.125,
-        "letterSpacing": "-0.48px"
-      },
-      "$description": "Deprecated (removed in 2.0): use display with color/text/tertiary for the second line of a split headline."
-    },
     "headline": {
       "lg": {
         "$type": "typography",
@@ -167,17 +156,6 @@
           "letterSpacing": "0.15px"
         },
         "$description": "Emphasis inside body. Inter Medium (never Bold in body)."
-      },
-      "light": {
-        "$type": "typography",
-        "$value": {
-          "fontFamily": "{font.body}",
-          "fontWeight": 400,
-          "fontSize": "15px",
-          "lineHeight": 1.467,
-          "letterSpacing": "0.15px"
-        },
-        "$description": "Deprecated (removed in 2.0): identical to body/md; use body/md with color/text/secondary."
       },
       "sm": {
         "$type": "typography",

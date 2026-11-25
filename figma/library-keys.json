@@ -81,7 +81,6 @@
   },
   "text": {
     "display": "f3c7cb025bd77f45e7fdcd63bd401a5c999b6584",
-    "display-thin": "929e57822be88b82f728e2008b72c109c27e5ea0",
     "display/xl": "bc338e589d6b4da6e4629f808f76f3c661c8a266",
     "display/lg": "7c024bbb3eeea63d8811ef1b1d977da0a658e855",
     "expressive/xl": "7651dc4f128e357e6051279b7e029cdb766c71a3",
@@ -94,7 +93,6 @@
     "body/lg": "03c4ec42d9c0e555ceb583d46b4b735ff54cc640",
     "body/md": "b5100f08cd93aa49ac4960593f71bf518470e2d3",
     "body/strong": "70b24d925ce58afe03f82e7a96168cbe4b4b8019",
-    "body/light": "7b95f264ad90519b6e371b6622657c32a8b61545",
     "body/sm": "28686f8817d8719437d74673d6d2b3db544a3979",
     "body/xs": "8fb09a69bb35b49efe4037061b0e8b96cc636033",
     "label/lg": "9b69204557c2ac9b304d2bd2a357b87d4221e87d",
@@ -120,7 +118,9 @@
     "responsive/title": "a006dbcc5000e1e9cc8a969ab3785b8a4257812a",
     "responsive/lead": "02340b183133233fb9523ae83c68cedb3a49fe7b",
     "label/xs": "6f3448fa4e1ddba0a4da9632d3ec5aed32d7afee",
-    "caption/xs": "bba7f7052282885eeef2962a03341f2a88febd37"
+    "caption/xs": "bba7f7052282885eeef2962a03341f2a88febd37",
+    "label/2xs": "8e7cb4b6fe499ec057c221ef7b00120922b0ccd2",
+    "caption/2xs": "8d8e5a4e6741d66846b96e98b79985d3a37ba3fe"
   },
   "effect": {
     "elevation/0": "a3e3ce4a40b4f6a42309db65ee92e60163cb4dff",

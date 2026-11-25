@@ -206,7 +206,6 @@ Bind an instance's Viewport property to a `viewport/variant/*` variable, then se
 | `.display-xl` | Geist | Light | 56/60 | Hero headline on laptop and tablet; page title on desktop. Geist Light. |
 | `.display-lg` | Geist | Light | 44/48 | Fixed 44/48 headline for section heroes on desktop (44/48 at -0.88px); page heroes use responsive/hero. Geist Light. |
 | `.display` | Geist | Light | 32/36 | Screen and section title (32/36 Light). Pair with a second line in text/tertiary for the split headline. |
-| `.display-thin` | Geist | ExtraLight | 32/36 | Deprecated (removed in 2.0): use display with color/text/tertiary for the second line of a split headline. |
 | `.headline-lg` | Geist | Medium | 48/48 | Bold section statement, centred on a black or white band. Geist Medium. |
 | `.heading-lg` | Geist | Medium | 28/32 | Sheet, dialog and card-group titles; pricing plan names. Geist Medium. |
 | `.headline-sm` | Geist | Medium | 22/26 | Card titles in feature grids, plan names in compact cards. Geist Medium. |
@@ -216,7 +215,6 @@ Bind an instance's Viewport property to a `viewport/variant/*` variable, then se
 | `.body-lg` | Inter | Regular | 16/24 | Lead paragraphs, input values. Inter, +1% tracking. |
 | `.body-md` | Inter | Regular | 15/22 | Default reading text and hero subcopy. Inter. |
 | `.body-strong` | Inter | Medium | 15/22 | Emphasis inside body. Inter Medium (never Bold in body). |
-| `.body-light` | Inter | Regular | 15/22 | Deprecated (removed in 2.0): identical to body/md; use body/md with color/text/secondary. |
 | `.body-sm` | Inter | Regular | 14/21 | Most UI text: descriptions, table cells, menu items (14/21, its most used style). Inter. |
 | `.body-xs` | Inter | Regular | 13/18 | Dense meta, card descriptions. Inter. |
 | `.label-lg` | Inter | Medium | 16/24 | Large button and segmented labels (16/22 Medium). |
