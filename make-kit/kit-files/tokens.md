@@ -166,6 +166,7 @@ Sequential (heatmaps): `--color-dataviz-sequential-1…5` (sky ramp, low → hig
 | `--type-lead-size` | 16 | 16 | 18 | 18 | 16 | Lead paragraph size per viewport (style responsive/lead). |
 | `--type-lead-line` | 24 | 24 | 28 | 28 | 24 | Lead paragraph line height per viewport. |
 | `--layout-card-padding` | 16 | 20 | 24 | 24 | 20 | Card padding per viewport (16 mobile, 20 tablet, 24 laptop and desktop). |
+| `--layout-edge-inset` | 16 | 20 | 20 | 20 | 16 | Side inset of full-width rows, sheets and drawers (List item, Bottom sheet, Drawer on Mobile, Camera viewfinder): 16 on phones and foldable, 20 from tablet so rows line up with card padding. |
 | `--layout-bubble-max-width` | 280 | 440 | 520 | 560 | 320 | Max width of a chat bubble stack (Chat message): 280 mobile, 440 tablet, 520 laptop, 560 desktop, 320 foldable. Text wraps past it. |
 | `--layout-pane-width` | 300 | 300 | 360 | 360 | 300 | Side pane width (Split view list pane): 300 on mobile, tablet and foldable, 360 on laptop and desktop. |
 

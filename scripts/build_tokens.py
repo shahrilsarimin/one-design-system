@@ -593,6 +593,7 @@ VIEWPORT = {  # name: (Mobile 0-639, Tablet 640-1023, Laptop 1024-1439, Desktop 
     "type/lead-size": (16, 16, 18, 18, "FONT_SIZE", "Lead paragraph size per viewport (style responsive/lead).", 16),
     "type/lead-line": (24, 24, 28, 28, "LINE_HEIGHT", "Lead paragraph line height per viewport.", 24),
     "layout/card-padding": (16, 20, 24, 24, "GAP", "Card padding per viewport (16 mobile, 20 tablet, 24 laptop and desktop).", 20),
+    "layout/edge-inset": (16, 20, 20, 20, "GAP", "Side inset of full-width rows, sheets and drawers (List item, Bottom sheet, Drawer on Mobile, Camera viewfinder): 16 on phones and foldable, 20 from tablet so rows line up with card padding.", 16),
     "layout/bubble-max-width": (280, 440, 520, 560, "WIDTH_HEIGHT", "Max width of a chat bubble stack (Chat message): 280 mobile, 440 tablet, 520 laptop, 560 desktop, 320 foldable. Text wraps past it.", 320),
     "layout/pane-width": (300, 300, 360, 360, "WIDTH_HEIGHT", "Side pane width (Split view list pane): 300 on mobile, tablet and foldable, 360 on laptop and desktop.", 300),
 }

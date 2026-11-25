@@ -688,6 +688,7 @@ Type classes (read from the stylesheet): `.expressive-xl`, `.display-xl`, `.disp
   --type-lead-size: 16px;
   --type-lead-line: 24px;
   --layout-card-padding: 16px;
+  --layout-edge-inset: 16px;
   --layout-bubble-max-width: 280px;
   --layout-pane-width: 300px;
 }
@@ -711,6 +712,7 @@ Type classes (read from the stylesheet): `.expressive-xl`, `.display-xl`, `.disp
     --type-lead-size: 16px;
     --type-lead-line: 24px;
     --layout-card-padding: 20px;
+    --layout-edge-inset: 20px;
     --layout-bubble-max-width: 440px;
     --layout-pane-width: 300px;
   }
@@ -735,6 +737,7 @@ Type classes (read from the stylesheet): `.expressive-xl`, `.display-xl`, `.disp
     --type-lead-size: 18px;
     --type-lead-line: 28px;
     --layout-card-padding: 24px;
+    --layout-edge-inset: 20px;
     --layout-bubble-max-width: 520px;
     --layout-pane-width: 360px;
   }
@@ -759,6 +762,7 @@ Type classes (read from the stylesheet): `.expressive-xl`, `.display-xl`, `.disp
     --type-lead-size: 18px;
     --type-lead-line: 28px;
     --layout-card-padding: 24px;
+    --layout-edge-inset: 20px;
     --layout-bubble-max-width: 560px;
     --layout-pane-width: 360px;
   }
@@ -782,6 +786,7 @@ Type classes (read from the stylesheet): `.expressive-xl`, `.display-xl`, `.disp
   --type-lead-size: 16px;
   --type-lead-line: 24px;
   --layout-card-padding: 20px;
+  --layout-edge-inset: 16px;
   --layout-bubble-max-width: 320px;
   --layout-pane-width: 300px;
 }

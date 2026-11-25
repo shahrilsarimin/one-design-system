@@ -49,6 +49,11 @@
       "$value": "24px",
       "$description": "Card padding per viewport (16 mobile, 20 tablet, 24 laptop and desktop)."
     },
+    "edge-inset": {
+      "$type": "dimension",
+      "$value": "20px",
+      "$description": "Side inset of full-width rows, sheets and drawers (List item, Bottom sheet, Drawer on Mobile, Camera viewfinder): 16 on phones and foldable, 20 from tablet so rows line up with card padding."
+    },
     "bubble-max-width": {
       "$type": "dimension",
       "$value": "520px",
