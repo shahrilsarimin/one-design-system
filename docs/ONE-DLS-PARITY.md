@@ -8,7 +8,7 @@ The kit's identity comes from breadth, desktop dashboard density, six primary co
 
 | Dimension | Reference kit | One 1.11 | One 1.12 | Verdict |
 |---|---|---|---|---|
-| Component sets | 86 component tiles | 224 sets, 1,000 variants | **241 components (237 sets, 1,085 variants)** | One ahead (2.8×) |
+| Component sets | 86 component tiles | 224 sets, 1,000 variants | **244 components (240 sets, 1,159 variants)** | One ahead (2.8×) |
 | Form inputs | 18 form tiles incl. card input, AI input, OTP, counter, file | 38 input sets, no card input, no password field | **41 input sets** (+ Password field, Card input) | One ahead |
 | Invoice | Invoice template | none | **Invoice** component (Due, Paid, Overdue × Mobile, Desktop) + Golden screen | Parity, One adds receipt and overdue states |
 | Charts and data cards | chart cards, chart metrics | 24 chart sets, Stat tile, Revenue hero, Progress ring, Gauge | same, plus the data-presence rule for home screens | One ahead |
@@ -30,17 +30,17 @@ The kit's identity comes from breadth, desktop dashboard density, six primary co
 |---|---|
 | Accordion | Accordion |
 | Action panel | Action bar, Toolbar |
-| Activity | Timeline, Notification item |
+| Activity | Timeline, Notification item, List card (Activity) |
 | Avatars | Avatar, Avatar group |
 | Badges | Badge, Status pill, Tag |
 | Banners | Banner, Announcement bar, Alert |
 | Breadcrumbs | Breadcrumbs |
 | Buttons | Button, Icon button, Button group, Split button, Floating action button |
 | Calendar | Calendar, Date picker, Date range picker, Booking slot grid |
-| Cards | Card, Feature card, Media card, Product card, Pricing card, Testimonial card |
+| Cards | Card, Feature card, Media card, Product card, Pricing card, Testimonial card, Profile card, File card, List card |
 | Carousel | Carousel, Page control |
 | Tables (cells) | Data table and its parts |
-| Charts, chart cards, chart metrics | 24 chart sets, Stat tile, Revenue hero, Sparkline, Progress ring, Gauge |
+| Charts, chart cards, chart metrics | 24 chart sets, Chart card (19 plots × Default, Inverse), Metric card (10 charts × 3 tones), Series stat, Stat tile, Revenue hero, Sparkline, Progress ring, Gauge |
 | Code snippet | Code block, Code display |
 | Colour picker | Colour picker, Colour swatch picker |
 | Command menu | Command palette, Kbd |
@@ -94,13 +94,13 @@ Every one of them also appears as a Light and Dark pair on the Golden page "Ligh
 
 ## Page-by-page study (27 Nov 2026)
 
-Every page of the reference file was opened and every component set on it listed (89 component pages, 11 dashboard pages, 7 playground pages; icon and logo pages counted but not mapped one by one). **New** marks the 14 sets added in Core 1.22.0.
+Every page of the reference file was opened and every component set on it listed (89 component pages, 11 dashboard pages, 7 playground pages; icon and logo pages counted but not mapped one by one). **New** marks the 14 sets added in Core 1.22.0; **1.23.0** marks the chart, metric and list cards added after the owner asked for every chart and card design, one for one.
 
 | Reference page | Its sets | One version |
 |---|---|---|
 | Accordion | groups 1 to 5, items 1 to 3 | Accordion |
 | Action panel | action list card, action list, action panel | **Action panel** (List, Grid) |
-| Activity | feed, content, form, icon, footer | Timeline (Activity), Comment, Mention input |
+| Activity | feed, content, form, icon, footer | **List card** Activity (1.23.0), Timeline (Activity), Comment, Mention input |
 | Alerts | default, with buttons, list with buttons | Alert, Banner |
 | Avatars | text, image, group, logo, profile, verify icon | Avatar, Avatar group, Persona, **Profile card** (verified mark) |
 | Badges | default, square, icon × rounded, pill | Badge, Tag, Status pill |
@@ -112,9 +112,9 @@ Every page of the reference file was opened and every component set on it listed
 | Cards: content | file list, company card, user card, file card | **Profile card** (Person, Company), **File card** (Tile, Row, List) |
 | Carousel | carousel, dots | Carousel, Page control |
 | Cells (tables) | 34 cell types (text, buttons, icons, count, tab, input, badges, logo, chart, progress, switch, radio, checkbox, image, social, brand, crypto, country, payment, avatar) | **Table cell** (12 types), Data table; brand, crypto and payment logo cells stay out |
-| Charts, charts (white), chart components | line, area, step, column 1 to 6, bar, double, stacked, negative, candle, pie, donut, progress, half progress, map, legend, amount | Line chart, Area chart, Bar chart, Stacked bar chart, Waterfall (negative values), Candlestick, Donut (Full, Half), Gauge, Map, Chart legend, Chart header, Stat tile |
-| Chart cards | 31 chart cards | the chart components above (each is a card with Chart header) |
-| Chart metrics | metric, colour metric, metric with line, area, column, steps, progress, pie, map | **Metric card** (None, Sparkline, Columns, Progress, Ring, Steps), Stat tile, Revenue hero |
+| Charts, charts (white), chart components | line, area, step, column 1 to 6, bar, double, stacked, negative, candle, pie, donut, progress, half progress, map, legend, amount, columns mini, progress card, step, dot | Line chart, Area chart, Bar chart, Stacked bar chart, Waterfall, Candlestick, Donut (Full, Half), Gauge, Scatter plot, Map, Chart legend, Chart tooltip, Chart header, Stat tile; amount is **Series stat** (1.23.0); columns mini, step and progress card live in Metric card (Columns, Steps) and **List card** (Progress) |
+| Chart cards | 19 chart cards, each in white and dark (line, line step, line area, line gradient, column types 1 to 6, bar, bar double, bar stacked, bar negative values, candle, pie, donut, progress, progress half) | **Chart card** (1.23.0): Line, Line step, Line area, Line gradient, Column, Column grouped, Column stacked, Column track, Column target, Column dense, Bar, Bar double, Bar stacked, Bar negative, Candle, Pie, Donut, Progress (rings), Progress half × Default and Inverse, 38 variants with title, period, Series stats, plot, legend and footer |
+| Chart metrics | metric, colour metric, metric chart (dark and white), metric map (dark and white), steps, area, line, line 2, column, progress, progress pie, chart pie | **Metric card** (1.23.0: None, Sparkline, Area, Compare, Columns, Progress, Ring, Steps, Pie, Map × Default, Stone, Inverse); the colour cards map to Stone and Inverse, and a hue comes from the Brand mode instead of a card per colour |
 | Code snippet | code snippet | Code block |
 | Colour picker, Forms: colour | picker, swatches | Colour picker, Colour swatch picker |
 | Command key, command menus | key, key group, 11 menus (users, country, payment, icons, controls) | Kbd, Command palette |
@@ -132,7 +132,7 @@ Every page of the reference file was opened and every component set on it listed
 | Forms: file input, file upload, add avatar | file input, upload forms, file item, add avatar | **File field**, File upload, File item, **Avatar upload** |
 | Forms: counter | counter input, counter button | Stepper |
 | Loader, Progress | loader; line, circular, half circle, percent, dots | Loader, Spinner, Progress bar, Progress ring, Gauge, Page control |
-| List, Links | list card, list, item; link | List item, Card, Link |
+| List, Links | list card, list, item; link | **List card** (1.23.0: People, Items, Progress, Ranked, Activity × Default, Inverse), List item, Card, Link |
 | Messages | message, content, add message, reactions | Chat message, Message actions, Prompt composer, **Reactions** |
 | Misc | dark mode toggle, upload, close, scroll, map | **Theme toggle**, File upload, Icon button, Map; scrollbars come from the platform |
 | Mockups | browser, iPhone, iPad | official Apple and Material 3 kits (DEC-16) |

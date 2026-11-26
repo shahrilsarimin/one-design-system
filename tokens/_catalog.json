@@ -1651,6 +1651,17 @@
    "dont": "Reactions as approvals"
   },
   {
+   "category": "Data display",
+   "name": "List card",
+   "purpose": "Four to six related things in one titled card, with a way to the full list.",
+   "anatomy": "Card 343 \u00b7 header: title heading/sm + View all Link \u00b7 rows 12 px top and bottom: leading (Avatar, icon tile 40 or rank), title label/md + meta caption, trailing (Badge, amount, value with Change indicator) \u00b7 row/divider between rows",
+   "variants": "People, Items, Progress, Ranked, Activity \u00d7 Tone: Default, Inverse (10) \u00b7 Show header link",
+   "states": "default",
+   "tokens": "card/*, elevation/1, row/divider, color/surface/sunken, radius/md, label/md, body/sm, caption",
+   "do": "One row type per card; money in with a plus sign and words",
+   "dont": "More than six rows; hiding the link to the full list"
+  },
+  {
    "category": "Feedback & overlays",
    "name": "Alert",
    "purpose": "Inline message in a page.",
@@ -2204,12 +2215,34 @@
    "category": "Charts",
    "name": "Metric card",
    "purpose": "One number that matters, its change and a small picture of why.",
-   "anatomy": "label + Change indicator \u00b7 value numeric/xl \u00b7 one small visual (Sparkline, seven columns, Progress bar, Progress ring, status split bar) \u00b7 footnote",
-   "variants": "None, Sparkline, Columns, Progress, Ring, Steps",
+   "anatomy": "label + Change indicator \u00b7 value numeric/xl \u00b7 one small visual (Sparkline, Area, Compare against last period, seven columns, Progress bar, Progress ring, status split bar, Pie with legend, Map) \u00b7 footnote",
+   "variants": "None, Sparkline, Area, Compare, Columns, Progress, Ring, Steps, Pie, Map \u00d7 Tone: Default (white card), Stone (card/bg-muted, no shadow), Inverse (pinned to the Dark theme mode)",
    "states": "default, loading, empty",
-   "tokens": "card/*, numeric/xl, color/dataviz/categorical/*",
+   "tokens": "card/*, card/bg-muted, numeric/xl, color/dataviz/categorical/*, color/dataviz/axis",
    "do": "Write the comparison in the footnote",
-   "dont": "Axes or a second series"
+   "dont": "Axes or more than two series (use Chart card)"
+  },
+  {
+   "category": "Charts",
+   "name": "Series stat",
+   "purpose": "One series in a chart card: name, value, change and comparison.",
+   "anatomy": "8 px swatch \u00b7 caption label \u00b7 value numeric/lg (Large) or numeric/md (Small) \u00b7 Change indicator (Plain, exposed) \u00b7 comparison caption (beside the change on Large, under it on Small)",
+   "variants": "Large, Small \u00b7 Show swatch, Show change \u00b7 Label, Value, Comparison text",
+   "states": "default",
+   "tokens": "caption, numeric/lg, numeric/md, color/dataviz/categorical/*, color/text/secondary, color/text/tertiary",
+   "do": "Match the swatch to the series colour",
+   "dont": "More than three in a row"
+  },
+  {
+   "category": "Charts",
+   "name": "Chart card",
+   "purpose": "A complete chart in one card: title, period, numbers, plot and next step.",
+   "anatomy": "Card 343 \u00b7 title heading/sm + subtitle + more Icon button \u00b7 Segmented control (Day, Week, Month, Year) \u00b7 one to three Series stats \u00b7 plot 303 wide (caption axes, color/dataviz/grid gridlines) \u00b7 legend \u00b7 divider \u00b7 View report Link and Download Ghost button",
+   "variants": "Line (hover with Chart tooltip), Line gradient, Line area, Line step, Column, Column grouped, Column stacked, Column track, Column target, Column dense, Bar, Bar double, Bar stacked, Bar negative, Candle, Donut, Pie, Progress (rings), Progress half \u00d7 Tone: Default, Inverse (38) \u00b7 Show period, Show stats, Show legend, Show footer",
+   "states": "default, hover (Line)",
+   "tokens": "card/*, elevation/1, color/dataviz/categorical/1-4, color/dataviz/grid, color/dataviz/axis, color/surface/sunken, color/feedback/success|error/icon",
+   "do": "One question per card; the same series names in stats, legend and tooltip",
+   "dont": "More than three series; Donut or Pie over five parts; colour as the only cue for up and down"
   },
   {
    "category": "Sections",

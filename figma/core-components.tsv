@@ -231,7 +231,7 @@ File card	Data display	Layout:Tile/Row/List	-	e324e384e878cdb3f05fe77fb69cd32efe
 Action panel	Data display	Layout:List/Grid	Title (text)	805760337226ac9e478b1bca081e5fd99741edfb	2
 Usage meter	Data display	Tone:Default/Near limit/Full	Title (text)	65e06156b327aa99fd00275ff3bcb11adb44ae0d	3
 Task item	Data display	State:Open/Done/Overdue	-	c2979fd3843d5ab8e20e58c605a48ea3a7e6fbac	3
-Metric card	Charts	Chart:None/Sparkline/Columns/Progress/Ring/Steps	-	4d001060ce36c2158ff324daad3f4ba7c6ad69de	6
+Metric card	Charts	Chart:None/Sparkline/Area/Compare/Columns/Progress/Ring/Steps/Pie/Map; Tone:Default/Stone/Inverse	-	4d001060ce36c2158ff324daad3f4ba7c6ad69de	30
 Input group	Inputs	Type:Prefix/Suffix/Both/Pair horizontal/Pair vertical; State:Default/Disabled	-	1a8d41ef33d9ef097e07b0595a13fd1bbe856eb5	10
 File field	Inputs	State:Empty/Selected/Error/Disabled	Label (text)	8a69064234bdfb2c90a445bb0c29cabd0d92e3a2	4
 Avatar upload	Inputs	State:Empty/Uploaded/Uploading/Error	Label (text)	4e2472bbd9e7f0424073c96ff07ddc973fb1d341	4
@@ -240,3 +240,6 @@ Table cell	Data display	Type:Text/Two-line/Avatar/Badge/Status/Progress/Sparklin
 Reactions	Data display	State:Default/Picker open	-	ce2061992b0537febe23be89bdad4bbd6f7ef7b1	2
 Notification panel	Feedback & overlays	State:Default/Empty	Title (text)	59702e21ba3a898541f20b3a2d4ddd2b11c8ec16	2
 Auth card	Sections	Step:Sign in/Sign up/Forgot password/Check email/New password/Two-factor/Done	-	ea26c12d0b1093859a5b08fb873757d4b5af6569	7
+Series stat	Charts	Size:Large/Small	Label (text), Value (text), Comparison (text), Show swatch (boolean), Show change (boolean)	650b6838e56818d4071d9f0c4b0073085d401378	2
+Chart card	Charts	Chart:Line/Line gradient/Line area/Line step/Column/Column grouped/Column stacked/Column track/Column target/Column dense/Bar/Bar double/Bar stacked/Bar negative/Candle/Donut/Pie/Progress/Progress half; Tone:Default/Inverse	Show period (boolean), Show stats (boolean), Show legend (boolean), Show footer (boolean)	afe905a73286c615a9b506d551619fbf04d650ae	38
+List card	Data display	Type:People/Items/Progress/Ranked/Activity; Tone:Default/Inverse	Show header link (boolean)	6b205a1da9b5f10eda339425f1e5eb037f6071c4	10
