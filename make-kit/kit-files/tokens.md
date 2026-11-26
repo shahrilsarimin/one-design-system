@@ -1,4 +1,4 @@
-# Tokens (v1.11.0)
+# Tokens (v1.12.0)
 
 Hierarchy: **Primitives** (raw values, hidden) → **Brand** (One) → **Theme** roles (Light default · Dark · High contrast) → **Component** tokens. Modifiers: **Viewport** (Mobile · Tablet · Laptop · Desktop), **Platform** (iOS · Android · Web), **Density**, **Typography** (Default · Large text), **Motion** (Standard · Expressive · Reduced).
 Use the highest tier that fits: component token → theme role → never a primitive. CSS variable = token path with `/` replaced by `-` and a `--` prefix (`color/surface/base` → `--color-surface-base`).
@@ -12,7 +12,7 @@ Use the highest tier that fits: component token → theme role → never a primi
 | `--color-surface-sunken` | #F5F3F1 | #1F1F1F | Stone wells and feature cards (#F5F3F1), segmented tracks, code blocks. |
 | `--color-surface-overlay` | #FFFFFF | #1F1F1F | Menus, popovers, dialogs, sheets. |
 | `--color-surface-inverse` | #000000 | #FFFFFF | Inverse bands (true black sections on light pages), tooltips, toasts. |
-| `--color-surface-brand` | #F5F3F1 | #191C1F | Muted brand band: stone on light, graphite on dark. |
+| `--color-surface-brand` | #F3F7FF | #011458 | Muted brand band: a tint of the theme hue (electric 50 in One; stone in Mono), the theme's darkest step on dark. |
 | `--color-surface-hover` | #F5F3F1 | #1F1F1F | Row and ghost-button hover fill (rgba black 5% equivalent). |
 | `--color-surface-selected` | #EBE8E4 | #2E2B28 | Selected row, active nav item, pressed ghost button. |
 | `--color-surface-hover-on-sunken` | #EBE8E4 | #2E2B28 | Hover and pressed fill for controls that sit on stone (sunken) surfaces: segmented tracks, stone cards, code blocks. |
@@ -21,22 +21,22 @@ Use the highest tier that fits: component token → theme role → never a primi
 | `--color-text-tertiary` | #8C867E | #777169 | Decorative meta and the grey half of a split headline. Large or non-essential text only (placeholders use text/secondary). |
 | `--color-text-disabled` | #A59F97 | #57534E | Disabled labels. Exempt from contrast rules. |
 | `--color-text-inverse` | #FFFFFF | #000000 | Text on inverse surface. |
-| `--color-text-link` | #000000 | #FFFFFF | Inline links: ink colour, underlined. |
-| `--color-text-on-action` | #FFFFFF | #000000 | Text and icons on the primary pill. |
-| `--color-text-brand` | #68635C | #A59F97 | Eyebrows and section labels (sentence case, warm grey). |
+| `--color-text-link` | #0C44DA | #A5C2FE | Inline links in the theme colour (electric in One, ink in Mono), underlined. |
+| `--color-text-on-action` | #FFFFFF | #0B0B0B | Text and icons on the primary pill. |
+| `--color-text-brand` | #0C44DA | #A5C2FE | Eyebrows and section labels in the theme colour (sentence case; warm grey in Mono). |
 | `--color-icon-primary` | #000000 | #FFFFFF | Default icon colour: same as text/primary. Icons never take a hue unless they carry status. |
 | `--color-icon-secondary` | #68635C | #A59F97 | Icons in meta rows, inactive tabs, trailing chevrons. |
 | `--color-icon-tertiary` | #8C867E | #777169 | Placeholder icons inside empty inputs and decorative glyphs. |
-| `--color-icon-on-action` | #FFFFFF | #000000 | Icons on the primary pill or a filled icon button. |
+| `--color-icon-on-action` | #FFFFFF | #0B0B0B | Icons on the primary pill or a filled icon button. |
 | `--color-icon-inverse` | #FFFFFF | #000000 | Icons on inverse surfaces. |
 | `--color-icon-disabled` | #A59F97 | #57534E | Disabled icons. Same value as color/text/disabled so a disabled icon reads like its disabled label; exempt from contrast rules. |
 | `--color-border-default` | #E5E2DD | #2E2B28 | Hairlines, dividers, card edges (#E5E2DD on light). |
 | `--color-border-subtle` | #EBE8E4 | #1F1F1F | Section guide lines and table row dividers. |
 | `--color-border-strong` | #8C867E | #777169 | Outlined controls, checkbox and radio edges (3:1). |
-| `--color-border-focus` | #0447FF | #7BA6FD | Focus ring: 2 px electric blue (600 on light, 400 on dark, 800 in high contrast) with a 2 px gap in the surface colour (CSS outline-offset; in Figma the focus/ring effect). Blue reads as focus on every fill, including the black primary pill. |
-| `--color-action-primary-bg` | #000000 | #FFFFFF | Primary pill: black on light, white on dark. One per view. |
-| `--color-action-primary-bg-hover` | #1F1F1F | #EBE8E4 | Primary hover (pointer devices). |
-| `--color-action-primary-bg-pressed` | #44403B | #E5E2DD | Primary pressed. |
+| `--color-border-focus` | #0447FF | #7BA6FD | Focus ring: 2 px electric blue (600 on light, 400 on dark, 800 in high contrast) with a 2 px gap in the surface colour (CSS outline-offset; in Figma the focus/ring effect). Blue reads as focus on every fill; the 2 px surface gap keeps it apart from an electric primary pill. |
+| `--color-action-primary-bg` | #0447FF | #A5C2FE | Primary pill in the theme colour: electric in One, black in Mono (white on dark). One per view. |
+| `--color-action-primary-bg-hover` | #0C44DA | #CADBFE | Primary hover (pointer devices). |
+| `--color-action-primary-bg-pressed` | #0836AF | #E4EDFE | Primary pressed. |
 | `--color-action-secondary-bg` | #FFFFFF | #191C1F | Secondary pill: white with elevation/ring on light (Contact sales); graphite on dark. |
 | `--color-action-secondary-text` | #000000 | #FFFFFF | Secondary label. |
 | `--color-action-secondary-bg-hover` | #F5F3F1 | #1F1F1F | Secondary hover. |
@@ -62,7 +62,7 @@ Use the highest tier that fits: component token → theme role → never a primi
 | `--color-feedback-error-border` | #D20523 | #FE7971 | Error border. |
 | `--color-feedback-error-icon` | #AC051B | #FEA9A1 | Error icon. |
 | `--color-feedback-error-text` | #8A0414 | #FFCDC8 | Error message text. |
-| `--color-dataviz-categorical-1` | #000000 | #FFFFFF | Series 1. The series that matters (ink: black on light, white on dark). v1.0 (DEC-16): ink first, colour only to separate series. |
+| `--color-dataviz-categorical-1` | #0447FF | #7BA6FD | Series 1. The series that matters: the theme hue (electric in One), ink in Mono, Ember, Lilac and Teal. v1.0 (DEC-16): ink first, colour only to separate series. |
 | `--color-dataviz-categorical-2` | #0D8080 | #81D3D2 | Series 2. v1.0 (DEC-16): ink first, colour only to separate series. |
 | `--color-dataviz-categorical-3` | #7D5DAA | #C9A7FF | Series 3. v1.0 (DEC-16): ink first, colour only to separate series. |
 | `--color-dataviz-categorical-4` | #FF4704 | #FC7D5C | Series 4. v1.0 (DEC-16): ink first, colour only to separate series. |
@@ -79,7 +79,7 @@ Sequential (heatmaps): `--color-dataviz-sequential-1…5` (sky ramp, low → hig
 
 | CSS variable | Value | Use |
 |---|---|---|
-| `--button-primary-bg` | var(--color-action-primary-bg) | Primary pill fill: black on light, white on dark. |
+| `--button-primary-bg` | var(--color-action-primary-bg) | Primary pill fill: the theme colour (electric in One, black in Mono). |
 | `--button-primary-label` | var(--color-text-on-action) | Primary label and icon. |
 | `--button-primary-bg-pressed` | var(--color-action-primary-bg-pressed) | Pressed fill. |
 | `--button-secondary-bg` | var(--color-action-secondary-bg) | Secondary pill: white + elevation/ring on light. |
@@ -119,7 +119,7 @@ Sequential (heatmaps): `--color-dataviz-sequential-1…5` (sky ramp, low → hig
 | `--row-height` | 64 | List row with avatar and two lines; 48 single line, 40 dense table row. |
 | `--row-divider` | var(--color-border-subtle) | Row hairline. |
 | `--chip-bg` | var(--color-action-secondary-bg) | Unselected chip: white + ring on light. |
-| `--chip-bg-selected` | var(--color-action-primary-bg) | Selected chip: black on light, white on dark. |
+| `--chip-bg-selected` | var(--color-action-primary-bg) | Selected chip: the theme colour (electric in One, black in Mono). |
 | `--chip-label-selected` | var(--color-text-on-action) | Selected chip label. |
 | `--chip-height` | 32 | Chip and filter pill height. |
 | `--badge-radius` | var(--radius-sm) | Badges and tags are small squares; status pills use 9999. |

@@ -28,7 +28,9 @@ A screen that passes tokens and components can still look unfinished. Every phon
 - **Status screens** (waiting, approved, declined, submitted): status pill → split headline with the committed date → Status timeline or detail section → what happens next → help. Show the main reason and next steps on any partial or negative outcome.
 - **Inbox**: Large Top app bar with the unread count as subtitle → Filter chips (All, Unread with count, then 2 to 4 types) → Today group with "Mark all read" in its Section header → Earlier group → notification settings row. One unread signal per row; every row opens its screen.
 - **Push notifications**: show the moment a message arrives as a banner at the top of the screen it interrupts. If the platform kit's banner relies on a glass material the renderer cannot draw, use a floating Notification item (surface/base, `radius/2xl`, elevation/3) and say so in the screen note.
-- **Expressive moments**: Gradient panels only for onboarding, celebrations (approved, signed) and covers, never behind dense text.
+- **Signature moment** (DEC-19): every key screen (home or hub, offer or summary, decision or result, success, empty state) carries exactly one above the fold: a Gradient hero (home balance or revenue card, offer or financing summary, onboarding, celebration, covers), a glass illustration (check for success, link for connect and consent; 72 px on phones) or the Grid pattern. Never two on one screen, never on routine form steps, never behind dense text.
+- **Primary action**: one theme pill per screen (electric in One, black in Mono). Never recolour it; switch the Brand mode instead.
+- **Glass**: only the floating control layer (Bottom navigation, Floating capsule nav, a floating action bar, chips over media or the Gradient). Cards, lists, sheets and dialogs stay solid; High contrast turns glass opaque.
 
 ## Check
 10. Run ds-audit-file on the result (including the measured screen checks) and fix every finding.

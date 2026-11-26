@@ -4,7 +4,7 @@ Run: python3 scripts/build_tokens.py
 Outputs tokens/*.tokens.json, tokens/_*.json (inputs for the Figma sync) and tokens/contrast-report.md
 
 The version comes from the VERSION file. Language: calm, disciplined, light first (DEC-16):
-white and stone surfaces, black pill primary, Geist / Inter, electric for live state and focus, sky for info,
+white and stone surfaces, theme-coloured primary pill (electric by default, black in Mono), Geist / Inter, electric for live state and focus, sky for info,
 Lucide icons (DEC-17). Exits non-zero when any contrast pair fails. History is in CHANGELOG.md.
 """
 import colorsys
@@ -128,16 +128,45 @@ def hue_roles(r, a):
             "text-brand": (f"{r}.700", f"{r}.300", f"{r}.800"), "surface-brand": (f"{r}.50", f"{r}.950", "neutral.0")}
 
 
+MONO_ROLES = {"primary": ("neutral.1000", "neutral.0", "neutral.1000"), "primary-hover": ("neutral.800", "neutral.200", "neutral.900"),
+              "primary-pressed": ("neutral.700", "neutral.300", "neutral.800"), "on-primary": ("neutral.0", "neutral.1000", "neutral.0"),
+              "link": ("neutral.1000", "neutral.0", "neutral.1000"), "focus": ("electric.600", "electric.400", "electric.800"),
+              "text-brand": ("neutral.550", "neutral.400", "neutral.800"), "surface-brand": ("neutral.100", "neutral.850", "neutral.0"),
+              "data": ("neutral.1000", "neutral.0", "neutral.1000")}
+
+
+def theme_roles(r, data_hue=True):
+    """Hue theme (1.12, DEC-19): the primary pill, selected chips, links, eyebrows and (where the hue is not
+    already a categorical series) chart series 1 take the theme hue. Focus stays electric in every theme."""
+    roles = hue_roles(r, r)
+    roles["link"] = (f"{r}.700", f"{r}.300", f"{r}.800")
+    roles["focus"] = ("electric.600", "electric.400", "electric.800")
+    roles["data"] = (f"{r}.600", f"{r}.400", f"{r}.800") if data_hue else ("neutral.1000", "neutral.0", "neutral.1000")
+    return roles
+
+
+def theme(accent, desc, roles):
+    return {"ramp": "neutral", "accent": accent, "display": "Geist", "body": "Inter", "expressive": "Geist",
+            "radius": 16, "control": 9999, "desc": desc, "roles": roles}
+
+
+# Brand collection modes = colour themes (1.12, DEC-19). The material (warm stone surfaces, Geist and Inter, pills,
+# radii) never changes; a theme changes the primary action, selection, links, eyebrows, the brand surface and
+# chart series 1. The first mode is the default.
 BRANDS = {
-    "One": {"ramp": "neutral", "accent": "electric", "display": "Geist", "body": "Inter", "expressive": "Geist",
-            "radius": 16, "control": 9999,
-            "desc": "Master brand. Calm language (warm stone, black pills, Geist Light display, Inter UI) with disciplined product patterns. Pixel 1 mark.",
-            "roles": {"primary": ("neutral.1000", "neutral.0", "neutral.1000"), "primary-hover": ("neutral.800", "neutral.200", "neutral.900"),
-                      "primary-pressed": ("neutral.700", "neutral.300", "neutral.800"), "on-primary": ("neutral.0", "neutral.1000", "neutral.0"),
-                      "link": ("neutral.1000", "neutral.0", "neutral.1000"), "focus": ("electric.600", "electric.400", "electric.800"),
-                      "text-brand": ("neutral.550", "neutral.400", "neutral.800"), "surface-brand": ("neutral.100", "neutral.850", "neutral.0")}},
+    "One": theme("electric", "Default theme. Electric blue is the brand: primary pills, selected chips, links, eyebrows and chart series 1 on warm stone.",
+                 theme_roles("electric")),
+    "Mono": theme("electric", "The 1.11 look: black pills on warm stone, electric only for live state and focus.", dict(MONO_ROLES)),
+    "Ember": theme("ember", "Warm orange theme from the One gradient. Chart series 1 stays ink because ember is categorical series 4.",
+                   theme_roles("ember", data_hue=False)),
+    "Lilac": theme("lilac", "Soft purple theme from the One gradient. Chart series 1 stays ink because lilac is categorical series 3.",
+                   theme_roles("lilac", data_hue=False)),
+    "Violet": theme("violet", "Vivid purple theme for campaigns and white-label products.", theme_roles("violet")),
+    "Teal": theme("teal", "Green-blue theme for calm, money-in products. Chart series 1 stays ink because teal is categorical series 2.",
+                  theme_roles("teal", data_hue=False)),
+    "Magenta": theme("magenta", "Pink theme for consumer and lifestyle products.", theme_roles("magenta")),
 }
-ROLE_NAMES = ["primary", "primary-hover", "primary-pressed", "on-primary", "link", "focus", "text-brand", "surface-brand"]
+ROLE_NAMES = ["primary", "primary-hover", "primary-pressed", "on-primary", "link", "focus", "text-brand", "surface-brand", "data"]
 
 
 def tok(value, ttype, desc=None, ext=None):
@@ -209,7 +238,7 @@ roles = {
     "surface/sunken": ("neutral.100", "neutral.800", "neutral.100", SURF, "Stone wells and feature cards (#F5F3F1), segmented tracks, code blocks."),
     "surface/overlay": ("neutral.0", "neutral.800", "neutral.0", SURF, "Menus, popovers, dialogs, sheets."),
     "surface/inverse": ("neutral.1000", "neutral.0", "neutral.1000", SURF, "Inverse bands (true black sections on light pages), tooltips, toasts."),
-    "surface/brand": ("role.surface-brand", "role.surface-brand", "role.surface-brand", SURF, "Muted brand band: stone on light, graphite on dark."),
+    "surface/brand": ("role.surface-brand", "role.surface-brand", "role.surface-brand", SURF, "Muted brand band: a tint of the theme hue (electric 50 in One; stone in Mono), the theme's darkest step on dark."),
     "surface/hover": ("neutral.100", "neutral.800", "neutral.100", SURF, "Row and ghost-button hover fill (rgba black 5% equivalent)."),
     "surface/selected": ("neutral.200", "neutral.750", "neutral.200", SURF, "Selected row, active nav item, pressed ghost button."),
     "surface/hover-on-sunken": ("neutral.200", "neutral.750", "neutral.200", SURF, "Hover and pressed fill for controls that sit on stone (sunken) surfaces: segmented tracks, stone cards, code blocks."),
@@ -218,9 +247,9 @@ roles = {
     "text/tertiary": ("neutral.450", "neutral.500", "neutral.700", "TEXT_FILL", "Decorative meta and the grey half of a split headline. Large or non-essential text only (placeholders use text/secondary)."),
     "text/disabled": ("neutral.400", "neutral.600", "neutral.500", "TEXT_FILL", "Disabled labels. Exempt from contrast rules."),
     "text/inverse": ("neutral.0", "neutral.1000", "neutral.0", "TEXT_FILL", "Text on inverse surface."),
-    "text/link": ("role.link", "role.link", "role.link", "TEXT_FILL", "Inline links: ink colour, underlined."),
+    "text/link": ("role.link", "role.link", "role.link", "TEXT_FILL", "Inline links in the theme colour (electric in One, ink in Mono), underlined."),
     "text/on-action": ("role.on-primary", "role.on-primary", "role.on-primary", "TEXT_FILL", "Text and icons on the primary pill."),
-    "text/brand": ("role.text-brand", "role.text-brand", "role.text-brand", "TEXT_FILL", "Eyebrows and section labels (sentence case, warm grey)."),
+    "text/brand": ("role.text-brand", "role.text-brand", "role.text-brand", "TEXT_FILL", "Eyebrows and section labels in the theme colour (sentence case; warm grey in Mono)."),
     "icon/primary": ("neutral.1000", "neutral.0", "neutral.1000", "SHAPE_FILL,STROKE_COLOR", "Default icon colour: same as text/primary. Icons never take a hue unless they carry status."),
     "icon/secondary": ("neutral.550", "neutral.400", "neutral.800", "SHAPE_FILL,STROKE_COLOR", "Icons in meta rows, inactive tabs, trailing chevrons."),
     "icon/tertiary": ("neutral.450", "neutral.500", "neutral.700", "SHAPE_FILL,STROKE_COLOR", "Placeholder icons inside empty inputs and decorative glyphs."),
@@ -230,8 +259,8 @@ roles = {
     "border/default": ("neutral.300", "neutral.750", "neutral.600", "STROKE_COLOR", "Hairlines, dividers, card edges (#E5E2DD on light)."),
     "border/subtle": ("neutral.200", "neutral.800", "neutral.300", "STROKE_COLOR", "Section guide lines and table row dividers."),
     "border/strong": ("neutral.450", "neutral.500", "neutral.900", "STROKE_COLOR", "Outlined controls, checkbox and radio edges (3:1)."),
-    "border/focus": ("role.focus", "role.focus", "role.focus", "STROKE_COLOR", "Focus ring: 2 px electric blue (600 on light, 400 on dark, 800 in high contrast) with a 2 px gap in the surface colour (CSS outline-offset; in Figma the focus/ring effect). Blue reads as focus on every fill, including the black primary pill."),
-    "action/primary/bg": ("role.primary", "role.primary", "role.primary", SURF, "Primary pill: black on light, white on dark. One per view."),
+    "border/focus": ("role.focus", "role.focus", "role.focus", "STROKE_COLOR", "Focus ring: 2 px electric blue (600 on light, 400 on dark, 800 in high contrast) with a 2 px gap in the surface colour (CSS outline-offset; in Figma the focus/ring effect). Blue reads as focus on every fill; the 2 px surface gap keeps it apart from an electric primary pill."),
+    "action/primary/bg": ("role.primary", "role.primary", "role.primary", SURF, "Primary pill in the theme colour: electric in One, black in Mono (white on dark). One per view."),
     "action/primary/bg-hover": ("role.primary-hover", "role.primary-hover", "role.primary-hover", SURF, "Primary hover (pointer devices)."),
     "action/primary/bg-pressed": ("role.primary-pressed", "role.primary-pressed", "role.primary-pressed", SURF, "Primary pressed."),
     "action/secondary/bg": ("neutral.0", "neutral.850", "neutral.0", SURF, "Secondary pill: white with elevation/ring on light (Contact sales); graphite on dark."),
@@ -254,9 +283,9 @@ roles["feedback/success/surface"] = ("green.50", "green.950", "green.50", SURF, 
 roles["feedback/warning/surface"] = ("amber.50", "amber.950", "amber.50", SURF, "Attention, not alarm: pending, expiring, needs a decision.")
 
 # data visualisation. Categorical order is fixed; never rely on colour alone (label series in words or with markers).
-CAT = [("ink", "Series 1. The series that matters (ink: black on light, white on dark)"), ("teal", "Series 2"), ("lilac", "Series 3"), ("ember", "Series 4"),
+CAT = [("ink", "Series 1. The series that matters: the theme hue (electric in One), ink in Mono, Ember, Lilac and Teal"), ("teal", "Series 2"), ("lilac", "Series 3"), ("ember", "Series 4"),
        ("green", "Series 5"), ("amber", "Series 6"), ("sky", "Series 7"), ("neutral", "Series 8. Other / remainder")]
-CATMAP = {"ink": ("neutral.1000", "neutral.0", "neutral.1000"), "teal": ("teal.600", "teal.300", "teal.800"),
+CATMAP = {"ink": ("role.data", "role.data", "role.data"), "teal": ("teal.600", "teal.300", "teal.800"),
           "lilac": ("lilac.600", "lilac.300", "lilac.800"), "ember": ("ember.500", "ember.400", "ember.700"),
           "green": ("green.700", "green.400", "green.800"), "amber": ("amber.600", "amber.300", "amber.800"),
           "sky": ("sky.600", "sky.400", "sky.800"), "neutral": ("neutral.450", "neutral.400", "neutral.700")}
@@ -277,6 +306,14 @@ def resolve(prim, brand="One", theme_idx=0):
     return resolve_brand(prim, brand, theme_idx)
 
 
+GLASS = {  # name: ({theme: hex with alpha}, figma scopes, description)
+    "fill": ({"light": "#FFFFFFA3", "dark": "#1F1F1F8F", "high-contrast": "#FFFFFFFF"}, ["FRAME_FILL", "SHAPE_FILL"],
+             "Regular glass tint: the bottom navigation capsule, floating nav and floating controls over content. Pair with the glass/regular effect style. Opaque in High contrast."),
+    "fill-clear": ({"light": "#FFFFFF29", "dark": "#0000003D", "high-contrast": "#FFFFFFFF"}, ["FRAME_FILL", "SHAPE_FILL"],
+                   "Clear glass tint for chips and controls over photos, video and the Gradient. Pair with the glass/clear effect style. Opaque in High contrast."),
+    "edge": ({"light": "#FFFFFFB8", "dark": "#FFFFFF29", "high-contrast": "#000000FF"}, ["STROKE_COLOR"],
+             "Hairline highlight on the glass edge (1 px inside stroke). Black in High contrast."),
+}
 themes = {"light": 0, "dark": 1, "high-contrast": 2}
 semantic = {}
 for theme, idx in themes.items():
@@ -303,6 +340,10 @@ for theme, idx in themes.items():
         a = {"light": l, "dark": d, "high-contrast": h}[theme]
         base = "#FFFFFF" if (theme == "dark" and k.startswith("ring")) else "#000000"
         tree["color"].setdefault("shadow", {})[k] = tok(base + f"{round(a * 255):02X}", "color", desc, {"figma": {"scopes": ["EFFECT_COLOR"]}})
+    # Glass material (1.12, DEC-19): the floating control layer only (bottom navigation capsule, floating nav, chips and
+    # controls over media). High contrast turns glass opaque, the reduced-transparency fallback.
+    for k, (val, scopes, desc) in GLASS.items():
+        tree["color"].setdefault("glass", {})[k] = tok(val[theme], "color", desc, {"figma": {"scopes": scopes}})
     semantic[theme] = tree
 
 # ---------- contrast check (every brand x theme) ----------
@@ -345,7 +386,7 @@ for i in range(1, 9):
     pairs.append((f"dataviz/categorical/{i}", "surface/sunken", 3.0))
 
 lines = ["# Contrast report", "", f"One tokens v{VERSION}. Generated by scripts/build_tokens.py. WCAG 2.2 AA: 4.5:1 text, 3:1 UI parts and chart marks.",
-         "Checked for the One brand in Light, Dark and High contrast, including field edges, placeholders and icons.", "",
+         f"Checked for all {len(BRANDS)} colour themes ({', '.join(BRANDS)}) in Light, Dark and High contrast, including field edges, placeholders and icons.", "",
          "| Brand | Theme | Foreground | Background | Ratio | Needed | Result |", "| --- | --- | --- | --- | --- | --- | --- |"]
 fails = 0
 fail_lines = []
@@ -611,7 +652,7 @@ dump("_viewport-switch.json", VIEWPORT_SWITCH)
 # ---------- component tier ----------
 # Component tokens alias semantic roles. Components bind ONLY to these; designers rarely touch them.
 COMPONENT = {  # name: (type, value-or-alias, description)
-    "button/primary/bg": ("COLOR", "color/action/primary/bg", "Primary pill fill: black on light, white on dark."),
+    "button/primary/bg": ("COLOR", "color/action/primary/bg", "Primary pill fill: the theme colour (electric in One, black in Mono)."),
     "button/primary/label": ("COLOR", "color/text/on-action", "Primary label and icon."),
     "button/primary/bg-pressed": ("COLOR", "color/action/primary/bg-pressed", "Pressed fill."),
     "button/secondary/bg": ("COLOR", "color/action/secondary/bg", "Secondary pill: white + elevation/ring on light."),
@@ -651,7 +692,7 @@ COMPONENT = {  # name: (type, value-or-alias, description)
     "row/height": ("FLOAT", 64, "List row with avatar and two lines; 48 single line, 40 dense table row."),
     "row/divider": ("COLOR", "color/border/subtle", "Row hairline."),
     "chip/bg": ("COLOR", "color/action/secondary/bg", "Unselected chip: white + ring on light."),
-    "chip/bg-selected": ("COLOR", "color/action/primary/bg", "Selected chip: black on light, white on dark."),
+    "chip/bg-selected": ("COLOR", "color/action/primary/bg", "Selected chip: the theme colour (electric in One, black in Mono)."),
     "chip/label-selected": ("COLOR", "color/text/on-action", "Selected chip label."),
     "chip/height": ("FLOAT", 32, "Chip and filter pill height."),
     "badge/radius": ("FLOAT", "radius/sm", "Badges and tags are small squares; status pills use 9999."),

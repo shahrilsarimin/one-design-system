@@ -1,6 +1,6 @@
 {
   "$extensions": {
-    "one.version": "1.11.0"
+    "one.version": "1.12.0"
   },
   "$description": "One DS viewport tier \u00b7 laptop (breakpoints 640 / 1024 / 1440; foldable = iPhone Duo inner display, 669)",
   "layout": {

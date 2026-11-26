@@ -1,6 +1,6 @@
 {
   "$extensions": {
-    "one.version": "1.11.0"
+    "one.version": "1.12.0"
   },
   "$description": "One DS component tier: colour values alias Theme roles; sizes alias Radius and Space tokens where one exists, otherwise px values",
   "button": {
@@ -8,7 +8,7 @@
       "bg": {
         "$type": "color",
         "$value": "{color.action.primary.bg}",
-        "$description": "Primary pill fill: black on light, white on dark."
+        "$description": "Primary pill fill: the theme colour (electric in One, black in Mono)."
       },
       "label": {
         "$type": "color",
@@ -237,7 +237,7 @@
     "bg-selected": {
       "$type": "color",
       "$value": "{color.action.primary.bg}",
-      "$description": "Selected chip: black on light, white on dark."
+      "$description": "Selected chip: the theme colour (electric in One, black in Mono)."
     },
     "label-selected": {
       "$type": "color",

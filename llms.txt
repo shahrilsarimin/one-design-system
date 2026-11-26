@@ -1,6 +1,6 @@
 # One Design System
 
-> AI-ready product design system (v1.11.0) in the One visual language (calm and disciplined): white and stone surfaces, black pill primary actions, Geist Light headlines, Inter UI, Lucide icons, 8 px inside a decision and 24 px between decisions. One brand across iOS, Android and Web, design frames Mobile 390 / Tablet 834 / Laptop 1280 / Desktop 1440 (breakpoints 640 / 1024 / 1440; Mobile frames follow the platform: iOS 402, Android 412, web 390), 220 components, 106 industries in 13 business frameworks.
+> AI-ready product design system (v1.12.0) in the One visual language (calm and disciplined): white and stone surfaces, an electric primary pill (seven colour themes, black in Mono), one signature moment per key screen, liquid glass on the floating control layer only, Geist Light headlines, Inter UI, Lucide icons, 8 px inside a decision and 24 px between decisions. One brand across iOS, Android and Web, design frames Mobile 390 / Tablet 834 / Laptop 1280 / Desktop 1440 (breakpoints 640 / 1024 / 1440; Mobile frames follow the platform: iOS 402, Android 412, web 390), 227 components, 106 industries in 13 business frameworks.
 
 Everything below in one file: [llms-full.txt](llms-full.txt) (generated). Links are relative to the repository root (the repository is private, so work from a clone or the bundle).
 
@@ -17,7 +17,7 @@ Everything below in one file: [llms-full.txt](llms-full.txt) (generated). Links 
 - [DTCG tokens](tokens/): themes, space, type, motion, platform.*, viewport.* and component.tokens.json
 
 ## Components
-- [Components](COMPONENTS.md): 199 components with anatomy, variants, states, tokens, do and don't, Figma variant names, and industry frameworks
+- [Components](COMPONENTS.md): 227 components with anatomy, variants, states, tokens, do and don't, Figma variant names, and industry frameworks
 - [Figma component index](figma/core-components.tsv): names, variant axes, properties and component keys
 - [Patterns](make-kit/guidelines/patterns.md): page recipes, flows, building a missing component
 
@@ -32,6 +32,8 @@ Everything below in one file: [llms-full.txt](llms-full.txt) (generated). Links 
 - [DEC-16 One visual language](specs/decisions/DEC-16-one-visual-language.md)
 - [DEC-17 Lucide icons](specs/decisions/DEC-17-lucide-single-icon-set.md)
 - [DEC-18 Viewport names and pre-adoption versioning](specs/decisions/DEC-18-viewport-names-and-pre-adoption-versioning.md)
+- [DEC-19 Colour themes and signature moments](specs/decisions/DEC-19-colour-themes-and-signature-moments.md)
+- [One DLS parity scorecard](docs/ONE-DLS-PARITY.md)
 
 ## Governance, quality and agents
 - [Governance](specs/08-governance.md) and [Contributing](CONTRIBUTING.md): release types, review, deprecation

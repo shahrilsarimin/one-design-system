@@ -17,7 +17,7 @@ const COLORS = {
 };
 
 /**
- * One DS Button: pill, black primary, white secondary with the elevation/1 ring.
+ * One DS Button: pill, theme-coloured primary (electric by default, black in Mono), white secondary with the elevation/1 ring.
  * Hover and pressed fills come from the .one-button class (state tokens); focus is the global 2 px outline.
  * md, sm and xs are shorter than the iOS and Android touch targets (44 / 48), so .one-hit extends the hit area to --platform-touch-target.
  * Loading shows the .one-spinner ring (the Figma Loading state) while the label keeps its place and stays in the accessible name.

@@ -57,7 +57,7 @@
       "FRAME_FILL",
       "SHAPE_FILL"
     ],
-    "description": "Muted brand band: stone on light, graphite on dark."
+    "description": "Muted brand band: a tint of the theme hue (electric 50 in One; stone in Mono), the theme's darkest step on dark."
   },
   "surface/hover": {
     "light": "neutral.100",
@@ -141,7 +141,7 @@
     "scopes": [
       "TEXT_FILL"
     ],
-    "description": "Inline links: ink colour, underlined."
+    "description": "Inline links in the theme colour (electric in One, ink in Mono), underlined."
   },
   "text/on-action": {
     "light": "role.on-primary",
@@ -159,7 +159,7 @@
     "scopes": [
       "TEXT_FILL"
     ],
-    "description": "Eyebrows and section labels (sentence case, warm grey)."
+    "description": "Eyebrows and section labels in the theme colour (sentence case; warm grey in Mono)."
   },
   "icon/primary": {
     "light": "neutral.1000",
@@ -255,7 +255,7 @@
     "scopes": [
       "STROKE_COLOR"
     ],
-    "description": "Focus ring: 2 px electric blue (600 on light, 400 on dark, 800 in high contrast) with a 2 px gap in the surface colour (CSS outline-offset; in Figma the focus/ring effect). Blue reads as focus on every fill, including the black primary pill."
+    "description": "Focus ring: 2 px electric blue (600 on light, 400 on dark, 800 in high contrast) with a 2 px gap in the surface colour (CSS outline-offset; in Figma the focus/ring effect). Blue reads as focus on every fill; the 2 px surface gap keeps it apart from an electric primary pill."
   },
   "action/primary/bg": {
     "light": "role.primary",
@@ -265,7 +265,7 @@
       "FRAME_FILL",
       "SHAPE_FILL"
     ],
-    "description": "Primary pill: black on light, white on dark. One per view."
+    "description": "Primary pill in the theme colour: electric in One, black in Mono (white on dark). One per view."
   },
   "action/primary/bg-hover": {
     "light": "role.primary-hover",
@@ -525,15 +525,15 @@
     "description": "Error message text."
   },
   "dataviz/categorical/1": {
-    "light": "neutral.1000",
-    "dark": "neutral.0",
-    "high-contrast": "neutral.1000",
+    "light": "role.data",
+    "dark": "role.data",
+    "high-contrast": "role.data",
     "scopes": [
       "FRAME_FILL",
       "SHAPE_FILL",
       "STROKE_COLOR"
     ],
-    "description": "Series 1. The series that matters (ink: black on light, white on dark). v1.0 (DEC-16): ink first, colour only to separate series."
+    "description": "Series 1. The series that matters: the theme hue (electric in One), ink in Mono, Ember, Lilac and Teal. v1.0 (DEC-16): ink first, colour only to separate series."
   },
   "dataviz/categorical/2": {
     "light": "teal.600",

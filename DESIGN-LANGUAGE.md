@@ -1,6 +1,6 @@
-# One Design System v1.8 · Design language
+# One Design System v1.12 · Design language
 
-One is a universal product system. Its visual language has two halves: **calm craft** (warm stone, black pills, airy Geist Light headlines, Inter UI, hairline rings, quiet motion) and **product discipline** (big centred statements, black bands, phone-first product cards, glass chips, a confident 300 ms curve). Business and booking patterns come from **service-business research** (agent dashboards, chat-app-native flows, audit → build → managed pricing, a quiet site-map footer). The One logo (pixel 1) and the Grid pattern stay.
+One is a universal product system. Its visual language has two halves: **calm craft** (warm stone, electric-blue pills, airy Geist Light headlines, Inter UI, hairline rings, quiet motion) and **product discipline** (big centred statements, black bands, phone-first product cards, glass chips, a confident 300 ms curve). Business and booking patterns come from **service-business research** (agent dashboards, chat-app-native flows, audit → build → managed pricing, a quiet site-map footer). The One logo (pixel 1) and the Grid pattern stay.
 
 Values below were set on 22 Nov 2026 (DEC-16).
 
@@ -36,12 +36,32 @@ Rules: never Bold in body (Medium is the heaviest UI weight); headlines are Ligh
 - **Light is the default theme**. Dark (true black) and High contrast are modes, never separate components.
 - App screens: page stone `--color-surface-sunken` `#F5F3F1` with white `--color-surface-raised` cards (`elevation/1` ring). Marketing pages: page white `--color-surface-base` with stone feature tiles. Hover `#F5F3F1`, hover `#F5F3F1` (on stone: `surface/hover-on-sunken` `#EBE8E4`), selected `#EBE8E4`, hairline `#E5E2DD`.
 - Ink is pure black; secondary text `#68635C`, tertiary `#8C867E` (large or decorative only).
-- **Primary action = black pill** (white on dark). Secondary = white pill + `elevation/1` ring. Ghost = text with hover fill.
-- **Accent electric `#0447FF`**: live state (the calendar now line, unread and live dots) and focus. **Focus is blue**: a 2 px electric ring (600 on light, 400 on dark, 800 in high contrast) with a 2 px gap in the surface colour, so it reads on white, stone and the black primary pill alike (`focus/ring` effect in Figma, `outline` + `outline-offset` in CSS). Selection, progress and switches on are black (white on dark). Never decoration and never a second primary button.
-- **Ember and lilac**: only inside the Gradient component (hero visuals, feature media, CTA panels, covers). Since 1.8 the gradient is a mesh: three or four elongated fields (ember/400 `#FC7D5C`, ember/200, lilac/300 `#C9A7FF`, lilac/100 and the base surface) blurred into each other over stone with a fixed grain, in four tones (Dusk, Ember, Lilac, Mist). It never reads as one round orb and never sits behind dense text; electric is not part of it and stays for live state.
+- **Primary action = the theme pill**: electric in the default One theme (white label; on dark the 300 step with an ink label), black in the Mono theme. One per view. Secondary = white pill + `elevation/1` ring. Ghost = text with hover fill. Selected chips, links, eyebrows and chart series 1 take the same theme colour (DEC-19).
+- **Electric `#0447FF` is the brand colour** (DEC-19). Besides the primary pill it marks live state (`action/accent/bg`: the calendar now line, unread and live dots) and focus. **Focus is blue in every theme**: a 2 px electric ring (600 on light, 400 on dark, 800 in high contrast) with a 2 px gap in the surface colour, so it reads on white, stone and an electric or black primary pill alike (`focus/ring` effect in Figma, `outline` + `outline-offset` in CSS). Progress and switches on stay ink (white on dark). Never decoration and never a second primary button.
+- **Ember and lilac**: only inside the Gradient component (hero visuals, feature media, CTA panels, covers). Since 1.8 the gradient is a mesh: three or four elongated fields (ember/400 `#FC7D5C`, ember/200, lilac/300 `#C9A7FF`, lilac/100 and the base surface) blurred into each other over stone with a fixed grain, in four tones (Dusk, Ember, Lilac, Mist). It never reads as one round orb and never sits behind dense text; electric is not part of it. Since 1.12 it may also carry the home hero (balance or revenue card) and an offer or financing summary card, one per screen (see Signature moments).
 - **Images**: designs and Make builds use the black Image placeholder (`media/placeholder/bg`, black in every theme) with a ratio label until real media exists; no stock photos.
 - **Device chrome**: every screen shows where it runs, with its status bar, home indicator, navigation bar, keyboard or browser bar taken from the official Apple kits (Apple-platform mock-ups only) or the Material 3 kit. One does not draw OS chrome.
 - Status: success green `#1FA35B`, warning amber `#F5A524`, error red `#F41A2F`, info sky `#0284C7`. Always icon + word, never colour alone.
+
+### Colour themes (1.12, DEC-19)
+Seven themes live as modes of the Brand collection: **One** (electric, default), **Mono** (the 1.11 black pill), **Ember**, **Lilac**, **Violet**, **Teal** and **Magenta**. A theme changes only the nine brand roles: primary, primary hover and pressed, on-primary, link, focus (always electric), eyebrow (`text/brand`), brand surface and chart series 1 (ink in Ember, Lilac and Teal, whose hues are already categorical series). Warm stone surfaces, type, radii, spacing, motion and components never change, so no theme needs a variant. Set the Brand mode on a page, section or frame in Figma; in CSS put `data-brand="mono|ember|lilac|violet|teal|magenta"` on `html`, a section or a component (`data-brand="one"` restores the default inside another theme). All seven pass WCAG AA in Light, Dark and High contrast (`tokens/contrast-report.md`).
+
+### Signature moments (1.12, DEC-19)
+Every key screen (home or hub, offer or summary, decision or result, success, empty state) carries **exactly one** signature moment above the fold:
+| Moment | Use for | Asset |
+|---|---|---|
+| Gradient hero | Home balance or revenue card, offer or financing summary, onboarding, celebration, covers | Core Gradient (Dusk, Ember, Lilac, Mist) behind or inside a hero card, radius 24 |
+| Glass illustration | Success and completion (check); connect and consent (link) | Brand Illustration/glass/check, /link at 72 px on phones |
+| Grid pattern | Brand moments without a figure: splash, empty states, section headers on marketing pages | Brand Pattern/grid, masked, never behind body text |
+Never two on one screen, never on routine form steps, never behind dense text. Data presence on home screens: at least two non-list modules (a hero figure plus a chart, stat tiles, a progress ring or quick actions) before the first list.
+
+### Glass material (1.12, DEC-19)
+Liquid glass, matching the platform's own material on iOS 26 and later, is for the **floating control layer only**: the Bottom navigation capsule and Tablet rail, the Floating capsule nav (Tone Light), a floating action bar, and chips or controls that sit over photos, video or the Gradient.
+| Material | Fill | Edge | Effect style | Use |
+|---|---|---|---|---|
+| Regular | `color/glass/fill` (white 64% light, ink 56% dark) | 1 px inside `color/glass/edge` | `glass/regular` (Figma Glass: frost 12, refraction 0.7, depth 20, dispersion 0.2, soft shadow) | Navigation and controls floating over content |
+| Clear | `color/glass/fill-clear` (white 16% light, black 24% dark) | 1 px inside `color/glass/edge` | `glass/clear` (frost 2, refraction 0.8, depth 24, dispersion 0.3) | Chips and controls over media and the Gradient |
+Content (cards, lists, sheets, dialogs, tables) stays solid: glass is never a background for reading. High contrast turns glass opaque with a black edge, the reduced-transparency fallback; in CSS `.one-glass` and `.one-glass-clear` use `backdrop-filter` and fall back to `--color-surface-raised` under `prefers-reduced-transparency`.
 
 ### Icon colour
 | Context | Token |
@@ -49,7 +69,7 @@ Rules: never Bold in body (Medium is the heaviest UI weight); headlines are Ligh
 | Default icon, nav, toolbar | `icon/primary` (= text/primary) |
 | Meta rows, inactive tabs, chevrons, input leading icons | `icon/secondary` |
 | Placeholder, decorative | `icon/tertiary` |
-| On the black pill or a filled icon button | `icon/on-action` |
+| On the primary pill or a filled icon button | `icon/on-action` |
 | On inverse bands | `icon/inverse` |
 | Status | `feedback/*/icon` |
 | Disabled | `icon/disabled` |

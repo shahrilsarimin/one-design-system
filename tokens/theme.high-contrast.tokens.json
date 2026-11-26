@@ -1,6 +1,6 @@
 {
   "$extensions": {
-    "one.version": "1.11.0"
+    "one.version": "1.12.0"
   },
   "color": {
     "surface": {
@@ -72,7 +72,7 @@
       "brand": {
         "$type": "color",
         "$value": "{role.surface-brand.high-contrast}",
-        "$description": "Muted brand band: stone on light, graphite on dark.",
+        "$description": "Muted brand band: a tint of the theme hue (electric 50 in One; stone in Mono), the theme's darkest step on dark.",
         "$extensions": {
           "figma": {
             "scopes": [
@@ -186,7 +186,7 @@
       "link": {
         "$type": "color",
         "$value": "{role.link.high-contrast}",
-        "$description": "Inline links: ink colour, underlined.",
+        "$description": "Inline links in the theme colour (electric in One, ink in Mono), underlined.",
         "$extensions": {
           "figma": {
             "scopes": [
@@ -210,7 +210,7 @@
       "brand": {
         "$type": "color",
         "$value": "{role.text-brand.high-contrast}",
-        "$description": "Eyebrows and section labels (sentence case, warm grey).",
+        "$description": "Eyebrows and section labels in the theme colour (sentence case; warm grey in Mono).",
         "$extensions": {
           "figma": {
             "scopes": [
@@ -340,7 +340,7 @@
       "focus": {
         "$type": "color",
         "$value": "{role.focus.high-contrast}",
-        "$description": "Focus ring: 2 px electric blue (600 on light, 400 on dark, 800 in high contrast) with a 2 px gap in the surface colour (CSS outline-offset; in Figma the focus/ring effect). Blue reads as focus on every fill, including the black primary pill.",
+        "$description": "Focus ring: 2 px electric blue (600 on light, 400 on dark, 800 in high contrast) with a 2 px gap in the surface colour (CSS outline-offset; in Figma the focus/ring effect). Blue reads as focus on every fill; the 2 px surface gap keeps it apart from an electric primary pill.",
         "$extensions": {
           "figma": {
             "scopes": [
@@ -355,7 +355,7 @@
         "bg": {
           "$type": "color",
           "$value": "{role.primary.high-contrast}",
-          "$description": "Primary pill: black on light, white on dark. One per view.",
+          "$description": "Primary pill in the theme colour: electric in One, black in Mono (white on dark). One per view.",
           "$extensions": {
             "figma": {
               "scopes": [
@@ -727,8 +727,8 @@
       "categorical": {
         "1": {
           "$type": "color",
-          "$value": "{color.neutral.1000}",
-          "$description": "Series 1. The series that matters (ink: black on light, white on dark). v1.0 (DEC-16): ink first, colour only to separate series.",
+          "$value": "{role.data.high-contrast}",
+          "$description": "Series 1. The series that matters: the theme hue (electric in One), ink in Mono, Ember, Lilac and Teal. v1.0 (DEC-16): ink first, colour only to separate series.",
           "$extensions": {
             "figma": {
               "scopes": [
@@ -1093,6 +1093,46 @@
           "figma": {
             "scopes": [
               "EFFECT_COLOR"
+            ]
+          }
+        }
+      }
+    },
+    "glass": {
+      "fill": {
+        "$type": "color",
+        "$value": "#FFFFFFFF",
+        "$description": "Regular glass tint: the bottom navigation capsule, floating nav and floating controls over content. Pair with the glass/regular effect style. Opaque in High contrast.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "fill-clear": {
+        "$type": "color",
+        "$value": "#FFFFFFFF",
+        "$description": "Clear glass tint for chips and controls over photos, video and the Gradient. Pair with the glass/clear effect style. Opaque in High contrast.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "FRAME_FILL",
+              "SHAPE_FILL"
+            ]
+          }
+        }
+      },
+      "edge": {
+        "$type": "color",
+        "$value": "#000000FF",
+        "$description": "Hairline highlight on the glass edge (1 px inside stroke). Black in High contrast.",
+        "$extensions": {
+          "figma": {
+            "scopes": [
+              "STROKE_COLOR"
             ]
           }
         }

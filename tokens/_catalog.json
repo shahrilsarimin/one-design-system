@@ -5,11 +5,11 @@
    "name": "Button",
    "purpose": "Trigger one action.",
    "anatomy": "pill \u00b7 optional leading/trailing icon (6 gap) \u00b7 label Inter Medium",
-   "variants": "Primary (black pill), Secondary (white + ring), Ghost, Danger \u00b7 Large 48 / Medium 40 / Small 32 / Extra small 28",
+   "variants": "Primary (theme pill: electric in One, black in Mono), Secondary (white + ring), Ghost, Danger \u00b7 Large 48 / Medium 40 / Small 32 / Extra small 28",
    "states": "default, hover, pressed, focus, disabled, loading",
    "tokens": "button/*, elevation/1",
    "do": "One primary per view; verb labels",
-   "dont": "Two black pills side by side"
+   "dont": "Two primary pills side by side"
   },
   {
    "category": "Actions",
@@ -482,7 +482,7 @@
    "states": "closed, open, dragging, invalid hex, disabled",
    "tokens": "field/*, color/dataviz/categorical/*, elevation/2, platform/touch-target",
    "do": "Offer theme presets first; warn below 3:1 contrast",
-   "dont": "Replacing the black primary action with a custom colour"
+   "dont": "Replacing the theme primary action with a custom colour"
   },
   {
    "category": "Inputs",
@@ -516,6 +516,28 @@
    "tokens": "color/surface/*, color/surface/selected, color/action/primary/*, radius/full, Calendar, Button",
    "do": "Show the picked dates in the fields as they are chosen",
    "dont": "A return date before the departure"
+  },
+  {
+   "category": "Inputs",
+   "name": "Password field",
+   "purpose": "Enter or create a password, with a reveal toggle and a strength meter.",
+   "anatomy": "label label/sm \u00b7 44 field radius 12 with a lock icon, the value and a Ghost Small Icon button (eye or eye-off) \u00b7 strength meter: four 4 px segments and a caption in words \u00b7 helper body/sm",
+   "variants": "Hidden, Shown \u00d7 Default, Focus, Filled, Error, Disabled; Show strength off on sign-in",
+   "states": "default, focus, filled, error, disabled",
+   "tokens": "field/*, color/feedback/success|warning|error/icon, color/surface/selected, Icon button, body/md, caption",
+   "do": "Show the rule before typing; say strength in words; allow paste and password managers",
+   "dont": "Masking with no way to reveal; rules shown only after an error; blocking paste"
+  },
+  {
+   "category": "Inputs",
+   "name": "Card input",
+   "purpose": "Take card number, expiry and security code as one group.",
+   "anatomy": "label label/sm \u00b7 number field (44, radius 12) with a generic credit-card icon \u00b7 Expiry and CVC fields side by side, 8 apart, CVC with a help icon \u00b7 helper body/sm",
+   "variants": "one group; Show label, Show helper",
+   "states": "default, focus, filled, error, disabled",
+   "tokens": "field/*, color/feedback/error/text|icon, icon/secondary, body/md, body/sm, label/sm",
+   "do": "Group the number in fours; keep values after an error; say the card is encrypted",
+   "dont": "Network logos; asking for data the provider does not need; clearing the form after an error"
   },
   {
    "category": "Navigation",
@@ -1495,6 +1517,17 @@
    "tokens": "AI label, body/lg, caption, Citation, Message actions, Suggested prompts",
    "do": "Cite sources for every figure; offer Stop while generating",
    "dont": "Wrap AI answers in a bubble on desktop; hide where a number came from"
+  },
+  {
+   "category": "Data display",
+   "name": "Invoice",
+   "purpose": "Show what is owed or paid, and the one thing to do next.",
+   "anatomy": "raised card radius 16, elevation/1 \u00b7 issuer heading/sm and invoice number with a status Badge \u00b7 amount numeric/xl \u00b7 details rows \u00b7 Divider \u00b7 line items with tabular amounts \u00b7 Divider \u00b7 total \u00b7 actions",
+   "variants": "Due, Paid, Overdue \u00d7 Mobile (stacked full-width buttons), Desktop (buttons right); Show line items, Show actions",
+   "states": "due, paid, overdue",
+   "tokens": "color/surface/raised, elevation/1, radius/lg, space/inset/card|lg, space/stack/*, heading/sm, body/sm, caption, numeric/xl|md, Badge, Divider, Button",
+   "do": "Lead with amount and status; keep fees visible as lines; repeat the amount on the Pay button",
+   "dont": "Status by colour alone; a buried due date; two Primary buttons"
   },
   {
    "category": "Feedback & overlays",

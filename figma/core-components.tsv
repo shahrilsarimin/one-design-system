@@ -46,6 +46,8 @@ Inline edit	Inputs	State:Read/Hover/Edit/Saving	Label (text), Value (text), Fiel
 Filter bar	Inputs	Viewport:Desktop/Mobile	Result count (text), Filters (slot)	4c0de6d5e0378bea824cd4c4b47deceb225b6f5b	2
 Date range picker	Inputs	Mode:Date and time/Range/Range and time; Viewport:Desktop/Mobile	Show summary (boolean), Start day (text), End day (text)	b27985888ad88e51509e0140b2475b8a1dc4c884	6
 Wheel picker	Inputs	Type:12-hour/24-hour/Date	Show title (boolean)	534c5f2ad948804cacc9fc44bee904fe8749862d	3
+Password field	Inputs	State:Default/Focus/Filled/Error/Disabled; Visibility:Hidden/Shown	Label (text), Helper (text), Value (text), Show label (boolean), Show helper (boolean), Show strength (boolean)	e9719126279f3c24c2cee99c9f0f8b3593ec10a8	10
+Card input	Inputs	State:Default/Focus/Filled/Error/Disabled	Label (text), Number (text), Expiry (text), CVC (text), Helper (text), Show label (boolean), Show helper (boolean)	82141fe19b69b2de455000ba36675a0473c90f0e	5
 Top navigation	Navigation	Viewport:Mobile/Tablet/Laptop/Desktop	Icon (swap)	fc6223b9bdb1cce9c21ec60ff89e40f6ea2dfbd0	4
 Announcement bar	Navigation	Tone:Dark/Stone	Message (text), Chevron icon (swap), Link label (text)	810a74e78df40c89dd0bc9f2b0d3ae6482d0fe47	2
 Mega menu	Navigation	Type:Columns + feature/Columns	Feature eyebrow (text), Show icon (boolean), Icon (swap), Featured (slot)	e40a0de4d9f95ee257492b5d2520e01134fd9571	2
@@ -135,6 +137,7 @@ Institution card	Data display	-	Holdings (slot), Name (text), Meta (text), Show 
 Message actions	Data display	State:Default/Rated good/Rated bad	Show read aloud (boolean), Show share (boolean)	43fbb0e9075e1743ea3fb3d2e8e370195278e891	3
 Suggested prompts	Data display	-	Title (text), Show title (boolean), Prompts (slot)	f0a6c874989f03fb78851bb018d4fab3309fac3b	1
 AI answer	Data display	State:Complete/Collapsed/Generating	Content (slot), Sources (slot), Answer (text), Meta (text), Show meta (boolean), Show sources (boolean), Show actions (boolean), Show follow-ups (boolean), Status (text)	6c4fe6caa4d45e2260a2f50d345db5e31984aa18	3
+Invoice	Data display	Status:Due/Paid/Overdue; Viewport:Mobile/Desktop	Business (text), Invoice no. (text), Amount (text), Billed to (text), Show line items (boolean), Show actions (boolean)	941660629d151c1bb84fcc78dc4672df81b1d0ce	6
 Alert	Feedback & overlays	Tone:Info/Success/Warning/Error	Show action (boolean), Show close (boolean), Dismiss icon (swap)	c3eb6d1104369f4e54f3865779a04a2ab1d4f027	4
 Banner	Feedback & overlays	Tone:Info/Success/Warning/Error	Show icon (boolean), Show action (boolean), Icon (swap)	8036dd4cfea308919d293d201717a490c096637e	4
 Toast	Feedback & overlays	Type:Success/Error/With undo/Loading	Message (text), Show icon (boolean), Icon (swap)	eeb09e9bffe5fc62f27fe070dcc1ccaf4c911a19	4

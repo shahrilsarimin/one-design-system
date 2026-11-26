@@ -1,6 +1,6 @@
 # DEC-16 · One visual language: calm craft, product discipline
 
-Date: 22 Nov 2026 · Status: Accepted (owner direction, "This is major change") · Supersedes the visual parts of DEC-14 · Amended 25 Nov 2026 (1.10.0): no third-party brand is named anywhere in One
+Date: 22 Nov 2026 · Status: Accepted (owner direction, "This is major change") · Supersedes the visual parts of DEC-14 · Amended 25 Nov 2026 (1.10.0): no third-party brand is named anywhere in One · Amended 26 Nov 2026 (1.12.0, DEC-19): the primary CTA, links, eyebrows and chart series 1 follow the Brand theme (electric by default; the black pill is the Mono theme)
 
 **Decision.** One v1.0 adopts a light-first, editorial product language with two halves: calm craft (warm white and stone surfaces, light display type, quiet black pill actions, hairline rings, slow reveals) and product discipline (numbers as the interface, centred statements, black bands, one dominant thing per screen, a confident 300 ms curve). Service-business patterns (booking dashboard, agent status, footer, motion) come from research into booking and service tools.
 
@@ -18,7 +18,7 @@ Date: 22 Nov 2026 · Status: Accepted (owner direction, "This is major change") 
 
 **Spacing rule.** 4 px base. 8 between items inside one decision (icon to label, label to field), 24 between decisions (field groups, cards), 48–160 between sections by viewport. Full table in DESIGN-LANGUAGE.md.
 
-**Exception (charts).** Data visualisation may use teal, lilac, ember, green, amber and sky (`dataviz/categorical/2-7`) to separate series; ink is always series 1 and electric is never a chart hue. Outside charts, electric means live state and focus and ember/lilac appear only inside the Gradient component (a mesh, never a round orb).
+**Exception (charts).** Data visualisation may use teal, lilac, ember, green, amber and sky (`dataviz/categorical/2-7`) to separate series; series 1 was ink. Since 1.12 (DEC-19) series 1 is the theme hue (electric in One; ink in Mono, Ember, Lilac and Teal), and outside charts electric is the brand colour (primary pill, links, eyebrows, live state, focus). Ember and lilac still appear only inside the Gradient component (a mesh, never a round orb).
 
 **Why.** The owner wants One to feel like a calm, premium product, not a bank template, and to serve 100+ industries rather than only finance. Neutral, typographic systems travel across industries; colour stays scarce.
 

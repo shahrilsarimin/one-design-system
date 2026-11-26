@@ -5,7 +5,7 @@
 // Returns counts and the screens that fail each check. Used by skills/ds-audit-file.
 const BOARDS = ["<board-id>"];
 const MAX_FREE = 200; // px of free space allowed above the footer
-const HUG = new Set(["Badge", "Status pill", "Confidence indicator", "Countdown", "Avatar", "Icon button", "Tag", "Link", "Persona", "Contextual help", "Toast", "Filter chip", "Quick action", "Keypad key"]);
+const HUG = new Set(["Badge", "Status pill", "Confidence indicator", "Countdown", "Avatar", "Icon button", "Tag", "Link", "Persona", "Contextual help", "Toast", "Filter chip", "Quick action", "Keypad key", "Illustration/glass/check", "Illustration/glass/link"]); // glass illustrations are a fixed 72 px signature moment (DEC-19)
 const CHROME_OK = /Top app bar|Bottom navigation|Camera viewfinder|Gradient|Status Bar|Home Indicator/;
 
 figma.skipInvisibleInstanceChildren = true;

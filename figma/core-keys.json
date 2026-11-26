@@ -1,5 +1,5 @@
 {
-  "version": "1.11.0",
+  "version": "1.12.0",
   "note": "Component set keys from DS · 02 Core Components (N3Vi9ZgJbnfcNKDOgpXxJY), generated from figma/core-components.tsv by scripts/catalog.py. Use figma.importComponentSetByKeyAsync(key), then pick a variant by name (see the variants column in the TSV). Icons live in DS · 07 Icons (WljZagDSMq7wZqcpVvWbkz) as icon/<lucide-name>; find them with search_design_system or swap through each component's Icon property.",
   "componentSets": {
     "Button": "f448911d44c37e901f7e4cc044c233040670829a",
@@ -49,6 +49,8 @@
     "Filter bar": "4c0de6d5e0378bea824cd4c4b47deceb225b6f5b",
     "Date range picker": "b27985888ad88e51509e0140b2475b8a1dc4c884",
     "Wheel picker": "534c5f2ad948804cacc9fc44bee904fe8749862d",
+    "Password field": "e9719126279f3c24c2cee99c9f0f8b3593ec10a8",
+    "Card input": "82141fe19b69b2de455000ba36675a0473c90f0e",
     "Top navigation": "fc6223b9bdb1cce9c21ec60ff89e40f6ea2dfbd0",
     "Announcement bar": "810a74e78df40c89dd0bc9f2b0d3ae6482d0fe47",
     "Mega menu": "e40a0de4d9f95ee257492b5d2520e01134fd9571",
@@ -138,6 +140,7 @@
     "Message actions": "43fbb0e9075e1743ea3fb3d2e8e370195278e891",
     "Suggested prompts": "f0a6c874989f03fb78851bb018d4fab3309fac3b",
     "AI answer": "6c4fe6caa4d45e2260a2f50d345db5e31984aa18",
+    "Invoice": "941660629d151c1bb84fcc78dc4672df81b1d0ce",
     "Alert": "c3eb6d1104369f4e54f3865779a04a2ab1d4f027",
     "Banner": "8036dd4cfea308919d293d201717a490c096637e",
     "Toast": "eeb09e9bffe5fc62f27fe070dcc1ccaf4c911a19",

@@ -1,6 +1,6 @@
 {
   "$extensions": {
-    "one.version": "1.11.0"
+    "one.version": "1.12.0"
   },
   "brand": {
     "50": {
@@ -146,43 +146,43 @@
     "primary": {
       "light": {
         "$type": "color",
-        "$value": "{color.neutral.1000}"
+        "$value": "{color.electric.600}"
       },
       "dark": {
         "$type": "color",
-        "$value": "{color.neutral.0}"
+        "$value": "{color.electric.300}"
       },
       "high-contrast": {
         "$type": "color",
-        "$value": "{color.neutral.1000}"
+        "$value": "{color.electric.800}"
       }
     },
     "primary-hover": {
       "light": {
         "$type": "color",
-        "$value": "{color.neutral.800}"
+        "$value": "{color.electric.700}"
       },
       "dark": {
         "$type": "color",
-        "$value": "{color.neutral.200}"
+        "$value": "{color.electric.200}"
       },
       "high-contrast": {
         "$type": "color",
-        "$value": "{color.neutral.900}"
+        "$value": "{color.electric.900}"
       }
     },
     "primary-pressed": {
       "light": {
         "$type": "color",
-        "$value": "{color.neutral.700}"
+        "$value": "{color.electric.800}"
       },
       "dark": {
         "$type": "color",
-        "$value": "{color.neutral.300}"
+        "$value": "{color.electric.100}"
       },
       "high-contrast": {
         "$type": "color",
-        "$value": "{color.neutral.800}"
+        "$value": "{color.electric.950}"
       }
     },
     "on-primary": {
@@ -192,7 +192,7 @@
       },
       "dark": {
         "$type": "color",
-        "$value": "{color.neutral.1000}"
+        "$value": "{color.neutral.950}"
       },
       "high-contrast": {
         "$type": "color",
@@ -202,15 +202,15 @@
     "link": {
       "light": {
         "$type": "color",
-        "$value": "{color.neutral.1000}"
+        "$value": "{color.electric.700}"
       },
       "dark": {
         "$type": "color",
-        "$value": "{color.neutral.0}"
+        "$value": "{color.electric.300}"
       },
       "high-contrast": {
         "$type": "color",
-        "$value": "{color.neutral.1000}"
+        "$value": "{color.electric.800}"
       }
     },
     "focus": {
@@ -230,29 +230,43 @@
     "text-brand": {
       "light": {
         "$type": "color",
-        "$value": "{color.neutral.550}"
+        "$value": "{color.electric.700}"
       },
       "dark": {
         "$type": "color",
-        "$value": "{color.neutral.400}"
+        "$value": "{color.electric.300}"
       },
       "high-contrast": {
         "$type": "color",
-        "$value": "{color.neutral.800}"
+        "$value": "{color.electric.800}"
       }
     },
     "surface-brand": {
       "light": {
         "$type": "color",
-        "$value": "{color.neutral.100}"
+        "$value": "{color.electric.50}"
       },
       "dark": {
         "$type": "color",
-        "$value": "{color.neutral.850}"
+        "$value": "{color.electric.950}"
       },
       "high-contrast": {
         "$type": "color",
         "$value": "{color.neutral.0}"
+      }
+    },
+    "data": {
+      "light": {
+        "$type": "color",
+        "$value": "{color.electric.600}"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "{color.electric.400}"
+      },
+      "high-contrast": {
+        "$type": "color",
+        "$value": "{color.electric.800}"
       }
     }
   },
@@ -300,5 +314,5 @@
       "$description": "App icon Light appearance tile (stone)."
     }
   },
-  "$description": "Master brand. Calm language (warm stone, black pills, Geist Light display, Inter UI) with disciplined product patterns. Pixel 1 mark."
+  "$description": "Default theme. Electric blue is the brand: primary pills, selected chips, links, eyebrows and chart series 1 on warm stone."
 }

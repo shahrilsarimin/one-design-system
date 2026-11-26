@@ -53,7 +53,7 @@ iPhone 17 Pro test (fitness studio app). The "Class capacity meter" is a new com
 
 ## 5. Check your work (before you share)
 
-1. One black pill per view.
+1. One primary pill per view (the theme colour, electric by default).
 2. Headline in Geist Light with the second sentence in text/tertiary (large text only).
 3. Only tokens: no raw hex, px or shadows. In Make output, search for `#` and `px`.
 4. Lucide icons coloured by icon tokens.

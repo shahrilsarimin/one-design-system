@@ -7,7 +7,64 @@
     "expressive": "Geist",
     "radius": 16,
     "control": 9999,
-    "desc": "Master brand. Calm language (warm stone, black pills, Geist Light display, Inter UI) with disciplined product patterns. Pixel 1 mark.",
+    "desc": "Default theme. Electric blue is the brand: primary pills, selected chips, links, eyebrows and chart series 1 on warm stone.",
+    "roles": {
+      "primary": [
+        "electric.600",
+        "electric.300",
+        "electric.800"
+      ],
+      "primary-hover": [
+        "electric.700",
+        "electric.200",
+        "electric.900"
+      ],
+      "primary-pressed": [
+        "electric.800",
+        "electric.100",
+        "electric.950"
+      ],
+      "on-primary": [
+        "neutral.0",
+        "neutral.950",
+        "neutral.0"
+      ],
+      "link": [
+        "electric.700",
+        "electric.300",
+        "electric.800"
+      ],
+      "focus": [
+        "electric.600",
+        "electric.400",
+        "electric.800"
+      ],
+      "text-brand": [
+        "electric.700",
+        "electric.300",
+        "electric.800"
+      ],
+      "surface-brand": [
+        "electric.50",
+        "electric.950",
+        "neutral.0"
+      ],
+      "data": [
+        "electric.600",
+        "electric.400",
+        "electric.800"
+      ]
+    }
+  },
+  "Mono": {
+    "ramp": "neutral",
+    "accent": "electric",
+    "display": "Geist",
+    "body": "Inter",
+    "expressive": "Geist",
+    "radius": 16,
+    "control": 9999,
+    "desc": "The 1.11 look: black pills on warm stone, electric only for live state and focus.",
     "roles": {
       "primary": [
         "neutral.1000",
@@ -48,6 +105,296 @@
         "neutral.100",
         "neutral.850",
         "neutral.0"
+      ],
+      "data": [
+        "neutral.1000",
+        "neutral.0",
+        "neutral.1000"
+      ]
+    }
+  },
+  "Ember": {
+    "ramp": "neutral",
+    "accent": "ember",
+    "display": "Geist",
+    "body": "Inter",
+    "expressive": "Geist",
+    "radius": 16,
+    "control": 9999,
+    "desc": "Warm orange theme from the One gradient. Chart series 1 stays ink because ember is categorical series 4.",
+    "roles": {
+      "primary": [
+        "ember.600",
+        "ember.300",
+        "ember.800"
+      ],
+      "primary-hover": [
+        "ember.700",
+        "ember.200",
+        "ember.900"
+      ],
+      "primary-pressed": [
+        "ember.800",
+        "ember.100",
+        "ember.950"
+      ],
+      "on-primary": [
+        "neutral.0",
+        "neutral.950",
+        "neutral.0"
+      ],
+      "link": [
+        "ember.700",
+        "ember.300",
+        "ember.800"
+      ],
+      "focus": [
+        "electric.600",
+        "electric.400",
+        "electric.800"
+      ],
+      "text-brand": [
+        "ember.700",
+        "ember.300",
+        "ember.800"
+      ],
+      "surface-brand": [
+        "ember.50",
+        "ember.950",
+        "neutral.0"
+      ],
+      "data": [
+        "neutral.1000",
+        "neutral.0",
+        "neutral.1000"
+      ]
+    }
+  },
+  "Lilac": {
+    "ramp": "neutral",
+    "accent": "lilac",
+    "display": "Geist",
+    "body": "Inter",
+    "expressive": "Geist",
+    "radius": 16,
+    "control": 9999,
+    "desc": "Soft purple theme from the One gradient. Chart series 1 stays ink because lilac is categorical series 3.",
+    "roles": {
+      "primary": [
+        "lilac.600",
+        "lilac.300",
+        "lilac.800"
+      ],
+      "primary-hover": [
+        "lilac.700",
+        "lilac.200",
+        "lilac.900"
+      ],
+      "primary-pressed": [
+        "lilac.800",
+        "lilac.100",
+        "lilac.950"
+      ],
+      "on-primary": [
+        "neutral.0",
+        "neutral.950",
+        "neutral.0"
+      ],
+      "link": [
+        "lilac.700",
+        "lilac.300",
+        "lilac.800"
+      ],
+      "focus": [
+        "electric.600",
+        "electric.400",
+        "electric.800"
+      ],
+      "text-brand": [
+        "lilac.700",
+        "lilac.300",
+        "lilac.800"
+      ],
+      "surface-brand": [
+        "lilac.50",
+        "lilac.950",
+        "neutral.0"
+      ],
+      "data": [
+        "neutral.1000",
+        "neutral.0",
+        "neutral.1000"
+      ]
+    }
+  },
+  "Violet": {
+    "ramp": "neutral",
+    "accent": "violet",
+    "display": "Geist",
+    "body": "Inter",
+    "expressive": "Geist",
+    "radius": 16,
+    "control": 9999,
+    "desc": "Vivid purple theme for campaigns and white-label products.",
+    "roles": {
+      "primary": [
+        "violet.600",
+        "violet.300",
+        "violet.800"
+      ],
+      "primary-hover": [
+        "violet.700",
+        "violet.200",
+        "violet.900"
+      ],
+      "primary-pressed": [
+        "violet.800",
+        "violet.100",
+        "violet.950"
+      ],
+      "on-primary": [
+        "neutral.0",
+        "neutral.950",
+        "neutral.0"
+      ],
+      "link": [
+        "violet.700",
+        "violet.300",
+        "violet.800"
+      ],
+      "focus": [
+        "electric.600",
+        "electric.400",
+        "electric.800"
+      ],
+      "text-brand": [
+        "violet.700",
+        "violet.300",
+        "violet.800"
+      ],
+      "surface-brand": [
+        "violet.50",
+        "violet.950",
+        "neutral.0"
+      ],
+      "data": [
+        "violet.600",
+        "violet.400",
+        "violet.800"
+      ]
+    }
+  },
+  "Teal": {
+    "ramp": "neutral",
+    "accent": "teal",
+    "display": "Geist",
+    "body": "Inter",
+    "expressive": "Geist",
+    "radius": 16,
+    "control": 9999,
+    "desc": "Green-blue theme for calm, money-in products. Chart series 1 stays ink because teal is categorical series 2.",
+    "roles": {
+      "primary": [
+        "teal.600",
+        "teal.300",
+        "teal.800"
+      ],
+      "primary-hover": [
+        "teal.700",
+        "teal.200",
+        "teal.900"
+      ],
+      "primary-pressed": [
+        "teal.800",
+        "teal.100",
+        "teal.950"
+      ],
+      "on-primary": [
+        "neutral.0",
+        "neutral.950",
+        "neutral.0"
+      ],
+      "link": [
+        "teal.700",
+        "teal.300",
+        "teal.800"
+      ],
+      "focus": [
+        "electric.600",
+        "electric.400",
+        "electric.800"
+      ],
+      "text-brand": [
+        "teal.700",
+        "teal.300",
+        "teal.800"
+      ],
+      "surface-brand": [
+        "teal.50",
+        "teal.950",
+        "neutral.0"
+      ],
+      "data": [
+        "neutral.1000",
+        "neutral.0",
+        "neutral.1000"
+      ]
+    }
+  },
+  "Magenta": {
+    "ramp": "neutral",
+    "accent": "magenta",
+    "display": "Geist",
+    "body": "Inter",
+    "expressive": "Geist",
+    "radius": 16,
+    "control": 9999,
+    "desc": "Pink theme for consumer and lifestyle products.",
+    "roles": {
+      "primary": [
+        "magenta.600",
+        "magenta.300",
+        "magenta.800"
+      ],
+      "primary-hover": [
+        "magenta.700",
+        "magenta.200",
+        "magenta.900"
+      ],
+      "primary-pressed": [
+        "magenta.800",
+        "magenta.100",
+        "magenta.950"
+      ],
+      "on-primary": [
+        "neutral.0",
+        "neutral.950",
+        "neutral.0"
+      ],
+      "link": [
+        "magenta.700",
+        "magenta.300",
+        "magenta.800"
+      ],
+      "focus": [
+        "electric.600",
+        "electric.400",
+        "electric.800"
+      ],
+      "text-brand": [
+        "magenta.700",
+        "magenta.300",
+        "magenta.800"
+      ],
+      "surface-brand": [
+        "magenta.50",
+        "magenta.950",
+        "neutral.0"
+      ],
+      "data": [
+        "magenta.600",
+        "magenta.400",
+        "magenta.800"
       ]
     }
   }

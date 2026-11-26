@@ -1,0 +1,318 @@
+{
+  "$extensions": {
+    "one.version": "1.12.0"
+  },
+  "brand": {
+    "50": {
+      "$type": "color",
+      "$value": "{color.neutral.50}"
+    },
+    "100": {
+      "$type": "color",
+      "$value": "{color.neutral.100}"
+    },
+    "200": {
+      "$type": "color",
+      "$value": "{color.neutral.200}"
+    },
+    "300": {
+      "$type": "color",
+      "$value": "{color.neutral.300}"
+    },
+    "400": {
+      "$type": "color",
+      "$value": "{color.neutral.400}"
+    },
+    "500": {
+      "$type": "color",
+      "$value": "{color.neutral.500}"
+    },
+    "600": {
+      "$type": "color",
+      "$value": "{color.neutral.600}"
+    },
+    "700": {
+      "$type": "color",
+      "$value": "{color.neutral.700}"
+    },
+    "800": {
+      "$type": "color",
+      "$value": "{color.neutral.800}"
+    },
+    "900": {
+      "$type": "color",
+      "$value": "{color.neutral.900}"
+    },
+    "950": {
+      "$type": "color",
+      "$value": "{color.neutral.950}"
+    }
+  },
+  "accent": {
+    "50": {
+      "$type": "color",
+      "$value": "{color.teal.50}"
+    },
+    "100": {
+      "$type": "color",
+      "$value": "{color.teal.100}"
+    },
+    "200": {
+      "$type": "color",
+      "$value": "{color.teal.200}"
+    },
+    "300": {
+      "$type": "color",
+      "$value": "{color.teal.300}"
+    },
+    "400": {
+      "$type": "color",
+      "$value": "{color.teal.400}"
+    },
+    "500": {
+      "$type": "color",
+      "$value": "{color.teal.500}"
+    },
+    "600": {
+      "$type": "color",
+      "$value": "{color.teal.600}"
+    },
+    "700": {
+      "$type": "color",
+      "$value": "{color.teal.700}"
+    },
+    "800": {
+      "$type": "color",
+      "$value": "{color.teal.800}"
+    },
+    "900": {
+      "$type": "color",
+      "$value": "{color.teal.900}"
+    },
+    "950": {
+      "$type": "color",
+      "$value": "{color.teal.950}"
+    }
+  },
+  "font": {
+    "display": {
+      "$type": "fontFamily",
+      "$value": [
+        "Geist",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "body": {
+      "$type": "fontFamily",
+      "$value": [
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ]
+    },
+    "expressive": {
+      "$type": "fontFamily",
+      "$value": [
+        "Geist",
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$description": "Expressive level only: campaigns, posters, merch."
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": [
+        "Geist Mono",
+        "ui-monospace",
+        "monospace"
+      ]
+    }
+  },
+  "radius": {
+    "personality": {
+      "$type": "dimension",
+      "$value": "16px",
+      "$description": "Brand corner personality for cards and hero surfaces"
+    },
+    "control": {
+      "$type": "dimension",
+      "$value": "9999px",
+      "$description": "Button and chip radius. One uses pills."
+    }
+  },
+  "role": {
+    "primary": {
+      "light": {
+        "$type": "color",
+        "$value": "{color.teal.600}"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "{color.teal.300}"
+      },
+      "high-contrast": {
+        "$type": "color",
+        "$value": "{color.teal.800}"
+      }
+    },
+    "primary-hover": {
+      "light": {
+        "$type": "color",
+        "$value": "{color.teal.700}"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "{color.teal.200}"
+      },
+      "high-contrast": {
+        "$type": "color",
+        "$value": "{color.teal.900}"
+      }
+    },
+    "primary-pressed": {
+      "light": {
+        "$type": "color",
+        "$value": "{color.teal.800}"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "{color.teal.100}"
+      },
+      "high-contrast": {
+        "$type": "color",
+        "$value": "{color.teal.950}"
+      }
+    },
+    "on-primary": {
+      "light": {
+        "$type": "color",
+        "$value": "{color.neutral.0}"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "{color.neutral.950}"
+      },
+      "high-contrast": {
+        "$type": "color",
+        "$value": "{color.neutral.0}"
+      }
+    },
+    "link": {
+      "light": {
+        "$type": "color",
+        "$value": "{color.teal.700}"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "{color.teal.300}"
+      },
+      "high-contrast": {
+        "$type": "color",
+        "$value": "{color.teal.800}"
+      }
+    },
+    "focus": {
+      "light": {
+        "$type": "color",
+        "$value": "{color.electric.600}"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "{color.electric.400}"
+      },
+      "high-contrast": {
+        "$type": "color",
+        "$value": "{color.electric.800}"
+      }
+    },
+    "text-brand": {
+      "light": {
+        "$type": "color",
+        "$value": "{color.teal.700}"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "{color.teal.300}"
+      },
+      "high-contrast": {
+        "$type": "color",
+        "$value": "{color.teal.800}"
+      }
+    },
+    "surface-brand": {
+      "light": {
+        "$type": "color",
+        "$value": "{color.teal.50}"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "{color.teal.950}"
+      },
+      "high-contrast": {
+        "$type": "color",
+        "$value": "{color.neutral.0}"
+      }
+    },
+    "data": {
+      "light": {
+        "$type": "color",
+        "$value": "{color.neutral.1000}"
+      },
+      "dark": {
+        "$type": "color",
+        "$value": "{color.neutral.0}"
+      },
+      "high-contrast": {
+        "$type": "color",
+        "$value": "{color.neutral.1000}"
+      }
+    }
+  },
+  "gradient": {
+    "ember": {
+      "$type": "color",
+      "$value": "{color.ember.400}",
+      "$description": "Gradient stop for decorative brand art (glows, hero visuals). Never for text or UI state."
+    },
+    "ember-soft": {
+      "$type": "color",
+      "$value": "{color.ember.200}",
+      "$description": "Gradient stop for decorative brand art (glows, hero visuals). Never for text or UI state."
+    },
+    "lilac": {
+      "$type": "color",
+      "$value": "{color.lilac.300}",
+      "$description": "Gradient stop for decorative brand art (glows, hero visuals). Never for text or UI state."
+    },
+    "lilac-soft": {
+      "$type": "color",
+      "$value": "{color.lilac.100}",
+      "$description": "Gradient stop for decorative brand art (glows, hero visuals). Never for text or UI state."
+    },
+    "stone": {
+      "$type": "color",
+      "$value": "{color.neutral.100}",
+      "$description": "Gradient stop for decorative brand art (glows, hero visuals). Never for text or UI state."
+    },
+    "white": {
+      "$type": "color",
+      "$value": "{color.neutral.50}",
+      "$description": "Gradient stop for decorative brand art (glows, hero visuals). Never for text or UI state."
+    }
+  },
+  "app-icon": {
+    "tile": {
+      "$type": "color",
+      "$value": "{color.neutral.950}",
+      "$description": "App icon Default and Tinted tile (neutral 950, never themed)."
+    },
+    "tile-light": {
+      "$type": "color",
+      "$value": "{color.neutral.100}",
+      "$description": "App icon Light appearance tile (stone)."
+    }
+  },
+  "$description": "Green-blue theme for calm, money-in products. Chart series 1 stays ink because teal is categorical series 2."
+}

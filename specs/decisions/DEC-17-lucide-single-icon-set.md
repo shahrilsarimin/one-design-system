@@ -1,13 +1,13 @@
 # DEC-17 · Lucide is the single icon set
 
-Date: 22 Nov 2026 · Status: Accepted · Supersedes DEC-14's Vuesax icon choice
+Date: 22 Nov 2026 · Status: Accepted · Supersedes DEC-14's Vuesax icon choice · Amended 26 Nov 2026 (1.12.0, DEC-19): the library carries the full Lucide set, 2,124 icons (the One set stays the starter page; 1,883 more on "Lucide · full set A to Z")
 
 **Decision.** One uses Lucide (ISC licence) as its only icon family. The Icons library ships 239 curated Lucide
 icons on the "Lucide (One set)" page: 24 px grid, 1.5 px stroke, round caps and joins, every stroke bound to
 `color/icon/primary`. Vuesax and the earlier Lucide fallback pages move to Deprecated as "Legacy ·".
 
 **Colour rule.** Icons never carry a raw colour. Default `icon/primary`; override per instance with
-`icon/secondary`, `icon/tertiary`, `icon/on-action` (on black pills), `icon/inverse`, `icon/disabled`, or
+`icon/secondary`, `icon/tertiary`, `icon/on-action` (on primary pills), `icon/inverse`, `icon/disabled`, or
 `feedback/{success,warning,error,info}/icon`. Every icon stroke is bound to a variable, so no icon ships without a colour binding.
 
 **Sizes.** 16 (inline, badges), 20 (buttons, inputs, rows), 24 (navigation, empty states). Scale the instance.
