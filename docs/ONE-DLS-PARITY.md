@@ -1,4 +1,4 @@
-# Parity with the reference UI kit (1.12.0, 26 Nov 2026)
+# Parity with the reference UI kit (1.12.0, 27 Nov 2026)
 
 The owner asked for One to match or beat a widely sold, re-themable Figma UI kit ("One DLS" in conversation; vendor and product names withheld, DEC-16) on quality and quantity. This file is the evidence: what the kit offers, what One had, what 1.12 added, and where One is ahead. One builds its own version of everything in the One language; nothing is copied from the kit.
 
@@ -8,12 +8,12 @@ The kit's identity comes from breadth, desktop dashboard density, six primary co
 
 | Dimension | Reference kit | One 1.11 | One 1.12 | Verdict |
 |---|---|---|---|---|
-| Component sets | 86 component tiles | 224 sets, 1,000 variants | **227 sets, 1,021 variants** | One ahead (2.6×) |
+| Component sets | 86 component tiles | 224 sets, 1,000 variants | **241 components (237 sets, 1,085 variants)** | One ahead (2.8×) |
 | Form inputs | 18 form tiles incl. card input, AI input, OTP, counter, file | 38 input sets, no card input, no password field | **41 input sets** (+ Password field, Card input) | One ahead |
 | Invoice | Invoice template | none | **Invoice** component (Due, Paid, Overdue × Mobile, Desktop) + Golden screen | Parity, One adds receipt and overdue states |
 | Charts and data cards | chart cards, chart metrics | 24 chart sets, Stat tile, Revenue hero, Progress ring, Gauge | same, plus the data-presence rule for home screens | One ahead |
-| Colour themes | 6 (neutral, blue, pink, emerald, purple, orange) | 1 | **7 Brand modes**: One (electric), Mono, Ember, Lilac, Violet, Teal, Magenta | One ahead (7 vs 6), all AA in 3 modes |
-| Brand colour reach | saturated primary on buttons, active nav, charts | electric only for focus and live state | **electric on the primary pill, selected chips, links, eyebrows, chart series 1** | Parity |
+| Colour themes | 6 (neutral, blue, pink, emerald, purple, orange) | 1 | **7 Brand modes**: One (black pill, default), Electric, Ember, Lilac, Violet, Teal, Magenta | One ahead (7 vs 6), all AA in 3 modes |
+| Brand colour reach | saturated primary on buttons, active nav, charts | electric only for focus and live state | black pill stays the default (owner decision, 27 Nov 2026); the **Electric** theme puts electric on the primary pill, selected chips, links, eyebrows and chart series 1 for products that want it | Parity by choice: colour is one Brand mode away |
 | Light and dark | every template in both | Light, Dark, High contrast modes; Modes page | + **Light & dark pairs page** in Golden, dark twins in the study-financing concept | One ahead (adds high contrast) |
 | Premade screens | 10 types (dashboard, 3 AI, sign in, calendar, settings, invoice, code, profile) | 38 Golden screens, no sign in, invoice or developer screen | **42 Golden screens** (+ Sign in, Invoice, Card checkout, Developer settings) | One ahead |
 | Icons | 11 sets (outline UI, Lucide, Material, brands, payment, crypto, emoji, flags, social, logotypes, AI) | 241 Lucide + 272 flags | **2,124 Lucide** (the full set, tagged for search) + 272 flags | One ahead on UI icons and flags; brand, payment, social and crypto logos stay out by policy (DEC-16) |
@@ -90,7 +90,69 @@ The kit's identity comes from breadth, desktop dashboard density, six primary co
 | Profile | iOS · Owner / 07 Profile · Settings |
 | (none) | iOS · Customer / 11 Checkout · Card (new) |
 
-Every one of them also appears as a Light and Dark pair on the Golden page "Light & dark pairs · colour themes" (12 pairs in all), and Checkout · Card appears once per colour theme (One, Mono, Ember, Lilac, Violet, Teal, Magenta).
+Every one of them also appears as a Light and Dark pair on the Golden page "Light & dark pairs · colour themes" (12 pairs in all), and Checkout · Card appears once per colour theme (One, Electric, Ember, Lilac, Violet, Teal, Magenta).
+
+## Page-by-page study (27 Nov 2026)
+
+Every page of the reference file was opened and every component set on it listed (89 component pages, 11 dashboard pages, 7 playground pages; icon and logo pages counted but not mapped one by one). **New** marks the 14 sets added in Core 1.22.0.
+
+| Reference page | Its sets | One version |
+|---|---|---|
+| Accordion | groups 1 to 5, items 1 to 3 | Accordion |
+| Action panel | action list card, action list, action panel | **Action panel** (List, Grid) |
+| Activity | feed, content, form, icon, footer | Timeline (Activity), Comment, Mention input |
+| Alerts | default, with buttons, list with buttons | Alert, Banner |
+| Avatars | text, image, group, logo, profile, verify icon | Avatar, Avatar group, Persona, **Profile card** (verified mark) |
+| Badges | default, square, icon × rounded, pill | Badge, Tag, Status pill |
+| Banners | banner | Banner, Announcement bar |
+| Breadcrumbs | item, arrow, group | Breadcrumbs |
+| Button | primary, black, white, dark, outline, ghost, danger, success, warning, soft versions | Button (Primary, Secondary, Ghost, Danger); success, warning and soft fills stay out (one primary per view, status colours are for feedback) |
+| Buttons group | rounded, pill | Button group, Segmented control |
+| Calendar | month and week blocks, head, date, cells, event | Calendar (Week, Month), Booking slot grid |
+| Cards: content | file list, company card, user card, file card | **Profile card** (Person, Company), **File card** (Tile, Row, List) |
+| Carousel | carousel, dots | Carousel, Page control |
+| Cells (tables) | 34 cell types (text, buttons, icons, count, tab, input, badges, logo, chart, progress, switch, radio, checkbox, image, social, brand, crypto, country, payment, avatar) | **Table cell** (12 types), Data table; brand, crypto and payment logo cells stay out |
+| Charts, charts (white), chart components | line, area, step, column 1 to 6, bar, double, stacked, negative, candle, pie, donut, progress, half progress, map, legend, amount | Line chart, Area chart, Bar chart, Stacked bar chart, Waterfall (negative values), Candlestick, Donut (Full, Half), Gauge, Map, Chart legend, Chart header, Stat tile |
+| Chart cards | 31 chart cards | the chart components above (each is a card with Chart header) |
+| Chart metrics | metric, colour metric, metric with line, area, column, steps, progress, pie, map | **Metric card** (None, Sparkline, Columns, Progress, Ring, Steps), Stat tile, Revenue hero |
+| Code snippet | code snippet | Code block |
+| Colour picker, Forms: colour | picker, swatches | Colour picker, Colour swatch picker |
+| Command key, command menus | key, key group, 11 menus (users, country, payment, icons, controls) | Kbd, Command palette |
+| Date picker | single, range, double, mobile | Date picker, Date range picker |
+| Dialog, Modal, Popups | popup, horizontal popup, 12 modals (welcome, date range, PIN, two-factor, files, switchers, radio list, form, payment) | Dialog (Confirm, Destructive, Form), Bottom sheet, Drawer; modal contents are Dialog plus OTP input, Option card, File upload, Card input |
+| Divider | horizontal, vertical | Divider |
+| Dropdown | items, menus, head and footer, dividers | Menu |
+| Empty states | empty states | Empty state, Result, System states template |
+| Forms: inputs (base, pro, custom) | default, icons, select, pill and rounded, black and white | Text field, Select, Search field (dark surfaces through the Theme mode) |
+| Forms: double inputs, input groups | horizontal and vertical pairs, left, right and double addons | **Input group** (Prefix, Suffix, Both, Pair horizontal, Pair vertical) |
+| Forms: radio, checkbox, switcher | plain, text, card, text card | Radio, Checkbox, Switch, Option card, Consent row |
+| Forms: text area, editors | text area, editor, footer | Text area, Rich text editor, Prompt composer |
+| Forms: payment card, mail, OTP | payment card input, add mail input, OTP | Card input, Multi-select tags, OTP input |
+| Forms: AI | chat form, mini form, create form, attachment | Prompt composer, Suggested prompts, AI answer, File item |
+| Forms: file input, file upload, add avatar | file input, upload forms, file item, add avatar | **File field**, File upload, File item, **Avatar upload** |
+| Forms: counter | counter input, counter button | Stepper |
+| Loader, Progress | loader; line, circular, half circle, percent, dots | Loader, Spinner, Progress bar, Progress ring, Gauge, Page control |
+| List, Links | list card, list, item; link | List item, Card, Link |
+| Messages | message, content, add message, reactions | Chat message, Message actions, Prompt composer, **Reactions** |
+| Misc | dark mode toggle, upload, close, scroll, map | **Theme toggle**, File upload, Icon button, Map; scrollbars come from the platform |
+| Mockups | browser, iPhone, iPad | official Apple and Material 3 kits (DEC-16) |
+| Navbars, navbar menus | 2 navbars, 3 menus, 7 menu groups | Top navigation, Mega menu, Nav item |
+| Navigate head | 19 page heads | Page header, Top app bar, Section header |
+| Notifications | 5 notification panels | **Notification panel**, Notification item, Inbox template |
+| Pagination, footers | 3 paginations, footer | Pagination, Footer |
+| Player | audio, video | Audio player, Video player |
+| Popover, Tooltip | popover; tooltip, dot | Popover, Tooltip, Coachmark |
+| Profile | user, company, with image | **Profile card**, Profile header, Profile template |
+| QR code | QR code | Code display (QR), QR code |
+| Sidebar components, sidebars | 22 sidebar parts (incl. file storage), 9 sidebars | Sidebar, Nav item, Navigation rail, **Usage meter** (storage) |
+| Sign in, sign up, password, activation | sign in 1 and 2, sign up 1 and 2, forgot password, new password, check email, reset done, two-factor, activation | **Auth card** (seven steps), Auth screen |
+| Slider | slider, percent, runner | Slider (Value, or From and To, from the Properties panel since 1.21.0) |
+| Status, Steps | status; 5 step groups, dots | Status pill, Agent status, Stepper (wizard), Status timeline |
+| Tabs, tabs switch | card, rounded, icon, pill tabs; 24 switcher groups | Tabs (Underline, Pill), Segmented control |
+| Tasks | task card, task list, new task, description | Kanban card, Kanban board, **Task item** |
+| Toasts | toast | Toast |
+| Icons (11 sets), logotypes | Material, Lucide, outline, brands, payment, emoji, crypto, AI, flags, social, logotypes | Lucide (2,124) and Flags (272); brand, payment, crypto, social and logotype marks stay out (DEC-16) |
+| Dashboards (main, AI, users, tasks, sign in, calendar, settings, invoice, 404, code, profile) | 11 dashboard pages, Light and Dark | Golden Screens (42) and the Light & dark pairs page; 404 is Result (Not found); task board is Kanban board |
 
 ## Left out on purpose
 

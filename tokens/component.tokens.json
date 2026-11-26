@@ -8,7 +8,7 @@
       "bg": {
         "$type": "color",
         "$value": "{color.action.primary.bg}",
-        "$description": "Primary pill fill: the theme colour (electric in One, black in Mono)."
+        "$description": "Primary pill fill: the theme colour (black in One, electric in Electric)."
       },
       "label": {
         "$type": "color",
@@ -237,7 +237,7 @@
     "bg-selected": {
       "$type": "color",
       "$value": "{color.action.primary.bg}",
-      "$description": "Selected chip: the theme colour (electric in One, black in Mono)."
+      "$description": "Selected chip: the theme colour (black in One, electric in Electric)."
     },
     "label-selected": {
       "$type": "color",

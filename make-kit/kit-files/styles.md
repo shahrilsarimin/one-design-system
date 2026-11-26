@@ -15,7 +15,7 @@ Type classes (read from the stylesheet): `.expressive-xl`, `.display-xl`, `.disp
   --color-surface-sunken: #F5F3F1;
   --color-surface-overlay: #FFFFFF;
   --color-surface-inverse: #000000;
-  --color-surface-brand: #F3F7FF;
+  --color-surface-brand: #F5F3F1;
   --color-surface-hover: #F5F3F1;
   --color-surface-selected: #EBE8E4;
   --color-surface-hover-on-sunken: #EBE8E4;
@@ -24,9 +24,9 @@ Type classes (read from the stylesheet): `.expressive-xl`, `.display-xl`, `.disp
   --color-text-tertiary: #8C867E;
   --color-text-disabled: #A59F97;
   --color-text-inverse: #FFFFFF;
-  --color-text-link: #0C44DA;
+  --color-text-link: #000000;
   --color-text-on-action: #FFFFFF;
-  --color-text-brand: #0C44DA;
+  --color-text-brand: #68635C;
   --color-icon-primary: #000000;
   --color-icon-secondary: #68635C;
   --color-icon-tertiary: #8C867E;
@@ -37,9 +37,9 @@ Type classes (read from the stylesheet): `.expressive-xl`, `.display-xl`, `.disp
   --color-border-subtle: #EBE8E4;
   --color-border-strong: #8C867E;
   --color-border-focus: #0447FF;
-  --color-action-primary-bg: #0447FF;
-  --color-action-primary-bg-hover: #0C44DA;
-  --color-action-primary-bg-pressed: #0836AF;
+  --color-action-primary-bg: #000000;
+  --color-action-primary-bg-hover: #1F1F1F;
+  --color-action-primary-bg-pressed: #44403B;
   --color-action-secondary-bg: #FFFFFF;
   --color-action-secondary-text: #000000;
   --color-action-secondary-bg-hover: #F5F3F1;
@@ -65,7 +65,7 @@ Type classes (read from the stylesheet): `.expressive-xl`, `.display-xl`, `.disp
   --color-feedback-error-border: #D20523;
   --color-feedback-error-icon: #AC051B;
   --color-feedback-error-text: #8A0414;
-  --color-dataviz-categorical-1: #0447FF;
+  --color-dataviz-categorical-1: #000000;
   --color-dataviz-categorical-2: #0D8080;
   --color-dataviz-categorical-3: #7D5DAA;
   --color-dataviz-categorical-4: #FF4704;
@@ -105,7 +105,7 @@ Type classes (read from the stylesheet): `.expressive-xl`, `.display-xl`, `.disp
   --color-surface-sunken: #1F1F1F;
   --color-surface-overlay: #1F1F1F;
   --color-surface-inverse: #FFFFFF;
-  --color-surface-brand: #011458;
+  --color-surface-brand: #191C1F;
   --color-surface-hover: #1F1F1F;
   --color-surface-selected: #2E2B28;
   --color-surface-hover-on-sunken: #2E2B28;
@@ -114,22 +114,22 @@ Type classes (read from the stylesheet): `.expressive-xl`, `.display-xl`, `.disp
   --color-text-tertiary: #777169;
   --color-text-disabled: #57534E;
   --color-text-inverse: #000000;
-  --color-text-link: #A5C2FE;
-  --color-text-on-action: #0B0B0B;
-  --color-text-brand: #A5C2FE;
+  --color-text-link: #FFFFFF;
+  --color-text-on-action: #000000;
+  --color-text-brand: #A59F97;
   --color-icon-primary: #FFFFFF;
   --color-icon-secondary: #A59F97;
   --color-icon-tertiary: #777169;
-  --color-icon-on-action: #0B0B0B;
+  --color-icon-on-action: #000000;
   --color-icon-inverse: #000000;
   --color-icon-disabled: #57534E;
   --color-border-default: #2E2B28;
   --color-border-subtle: #1F1F1F;
   --color-border-strong: #777169;
   --color-border-focus: #7BA6FD;
-  --color-action-primary-bg: #A5C2FE;
-  --color-action-primary-bg-hover: #CADBFE;
-  --color-action-primary-bg-pressed: #E4EDFE;
+  --color-action-primary-bg: #FFFFFF;
+  --color-action-primary-bg-hover: #EBE8E4;
+  --color-action-primary-bg-pressed: #E5E2DD;
   --color-action-secondary-bg: #191C1F;
   --color-action-secondary-text: #FFFFFF;
   --color-action-secondary-bg-hover: #1F1F1F;
@@ -155,7 +155,7 @@ Type classes (read from the stylesheet): `.expressive-xl`, `.display-xl`, `.disp
   --color-feedback-error-border: #FE7971;
   --color-feedback-error-icon: #FEA9A1;
   --color-feedback-error-text: #FFCDC8;
-  --color-dataviz-categorical-1: #7BA6FD;
+  --color-dataviz-categorical-1: #FFFFFF;
   --color-dataviz-categorical-2: #81D3D2;
   --color-dataviz-categorical-3: #C9A7FF;
   --color-dataviz-categorical-4: #FC7D5C;
@@ -204,9 +204,9 @@ Type classes (read from the stylesheet): `.expressive-xl`, `.display-xl`, `.disp
   --color-text-tertiary: #44403B;
   --color-text-disabled: #777169;
   --color-text-inverse: #FFFFFF;
-  --color-text-link: #0836AF;
+  --color-text-link: #000000;
   --color-text-on-action: #FFFFFF;
-  --color-text-brand: #0836AF;
+  --color-text-brand: #1F1F1F;
   --color-icon-primary: #000000;
   --color-icon-secondary: #1F1F1F;
   --color-icon-tertiary: #44403B;
@@ -217,9 +217,9 @@ Type classes (read from the stylesheet): `.expressive-xl`, `.display-xl`, `.disp
   --color-border-subtle: #E5E2DD;
   --color-border-strong: #141414;
   --color-border-focus: #0836AF;
-  --color-action-primary-bg: #0836AF;
-  --color-action-primary-bg-hover: #022384;
-  --color-action-primary-bg-pressed: #011458;
+  --color-action-primary-bg: #000000;
+  --color-action-primary-bg-hover: #141414;
+  --color-action-primary-bg-pressed: #1F1F1F;
   --color-action-secondary-bg: #FFFFFF;
   --color-action-secondary-text: #000000;
   --color-action-secondary-bg-hover: #F5F3F1;
@@ -245,7 +245,7 @@ Type classes (read from the stylesheet): `.expressive-xl`, `.display-xl`, `.disp
   --color-feedback-error-border: #8A0414;
   --color-feedback-error-icon: #8A0414;
   --color-feedback-error-text: #65020C;
-  --color-dataviz-categorical-1: #0836AF;
+  --color-dataviz-categorical-1: #000000;
   --color-dataviz-categorical-2: #005353;
   --color-dataviz-categorical-3: #513A71;
   --color-dataviz-categorical-4: #A02C07;
@@ -278,45 +278,45 @@ Type classes (read from the stylesheet): `.expressive-xl`, `.display-xl`, `.disp
   --color-glass-edge: #000000;
 }
 
-/* Colour themes: add data-brand="mono|ember|lilac|violet|teal|magenta" to html, a section or a component. */
+/* Colour themes: add data-brand="electric|ember|lilac|violet|teal|magenta" to html, a section or a component. */
 
-[data-brand="mono"] {
-  --color-surface-brand: #F5F3F1;
-  --color-text-link: #000000;
+[data-brand="electric"] {
+  --color-surface-brand: #F3F7FF;
+  --color-text-link: #0C44DA;
   --color-text-on-action: #FFFFFF;
-  --color-text-brand: #68635C;
+  --color-text-brand: #0C44DA;
   --color-icon-on-action: #FFFFFF;
   --color-border-focus: #0447FF;
-  --color-action-primary-bg: #000000;
-  --color-action-primary-bg-hover: #1F1F1F;
-  --color-action-primary-bg-pressed: #44403B;
-  --color-dataviz-categorical-1: #000000;
+  --color-action-primary-bg: #0447FF;
+  --color-action-primary-bg-hover: #0C44DA;
+  --color-action-primary-bg-pressed: #0836AF;
+  --color-dataviz-categorical-1: #0447FF;
 }
 
-[data-brand="mono"][data-theme="dark"], [data-theme="dark"] [data-brand="mono"], [data-brand="mono"] [data-theme="dark"] {
-  --color-surface-brand: #191C1F;
-  --color-text-link: #FFFFFF;
-  --color-text-on-action: #000000;
-  --color-text-brand: #A59F97;
-  --color-icon-on-action: #000000;
+[data-brand="electric"][data-theme="dark"], [data-theme="dark"] [data-brand="electric"], [data-brand="electric"] [data-theme="dark"] {
+  --color-surface-brand: #011458;
+  --color-text-link: #A5C2FE;
+  --color-text-on-action: #0B0B0B;
+  --color-text-brand: #A5C2FE;
+  --color-icon-on-action: #0B0B0B;
   --color-border-focus: #7BA6FD;
-  --color-action-primary-bg: #FFFFFF;
-  --color-action-primary-bg-hover: #EBE8E4;
-  --color-action-primary-bg-pressed: #E5E2DD;
-  --color-dataviz-categorical-1: #FFFFFF;
+  --color-action-primary-bg: #A5C2FE;
+  --color-action-primary-bg-hover: #CADBFE;
+  --color-action-primary-bg-pressed: #E4EDFE;
+  --color-dataviz-categorical-1: #7BA6FD;
 }
 
-[data-brand="mono"][data-theme="high-contrast"], [data-theme="high-contrast"] [data-brand="mono"], [data-brand="mono"] [data-theme="high-contrast"] {
+[data-brand="electric"][data-theme="high-contrast"], [data-theme="high-contrast"] [data-brand="electric"], [data-brand="electric"] [data-theme="high-contrast"] {
   --color-surface-brand: #FFFFFF;
-  --color-text-link: #000000;
+  --color-text-link: #0836AF;
   --color-text-on-action: #FFFFFF;
-  --color-text-brand: #1F1F1F;
+  --color-text-brand: #0836AF;
   --color-icon-on-action: #FFFFFF;
   --color-border-focus: #0836AF;
-  --color-action-primary-bg: #000000;
-  --color-action-primary-bg-hover: #141414;
-  --color-action-primary-bg-pressed: #1F1F1F;
-  --color-dataviz-categorical-1: #000000;
+  --color-action-primary-bg: #0836AF;
+  --color-action-primary-bg-hover: #022384;
+  --color-action-primary-bg-pressed: #011458;
+  --color-dataviz-categorical-1: #0836AF;
 }
 
 [data-brand="ember"] {
@@ -515,42 +515,42 @@ Type classes (read from the stylesheet): `.expressive-xl`, `.display-xl`, `.disp
 }
 
 [data-brand="one"] {
-  --color-surface-brand: #F3F7FF;
-  --color-text-link: #0C44DA;
+  --color-surface-brand: #F5F3F1;
+  --color-text-link: #000000;
   --color-text-on-action: #FFFFFF;
-  --color-text-brand: #0C44DA;
+  --color-text-brand: #68635C;
   --color-icon-on-action: #FFFFFF;
   --color-border-focus: #0447FF;
-  --color-action-primary-bg: #0447FF;
-  --color-action-primary-bg-hover: #0C44DA;
-  --color-action-primary-bg-pressed: #0836AF;
-  --color-dataviz-categorical-1: #0447FF;
+  --color-action-primary-bg: #000000;
+  --color-action-primary-bg-hover: #1F1F1F;
+  --color-action-primary-bg-pressed: #44403B;
+  --color-dataviz-categorical-1: #000000;
 }
 
 [data-brand="one"][data-theme="dark"], [data-theme="dark"] [data-brand="one"], [data-brand="one"] [data-theme="dark"] {
-  --color-surface-brand: #011458;
-  --color-text-link: #A5C2FE;
-  --color-text-on-action: #0B0B0B;
-  --color-text-brand: #A5C2FE;
-  --color-icon-on-action: #0B0B0B;
+  --color-surface-brand: #191C1F;
+  --color-text-link: #FFFFFF;
+  --color-text-on-action: #000000;
+  --color-text-brand: #A59F97;
+  --color-icon-on-action: #000000;
   --color-border-focus: #7BA6FD;
-  --color-action-primary-bg: #A5C2FE;
-  --color-action-primary-bg-hover: #CADBFE;
-  --color-action-primary-bg-pressed: #E4EDFE;
-  --color-dataviz-categorical-1: #7BA6FD;
+  --color-action-primary-bg: #FFFFFF;
+  --color-action-primary-bg-hover: #EBE8E4;
+  --color-action-primary-bg-pressed: #E5E2DD;
+  --color-dataviz-categorical-1: #FFFFFF;
 }
 
 [data-brand="one"][data-theme="high-contrast"], [data-theme="high-contrast"] [data-brand="one"], [data-brand="one"] [data-theme="high-contrast"] {
   --color-surface-brand: #FFFFFF;
-  --color-text-link: #0836AF;
+  --color-text-link: #000000;
   --color-text-on-action: #FFFFFF;
-  --color-text-brand: #0836AF;
+  --color-text-brand: #1F1F1F;
   --color-icon-on-action: #FFFFFF;
   --color-border-focus: #0836AF;
-  --color-action-primary-bg: #0836AF;
-  --color-action-primary-bg-hover: #022384;
-  --color-action-primary-bg-pressed: #011458;
-  --color-dataviz-categorical-1: #0836AF;
+  --color-action-primary-bg: #000000;
+  --color-action-primary-bg-hover: #141414;
+  --color-action-primary-bg-pressed: #1F1F1F;
+  --color-dataviz-categorical-1: #000000;
 }
 
 :root {

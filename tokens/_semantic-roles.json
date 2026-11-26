@@ -57,7 +57,7 @@
       "FRAME_FILL",
       "SHAPE_FILL"
     ],
-    "description": "Muted brand band: a tint of the theme hue (electric 50 in One; stone in Mono), the theme's darkest step on dark."
+    "description": "Muted brand band: a tint of the theme hue (stone in One, electric 50 in Electric), the theme's darkest step on dark."
   },
   "surface/hover": {
     "light": "neutral.100",
@@ -141,7 +141,7 @@
     "scopes": [
       "TEXT_FILL"
     ],
-    "description": "Inline links in the theme colour (electric in One, ink in Mono), underlined."
+    "description": "Inline links in the theme colour (ink in One, electric in Electric), underlined."
   },
   "text/on-action": {
     "light": "role.on-primary",
@@ -159,7 +159,7 @@
     "scopes": [
       "TEXT_FILL"
     ],
-    "description": "Eyebrows and section labels in the theme colour (sentence case; warm grey in Mono)."
+    "description": "Eyebrows and section labels in the theme colour (sentence case; warm grey in One)."
   },
   "icon/primary": {
     "light": "neutral.1000",
@@ -265,7 +265,7 @@
       "FRAME_FILL",
       "SHAPE_FILL"
     ],
-    "description": "Primary pill in the theme colour: electric in One, black in Mono (white on dark). One per view."
+    "description": "Primary pill in the theme colour: black in One (white on dark), electric in Electric. One per view."
   },
   "action/primary/bg-hover": {
     "light": "role.primary-hover",
@@ -533,7 +533,7 @@
       "SHAPE_FILL",
       "STROKE_COLOR"
     ],
-    "description": "Series 1. The series that matters: the theme hue (electric in One), ink in Mono, Ember, Lilac and Teal. v1.0 (DEC-16): ink first, colour only to separate series."
+    "description": "Series 1. The series that matters: ink in One, Ember, Lilac and Teal; the theme hue in Electric, Violet and Magenta. v1.0 (DEC-16): ink first, colour only to separate series."
   },
   "dataviz/categorical/2": {
     "light": "teal.600",

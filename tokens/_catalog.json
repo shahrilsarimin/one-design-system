@@ -5,7 +5,7 @@
    "name": "Button",
    "purpose": "Trigger one action.",
    "anatomy": "pill \u00b7 optional leading/trailing icon (6 gap) \u00b7 label Inter Medium",
-   "variants": "Primary (theme pill: electric in One, black in Mono), Secondary (white + ring), Ghost, Danger \u00b7 Large 48 / Medium 40 / Small 32 / Extra small 28",
+   "variants": "Primary (black pill; recoloured by the Brand mode), Secondary (white + ring), Ghost, Danger \u00b7 Large 48 / Medium 40 / Small 32 / Extra small 28",
    "states": "default, hover, pressed, focus, disabled, loading",
    "tokens": "button/*, elevation/1",
    "do": "One primary per view; verb labels",
@@ -213,7 +213,7 @@
    "category": "Inputs",
    "name": "Slider",
    "purpose": "Pick a value in a range.",
-   "anatomy": "4 track \u00b7 black fill \u00b7 20 thumb \u00b7 value",
+   "anatomy": "4 track \u00b7 black fill \u00b7 20 thumb \u00b7 value; set the thumb positions from the Properties panel (Value, or From and To) and the track stays proportional at any width",
    "variants": "Single, Range",
    "states": "default, hover, pressed, focus, disabled, dragging",
    "tokens": "action/primary/bg",
@@ -538,6 +538,50 @@
    "tokens": "field/*, color/feedback/error/text|icon, icon/secondary, body/md, body/sm, label/sm",
    "do": "Group the number in fours; keep values after an error; say the card is encrypted",
    "dont": "Network logos; asking for data the provider does not need; clearing the form after an error"
+  },
+  {
+   "category": "Inputs",
+   "name": "Input group",
+   "purpose": "Attach fixed text to a field, or join two related fields into one control.",
+   "anatomy": "label label/sm \u00b7 one bordered field split into stone addons (body/md secondary) and inputs (body/md) by 1 px field borders \u00b7 helper body/sm",
+   "variants": "Prefix, Suffix, Both (currency and unit), Pair horizontal (first and last name), Pair vertical (two-line address) \u00d7 Default, Disabled",
+   "states": "default, hover, pressed, focus, disabled, error",
+   "tokens": "field/*, color/surface/sunken, border-width/default, platform/touch-target",
+   "do": "Addons hold fixed words (https://, RM, minutes)",
+   "dont": "A choice hidden inside an addon"
+  },
+  {
+   "category": "Inputs",
+   "name": "File field",
+   "purpose": "Pick one file inside a form, in the height of a text field.",
+   "anatomy": "label \u00b7 field with a Secondary Small Choose file button and the file name; when chosen a file icon, name and a Ghost remove button \u00b7 helper with types and size",
+   "variants": "Empty, Selected, Error, Disabled",
+   "states": "default, focus, error, disabled, uploading",
+   "tokens": "field/*, color/feedback/error/*, platform/touch-target",
+   "do": "State the allowed types and size up front",
+   "dont": "Several files in one field (use File upload)"
+  },
+  {
+   "category": "Inputs",
+   "name": "Avatar upload",
+   "purpose": "Add, replace or remove a profile photo or logo.",
+   "anatomy": "64 circle preview (stone with camera icon, Avatar, Progress ring while uploading, error ring) \u00b7 label \u00b7 rules in caption \u00b7 Upload, Replace and Remove buttons",
+   "variants": "Empty, Uploaded, Uploading, Error",
+   "states": "default, uploading, error, cropping",
+   "tokens": "radius/pill, color/surface/sunken, field/border-error",
+   "do": "Say the format and minimum size",
+   "dont": "Upload without a preview"
+  },
+  {
+   "category": "Inputs",
+   "name": "Theme toggle",
+   "purpose": "Pick Light, Dark or follow the device.",
+   "anatomy": "stone pill track \u00b7 three 32 icon segments (sun, moon, monitor) \u00b7 chosen segment white with elevation/1",
+   "variants": "Light, Dark, System",
+   "states": "default, focus",
+   "tokens": "color/surface/sunken, color/surface/base, elevation/1, radius/pill",
+   "do": "Default to System and remember the choice",
+   "dont": "Use it for other three-way choices (use Segmented control)"
   },
   {
    "category": "Navigation",
@@ -1530,6 +1574,83 @@
    "dont": "Status by colour alone; a buried due date; two Primary buttons"
   },
   {
+   "category": "Data display",
+   "name": "Profile card",
+   "purpose": "Introduce a person or a business with the numbers that matter and one action.",
+   "anatomy": "optional Mist Gradient cover \u00b7 Avatar Large \u00b7 name heading/sm + verified mark \u00b7 role body/sm \u00b7 two meta rows \u00b7 stone stats well with three numbers \u00b7 black pill + more Icon button",
+   "variants": "Person, Company \u00d7 Plain, Cover",
+   "states": "default, hover when the card links",
+   "tokens": "card/*, elevation/1, color/surface/sunken, radius/md",
+   "do": "Three numbers people compare",
+   "dont": "Two primary buttons or a full bio"
+  },
+  {
+   "category": "Data display",
+   "name": "File card",
+   "purpose": "Show a stored file with its type, name, size and date.",
+   "anatomy": "Tile: stone preview with the type icon \u00b7 name \u00b7 meta \u00b7 more; Row: icon tile \u00b7 name \u00b7 meta \u00b7 more; List: header with View all \u00b7 three rows with dividers",
+   "variants": "Tile, Row, List",
+   "states": "default, hover, selected",
+   "tokens": "card/*, elevation/1, color/surface/sunken, row/divider",
+   "do": "Name the type in the meta",
+   "dont": "Real photo thumbnails in designs"
+  },
+  {
+   "category": "Data display",
+   "name": "Action panel",
+   "purpose": "Group the few actions people take most, one tap each.",
+   "anatomy": "List: title + subtitle \u00b7 rows of icon tile, title, description and chevron; Grid: title \u00b7 2 x 2 stone tiles with icon and label",
+   "variants": "List, Grid",
+   "states": "default, hover, pressed, focus, disabled",
+   "tokens": "card/*, elevation/1, color/surface/sunken, row/divider",
+   "do": "Order by frequency, at most six",
+   "dont": "The page primary action inside it"
+  },
+  {
+   "category": "Data display",
+   "name": "Usage meter",
+   "purpose": "Show how much of a plan limit is used and the next step.",
+   "anatomy": "icon tile \u00b7 label \u00b7 usage in words \u00b7 Progress bar (warning or error fill near and at the limit) \u00b7 hint + Link",
+   "variants": "Default, Near limit, Full",
+   "states": "default; near limit from 75%, full at 100%",
+   "tokens": "card/*, Progress bar, color/feedback/warning/*, color/feedback/error/*",
+   "do": "Say the amount in words",
+   "dont": "Colour alone for the level"
+  },
+  {
+   "category": "Data display",
+   "name": "Task item",
+   "purpose": "One task in a list: done or not, due when, owned by whom.",
+   "anatomy": "Checkbox \u00b7 title label/sm (struck through when done) \u00b7 due line with icon (error when overdue) \u00b7 priority Tag \u00b7 assignee Avatar \u00b7 divider",
+   "variants": "Open, Done, Overdue",
+   "states": "default, hover, dragging",
+   "tokens": "color/surface/base, row/divider, color/feedback/error/*",
+   "do": "Due line in words",
+   "dont": "Overdue shown by colour only"
+  },
+  {
+   "category": "Data display",
+   "name": "Table cell",
+   "purpose": "Build custom table columns from one cell type per column.",
+   "anatomy": "56 cell, 16 side padding, hairline divider; text, two lines, Avatar with name, Badge, Status pill, Progress bar, Sparkline, Switch, Checkbox, two Ghost icon buttons, right-aligned amount, date with icon",
+   "variants": "Text, Two-line, Avatar, Badge, Status, Progress, Sparkline, Toggle, Checkbox, Actions, Amount, Date",
+   "states": "default, row hover, selected, compact",
+   "tokens": "color/surface/base, row/divider, space/inset/md",
+   "do": "Numbers align right; one control per cell",
+   "dont": "Two controls in a cell"
+  },
+  {
+   "category": "Data display",
+   "name": "Reactions",
+   "purpose": "Answer a message with a quick emoji and see who agrees.",
+   "anatomy": "pill chips (emoji + count), yours white with a strong border \u00b7 Ghost add button \u00b7 picker: six emoji in a white pill, elevation/2",
+   "variants": "Default, Picker open",
+   "states": "default, hover shows names, toggled",
+   "tokens": "color/surface/sunken, color/border/strong, radius/pill, elevation/2",
+   "do": "Show who reacted on hover or long press",
+   "dont": "Reactions as approvals"
+  },
+  {
    "category": "Feedback & overlays",
    "name": "Alert",
    "purpose": "Inline message in a page.",
@@ -1805,6 +1926,17 @@
    "dont": "A loading screen for a refresh (use Loader Bar)"
   },
   {
+   "category": "Feedback & overlays",
+   "name": "Notification panel",
+   "purpose": "Show what happened since you last looked, from the bell.",
+   "anatomy": "400 white panel, elevation/2 \u00b7 title + Mark all read \u00b7 Segmented control All / Unread \u00b7 Notification items \u00b7 footer link to settings; Empty: bell tile and one line",
+   "variants": "Default, Empty",
+   "states": "default, empty, loading",
+   "tokens": "color/surface/base, card/radius, elevation/2, row/divider",
+   "do": "Mark items read when opened",
+   "dont": "Marketing messages in the list"
+  },
+  {
    "category": "Charts",
    "name": "Line chart",
    "purpose": "Trend over time.",
@@ -2069,6 +2201,17 @@
    "dont": "More than one control row"
   },
   {
+   "category": "Charts",
+   "name": "Metric card",
+   "purpose": "One number that matters, its change and a small picture of why.",
+   "anatomy": "label + Change indicator \u00b7 value numeric/xl \u00b7 one small visual (Sparkline, seven columns, Progress bar, Progress ring, status split bar) \u00b7 footnote",
+   "variants": "None, Sparkline, Columns, Progress, Ring, Steps",
+   "states": "default, loading, empty",
+   "tokens": "card/*, numeric/xl, color/dataviz/categorical/*",
+   "do": "Write the comparison in the footnote",
+   "dont": "Axes or a second series"
+  },
+  {
    "category": "Sections",
    "name": "Hero split",
    "purpose": "Landing hero with a split headline.",
@@ -2232,6 +2375,17 @@
    "tokens": "button/*, field/*",
    "do": "Social first",
    "dont": "Password rules hidden"
+  },
+  {
+   "category": "Sections",
+   "name": "Auth card",
+   "purpose": "Every account step in one consistent card.",
+   "anatomy": "400 card, 32 padding \u00b7 optional icon tile \u00b7 title heading/md + one line \u00b7 one to three fields (Text field, Password field, OTP input) \u00b7 full-width black pill \u00b7 one link \u00b7 terms on sign up",
+   "variants": "Sign in, Sign up, Forgot password, Check email, New password, Two-factor, Done",
+   "states": "default, field errors, loading",
+   "tokens": "card/*, elevation/1, heading/md, field/*",
+   "do": "One step per screen; say where the email went",
+   "dont": "Third-party sign-in marks or two primary buttons"
   },
   {
    "category": "Sections",

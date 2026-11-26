@@ -228,6 +228,20 @@
     "AI chat template": "ed3da3b28929c8ddac53b442a8a4d55f806461c8",
     "Profile template": "a0698d03020227d3335a0383a198477975a5cc42",
     "System states template": "0c9b7c871793feb7e59f464c9036129ac22f0764",
-    "Kanban board": "2bb6b019078cfab0c19f3f32cf2da0a3138cc8f6"
+    "Kanban board": "2bb6b019078cfab0c19f3f32cf2da0a3138cc8f6",
+    "Profile card": "edfc54a9ca5ef8353bed808fc42fc00bf49ad153",
+    "File card": "e324e384e878cdb3f05fe77fb69cd32efec92afb",
+    "Action panel": "805760337226ac9e478b1bca081e5fd99741edfb",
+    "Usage meter": "65e06156b327aa99fd00275ff3bcb11adb44ae0d",
+    "Task item": "c2979fd3843d5ab8e20e58c605a48ea3a7e6fbac",
+    "Metric card": "4d001060ce36c2158ff324daad3f4ba7c6ad69de",
+    "Input group": "1a8d41ef33d9ef097e07b0595a13fd1bbe856eb5",
+    "File field": "8a69064234bdfb2c90a445bb0c29cabd0d92e3a2",
+    "Avatar upload": "4e2472bbd9e7f0424073c96ff07ddc973fb1d341",
+    "Theme toggle": "f0270a27bff0f116d6f1097507abdb5900477f3d",
+    "Table cell": "05172c2dac36610264f8719442913e131e3d3828",
+    "Reactions": "ce2061992b0537febe23be89bdad4bbd6f7ef7b1",
+    "Notification panel": "59702e21ba3a898541f20b3a2d4ddd2b11c8ec16",
+    "Auth card": "ea26c12d0b1093859a5b08fb873757d4b5af6569"
   }
 }

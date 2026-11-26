@@ -19,7 +19,7 @@ Checkbox	Inputs	Value:Off/On/Mixed; State:Default/Disabled	Label (text), Descrip
 Radio	Inputs	Value:Off/On; State:Default/Disabled	Label (text), Description (text), Show description (boolean)	fbcdd27c47dee9ece9c7746601866e80519691fe	4
 Switch	Inputs	Value:Off/On; State:Default/Disabled	Show icon (boolean), Icon (swap)	8ad742b8378a51a91eceeb07b44ba034cd941fcb	4
 Segmented control	Inputs	Selection:1 of 2/2 of 2/1 of 3/2 of 3/3 of 3/1 of 4/2 of 4/3 of 4/4 of 4; State:Default/Disabled	Option 1 (text), Option 2 (text), Option 3 (text), Option 4 (text)	fbd24a18f7846a864b7c6e807c23f6ef12e4124b	18
-Slider	Inputs	Type:Single/Range; State:Default/Disabled	Label (text)	66e0cac56827ea97b99908ad782f5ea399e0c133	4
+Slider	Inputs	Type:Single/Range; State:Default/Disabled	Label (text), Value text (text), Range text (text), Track (exposed nested instance: Value 0 to 100 for Single, From and To for Range, in steps of 10)	66e0cac56827ea97b99908ad782f5ea399e0c133	4
 Stepper	Inputs	State:Default/Min/Disabled	Value (text), Min value (text)	fa209bae70d75d8206bd19318bd53103468c2aed	3
 Phone field	Inputs	State:Default/Focus/Error/Disabled	Label (text), Country code (text), Chevron icon (swap)	098008774c0af725a81c6a87d1508d0ace921c0d	4
 OTP input	Inputs	State:Empty/Partial/Complete/Error/Disabled	Digit (text), Show helper (boolean)	412e253f637496977620d6171f36bd48457bfa81	5
@@ -226,3 +226,17 @@ AI chat template	Sections	Viewport:Mobile/Desktop	Title (text), Disclaimer (text
 Profile template	Sections	Viewport:Mobile/Desktop	-	a0698d03020227d3335a0383a198477975a5cc42	2
 System states template	Sections	State:Empty/Error/Offline; Viewport:Mobile/Desktop	Title (text)	0c9b7c871793feb7e59f464c9036129ac22f0764	6
 Kanban board	Sections	Viewport:Desktop/Mobile	Columns (slot), Title (text), Show action (boolean), Swipe hint (text)	2bb6b019078cfab0c19f3f32cf2da0a3138cc8f6	2
+Profile card	Data display	Type:Person/Company; Media:Plain/Cover	-	edfc54a9ca5ef8353bed808fc42fc00bf49ad153	4
+File card	Data display	Layout:Tile/Row/List	-	e324e384e878cdb3f05fe77fb69cd32efec92afb	3
+Action panel	Data display	Layout:List/Grid	Title (text)	805760337226ac9e478b1bca081e5fd99741edfb	2
+Usage meter	Data display	Tone:Default/Near limit/Full	Title (text)	65e06156b327aa99fd00275ff3bcb11adb44ae0d	3
+Task item	Data display	State:Open/Done/Overdue	-	c2979fd3843d5ab8e20e58c605a48ea3a7e6fbac	3
+Metric card	Charts	Chart:None/Sparkline/Columns/Progress/Ring/Steps	-	4d001060ce36c2158ff324daad3f4ba7c6ad69de	6
+Input group	Inputs	Type:Prefix/Suffix/Both/Pair horizontal/Pair vertical; State:Default/Disabled	-	1a8d41ef33d9ef097e07b0595a13fd1bbe856eb5	10
+File field	Inputs	State:Empty/Selected/Error/Disabled	Label (text)	8a69064234bdfb2c90a445bb0c29cabd0d92e3a2	4
+Avatar upload	Inputs	State:Empty/Uploaded/Uploading/Error	Label (text)	4e2472bbd9e7f0424073c96ff07ddc973fb1d341	4
+Theme toggle	Inputs	Value:Light/Dark/System	-	f0270a27bff0f116d6f1097507abdb5900477f3d	3
+Table cell	Data display	Type:Text/Two-line/Avatar/Badge/Status/Progress/Sparkline/Toggle/Checkbox/Actions/Amount/Date	-	05172c2dac36610264f8719442913e131e3d3828	12
+Reactions	Data display	State:Default/Picker open	-	ce2061992b0537febe23be89bdad4bbd6f7ef7b1	2
+Notification panel	Feedback & overlays	State:Default/Empty	Title (text)	59702e21ba3a898541f20b3a2d4ddd2b11c8ec16	2
+Auth card	Sections	Step:Sign in/Sign up/Forgot password/Check email/New password/Two-factor/Done	-	ea26c12d0b1093859a5b08fb873757d4b5af6569	7

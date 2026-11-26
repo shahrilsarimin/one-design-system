@@ -7,64 +7,7 @@
     "expressive": "Geist",
     "radius": 16,
     "control": 9999,
-    "desc": "Default theme. Electric blue is the brand: primary pills, selected chips, links, eyebrows and chart series 1 on warm stone.",
-    "roles": {
-      "primary": [
-        "electric.600",
-        "electric.300",
-        "electric.800"
-      ],
-      "primary-hover": [
-        "electric.700",
-        "electric.200",
-        "electric.900"
-      ],
-      "primary-pressed": [
-        "electric.800",
-        "electric.100",
-        "electric.950"
-      ],
-      "on-primary": [
-        "neutral.0",
-        "neutral.950",
-        "neutral.0"
-      ],
-      "link": [
-        "electric.700",
-        "electric.300",
-        "electric.800"
-      ],
-      "focus": [
-        "electric.600",
-        "electric.400",
-        "electric.800"
-      ],
-      "text-brand": [
-        "electric.700",
-        "electric.300",
-        "electric.800"
-      ],
-      "surface-brand": [
-        "electric.50",
-        "electric.950",
-        "neutral.0"
-      ],
-      "data": [
-        "electric.600",
-        "electric.400",
-        "electric.800"
-      ]
-    }
-  },
-  "Mono": {
-    "ramp": "neutral",
-    "accent": "electric",
-    "display": "Geist",
-    "body": "Inter",
-    "expressive": "Geist",
-    "radius": 16,
-    "control": 9999,
-    "desc": "The 1.11 look: black pills on warm stone, electric only for live state and focus.",
+    "desc": "Default theme. Black pills on warm stone; electric only for focus and live state.",
     "roles": {
       "primary": [
         "neutral.1000",
@@ -110,6 +53,63 @@
         "neutral.1000",
         "neutral.0",
         "neutral.1000"
+      ]
+    }
+  },
+  "Electric": {
+    "ramp": "neutral",
+    "accent": "electric",
+    "display": "Geist",
+    "body": "Inter",
+    "expressive": "Geist",
+    "radius": 16,
+    "control": 9999,
+    "desc": "Electric blue primary pills, selected chips, links, eyebrows and chart series 1 on warm stone.",
+    "roles": {
+      "primary": [
+        "electric.600",
+        "electric.300",
+        "electric.800"
+      ],
+      "primary-hover": [
+        "electric.700",
+        "electric.200",
+        "electric.900"
+      ],
+      "primary-pressed": [
+        "electric.800",
+        "electric.100",
+        "electric.950"
+      ],
+      "on-primary": [
+        "neutral.0",
+        "neutral.950",
+        "neutral.0"
+      ],
+      "link": [
+        "electric.700",
+        "electric.300",
+        "electric.800"
+      ],
+      "focus": [
+        "electric.600",
+        "electric.400",
+        "electric.800"
+      ],
+      "text-brand": [
+        "electric.700",
+        "electric.300",
+        "electric.800"
+      ],
+      "surface-brand": [
+        "electric.50",
+        "electric.950",
+        "neutral.0"
+      ],
+      "data": [
+        "electric.600",
+        "electric.400",
+        "electric.800"
       ]
     }
   },

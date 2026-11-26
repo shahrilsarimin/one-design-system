@@ -2,7 +2,7 @@
   "button/primary/bg": [
     "COLOR",
     "color/action/primary/bg",
-    "Primary pill fill: the theme colour (electric in One, black in Mono)."
+    "Primary pill fill: the theme colour (black in One, electric in Electric)."
   ],
   "button/primary/label": [
     "COLOR",
@@ -202,7 +202,7 @@
   "chip/bg-selected": [
     "COLOR",
     "color/action/primary/bg",
-    "Selected chip: the theme colour (electric in One, black in Mono)."
+    "Selected chip: the theme colour (black in One, electric in Electric)."
   ],
   "chip/label-selected": [
     "COLOR",

@@ -72,7 +72,7 @@
       "brand": {
         "$type": "color",
         "$value": "{role.surface-brand.dark}",
-        "$description": "Muted brand band: a tint of the theme hue (electric 50 in One; stone in Mono), the theme's darkest step on dark.",
+        "$description": "Muted brand band: a tint of the theme hue (stone in One, electric 50 in Electric), the theme's darkest step on dark.",
         "$extensions": {
           "figma": {
             "scopes": [
@@ -186,7 +186,7 @@
       "link": {
         "$type": "color",
         "$value": "{role.link.dark}",
-        "$description": "Inline links in the theme colour (electric in One, ink in Mono), underlined.",
+        "$description": "Inline links in the theme colour (ink in One, electric in Electric), underlined.",
         "$extensions": {
           "figma": {
             "scopes": [
@@ -210,7 +210,7 @@
       "brand": {
         "$type": "color",
         "$value": "{role.text-brand.dark}",
-        "$description": "Eyebrows and section labels in the theme colour (sentence case; warm grey in Mono).",
+        "$description": "Eyebrows and section labels in the theme colour (sentence case; warm grey in One).",
         "$extensions": {
           "figma": {
             "scopes": [
@@ -355,7 +355,7 @@
         "bg": {
           "$type": "color",
           "$value": "{role.primary.dark}",
-          "$description": "Primary pill in the theme colour: electric in One, black in Mono (white on dark). One per view.",
+          "$description": "Primary pill in the theme colour: black in One (white on dark), electric in Electric. One per view.",
           "$extensions": {
             "figma": {
               "scopes": [
@@ -728,7 +728,7 @@
         "1": {
           "$type": "color",
           "$value": "{role.data.dark}",
-          "$description": "Series 1. The series that matters: the theme hue (electric in One), ink in Mono, Ember, Lilac and Teal. v1.0 (DEC-16): ink first, colour only to separate series.",
+          "$description": "Series 1. The series that matters: ink in One, Ember, Lilac and Teal; the theme hue in Electric, Violet and Magenta. v1.0 (DEC-16): ink first, colour only to separate series.",
           "$extensions": {
             "figma": {
               "scopes": [

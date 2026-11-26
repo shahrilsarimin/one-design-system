@@ -15,7 +15,7 @@ Read `PHILOSOPHY.md` first. Then, for every screen or flow:
 ## 2. Build the hierarchy
 1. The number (numeric/xl) or the question (Geist Light display, second sentence in text/tertiary).
 2. Its freshness or source.
-3. One primary action (the theme pill: electric by default, black in Mono). Secondary actions are white pills with the elevation/1 ring, or text.
+3. One primary action (the black pill; a Brand mode such as Electric recolours it). Secondary actions are white pills with the elevation/1 ring, or text.
 4. Advanced details behind a row, sheet or "Details".
 
 ## 3. Reduce decisions

@@ -66,9 +66,9 @@ lines.append(':root, [data-theme="light"] {\n' + theme_block(0) + f"\n  --color-
 lines.append('[data-theme="dark"] {\n' + theme_block(1) + f"\n  --color-focus-halo: {HALO[1]};" + shadow_vars(1) + glass_vars(1) + "\n  color-scheme: dark;\n}")
 lines.append('[data-theme="high-contrast"] {\n' + theme_block(2) + f"\n  --color-focus-halo: {HALO[2]};" + shadow_vars(2) + glass_vars(2) + "\n}")
 
-# Colour themes (1.12, DEC-19): One (electric) is the default above. data-brand on any element switches the
+# Colour themes (1.12, DEC-19): One (black pill) is the default above. data-brand on any element switches the
 # theme-driven roles (primary pill, links, eyebrows, brand surface, chart series 1) and works with data-theme.
-lines.append("/* Colour themes: add data-brand=\"mono|ember|lilac|violet|teal|magenta\" to html, a section or a component. */")
+lines.append("/* Colour themes: add data-brand=\"electric|ember|lilac|violet|teal|magenta\" to html, a section or a component. */")
 for bname in [b for b in g["BRANDS"] if b != "One"]:
     k = bname.lower()
     lines.append(f'[data-brand="{k}"] {{\n' + theme_block(0, bname, True) + "\n}")

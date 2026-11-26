@@ -46,7 +46,7 @@ This project uses the **One** design system (v{MINOR}). Read every file listed h
 - `components.md`: the {n} components (exact Figma variant and property names), page recipes, flows, how to build a component that does not exist, and {i} industries in {f} frameworks
 
 ## Step 0 (required before the first screen)
-Follow `setup.md`. The package stylesheet is the One CSS: in a Make file add `import "@make-kits/one-ds/style.css";` last in `src/main.tsx`. Leave the theme **light** (white and stone); dark only when asked. One primary pill per view (electric by default), Geist Light headlines with a tertiary second sentence, Inter for UI, Lucide icons at 1.5 stroke, 8 px inside a decision and 24 px between decisions.
+Follow `setup.md`. The package stylesheet is the One CSS: in a Make file add `import "@make-kits/one-ds/style.css";` last in `src/main.tsx`. Leave the theme **light** (white and stone); dark only when asked. One black primary pill per view, Geist Light headlines with a tertiary second sentence, Inter for UI, Lucide icons at 1.5 stroke, 8 px inside a decision and 24 px between decisions.
 Use `--color-*`, `--space-*`, `--radius-*`, `--elevation-*`, `--layout-*`, `--motion-*` and the component tokens (`--button-*`, `--field-*`, `--card-*` …) plus the type classes (`.display-xl`, `.display-lg`, `.body-md`, `.numeric-xl` …). Never hardcode a value.
 """
 HEADER = HEADER.replace("{RULES}", RULES).replace("{MINOR}", MINOR).replace("{n}", str(N_COMPONENTS)).replace("{i}", str(N_INDUSTRIES)).replace("{f}", str(N_FRAMEWORKS))

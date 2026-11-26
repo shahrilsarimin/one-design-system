@@ -2,7 +2,7 @@
 
 Date: 22 Nov 2026 · Status: Accepted (owner direction) · Supersedes the pre-1.0 multi-brand setup (see CHANGELOG 0.x)
 
-**Amended by DEC-19 (1.12.0):** the Brand collection now holds seven colour themes of this one brand (One, Mono, Ember, Lilac, Violet, Teal, Magenta). They swap nine colour roles only; the logo, name, voice and material stay one.
+**Amended by DEC-19 (1.12.0):** the Brand collection now holds seven colour themes of this one brand (One, Electric, Ember, Lilac, Violet, Teal, Magenta). They swap nine colour roles only; the logo, name, voice and material stay one.
 
 **Decision.** One has a single brand. The Brand collection keeps one mode ("One"); the One Biz and Partner modes are removed.
 Variation is by **platform** (iOS, Android, Web) through a Platform collection, plus the existing Theme (Light, Dark,
