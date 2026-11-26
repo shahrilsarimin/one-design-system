@@ -18,8 +18,20 @@ description: Build a product screen from a brief using only the design system's 
 8. Money-moving or irreversible actions use Review & confirm (PAT-05).
 9. Write copy with the ds-write-copy skill. Regulated wording stays exactly as in the glossary.
 
+## Screen quality bar (from the 26 Nov 2026 phone-flow audit)
+A screen that passes tokens and components can still look unfinished. Every phone screen also meets these:
+- **Surface**: app screens sit on `color/surface/sunken`; related rows (List item, Field review row, Payment row, Notification item, Consent row, Aqad-style steps) sit together in a white `section` frame (`color/surface/base`, `radius/lg`, gap 0, dividers between rows, no divider on the last). Nothing white sits on stone with square corners.
+- **Device chrome**: every phone screen shows where it runs: the status bar at the top and the home indicator at the bottom (or the bottom navigation, which carries its own safe area), from the official platform kit. Camera and other dark screens set the kit's Dark colour scheme on both.
+- **Headline**: the screen's question or outcome in `display`, two lines, the second line in `color/text/tertiary` (`color/text/secondary` when it sits on a Gradient).
+- **No dead space**: Content leaves at most 200 px free above the footer on a 402 × 874 frame. Fill the gap with what the person needs at that moment, never with decoration: what happens next, a summary of what they submitted, why we ask, accepted documents, alternatives, a help row. Keep the primary action in the footer (thumb reach); do not move it up to hide the gap.
+- **Full width**: every input, card, list, Segmented control (each option set to Fill) and OTP row (cells spread) fills the content width; only pills, badges, avatars, chips and icon buttons hug.
+- **Status screens** (waiting, approved, declined, submitted): status pill → split headline with the committed date → Status timeline or detail section → what happens next → help. Show the main reason and next steps on any partial or negative outcome.
+- **Inbox**: Large Top app bar with the unread count as subtitle → Filter chips (All, Unread with count, then 2 to 4 types) → Today group with "Mark all read" in its Section header → Earlier group → notification settings row. One unread signal per row; every row opens its screen.
+- **Push notifications**: show the moment a message arrives as a banner at the top of the screen it interrupts. If the platform kit's banner relies on a glass material the renderer cannot draw, use a floating Notification item (surface/base, `radius/2xl`, elevation/3) and say so in the screen note.
+- **Expressive moments**: Gradient panels only for onboarding, celebrations (approved, signed) and covers, never behind dense text.
+
 ## Check
-10. Run ds-audit-file on the result and fix every finding.
+10. Run ds-audit-file on the result (including the measured screen checks) and fix every finding.
 11. Run the DS Contrast Check plugin in Light and Dark.
 
 ## Return

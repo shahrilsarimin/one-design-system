@@ -12,6 +12,12 @@ description: Audit a Figma file or selection for design system drift - raw value
 4. Default layer names (Frame 12, Rectangle 3).
 5. Data views missing empty, loading or error states.
 6. Text that fails contrast (use DS Contrast Check).
+7. Measured screen checks for phone frames (run `scripts/figma/screen_audit.js` with use_figma; it reads only):
+   - free space in Content above the footer (flag over 200 px, fail on overflow);
+   - missing status bar or home indicator / bottom navigation;
+   - library instances in a vertical auto-layout that do not fill the content width (pills, badges, chips, avatars and icon buttons excepted);
+   - filled cards or frames over 200 × 40 with square corners that are not inside a `section`;
+   - raw fills on frames, and text whose fill segments are not bound to a colour variable (check every styled segment, so split-colour headlines are covered).
 
 ## Report
 - Totals per category, then the top 10 worst offenders with their layer names.

@@ -1,3 +1,17 @@
+## Unreleased · Screen quality bar for phone flows
+**Why:** a full phone flow (75 screens) built only from library components and tokens still looked unfinished: most screens left 300 to 500 px empty above the footer, white rows sat square-cornered on stone, Segmented controls and OTP rows did not reach the content width, no screen showed a status bar or home indicator, and the inbox had no filters, unread count or "mark all read". None of this was caught by the token and component checks, so the rules and the audit now measure it.
+
+**Changes**
+- `skills/ds-build-screen`: new Screen quality bar (stone surface with white `section` groups, device chrome on every phone screen with the kit's Dark scheme on dark screens, split `display` headline, at most 200 px free above the footer and how to fill it, full-width controls, status screen order, inbox anatomy, push banners, where Gradient panels belong).
+- `skills/ds-audit-file`: measured screen checks (free space, chrome, full width, square cards outside sections, raw fills, per-segment text colour binding).
+- `scripts/figma/screen_audit.js`: the read-only use_figma script behind those checks.
+- `make-kit/guidelines/patterns.md`: page recipes for Phone app screen, Status / decision screen and Inbox (mobile); a Notify flow.
+
+**Proposals (not yet in the libraries)**
+- Inbox template: add an Unread filter with count, a "Mark all read" action in the Today header and a notification settings row; today it has type tabs only.
+- Push banner: the platform kit's notification banner uses a glass material that Figma's renderer draws blank or blurred on light screens; until that renders, a floating Notification item (surface/base, `radius/2xl`, elevation/3) stands in, noted on the screen.
+- Golden: the grey second line of split headlines is a raw `#8C867E` rather than `color/text/tertiary` (same value, unbound).
+
 ## 1.11.0 · 25 Nov 2026 · Slots you drag into, one component per screen, customer right and AI left, 16 px phone insets
 **Why:** the owner asked for every open Core comment fixed and removed, consistent 16 px phone insets, slots (drag to add more) on Tabs, Tree view, App launcher and Stepper (wizard), a Stepper plugin that builds any number of named steps from the library, one component wherever a size can follow variables, the AI chat rebuilt on the reference desktop layout, and chats where the customer always sits on the right and the AI on the left with a bubble width for every viewport. Later the same day: every legacy component removed, List item and Payment row on the same padding, every copy and nested setting adjustable from the right panel, a wheel time picker, and the blank onboarding gradient in Golden fixed.
 

@@ -286,12 +286,16 @@ Removed in 1.11.0 (Core 1.18.0): the Deprecated page and every `_Legacy/…` com
 - **Auth**: email-first, SSO or passkey on top, OTP input for codes; a Gradient (Ember) panel with a testimonial on desktop.
 - **Onboarding**: Stepper (wizard), one question per step, option cards with icons, Back (ghost) + Continue (primary).
 - **Settings**: underline Tabs → side-by-side Form sections → toggle groups (List item Toggle) → danger zone last.
+- **Phone app screen** (any flow step): status bar → Top app bar → Content on `surface/sunken` (split headline, then white `section` groups of rows) → Footer with one primary pill (plus one secondary or ghost) → home indicator. At most 200 px free above the footer; fill it with next steps, a summary, accepted documents, alternatives or a help row.
+- **Status / decision screen** (waiting, submitted, approved, partly approved, declined): Status pill → split headline with the committed date → Status timeline or detail `section` → What happens next → help row. Partial and negative outcomes lead with the main reason and the options. Celebrations (approved, signed) may sit on a Gradient panel.
+- **Inbox** (mobile): Large Top app bar (title, "n unread" subtitle) → Filter chips (All, Unread · n, 2 to 4 types; the row may scroll) → Section header "Today" with "Mark all read" → `section` of Notification items → Section header "Earlier" → `section` → notification settings row. Each row opens the screen it is about. Empty: Empty state "You're all caught up".
 - **AI agent / chat**: Chat messages (customer stone, business black, AI white with ring and an "AI receptionist" badge) → Prompt composer docked at the bottom → Agent status with Take over.
 
 ## Flows (every flow has all states)
 - **Book**: choose service → Time picker (available times) → details (Form section) → Checkout deposit → Status timeline (Booked → Reminder sent → Checked in → Completed).
 - **Order** (retail / F&B): browse Product cards → cart (Stepper per line) → Checkout → tracking Status timeline.
 - **Connect an integration**: Provider rows → consent (Consent rows with purpose) → syncing (Sync badge) → connected.
+- **Notify**: event happens → push banner on the screen it interrupts (or on the lock screen) → Inbox row (unread) → tap opens the screen → row marked read. Time-sensitive messages say the deadline in the banner itself.
 - **Handoff from AI to human**: Agent status "Needs you" → open conversation → Take over → resolve → hand back.
 - **Errors**: Inline validation for fields, Alert for page problems, Banner for system problems, Error state for failed screens, Toast for transient failures with Retry.
 
