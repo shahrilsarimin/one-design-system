@@ -1301,13 +1301,13 @@
   {
    "category": "Data display",
    "name": "Gradient",
-   "purpose": "Soft mesh backdrop for marketing media, hero visuals, CTA panels and covers.",
-   "anatomy": "clipped frame \u00b7 color/surface/sunken base \u00b7 3-4 elongated blobs (token fills, blur 60-150, Scale) \u00b7 grain 12%",
-   "variants": "Dusk, Ember, Lilac, Mist; Show accent",
+   "purpose": "Mesh backdrop for marketing media, hero visuals, CTA panels and covers: Soft tones for light surfaces, Deep tones for dark bands with white text.",
+   "anatomy": "clipped frame \u00b7 Soft: color/surface/sunken base, 3-4 elongated blobs (token fills, blur 60-150, Scale), grain 12% \u00b7 Deep: gradient/deep-* base, a light radial whose outer stop is the same gradient/deep-* variable, two blurred glows (Scale), duotone grain",
+   "variants": "Soft: Dusk, Ember, Lilac, Mist; Deep: Indigo, Sunset, Ocean, Forest, Berry; accent glow in code (data-accent)",
    "states": "static; optional slow drift in expressive motion",
-   "tokens": "gradient/ember|ember-soft|lilac|lilac-soft, color/surface/base|sunken",
-   "do": "Back layer of a clipped panel; text above at 4.5:1 or on a card",
-   "dont": "Single round orbs; two gradients in one viewport"
+   "tokens": "gradient/ember|ember-soft|lilac|lilac-soft, gradient/deep-indigo|sunset|ocean|forest|berry, color/surface/base|sunken",
+   "do": "Back layer of a clipped panel; Soft under dark text on a card, Deep under white headline/lg text (check 4.5:1 where the text sits)",
+   "dont": "Single round orbs; two gradients in one viewport; Deep behind body copy or form fields"
   },
   {
    "category": "Data display",

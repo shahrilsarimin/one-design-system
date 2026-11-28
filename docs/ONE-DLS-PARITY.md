@@ -8,7 +8,7 @@ The kit's identity comes from breadth, desktop dashboard density, six primary co
 
 | Dimension | Reference kit | One 1.11 | One 1.12 | Verdict |
 |---|---|---|---|---|
-| Component sets | 86 component tiles | 224 sets, 1,000 variants | **265 components (261 sets, 1,208 variants)** | One ahead (3.1×) |
+| Component sets | 86 component tiles | 224 sets, 1,000 variants | **265 components (261 sets, 1,213 variants)** | One ahead (3.1×) |
 | Form inputs | 18 form tiles incl. card input, AI input, OTP, counter, file | 38 input sets, no card input, no password field | **41 input sets** (+ Password field, Card input) | One ahead |
 | Invoice | Invoice template | none | **Invoice** component (Due, Paid, Overdue × Mobile, Desktop) + Golden screen | Parity, One adds receipt and overdue states |
 | Charts and data cards | chart cards, chart metrics | 24 chart sets, Stat tile, Revenue hero, Progress ring, Gauge | same, plus the data-presence rule for home screens | One ahead |

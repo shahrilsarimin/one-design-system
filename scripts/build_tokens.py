@@ -198,6 +198,9 @@ primitives["easing"] = {
     "linear": tok([0.0, 0.0, 1.0, 1.0], "cubicBezier", "Progress and loaders only"),
 }
 
+# Deep gradient bases (Foundations 1.18): saturated base of each Gradient Deep tone, identical in every theme.
+GRADIENT_DEEP = {"indigo": "#3830A0", "sunset": "#C04512", "ocean": "#1E3392", "forest": "#10401F", "berry": "#9D145E"}
+
 brand_tokens = {}
 for bname, b in BRANDS.items():
     tree = {"brand": {str(s): tok(ref(f"color.{b['ramp']}.{s}"), "color") for s in STEPS},
@@ -212,7 +215,9 @@ for bname, b in BRANDS.items():
             "role": {rn: {t: tok(ref("color." + b["roles"][rn][i]), "color") for i, t in enumerate(["light", "dark", "high-contrast"])} for rn in ROLE_NAMES},
             "gradient": {k: tok(ref(v), "color", "Gradient stop for decorative brand art (glows, hero visuals). Never for text or UI state.")
                          for k, v in {"ember": "color.ember.400", "ember-soft": "color.ember.200", "lilac": "color.lilac.300",
-                                      "lilac-soft": "color.lilac.100", "stone": f"color.{b['ramp']}.100", "white": f"color.{b['ramp']}.50"}.items()},
+                                      "lilac-soft": "color.lilac.100", "stone": f"color.{b['ramp']}.100", "white": f"color.{b['ramp']}.50"}.items()}
+                        | {f"deep-{k}": tok(v, "color", f"Base colour of the {k.capitalize()} Deep tone of the Gradient component (decorative brand art under the glows and grain). Same in every theme. Never for text or UI state.")
+                           for k, v in GRADIENT_DEEP.items()},
             "app-icon": {"tile": tok(ref("color.neutral.950"), "color", "App icon Default and Tinted tile (neutral 950, never themed)."),
                          "tile-light": tok(ref(f"color.{b['ramp']}.100"), "color", "App icon Light appearance tile (stone).")},
             "$description": b["desc"]}

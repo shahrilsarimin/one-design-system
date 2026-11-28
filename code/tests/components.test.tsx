@@ -137,6 +137,12 @@ describe("media", () => {
     expect(el.getAttribute("aria-hidden")).toBe("true");
     expect(el.getAttribute("data-tone")).toBe("ember");
   });
+  it("Gradient accepts the Deep tones", () => {
+    const { container } = render(<Gradient tone="berry" accent={false} />);
+    const el = container.querySelector(".one-gradient")!;
+    expect(el.getAttribute("data-tone")).toBe("berry");
+    expect(el.getAttribute("data-accent")).toBe("false");
+  });
   it("ImagePlaceholder exposes an accessible name and ratio label", () => {
     const { getByRole } = render(<ImagePlaceholder ratio="1:1" />);
     const img = getByRole("img");

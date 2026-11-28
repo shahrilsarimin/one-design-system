@@ -42,6 +42,7 @@ prim_colors = [[f"color/{fam}/{s}", h] for fam, steps in palette.items() for s, 
 font_sizes = [12, 13, 14, 16, 18, 20, 24, 28, 32, 36, 40, 44, 48, 56, 64]
 brand_rows = [[b, d["ramp"], d["accent"], d["display"], d["body"], d["expressive"], d["radius"], d["desc"], d["control"], d["roles"]] for b, d in brands.items()]
 sys_rows = [[k, v["value"], v["desc"]] for k, v in system.items()]
+deep_rows = [[k[len("deep-"):].capitalize(), v["$value"]] for k, v in L("brand.one.tokens.json")["gradient"].items() if k.startswith("deep-")]
 
 js_a = COMMON + """
 const PRIM = %s; const FS = %s; const BRANDS = %s; const STEPS = %s; const SYS = %s;
@@ -83,8 +84,14 @@ for (const [key, fam, step] of [['gradient/ember', 'ember', 400], ['gradient/emb
   v.description = 'Gradient stop for decorative brand art (glows, hero visuals). Never for text or UI state.';
   BRANDS.forEach((b, i) => { const f = fam === 'neutral' ? b[1] : fam; const p = find(prim, 'color/' + f + '/' + step); if (p) v.setValueForMode(brand.modes[i].modeId, { type: 'VARIABLE_ALIAS', id: p.id }); });
 }
-return { primitives: n, brandModes: brand.modes.map(m => m.name), brandVars: bvars.length + 11, system: SYS.length };
-""" % (json.dumps(prim_colors), json.dumps(font_sizes), json.dumps(brand_rows), json.dumps(STEPS), json.dumps(sys_rows))
+// Deep gradient bases (Foundations 1.18): the saturated base of each Gradient Deep tone, same value in every theme
+for (const [tone, value] of %s) {
+  const v = upsert(brand, 'gradient/deep-' + tone.toLowerCase(), 'COLOR'); v.scopes = ['FRAME_FILL', 'SHAPE_FILL'];
+  v.description = 'Base colour of the ' + tone + ' Deep tone of the Gradient component (decorative brand art under the glows and grain). Same in every theme. Never for text or UI state.';
+  brand.modes.forEach(m => v.setValueForMode(m.modeId, hex(value)));
+}
+return { primitives: n, brandModes: brand.modes.map(m => m.name), brandVars: bvars.length + 16, system: SYS.length };
+""" % (json.dumps(prim_colors), json.dumps(font_sizes), json.dumps(brand_rows), json.dumps(STEPS), json.dumps(sys_rows), json.dumps(deep_rows))
 
 role_rows = [[r, s["light"], s["dark"], s["high-contrast"], s["scopes"], s["description"]] for r, s in roles.items()]
 type_rows = [[k, v["font"], v["weight"], v["size"], v["lh"], v["sizeL"], v["lhL"], v["tracking"], v["desc"]] for k, v in typ.items()]

@@ -18,6 +18,8 @@ description: Audit a Figma file or selection for design system drift - raw value
    - library instances in a vertical auto-layout that do not fill the content width (pills, badges, chips, avatars and icon buttons excepted);
    - filled cards or frames over 200 × 40 with square corners that are not inside a `section`;
    - raw fills on frames, and text whose fill segments are not bound to a colour variable (check every styled segment, so split-colour headlines are covered).
+8. Component, style and variable descriptions that show escaped characters as text (the read-back contains `&amp;quot;`, `&amp;lt;` or `&amp;#39;`).
+9. Bound fills that nothing shows: a fill bound to a variable under an opaque fill or gradient, so changing the token changes nothing on screen.
 
 ## Report
 - Totals per category, then the top 10 worst offenders with their layer names.

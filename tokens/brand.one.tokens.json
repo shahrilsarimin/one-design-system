@@ -300,6 +300,31 @@
       "$type": "color",
       "$value": "{color.neutral.50}",
       "$description": "Gradient stop for decorative brand art (glows, hero visuals). Never for text or UI state."
+    },
+    "deep-indigo": {
+      "$type": "color",
+      "$value": "#3830A0",
+      "$description": "Base colour of the Indigo Deep tone of the Gradient component (decorative brand art under the glows and grain). Same in every theme. Never for text or UI state."
+    },
+    "deep-sunset": {
+      "$type": "color",
+      "$value": "#C04512",
+      "$description": "Base colour of the Sunset Deep tone of the Gradient component (decorative brand art under the glows and grain). Same in every theme. Never for text or UI state."
+    },
+    "deep-ocean": {
+      "$type": "color",
+      "$value": "#1E3392",
+      "$description": "Base colour of the Ocean Deep tone of the Gradient component (decorative brand art under the glows and grain). Same in every theme. Never for text or UI state."
+    },
+    "deep-forest": {
+      "$type": "color",
+      "$value": "#10401F",
+      "$description": "Base colour of the Forest Deep tone of the Gradient component (decorative brand art under the glows and grain). Same in every theme. Never for text or UI state."
+    },
+    "deep-berry": {
+      "$type": "color",
+      "$value": "#9D145E",
+      "$description": "Base colour of the Berry Deep tone of the Gradient component (decorative brand art under the glows and grain). Same in every theme. Never for text or UI state."
     }
   },
   "app-icon": {
