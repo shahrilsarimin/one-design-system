@@ -848,6 +848,28 @@
    "dont": "More than 5 destinations; a centre action that only navigates"
   },
   {
+   "category": "Navigation",
+   "name": "Table of contents",
+   "purpose": "Let readers jump to the part of a long page they came for.",
+   "anatomy": "Expanded 320: stone card \u00b7 In this article overline \u00b7 numbered rows (number label/md tertiary, label label/md; current in primary) \u00b7 Collapsed 358: overline, section count, chevron-down",
+   "variants": "Expanded (Desktop rail), Collapsed (Mobile and Tablet)",
+   "states": "default, current section, collapsed, focus",
+   "tokens": "card/bg-muted, card/radius, card/padding, overline, label/md",
+   "do": "Mirror the H2 wording; mark the section in view",
+   "dont": "Listing H3s; using it on short pages"
+  },
+  {
+   "category": "Navigation",
+   "name": "Sticky CTA bar",
+   "purpose": "Keep the one next step in reach on a long marketing page.",
+   "anatomy": "full width 72 \u00b7 raised surface, 1 px top rule color/border/subtle, elevation/2 \u00b7 title label/lg + price and guarantee caption \u00b7 one Primary button \u00b7 side padding layout/margin",
+   "variants": "Desktop (1440), Mobile (390)",
+   "states": "hidden until the hero action scrolls away; hides above the footer",
+   "tokens": "color/surface/raised, elevation/2, color/border/subtle, layout/margin, label/lg, caption",
+   "do": "Repeat the hero action word for word",
+   "dont": "A second button; showing it while the hero button is visible"
+  },
+  {
    "category": "Data display",
    "name": "Card",
    "purpose": "Contain one subject.",
@@ -896,7 +918,7 @@
    "name": "Pricing card",
    "purpose": "Compare plans.",
    "anatomy": "stone card (card/bg-muted) \u00b7 plan name heading/lg \u00b7 price numeric/lg \u00b7 CTA \u00b7 feature list with icons",
-   "variants": "Standard (stone card, white Secondary CTA), Featured (black inverse card, white Secondary CTA: the one high-emphasis pill)",
+   "variants": "Standard (stone card, white Secondary CTA), Featured (black inverse card, white Secondary CTA: the one high-emphasis pill) \u00b7 Show list price (struck-through former price), Show guarantee (shield line under the button)",
    "states": "default, current plan",
    "tokens": "card/bg-muted, color/surface/inverse, elevation/1 (Featured)",
    "do": "Highlight one plan",
@@ -1660,6 +1682,127 @@
    "tokens": "card/*, elevation/1, row/divider, color/surface/sunken, radius/md, label/md, body/sm, caption",
    "do": "One row type per card; money in with a plus sign and words",
    "dont": "More than six rows; hiding the link to the full list"
+  },
+  {
+   "category": "Data display",
+   "name": "Review summary",
+   "purpose": "Show how many people rated the business and how well, in one glance.",
+   "anatomy": "Inline: Avatar group Small \u00b7 Rating 5 (score label hidden) \u00b7 summary label/md \u00b7 Tile: stone card 280 \u00b7 score numeric/xl \u00b7 Rating \u00b7 count caption",
+   "variants": "Inline, Tile",
+   "states": "default",
+   "tokens": "label/md, caption, numeric/xl, card/bg-muted",
+   "do": "Name the count and link to the reviews",
+   "dont": "A score without the count or source"
+  },
+  {
+   "category": "Data display",
+   "name": "Review card",
+   "purpose": "Show one real review with when it was written and who wrote it.",
+   "anatomy": "Card 360 \u00b7 date caption \u00b7 optional headline heading/sm \u00b7 body body/sm (four lines, then ellipsis) \u00b7 author: Avatar Small, name label/md, country caption \u00b7 Video: 4:3 media with a white play disc, name, length",
+   "variants": "Text, With headline, Video",
+   "states": "default; Video opens the player",
+   "tokens": "card/*, elevation/1, caption, heading/sm, body/sm, label/md, color/surface/raised",
+   "do": "Keep the date and country",
+   "dont": "Editing reviews; hiding negative ones"
+  },
+  {
+   "category": "Data display",
+   "name": "Pull quote",
+   "purpose": "Let one strong quote carry a section.",
+   "anatomy": "Stacked 640: quote icon xl tertiary \u00b7 quote headline/sm \u00b7 Avatar Large, name label/lg, role caption \u00b7 Split 880: portrait 3:4 240 beside the quote",
+   "variants": "Stacked, Split",
+   "states": "default",
+   "tokens": "headline/sm, label/lg, caption, color/text/tertiary",
+   "do": "Real name and role",
+   "dont": "More than two per page; slogans"
+  },
+  {
+   "category": "Data display",
+   "name": "Byline",
+   "purpose": "Credit the author and date an article.",
+   "anatomy": "Avatar Medium (Small in Compact) \u00b7 name label/md \u00b7 role caption \u00b7 divider \u00b7 date and read time caption",
+   "variants": "Default, Compact",
+   "states": "default",
+   "tokens": "label/md, caption, color/border/subtle",
+   "do": "Show the updated date",
+   "dont": "A company logo as the author"
+  },
+  {
+   "category": "Data display",
+   "name": "Proof chip",
+   "purpose": "Back a promise with a fact where the promise is made.",
+   "anatomy": "pill \u00b7 32 check disc on success surface \u00b7 title label/md \u00b7 meta caption \u00b7 elevation/2",
+   "variants": "Default (raised), Inverse",
+   "states": "default",
+   "tokens": "color/surface/raised, color/surface/inverse, color/feedback/success/*, elevation/2",
+   "do": "Say what was delivered and when",
+   "dont": "More than one per view; animating it"
+  },
+  {
+   "category": "Data display",
+   "name": "Trust row",
+   "purpose": "Answer whether paying is safe and refundable, at the moment of paying.",
+   "anatomy": "Payment: lock icon + label/md \u00b7 method Tags Small named in words \u00b7 Guarantee: shield-check tile on success surface \u00b7 title label/md \u00b7 condition caption",
+   "variants": "Payment, Guarantee",
+   "states": "default",
+   "tokens": "label/md, caption, color/text/secondary, color/feedback/success/*",
+   "do": "State the guarantee's condition in the same line",
+   "dont": "Card network or wallet logos (DEC-16)"
+  },
+  {
+   "category": "Data display",
+   "name": "Project card",
+   "purpose": "Show one project from a portfolio with just enough context to click.",
+   "anatomy": "Image placeholder radius lg (4:3, 16:9 or two 3:4) \u00b7 name label/lg or heading/sm \u00b7 category Tag Small or meta caption \u00b7 optional summary or rationale \u00b7 optional Link",
+   "variants": "Grid (400), Case study (400), Featured (600), Editorial (720)",
+   "states": "default; the card is the link",
+   "tokens": "label/lg, heading/sm, headline/sm, body/sm, body/md, caption, radius/lg",
+   "do": "Name the industry",
+   "dont": "Mixing card types in one grid"
+  },
+  {
+   "category": "Data display",
+   "name": "Post card",
+   "purpose": "Let readers scan articles by topic, title and freshness.",
+   "anatomy": "Featured: stone card 400 \u00b7 Tag \u00b7 title heading/sm \u00b7 read time caption \u00b7 Row 800: title label/lg, Tag, date, bottom row/divider \u00b7 Related 400: 16:9 image radius lg, category, title label/lg, date",
+   "variants": "Featured, Row, Related",
+   "states": "default; the title is the link",
+   "tokens": "card/bg-muted, heading/sm, label/lg, caption, row/divider",
+   "do": "Show the date on advice that ages",
+   "dont": "Excerpts that repeat the title"
+  },
+  {
+   "category": "Data display",
+   "name": "Comparison card",
+   "purpose": "Compare ways of solving the problem, not only your own plans.",
+   "anatomy": "Card 360 \u00b7 option overline + Best value Badge (Highlighted) \u00b7 price numeric/lg \u00b7 three points with check or x icon \u00b7 divider \u00b7 Peace of mind label + verdict Badge",
+   "variants": "Default, Highlighted (Dark theme mode)",
+   "states": "default",
+   "tokens": "card/*, elevation/1, overline, numeric/lg, body/sm, label/md, row/divider",
+   "do": "Fair points and real price ranges for every option",
+   "dont": "Naming competitors; more than one highlighted"
+  },
+  {
+   "category": "Data display",
+   "name": "Deliverable row",
+   "purpose": "List exactly what is included, in the formats it comes in.",
+   "anatomy": "row 640 \u00b7 number label/md tertiary \u00b7 title label/lg + description caption \u00b7 format Tags Small \u00b7 Delivered Badge \u00b7 bottom row/divider",
+   "variants": "Default, Delivered",
+   "states": "default, delivered",
+   "tokens": "label/md, label/lg, caption, row/divider",
+   "do": "Name the file formats",
+   "dont": "Vague items like assets"
+  },
+  {
+   "category": "Data display",
+   "name": "Inline CTA",
+   "purpose": "Offer the next step inside long content without breaking the read.",
+   "anatomy": "Strip 720: stone radius lg, message body/md, Secondary Small \u00b7 Boxed 720: stone card, heading/md, body/md, Primary and Secondary (wrap) \u00b7 Related: 2 px left rule color/border/strong, overline, Link",
+   "variants": "Strip, Boxed, Related",
+   "states": "default",
+   "tokens": "color/surface/sunken, radius/lg, card/bg-muted, color/border/strong, body/md, heading/md, overline",
+   "do": "Say what the visitor gets beside the button",
+   "dont": "More than one Boxed per page"
   },
   {
    "category": "Feedback & overlays",
@@ -2683,6 +2826,94 @@
    "tokens": "Kanban card, color/surface/sunken, heading/sm, space/stack/md",
    "do": "Five columns or fewer; show the count per column",
    "dont": "Boards for linear tasks; dragging without a keyboard alternative"
+  },
+  {
+   "category": "Sections",
+   "name": "Work showcase section",
+   "purpose": "Let visitors find work for businesses like theirs and start.",
+   "anatomy": "Section header \u00b7 industry Filter chips (first selected) \u00b7 three Project cards Grid \u00b7 footer: chevron Icon buttons around a 01 / 06 counter, Primary button",
+   "variants": "Desktop (3 columns), Mobile (stacked, 5 chips)",
+   "states": "filter selected, pager ends",
+   "tokens": "layout/section-y, layout/margin, layout/content-max, layout/gutter",
+   "do": "Keep Featured first",
+   "dont": "Autoplay"
+  },
+  {
+   "category": "Sections",
+   "name": "Alternatives section",
+   "purpose": "Help visitors choose between kinds of provider, fairly.",
+   "anatomy": "Section header \u00b7 three Comparison cards (yours highlighted in the middle) \u00b7 source note caption tertiary",
+   "variants": "Desktop (three across), Mobile (highlighted first)",
+   "states": "default",
+   "tokens": "layout/section-y, layout/margin, layout/content-max, layout/gutter, caption",
+   "do": "Say where prices come from",
+   "dont": "Strawman options"
+  },
+  {
+   "category": "Sections",
+   "name": "Deliverables section",
+   "purpose": "Make the hand-over concrete: every item, every format, who owns it.",
+   "anatomy": "columns: Section header with four ownership checks \u00b7 white kit card with Delivered Badge and Deliverable rows",
+   "variants": "Desktop (two columns), Mobile (stacked, four rows)",
+   "states": "default",
+   "tokens": "layout/section-y, layout/margin, layout/gutter, card/*, elevation/1, body/md",
+   "do": "Name formats and rights",
+   "dont": "Items that depend on the package without saying which"
+  },
+  {
+   "category": "Sections",
+   "name": "Guarantee section",
+   "purpose": "Remove the fear of paying for something you might not like.",
+   "anatomy": "stone panel radius 2xl, inset xl \u00b7 success shield tile \u00b7 headline/sm \u00b7 condition body/md \u00b7 policy and call Links \u00b7 Trust row Payment",
+   "variants": "Desktop, Mobile (links stack, methods wrap)",
+   "states": "default",
+   "tokens": "color/surface/sunken, radius/2xl, space/inset/xl, headline/sm, body/md",
+   "do": "State the condition and timeline",
+   "dont": "Hiding the condition behind a link"
+  },
+  {
+   "category": "Sections",
+   "name": "Reviews section",
+   "purpose": "Show that many real people are happy, and let visitors check.",
+   "anatomy": "header: Section header + Review summary Tile \u00b7 video Review cards \u00b7 three columns of text Review cards \u00b7 Read all Link",
+   "variants": "Desktop (three columns), Mobile (one video, two cards)",
+   "states": "default",
+   "tokens": "layout/section-y, layout/margin, layout/content-max, layout/gutter, space/stack/lg",
+   "do": "Keep dates and countries",
+   "dont": "Five-star walls without dates"
+  },
+  {
+   "category": "Sections",
+   "name": "Article header",
+   "purpose": "Say what the page is, who wrote it and why it is worth reading.",
+   "anatomy": "reading column: Breadcrumbs \u00b7 title responsive/title \u00b7 Tags (Case study) \u00b7 lead responsive/lead \u00b7 Byline (Article; Compact on Mobile) \u00b7 16:9 hero Image placeholder radius xl at content width",
+   "variants": "Article, Case study \u00d7 Desktop, Mobile",
+   "states": "default",
+   "tokens": "layout/section-y, layout/margin, layout/content-max, responsive/title, responsive/lead, radius/xl",
+   "do": "One-sentence lead",
+   "dont": "Forms or ads above the title"
+  },
+  {
+   "category": "Sections",
+   "name": "Article body",
+   "purpose": "Make long content easy to read, scan and act on.",
+   "anatomy": "rail: Table of contents Expanded \u00b7 prose 760: lead, Inline CTA Strip, H2 heading/md, body/md, Inline CTA Related, H3 heading/sm, bullet and numbered lists, 16:9 image, summary table (sunken header, row/divider), Inline CTA Boxed",
+   "variants": "Desktop (rail and column), Mobile (collapsed contents above)",
+   "states": "current section in the contents",
+   "tokens": "layout/gutter, body/lg, body/md, heading/md, heading/sm, label/sm, radius/lg, radius/md, row/divider",
+   "do": "Short paragraphs, one idea each",
+   "dont": "Lines longer than 760"
+  },
+  {
+   "category": "Sections",
+   "name": "Legal page",
+   "purpose": "Make policies easy to find, read and quote.",
+   "anatomy": "header 760: title responsive/title, Last updated caption, legal Links (current in label/md), contact line \u00b7 Table of contents \u00b7 document 760: intro, numbered sections with lists, stone exception callout",
+   "variants": "Desktop (rail and document), Mobile (collapsed contents above)",
+   "states": "current page and section",
+   "tokens": "layout/gutter, caption, label/md, body/md, body/sm, heading/sm, color/surface/sunken, radius/md",
+   "do": "Number every section; keep the date current",
+   "dont": "Walls of capitals"
   }
  ],
  "industries": {

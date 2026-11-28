@@ -76,7 +76,7 @@ Card	Data display	Style:Outlined/Stone/Elevated; State:Default/Hover/Disabled	Ey
 Feature card	Data display	Media:Gradient/None	Title (text), Body (text), Icon (swap)	2b2e476b542dcaffaed128e55656f0906c7fc504	2
 Media card	Data display	Ratio:Landscape/Portrait	Title (text), Meta (text), Play icon (swap)	eab3229af9a18769f44a2a8152f71756236e2eed	2
 Product card	Data display	State:Default/Added	Title (text), Price (text), Show badge (boolean), Show was price (boolean), Star icon (swap), Was (text), Rating label (text)	2a61ebf641d99e943f6cacc070d11c3ec433492b	2
-Pricing card	Data display	Tier:Standard/Featured	Price (text), Show description (boolean), Icon (swap), Features (slot)	1fc99bcd0fb032c8b73900c6c479b906c9e4fcf7	2
+Pricing card	Data display	Tier:Standard/Featured	Price (text), Show description (boolean), Icon (swap), Features (slot), Show list price (boolean), List price (text), Show guarantee (boolean), Guarantee (text)	1fc99bcd0fb032c8b73900c6c479b906c9e4fcf7	2
 Testimonial card	Data display	Style:Outlined/Stone	Quote (text), Name (text), Role (text), Quote icon (swap)	0e9ffffff4f0d356d5ee0cda05b7f9cc209a4c7e	2
 Stat tile	Data display	Trend:Up/Down/Neutral	Label (text), Value (text), Icon (swap)	13105c4d965d505eec1def037fcffc631a732910	3
 List item	Data display	Type:Navigation/Value/Toggle; State:Default/Pressed/Disabled	Title (text), Subtitle (text), Show leading (boolean), Show subtitle (boolean), Leading icon (swap), Value (text), Show divider (boolean)	5bd37684239446307c7802fc61532114ccdfc64e	9
@@ -243,3 +243,24 @@ Auth card	Sections	Step:Sign in/Sign up/Forgot password/Check email/New password
 Series stat	Charts	Size:Large/Small	Label (text), Value (text), Comparison (text), Show swatch (boolean), Show change (boolean)	650b6838e56818d4071d9f0c4b0073085d401378	2
 Chart card	Charts	Chart:Line/Line gradient/Line area/Line step/Column/Column grouped/Column stacked/Column track/Column target/Column dense/Bar/Bar double/Bar stacked/Bar negative/Candle/Donut/Pie/Progress/Progress half; Tone:Default/Inverse	Show period (boolean), Show stats (boolean), Show legend (boolean), Show footer (boolean)	afe905a73286c615a9b506d551619fbf04d650ae	38
 List card	Data display	Type:People/Items/Progress/Ranked/Activity; Tone:Default/Inverse	Show header link (boolean)	6b205a1da9b5f10eda339425f1e5eb037f6071c4	10
+Review summary	Data display	Type:Inline/Tile	-	12170cb72d40c40321f13b425f3f2fe7bcb06dea	2
+Review card	Data display	Type:Text/With headline/Video	-	e88c1f10eed0f94b41327eab8184ab2144a12780	3
+Pull quote	Data display	Layout:Stacked/Split	-	1d853005c2e2f9d3ccf6a0cad35b048a8729d610	2
+Byline	Data display	Size:Default/Compact	-	f9aebbaa10ce17e2dfeab39498fe857f7b9d4df4	2
+Proof chip	Data display	Tone:Default/Inverse	-	375f04049a8cc0adea24dd015237bd072ddf4a18	2
+Trust row	Data display	Type:Payment/Guarantee	-	339b47352308ebf3a18dcbce31c5c04d1d1879d7	2
+Project card	Data display	Type:Grid/Case study/Featured/Editorial	-	4ca7bad2d81c31994460fe2e98a40e8a961ce716	4
+Post card	Data display	Type:Featured/Row/Related	-	39d3e5434c9bc7d5ffb6f71ee6ab91b2143b49b8	3
+Comparison card	Data display	Tone:Default/Highlighted	-	90abe96443c314cf2c6c7a0228fb66acf6bd6711	2
+Deliverable row	Data display	State:Default/Delivered	-	8ec922ba9eba8b01fdb8d6ea9989022bf164746e	2
+Inline CTA	Data display	Type:Strip/Boxed/Related	-	7ea55f3dd70c7ec086f2effd8c0e8c05dbacbb04	3
+Table of contents	Navigation	State:Expanded/Collapsed	-	e13a4e77530d76d05b9c2244e120b2a76fc68cba	2
+Sticky CTA bar	Navigation	Viewport:Desktop/Mobile	-	a0ca662ab70496ff37b0757582b3f4ca9d8ca793	2
+Work showcase section	Sections	Viewport:Desktop/Mobile	-	ae69480724e65cbcb75a12b085b9fac030145942	2
+Alternatives section	Sections	Viewport:Desktop/Mobile	-	418ca19c7ea9e28bb3061650635b6f23265c4a74	2
+Deliverables section	Sections	Viewport:Desktop/Mobile	-	250843b4802a92eec1c7456bb5e1a0f154b50470	2
+Guarantee section	Sections	Viewport:Desktop/Mobile	-	ff5e0c40a93ff485842e49f766c615722466e4a6	2
+Reviews section	Sections	Viewport:Desktop/Mobile	-	6afbc9b159fe6005844459d8cce7a6b2dea99359	2
+Article header	Sections	Type:Article/Case study; Viewport:Desktop/Mobile	-	6d9eb318b60c4af57d44d02db4c86c52382367f2	4
+Article body	Sections	Viewport:Desktop/Mobile	-	9649624c617efc8f215c596e6859967f00022641	2
+Legal page	Sections	Viewport:Desktop/Mobile	-	c11d8e1490bf75aa3c26df6d95e7b078009b747e	2

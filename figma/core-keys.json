@@ -245,6 +245,27 @@
     "Auth card": "ea26c12d0b1093859a5b08fb873757d4b5af6569",
     "Series stat": "650b6838e56818d4071d9f0c4b0073085d401378",
     "Chart card": "afe905a73286c615a9b506d551619fbf04d650ae",
-    "List card": "6b205a1da9b5f10eda339425f1e5eb037f6071c4"
+    "List card": "6b205a1da9b5f10eda339425f1e5eb037f6071c4",
+    "Review summary": "12170cb72d40c40321f13b425f3f2fe7bcb06dea",
+    "Review card": "e88c1f10eed0f94b41327eab8184ab2144a12780",
+    "Pull quote": "1d853005c2e2f9d3ccf6a0cad35b048a8729d610",
+    "Byline": "f9aebbaa10ce17e2dfeab39498fe857f7b9d4df4",
+    "Proof chip": "375f04049a8cc0adea24dd015237bd072ddf4a18",
+    "Trust row": "339b47352308ebf3a18dcbce31c5c04d1d1879d7",
+    "Project card": "4ca7bad2d81c31994460fe2e98a40e8a961ce716",
+    "Post card": "39d3e5434c9bc7d5ffb6f71ee6ab91b2143b49b8",
+    "Comparison card": "90abe96443c314cf2c6c7a0228fb66acf6bd6711",
+    "Deliverable row": "8ec922ba9eba8b01fdb8d6ea9989022bf164746e",
+    "Inline CTA": "7ea55f3dd70c7ec086f2effd8c0e8c05dbacbb04",
+    "Table of contents": "e13a4e77530d76d05b9c2244e120b2a76fc68cba",
+    "Sticky CTA bar": "a0ca662ab70496ff37b0757582b3f4ca9d8ca793",
+    "Work showcase section": "ae69480724e65cbcb75a12b085b9fac030145942",
+    "Alternatives section": "418ca19c7ea9e28bb3061650635b6f23265c4a74",
+    "Deliverables section": "250843b4802a92eec1c7456bb5e1a0f154b50470",
+    "Guarantee section": "ff5e0c40a93ff485842e49f766c615722466e4a6",
+    "Reviews section": "6afbc9b159fe6005844459d8cce7a6b2dea99359",
+    "Article header": "6d9eb318b60c4af57d44d02db4c86c52382367f2",
+    "Article body": "9649624c617efc8f215c596e6859967f00022641",
+    "Legal page": "c11d8e1490bf75aa3c26df6d95e7b078009b747e"
   }
 }
