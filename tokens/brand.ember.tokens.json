@@ -325,6 +325,11 @@
       "$type": "color",
       "$value": "#9D145E",
       "$description": "Base colour of the Berry Deep tone of the Gradient component (decorative brand art under the glows and grain). Same in every theme. Never for text or UI state."
+    },
+    "blossom": {
+      "$type": "color",
+      "$value": "#FFE3F7",
+      "$description": "Base colour of the Blossom tone of the Gradient component (decorative brand art under the glows and grain). Pale pink: only ink text (color/text/primary) sits directly on it, and its panel carries Theme Light. Same in every theme. Never for text or UI state."
     }
   },
   "app-icon": {

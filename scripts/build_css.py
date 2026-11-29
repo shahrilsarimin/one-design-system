@@ -95,7 +95,7 @@ root += ["  --elevation-0: none;",
          "  --focus-ring: 0 0 0 2px var(--color-surface-base), 0 0 0 4px var(--color-border-focus);",
          "  --gradient-stop-ember: #FC7D5C; --gradient-stop-ember-soft: #FECEC1; --gradient-stop-lilac: #C9A7FF; --gradient-stop-lilac-soft: #F0E8FF;",
          "  /* Deep gradient bases (Foundations 1.18): the saturated base of each Gradient Deep tone, the same in every theme. */",
-         "  " + " ".join(f"--gradient-deep-{k}: {v};" for k, v in g["GRADIENT_DEEP"].items()),
+         "  " + " ".join(f"--gradient-deep-{k}: {v};" for k, v in g["GRADIENT_DEEP"].items()) + f" --gradient-blossom: {g['GRADIENT_BLOSSOM']};",
          "  /* Mesh gradients (1.8): several elongated, blurred colour fields, never one round orb. Use through .one-gradient. */",
          "  --gradient-brand: radial-gradient(48% 34% at 20% 72%, var(--gradient-stop-ember-soft) 0%, transparent 70%), radial-gradient(46% 36% at 74% 18%, var(--gradient-stop-lilac) 0%, transparent 70%), radial-gradient(32% 22% at 80% 82%, var(--gradient-stop-ember) 0%, transparent 70%), radial-gradient(28% 18% at 32% 8%, var(--color-surface-base) 0%, transparent 70%);",
          "  --gradient-ember: radial-gradient(52% 36% at 22% 18%, var(--gradient-stop-ember-soft) 0%, transparent 70%), radial-gradient(44% 32% at 66% 72%, var(--gradient-stop-ember) 0%, transparent 70%), radial-gradient(28% 20% at 82% 10%, var(--color-surface-base) 0%, transparent 70%);",
@@ -188,24 +188,20 @@ lines.append('''/* Motion library (hover, movement, reveals) */
 .one-pulse { animation: one-pulse var(--motion-ai-thinking-duration) var(--motion-ai-thinking-easing) infinite; }
 .one-caret::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 2px; background: currentColor; vertical-align: -.1em; animation: one-caret var(--motion-ai-thinking-duration) steps(1) infinite; }
 .one-skeleton { background: linear-gradient(90deg, var(--color-surface-sunken) 0%, var(--color-surface-hover) 50%, var(--color-surface-sunken) 100%); background-size: 200% 100%; animation: one-shimmer calc(var(--motion-ai-thinking-duration) * 1.4) linear infinite; border-radius: var(--radius-md); }
-.one-gradient { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: var(--color-surface-sunken); pointer-events: none; isolation: isolate; }
+.one-gradient { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: var(--deep-base); pointer-events: none; isolation: isolate; }
 .one-glass { background: var(--color-glass-fill); border: 1px solid var(--color-glass-edge); -webkit-backdrop-filter: blur(12px) saturate(180%); backdrop-filter: blur(12px) saturate(180%); box-shadow: 0 8px 24px var(--color-shadow-soft); }
 .one-glass-clear { background: var(--color-glass-fill-clear); border: 1px solid var(--color-glass-edge); -webkit-backdrop-filter: blur(2px) saturate(160%); backdrop-filter: blur(2px) saturate(160%); }
 [data-theme="high-contrast"] .one-glass, [data-theme="high-contrast"] .one-glass-clear { -webkit-backdrop-filter: none; backdrop-filter: none; }
 @media (prefers-reduced-transparency: reduce) { .one-glass, .one-glass-clear { background: var(--color-surface-raised); -webkit-backdrop-filter: none; backdrop-filter: none; } }
-.one-gradient::before { content: ""; position: absolute; inset: -15%; background: var(--gradient-brand); filter: blur(48px); }
-.one-gradient::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); opacity: .45; mix-blend-mode: multiply; }
-.one-gradient[data-accent="true"]::after { background-image: var(--grain), radial-gradient(36% 28% at 86% 14%, color-mix(in srgb, var(--color-surface-base) 70%, transparent), transparent 70%); }
-.one-gradient[data-tone="ember"]::before { background: var(--gradient-ember); } .one-gradient[data-tone="lilac"]::before { background: var(--gradient-lilac); } .one-gradient[data-tone="mist"]::before { background: var(--gradient-mist); }
-/* Deep tones (Core 1.25): a saturated base, one light radial and two soft glows from the Figma artwork, duotone grain. Dark hero bands, covers and campaign art with white text; one per screen. */
+/* Gradient (Core 1.26): a base from Brand gradient/*, one light radial and two soft glows from the Figma artwork, grain. Blossom (default) is pale pink: only ink text sits on it, so keep the text panel on the light theme. Deep tones take white headlines; check contrast where text sits. */
+.one-gradient, .one-gradient[data-tone="blossom"] { --deep-base: var(--gradient-blossom); --deep-hi: #FFBCFF; --deep-mid: #FFCCF9; --deep-glow: #FFFFFF; --deep-glow-2: #FED7FF; }
 .one-gradient[data-tone="indigo"] { --deep-base: var(--gradient-deep-indigo); --deep-hi: #C9A7FF; --deep-mid: #6E62C4; --deep-glow: #88AED8; --deep-glow-2: #928FCA; }
 .one-gradient[data-tone="sunset"] { --deep-base: var(--gradient-deep-sunset); --deep-hi: #F48B30; --deep-mid: #F28021; --deep-glow: #FFE9AD; --deep-glow-2: #F8CD83; }
 .one-gradient[data-tone="ocean"] { --deep-base: var(--gradient-deep-ocean); --deep-hi: #6285DE; --deep-mid: #3556CD; --deep-glow: #73BDEE; --deep-glow-2: #95ABDD; }
 .one-gradient[data-tone="forest"] { --deep-base: var(--gradient-deep-forest); --deep-hi: #B9C593; --deep-mid: #286037; --deep-glow: #5EB76B; --deep-glow-2: #9CBB86; }
 .one-gradient[data-tone="berry"] { --deep-base: var(--gradient-deep-berry); --deep-hi: #E032A7; --deep-mid: #DD2983; --deep-glow: #FB97A6; --deep-glow-2: #F597BC; }
-.one-gradient:is([data-tone="indigo"], [data-tone="sunset"], [data-tone="ocean"], [data-tone="forest"], [data-tone="berry"]) { background: var(--deep-base); }
-.one-gradient:is([data-tone="indigo"], [data-tone="sunset"], [data-tone="ocean"], [data-tone="forest"], [data-tone="berry"])::before { inset: -10%; background: radial-gradient(42% 30% at 64% 84%, var(--deep-glow) 0%, transparent 70%), radial-gradient(14% 44% at 84% 46%, var(--deep-glow-2) 0%, transparent 70%), radial-gradient(90% 110% at 96% 4%, var(--deep-hi) 0%, var(--deep-mid) 45%, var(--deep-base) 100%); filter: blur(28px); }
-.one-gradient:is([data-tone="indigo"], [data-tone="sunset"], [data-tone="ocean"], [data-tone="forest"], [data-tone="berry"])::after { opacity: .3; mix-blend-mode: overlay; }
+.one-gradient::before { content: ""; position: absolute; inset: -10%; background: radial-gradient(42% 30% at 64% 84%, var(--deep-glow) 0%, transparent 70%), radial-gradient(14% 44% at 84% 46%, var(--deep-glow-2) 0%, transparent 70%), radial-gradient(90% 110% at 96% 4%, var(--deep-hi) 0%, var(--deep-mid) 45%, var(--deep-base) 100%); filter: blur(28px); }
+.one-gradient::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); opacity: .3; mix-blend-mode: overlay; }
 .one-media-placeholder { display: grid; place-items: center; align-content: center; gap: var(--space-stack-sm); background: var(--media-placeholder-bg); color: var(--media-placeholder-fg); font: 400 var(--font-size-body-sm)/var(--line-height-body-sm) var(--font-body); border-radius: inherit; overflow: hidden; }
 .one-media-placeholder::after { content: attr(data-label); }
 .one-type-hero { font-family: var(--font-display); font-weight: 300; font-size: var(--type-hero-size); line-height: var(--type-hero-line); letter-spacing: -0.022em; }

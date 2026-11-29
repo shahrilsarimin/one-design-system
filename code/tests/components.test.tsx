@@ -27,11 +27,11 @@ const cases: [string, React.ReactElement][] = [
   ["TextField", <TextField label="Work email" helper="We'll email you a sign-in link." />],
   ["TextField error", <TextField label="Phone" error="Enter a Malaysian number, for example 012-345 6789" />],
   ["TextField no visible label", <TextField aria-label="Search bookings" />],
-  ["Gradient", <div style={{ position: "relative" }}><Gradient tone="lilac" /><h2>Book in seconds</h2></div>],
+  ["Gradient", <div style={{ position: "relative" }}><Gradient tone="blossom" /><h2>Book in seconds</h2></div>],
   ["ImagePlaceholder", <ImagePlaceholder ratio="4:3" alt="Treatment room" />],
   ["Card disabled", <Card title="Waitlist" body="Turn on to fill gaps" disabled />],
   ["StatTile icon", <StatTile label="Bookings" value="184" delta="+12" trend="up" icon={<CalendarCheck aria-hidden />} />],
-  ["Gradient no accent", <div style={{ position: "relative" }}><Gradient tone="mist" accent={false} /><p>Calm</p></div>],
+  ["Gradient deep", <div style={{ position: "relative" }}><Gradient tone="indigo" /><p>Calm</p></div>],
   ["ImagePlaceholder no icon", <ImagePlaceholder ratio="1:1" showIcon={false} />],
   ["TextField disabled", <TextField label="Business name" defaultValue="Seri Studio" disabled />],
 ];
@@ -52,11 +52,9 @@ describe("behaviour", () => {
     const note = article?.getAttribute("aria-describedby");
     expect(note && container.querySelector(`[id="${note}"]`)?.textContent).toBe("Unavailable");
   });
-  it("Gradient carries the accent flag", () => {
-    const { container, rerender } = render(<Gradient />);
-    expect(container.firstElementChild?.getAttribute("data-accent")).toBe("true");
-    rerender(<Gradient accent={false} />);
-    expect(container.firstElementChild?.getAttribute("data-accent")).toBe("false");
+  it("Gradient defaults to Blossom", () => {
+    const { container } = render(<Gradient />);
+    expect(container.firstElementChild?.getAttribute("data-tone")).toBe("blossom");
   });
   it("ImagePlaceholder shows the image glyph unless showIcon is false", () => {
     const { container, rerender } = render(<ImagePlaceholder />);
@@ -132,16 +130,15 @@ describe("behaviour", () => {
 
 describe("media", () => {
   it("Gradient is decorative and carries its tone", () => {
-    const { container } = render(<Gradient tone="ember" />);
+    const { container } = render(<Gradient tone="sunset" />);
     const el = container.querySelector(".one-gradient")!;
     expect(el.getAttribute("aria-hidden")).toBe("true");
-    expect(el.getAttribute("data-tone")).toBe("ember");
+    expect(el.getAttribute("data-tone")).toBe("sunset");
   });
   it("Gradient accepts the Deep tones", () => {
-    const { container } = render(<Gradient tone="berry" accent={false} />);
+    const { container } = render(<Gradient tone="berry" />);
     const el = container.querySelector(".one-gradient")!;
     expect(el.getAttribute("data-tone")).toBe("berry");
-    expect(el.getAttribute("data-accent")).toBe("false");
   });
   it("ImagePlaceholder exposes an accessible name and ratio label", () => {
     const { getByRole } = render(<ImagePlaceholder ratio="1:1" />);

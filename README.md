@@ -1,4 +1,4 @@
-# One Design System · v1.11.0
+# One Design System · v1.12.0
 
 An AI-ready product design system with a calm, disciplined visual language and service-business patterns from booking-tool research. One brand, every platform (iOS, Android, Web) and viewport (Mobile 390 → Desktop 1440), built for 100+ industries. Figma is the source of design truth; this repo is the source of token, documentation and Make-kit truth. Variables, text styles and effect styles are generated into Figma from the same scripts (`figma/js/10` to `12`); component sets are built in Figma with the factory in `figma/js/30-core-factory.js` and indexed back into the repo (`figma/core-components.tsv`, `figma/core-keys.json`).
 
@@ -30,7 +30,7 @@ White and stone (#F5F3F1) surfaces, a black pill for the single primary action (
 | `scripts/` | `build_tokens.py` → `build_tier_tokens.py` → `build_css.py` → `build_tokens_doc.py` → `catalog.py` → `build_make_kit.py` → `figma_variables_js.py` → `figma_tier_js.py` → `make_evals.py` → `core_factory_keys.py` → `coverage.py` → `build_llms.py`, then the checks `check_css.py`, `evals/run.py --check` and `check_catalog.py` (CI runs all of them and fails if any output changes) |
 | `content/` | `glossary.json`: approved product terms with banned alternatives, definitions, a regulated flag and Bahasa Melayu translations |
 | `specs/` | Rule pages and decision records ([index](specs/decisions/README.md), DEC-14 … DEC-18) |
-| `skills/`, `rules/AGENTS.md` | Skills and rules for design and coding agents |
+| `skills/`, `rules/AGENTS.md` | Skills and rules for design and coding agents, including `ui-design-craft` (one UI craft playbook compiled from 40 public UI design skills) |
 | `evals/`, `plugins/` | Golden screens, copy and behaviour evals; five Figma plugins with manifests (contrast, readiness, content stress, token swapper, chart data) |
 | `code/` | React reference components and Code Connect templates (`code/figma/*.figma.ts`). Coverage today: 10 of 224 Core components, each with a Code Connect template (Badge, Button, Card, Kbd, Nav item, Segmented control, Stat tile, Text field, Gradient, Image placeholder). The other sets have no code component yet, so CMP-10 does not apply to them |
 | `docs/` | [`HOW-TO.md`](docs/HOW-TO.md) and its images in `guide-img/`; [`COVERAGE.md`](docs/COVERAGE.md) maps the master inventory (`docs/inventory/`) to One components |
@@ -63,7 +63,7 @@ CI runs the same chain on every push and fails if contrast fails, if any compone
 - **Developers**: import `make-kit/styles.css`, use the CSS variables and type classes, `lucide-react` with `strokeWidth={1.5}`, the Make UI primitives styled by the bridge.
 
 ## Versioning and governance
-Semantic versioning: system 1.12.0 (Foundations 1.18.2, Core 1.25.1, Icons 1.4.0, Brand 1.4.0, Golden Screens 1.15, Make kit 1.8, tokens 1.12.0; each Figma file versions on its own and the system version moves with the tokens); pre-adoption rule in DEC-18. Every change lands as: decision record (if it changes the language) → token or component change in Figma via the generators → regenerated files here → CHANGELOG entry → library publish. Deprecated components move to a Deprecated page as `_Legacy/*`, keep working for two minor releases and are then removed ([governance](specs/08-governance.md)). See [`CHANGELOG.md`](CHANGELOG.md).
+Semantic versioning: system 1.12.0 (Foundations 1.19.1, Core 1.26.1, Icons 1.4.0, Brand 1.4.0, Golden Screens 1.15, Make kit 1.9, tokens 1.12.0; each Figma file versions on its own and the system version moves with the tokens); pre-adoption rule in DEC-18. Every change lands as: decision record (if it changes the language) → token or component change in Figma via the generators → regenerated files here → CHANGELOG entry → library publish. Deprecated components move to a Deprecated page as `_Legacy/*`, keep working for two minor releases and are then removed ([governance](specs/08-governance.md)). See [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Licences
 This repository is source-available (see [`LICENSE`](LICENSE)): you may use `tokens/`, `make-kit/`, `rules/`, `code/react/` and `code/figma/` to build products with One; republishing them as your own system is not allowed. Contributions follow [`CONTRIBUTING.md`](CONTRIBUTING.md).

@@ -41,5 +41,5 @@ Everything below in one file: [llms-full.txt](llms-full.txt) (generated). Links 
 - [Changelog](CHANGELOG.md)
 - [Specs](specs/): rules with stable IDs (SYS, TOK, CMP, PAT, CNT, MOT, AI, GRD, GOV)
 - [Evals](evals/): golden screens, copy and behaviour datasets with judge prompts
-- [Agent skills](skills/) and [agent rules](rules/AGENTS.md)
+- [Agent skills](skills/) and [agent rules](rules/AGENTS.md); [UI craft playbook](skills/ui-design-craft/SKILL.md) for layout, type, colour, states, motion, platforms, accessibility and review
 - [Figma file map](figma/file-map.md), [library keys](figma/library-keys.json) and the [rename map](figma/rename-map.json)

@@ -200,6 +200,8 @@ primitives["easing"] = {
 
 # Deep gradient bases (Foundations 1.18): saturated base of each Gradient Deep tone, identical in every theme.
 GRADIENT_DEEP = {"indigo": "#3830A0", "sunset": "#C04512", "ocean": "#1E3392", "forest": "#10401F", "berry": "#9D145E"}
+# Blossom (Foundations 1.19): pale pink base of the default Gradient tone, identical in every theme; only ink text sits on it.
+GRADIENT_BLOSSOM = "#FFE3F7"
 
 brand_tokens = {}
 for bname, b in BRANDS.items():
@@ -217,7 +219,8 @@ for bname, b in BRANDS.items():
                          for k, v in {"ember": "color.ember.400", "ember-soft": "color.ember.200", "lilac": "color.lilac.300",
                                       "lilac-soft": "color.lilac.100", "stone": f"color.{b['ramp']}.100", "white": f"color.{b['ramp']}.50"}.items()}
                         | {f"deep-{k}": tok(v, "color", f"Base colour of the {k.capitalize()} Deep tone of the Gradient component (decorative brand art under the glows and grain). Same in every theme. Never for text or UI state.")
-                           for k, v in GRADIENT_DEEP.items()},
+                           for k, v in GRADIENT_DEEP.items()}
+                        | {"blossom": tok(GRADIENT_BLOSSOM, "color", "Base colour of the Blossom tone of the Gradient component (decorative brand art under the glows and grain). Pale pink: only ink text (color/text/primary) sits directly on it, and its panel carries Theme Light. Same in every theme. Never for text or UI state.")},
             "app-icon": {"tile": tok(ref("color.neutral.950"), "color", "App icon Default and Tinted tile (neutral 950, never themed)."),
                          "tile-light": tok(ref(f"color.{b['ramp']}.100"), "color", "App icon Light appearance tile (stone).")},
             "$description": b["desc"]}

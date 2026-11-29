@@ -111,7 +111,7 @@ Section header	Data display	Size:Large/Medium	Title (text), Show action (boolean
 Empty state	Data display	Context:Page/Inline	Title (text), Body (text), Icon (swap), Actions (slot)	bdae087ec2711e841bef594aa9babf9537056f7b	2
 Error state	Data display	Type:Load failed/Offline	Title (text), Show icon (boolean), Show actions (boolean), Icon (swap)	e7bd09211346970cb8ab43f45f9bd9820381b67d	2
 Kbd	Data display	Size:Medium/Small	Keys (text)	154149058938d6f4d4d73a62042d7829e0e1bb10	2
-Gradient	Data display	Tone:Dusk/Ember/Lilac/Mist/Indigo/Sunset/Ocean/Forest/Berry	-	a60aa9aae544744e9ddcfe8d0da33b445b26826b	9
+Gradient	Data display	Tone:Blossom/Indigo/Sunset/Ocean/Forest/Berry	-	a60aa9aae544744e9ddcfe8d0da33b445b26826b	6
 Image placeholder	Data display	Ratio:16:9/4:3/1:1/3:4/9:16	Show label (boolean), Show icon (boolean), Icon (swap)	33a92e4a27ac25e45c041a2a07f74690570db441	5
 File item	Data display	State:Uploading/Done/Error	File name (text), File icon (swap)	e628520dd80e07fe36d931f8d6fe292202419bbc	3
 Comment	Data display	Type:Comment/Reply/Internal note	Author (text), Show actions (boolean), Reply (text), Resolve (text)	8fc58eab5c42ff6e4123932375e94f1ea41be480	3

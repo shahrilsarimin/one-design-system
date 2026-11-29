@@ -4,12 +4,17 @@
 import figma from 'figma'
 const instance = figma.selectedInstance
 
-const tone = instance.getEnum('Tone', { 'Dusk': 'dusk', 'Ember': 'ember', 'Lilac': 'lilac', 'Mist': 'mist' })
-
-const accent = instance.getBoolean('Show accent')
+const tone = instance.getEnum('Tone', {
+  'Blossom': 'blossom',
+  'Indigo': 'indigo',
+  'Sunset': 'sunset',
+  'Ocean': 'ocean',
+  'Forest': 'forest',
+  'Berry': 'berry',
+})
 
 export default {
-  example: figma.code`<Gradient tone="${tone}"${accent ? '' : ' accent={false}'} />`,
+  example: figma.code`<Gradient tone="${tone}" />`,
   imports: ['import { Gradient } from "@one-ds/react"'],
   id: 'gradient',
   metadata: { nestable: true },

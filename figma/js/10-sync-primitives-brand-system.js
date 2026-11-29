@@ -58,10 +58,10 @@ for (const [key, fam, step] of [['gradient/ember', 'ember', 400], ['gradient/emb
   v.description = 'Gradient stop for decorative brand art (glows, hero visuals). Never for text or UI state.';
   BRANDS.forEach((b, i) => { const f = fam === 'neutral' ? b[1] : fam; const p = find(prim, 'color/' + f + '/' + step); if (p) v.setValueForMode(brand.modes[i].modeId, { type: 'VARIABLE_ALIAS', id: p.id }); });
 }
-// Deep gradient bases (Foundations 1.18): the saturated base of each Gradient Deep tone, same value in every theme
-for (const [tone, value] of [["Indigo", "#3830A0"], ["Sunset", "#C04512"], ["Ocean", "#1E3392"], ["Forest", "#10401F"], ["Berry", "#9D145E"]]) {
-  const v = upsert(brand, 'gradient/deep-' + tone.toLowerCase(), 'COLOR'); v.scopes = ['FRAME_FILL', 'SHAPE_FILL'];
-  v.description = 'Base colour of the ' + tone + ' Deep tone of the Gradient component (decorative brand art under the glows and grain). Same in every theme. Never for text or UI state.';
+// Gradient tone bases (Foundations 1.18 Deep, 1.19 Blossom): one value in every theme
+for (const [name, value, desc] of [["gradient/deep-indigo", "#3830A0", "Base colour of the Indigo Deep tone of the Gradient component (decorative brand art under the glows and grain). Same in every theme. Never for text or UI state."], ["gradient/deep-sunset", "#C04512", "Base colour of the Sunset Deep tone of the Gradient component (decorative brand art under the glows and grain). Same in every theme. Never for text or UI state."], ["gradient/deep-ocean", "#1E3392", "Base colour of the Ocean Deep tone of the Gradient component (decorative brand art under the glows and grain). Same in every theme. Never for text or UI state."], ["gradient/deep-forest", "#10401F", "Base colour of the Forest Deep tone of the Gradient component (decorative brand art under the glows and grain). Same in every theme. Never for text or UI state."], ["gradient/deep-berry", "#9D145E", "Base colour of the Berry Deep tone of the Gradient component (decorative brand art under the glows and grain). Same in every theme. Never for text or UI state."], ["gradient/blossom", "#FFE3F7", "Base colour of the Blossom tone of the Gradient component (decorative brand art under the glows and grain). Pale pink: only ink text (color/text/primary) sits directly on it, and its panel carries Theme Light. Same in every theme. Never for text or UI state."]]) {
+  const v = upsert(brand, name, 'COLOR'); v.scopes = ['FRAME_FILL', 'SHAPE_FILL'];
+  v.description = desc;
   brand.modes.forEach(m => v.setValueForMode(m.modeId, hex(value)));
 }
-return { primitives: n, brandModes: brand.modes.map(m => m.name), brandVars: bvars.length + 16, system: SYS.length };
+return { primitives: n, brandModes: brand.modes.map(m => m.name), brandVars: bvars.length + 17, system: SYS.length };

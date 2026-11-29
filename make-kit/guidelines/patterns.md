@@ -1,12 +1,12 @@
 # Patterns
 
 ## Page recipes (compose these from the Sections components)
-- **Marketing / landing page**: Floating capsule nav or Top navigation → Hero split (split headline, Primary + Secondary, live product visual on a Gradient (Lilac) panel) → Logo strip → Stone showcase (interactive demo) → Feature grid (3 Feature cards) → Hero statement band (black, centred) → Stats band → Testimonial wall → Pricing section → FAQ section → CTA band → Footer (link columns and legal row; logo mark only, no wordmark). Sections 48 (mobile) → 120 (desktop) apart; reveal with `.one-reveal`.
+- **Marketing / landing page**: Floating capsule nav or Top navigation → Hero split (split headline, Primary + Secondary, live product visual on a Gradient (Blossom) panel) → Logo strip → Stone showcase (interactive demo) → Feature grid (3 Feature cards) → Hero statement band (black, centred) → Stats band → Testimonial wall → Pricing section → FAQ section → CTA band → Footer (link columns and legal row; logo mark only, no wordmark). Sections 48 (mobile) → 120 (desktop) apart; reveal with `.one-reveal`.
 - **Booking dashboard**: Sidebar (counts, agent status card) → header (title + count, Day/Week/Month segmented, New booking) → 4 Stat tiles (Today, Upcoming, Reminders sent, No-shows) → Calendar week or Booking slot grid → right rail: Agent status (handoff first), waitlist and activity. Mobile: Large Top app bar → filter chips → Agent status → today’s List items → Tab bar + FAB.
 - **App dashboard** (any SaaS): Dashboard shell → Stat tiles → Line chart + Donut → Data table → Drawer for details.
 - **Business home** (home layout): Top app bar → Revenue hero (+ 4 Quick actions: New booking, Remind, Deposit, More) → Section header → List items (next bookings) → Payment rows (deposits and refunds) → Tab bar.
 - **Checkout**: summary first on mobile, method radio cards (card, online banking, e-wallet), total on the button, security caption.
-- **Auth**: email-first, SSO or passkey on top, OTP input for codes; a Gradient (Ember) panel with a testimonial on desktop.
+- **Auth**: email-first, SSO or passkey on top, OTP input for codes; a Gradient (Blossom) panel with a testimonial on desktop.
 - **Onboarding**: Stepper (wizard), one question per step, option cards with icons, Back (ghost) + Continue (primary).
 - **Settings**: underline Tabs → side-by-side Form sections → toggle groups (List item Toggle) → danger zone last.
 - **Phone app screen** (any flow step): status bar → Top app bar → Content on `surface/sunken` (split headline, then white `section` groups of rows) → Footer with one primary pill (plus one secondary or ghost) → home indicator. At most 200 px free above the footer; fill it with next steps, a summary, accepted documents, alternatives or a help row.

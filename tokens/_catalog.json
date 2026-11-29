@@ -1301,13 +1301,13 @@
   {
    "category": "Data display",
    "name": "Gradient",
-   "purpose": "Mesh backdrop for marketing media, hero visuals, CTA panels and covers: Soft tones for light surfaces, Deep tones for dark bands with white text.",
-   "anatomy": "clipped frame \u00b7 Soft: color/surface/sunken base, 3-4 elongated blobs (token fills, blur 60-150, Scale), grain 12% \u00b7 Deep: gradient/deep-* base, a light radial whose outer stop is the same gradient/deep-* variable, two blurred glows (Scale), duotone grain",
-   "variants": "Soft: Dusk, Ember, Lilac, Mist; Deep: Indigo, Sunset, Ocean, Forest, Berry; accent glow in code (data-accent)",
+   "purpose": "Mesh backdrop for hero visuals, CTA panels, covers and campaign art: Blossom for light panels with ink text, Deep tones for dark bands with white headlines.",
+   "anatomy": "clipped frame \u00b7 base bound to Brand gradient/blossom or gradient/deep-* (same in every theme) \u00b7 a light radial (on Sunset, Ocean, Forest and Berry it ends in the base variable) \u00b7 two blurred glows (Scale) \u00b7 duotone grain",
+   "variants": "Blossom (default; pale pink, ink text only, its text panel on Theme Light); Deep: Indigo, Sunset, Ocean, Forest, Berry (white headlines)",
    "states": "static; optional slow drift in expressive motion",
-   "tokens": "gradient/ember|ember-soft|lilac|lilac-soft, gradient/deep-indigo|sunset|ocean|forest|berry, color/surface/base|sunken",
-   "do": "Back layer of a clipped panel; Soft under dark text on a card, Deep under white headline/lg text (check 4.5:1 where the text sits)",
-   "dont": "Single round orbs; two gradients in one viewport; Deep behind body copy or form fields"
+   "tokens": "gradient/blossom, gradient/deep-indigo|sunset|ocean|forest|berry",
+   "do": "Back layer of a clipped panel; on Blossom only color/text/primary sits on the pink; on Deep tones white headline/lg text where it passes 4.5:1",
+   "dont": "Single round orbs; two gradients in one viewport; white or secondary grey text on Blossom; body copy or form fields over a Deep tone"
   },
   {
    "category": "Data display",
@@ -1599,7 +1599,7 @@
    "category": "Data display",
    "name": "Profile card",
    "purpose": "Introduce a person or a business with the numbers that matter and one action.",
-   "anatomy": "optional Mist Gradient cover \u00b7 Avatar Large \u00b7 name heading/sm + verified mark \u00b7 role body/sm \u00b7 two meta rows \u00b7 stone stats well with three numbers \u00b7 black pill + more Icon button",
+   "anatomy": "optional Blossom Gradient cover \u00b7 Avatar Large \u00b7 name heading/sm + verified mark \u00b7 role body/sm \u00b7 two meta rows \u00b7 stone stats well with three numbers \u00b7 black pill + more Icon button",
    "variants": "Person, Company \u00d7 Plain, Cover",
    "states": "default, hover when the card links",
    "tokens": "card/*, elevation/1, color/surface/sunken, radius/md",
