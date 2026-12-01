@@ -1,0 +1,962 @@
+{
+ "Theme toggle": [
+  "radiogroup",
+  "Group label (Theme); each option named Light, Dark, System",
+  "Arrow keys move the selection",
+  "Selected theme"
+ ],
+ "Command palette": [
+  "dialog with a combobox and listbox",
+  "Its search label",
+  "Arrow keys move, Enter activates, Escape closes",
+  "Result count as you type"
+ ],
+ "Footer": [
+  "contentinfo (footer landmark)",
+  "A named landmark",
+  "Tab through links",
+  "Nothing"
+ ],
+ "Nav item": [
+  "link",
+  "Its label",
+  "Enter follows; current page marked aria-current",
+  "Nothing"
+ ],
+ "Tree view": [
+  "tree",
+  "Its label",
+  "Arrow keys move, Right expands, Left collapses",
+  "Expanded or collapsed"
+ ],
+ "Action bar": [
+  "toolbar",
+  "Selection count, such as \"3 selected\"",
+  "Tab or arrow keys between actions",
+  "Selection count when it changes"
+ ],
+ "Toolbar": [
+  "toolbar",
+  "Its label",
+  "Arrow keys move between tools",
+  "Pressed state of toggles"
+ ],
+ "Skip link": [
+  "link",
+  "Skip to main content",
+  "First Tab on the page shows it; Enter jumps to main",
+  "Nothing"
+ ],
+ "Page header": [
+  "banner region with heading level 1",
+  "Its page title",
+  "Tab reaches the actions",
+  "Nothing on load"
+ ],
+ "Anchor nav": [
+  "navigation",
+  "A named landmark",
+  "Tab through links; current section marked aria-current",
+  "Nothing"
+ ],
+ "Page control": [
+  "tablist, or an image with text when it only shows position",
+  "Page N of M",
+  "Arrow keys move between pages",
+  "Current page"
+ ],
+ "App launcher": [
+  "menu",
+  "Apps",
+  "Arrow keys move, Enter opens, Escape closes",
+  "Nothing"
+ ],
+ "Index bar": [
+  "navigation",
+  "Index",
+  "Tap or drag a letter; screen readers get the letters as links",
+  "Letter jumped to"
+ ],
+ "Sticky CTA bar": [
+  "region",
+  "The action label",
+  "Tab reaches the action; it never covers the focused element",
+  "Nothing on load"
+ ],
+ "List item": [
+  "listitem (inside a list)",
+  "Its primary text",
+  "Enter or Space opens when the row is a link or button",
+  "Nothing"
+ ],
+ "Description list": [
+  "description list (dl, dt, dd)",
+  "Each term",
+  "Read in order",
+  "Nothing"
+ ],
+ "Badge": [
+  "text (no role); counts carry their meaning, such as \"3 unread\"",
+  "Visible text plus meaning",
+  "Not focusable",
+  "Changes via a polite live region where it updates"
+ ],
+ "Status pill": [
+  "text (no role)",
+  "Status word, never colour alone",
+  "Not focusable",
+  "Status changes politely"
+ ],
+ "Tag": [
+  "text, or button when it removes or filters",
+  "Its label; remove button named \"Remove <tag>\"",
+  "Enter or Space on remove",
+  "Removal"
+ ],
+ "Popover": [
+  "dialog (non-modal)",
+  "Its title or trigger label",
+  "Escape closes and returns focus to the trigger",
+  "Nothing"
+ ],
+ "Timeline": [
+  "list",
+  "Its heading",
+  "Read in order",
+  "New events politely"
+ ],
+ "Calendar": [
+  "grid",
+  "Month and year",
+  "Arrow keys move by day, Page Up and Down by month",
+  "Selected date"
+ ],
+ "Booking slot grid": [
+  "radiogroup of time slots",
+  "Date and time of each slot",
+  "Arrow keys move, Space selects",
+  "Selected slot; unavailable slots named as unavailable"
+ ],
+ "Chat message": [
+  "article inside a log",
+  "Sender and time",
+  "Read in order",
+  "New messages politely"
+ ],
+ "Notification item": [
+  "article (listitem in the inbox)",
+  "Its title and time",
+  "Enter opens",
+  "Nothing"
+ ],
+ "Code block": [
+  "region with code",
+  "Its language or title; copy button named \"Copy code\"",
+  "Tab reaches Copy",
+  "\"Copied\" politely"
+ ],
+ "Audio player": [
+  "group of native media controls",
+  "Track title",
+  "Space plays or pauses, arrows seek",
+  "Play state"
+ ],
+ "Video player": [
+  "group of native media controls",
+  "Video title; captions available",
+  "Space plays or pauses, arrows seek, C toggles captions",
+  "Play state"
+ ],
+ "Carousel": [
+  "region (aria-roledescription carousel)",
+  "Its heading",
+  "Previous and Next buttons; no auto-advance",
+  "Slide N of M"
+ ],
+ "Logo cloud": [
+  "list of images",
+  "Each logo has the company's name as alt",
+  "Not focusable; motion pauses on hover and for reduced motion",
+  "Nothing"
+ ],
+ "Stat tile": [
+  "group",
+  "Metric name",
+  "Not focusable unless it links",
+  "Nothing"
+ ],
+ "Revenue hero": [
+  "group",
+  "Metric name and period",
+  "Tab reaches the actions",
+  "Nothing on load"
+ ],
+ "Sync badge": [
+  "status",
+  "Sync state and time",
+  "Not focusable",
+  "State changes politely"
+ ],
+ "Section header": [
+  "heading (level fits the page)",
+  "Its text",
+  "Tab reaches the action link",
+  "Nothing"
+ ],
+ "Empty state": [
+  "status region",
+  "Its heading",
+  "Tab reaches the action",
+  "Nothing on load"
+ ],
+ "Error state": [
+  "alert when it replaces content",
+  "Its heading",
+  "Tab reaches Retry",
+  "The error, assertively"
+ ],
+ "Kbd": [
+  "kbd element",
+  "The key name",
+  "Not focusable",
+  "Nothing"
+ ],
+ "Countdown": [
+  "timer",
+  "What it counts down to",
+  "Not focusable",
+  "Polite at key moments only (1 minute, 10 seconds)"
+ ],
+ "Code display": [
+  "image with the readable value beside it",
+  "What the code is for",
+  "Copy value button",
+  "\"Copied\" politely"
+ ],
+ "Confidence indicator": [
+  "text plus image",
+  "Confidence in words (High, Medium, Low)",
+  "Not focusable",
+  "Nothing"
+ ],
+ "Citation": [
+  "link",
+  "Source title",
+  "Enter opens the source",
+  "Nothing"
+ ],
+ "Divider": [
+  "separator",
+  "None",
+  "Not focusable",
+  "Nothing"
+ ],
+ "Persona": [
+  "group",
+  "Name and role",
+  "Tab reaches a link when it opens a profile",
+  "Nothing"
+ ],
+ "AI label": [
+  "text",
+  "\"Made with AI\" in words",
+  "Not focusable",
+  "Nothing"
+ ],
+ "Setup checklist": [
+  "list with a progress bar",
+  "Its heading and progress, such as \"2 of 5 done\"",
+  "Tab reaches each step",
+  "Progress changes politely"
+ ],
+ "Hover card": [
+  "dialog (non-modal), opened on hover and on focus",
+  "The person or booking name",
+  "Escape closes; content is also reachable without hover",
+  "Nothing"
+ ],
+ "Change indicator": [
+  "text",
+  "Direction in words, such as \"up 12%\"",
+  "Not focusable",
+  "Nothing"
+ ],
+ "Holding chip": [
+  "text",
+  "Holding name and weight",
+  "Not focusable",
+  "Nothing"
+ ],
+ "Message actions": [
+  "toolbar",
+  "\"Answer actions\"",
+  "Arrow keys move between actions",
+  "Copied or rated, politely"
+ ],
+ "Suggested prompts": [
+  "list of buttons",
+  "Each prompt's text",
+  "Tab between prompts, Enter sends",
+  "Nothing"
+ ],
+ "AI answer": [
+  "article",
+  "\"Assistant answer\"",
+  "Read in order; links and actions by Tab",
+  "Streaming text in a polite live region, once complete"
+ ],
+ "Invoice": [
+  "article",
+  "Invoice number and status",
+  "Tab reaches Pay or Download receipt",
+  "Nothing on load"
+ ],
+ "Task item": [
+  "listitem with a checkbox",
+  "Task title",
+  "Space toggles done",
+  "Done state"
+ ],
+ "Reactions": [
+  "group of toggle buttons",
+  "Each emoji with its count, such as \"Thumbs up, 3\"",
+  "Space toggles",
+  "Count changes politely"
+ ],
+ "Review summary": [
+  "group",
+  "Rating in words, such as \"4.8 out of 5 from 312 reviews\"",
+  "Tab reaches the link to reviews",
+  "Nothing"
+ ],
+ "Review card": [
+  "article",
+  "Reviewer name and date",
+  "Tab reaches links inside",
+  "Nothing"
+ ],
+ "Pull quote": [
+  "blockquote with figcaption",
+  "The person quoted",
+  "Not focusable",
+  "Nothing"
+ ],
+ "Byline": [
+  "text with a time element",
+  "Author and date",
+  "Tab reaches the author link",
+  "Nothing"
+ ],
+ "Trust row": [
+  "list",
+  "Each promise in words",
+  "Not focusable unless it links to a policy",
+  "Nothing"
+ ],
+ "Status timeline": [
+  "list (ordered)",
+  "Its heading",
+  "Read in order; current step marked aria-current",
+  "Step changes politely"
+ ],
+ "Agent status": [
+  "status",
+  "Agent name and state in words",
+  "Not focusable",
+  "State changes politely"
+ ],
+ "Coachmark": [
+  "dialog (non-modal)",
+  "Step title, such as \"Step 2 of 4\"",
+  "Next, Back and Skip by Tab; Escape skips the tour",
+  "Step title on open"
+ ],
+ "Media viewer": [
+  "dialog (modal)",
+  "File name",
+  "Arrow keys move between items, Escape closes",
+  "Item N of M"
+ ],
+ "Camera viewfinder": [
+  "region with live camera",
+  "What to scan",
+  "Capture and Upload instead buttons by Tab",
+  "Detected or not detected, politely"
+ ],
+ "Result": [
+  "status (alert for failures)",
+  "Its heading",
+  "Tab reaches the next action",
+  "The outcome on arrival"
+ ],
+ "Save bar": [
+  "region with status",
+  "\"Unsaved changes\"",
+  "Tab reaches Save and Discard",
+  "Appears and saved politely"
+ ],
+ "Notification panel": [
+  "dialog (non-modal) from the bell",
+  "\"Notifications\"",
+  "Escape closes and returns focus to the bell",
+  "Unread count"
+ ],
+ "Calendar heatmap": [
+  "image with a data table alternative",
+  "Its title and period",
+  "Not focusable; the table is reachable",
+  "Nothing"
+ ],
+ "Metric card": [
+  "group",
+  "Metric name, value and change in words",
+  "Not focusable unless it links",
+  "Nothing"
+ ],
+ "Series stat": [
+  "group",
+  "Series name, value and change in words",
+  "Not focusable",
+  "Nothing"
+ ],
+ "Kanban board": [
+  "region with lists per column",
+  "Board name; each column named",
+  "Move items with a menu or keyboard, not drag only",
+  "Item moved to <column>"
+ ],
+ "Split view": [
+  "two regions with a separator",
+  "Each pane's heading",
+  "The divider is a focusable separator moved with arrow keys",
+  "Nothing"
+ ],
+ "Dashboard shell": [
+  "landmarks: navigation, main, complementary",
+  "Each landmark named",
+  "Skip link to main first",
+  "Nothing"
+ ],
+ "Feature card": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "Media card": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "Product card": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "Pricing card": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "Testimonial card": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "Payment row": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "Payout account row": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "Provider row": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "File item": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "Comment": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "Field review row": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "Flow node": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "Payment card": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "Institution card": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "Profile card": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "File card": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "Action panel": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "List card": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "Project card": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "Post card": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "Comparison card": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "Deliverable row": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "Inline CTA": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "Proof chip": [
+  "article",
+  "Its heading or title",
+  "Tab reaches the link or actions inside",
+  "Nothing on load"
+ ],
+ "Auth card": [
+  "form inside a card, with a level 1 heading",
+  "Its step title, such as \"Sign in\"",
+  "Tab order follows the fields; Enter submits",
+  "Errors through aria-describedby; step changes politely"
+ ],
+ "Document viewer": [
+  "document region with a toolbar",
+  "File name",
+  "Toolbar by Tab; Page Up and Down move pages",
+  "Page N of M"
+ ],
+ "Hero split": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Hero statement band": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Stone showcase": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Feature grid": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Logo strip": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Stats band": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Pricing section": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "FAQ section": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "CTA band": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Testimonial wall": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Integration orbit": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Booking dashboard": [
+  "main landmark with a level 1 heading",
+  "Its page title",
+  "Skip link first; Tab order follows reading order",
+  "Page title on load"
+ ],
+ "Settings page": [
+  "main landmark with a level 1 heading",
+  "Its page title",
+  "Skip link first; Tab order follows reading order",
+  "Page title on load"
+ ],
+ "Auth screen": [
+  "main landmark with a level 1 heading",
+  "Its page title",
+  "Skip link first; Tab order follows reading order",
+  "Page title on load"
+ ],
+ "Onboarding flow": [
+  "main landmark with a level 1 heading",
+  "Its page title",
+  "Skip link first; Tab order follows reading order",
+  "Page title on load"
+ ],
+ "Checkout": [
+  "main landmark with a level 1 heading",
+  "Its page title",
+  "Skip link first; Tab order follows reading order",
+  "Page title on load"
+ ],
+ "Contact section": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Blog section": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Gallery section": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Event list": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Product detail": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Profile header": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "How it works section": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Team section": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Comparison section": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Newsletter section": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "App promo section": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Location section": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Booking widget section": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "App home template": [
+  "main landmark with a level 1 heading",
+  "Its page title",
+  "Skip link first; Tab order follows reading order",
+  "Page title on load"
+ ],
+ "List and search template": [
+  "main landmark with a level 1 heading",
+  "Its page title",
+  "Skip link first; Tab order follows reading order",
+  "Page title on load"
+ ],
+ "Detail template": [
+  "main landmark with a level 1 heading",
+  "Its page title",
+  "Skip link first; Tab order follows reading order",
+  "Page title on load"
+ ],
+ "Inbox template": [
+  "main landmark with a level 1 heading",
+  "Its page title",
+  "Skip link first; Tab order follows reading order",
+  "Page title on load"
+ ],
+ "AI chat template": [
+  "main landmark with a level 1 heading",
+  "Its page title",
+  "Skip link first; Tab order follows reading order",
+  "Page title on load"
+ ],
+ "Profile template": [
+  "main landmark with a level 1 heading",
+  "Its page title",
+  "Skip link first; Tab order follows reading order",
+  "Page title on load"
+ ],
+ "System states template": [
+  "main landmark with a level 1 heading",
+  "Its page title",
+  "Skip link first; Tab order follows reading order",
+  "Page title on load"
+ ],
+ "Work showcase section": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Alternatives section": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Deliverables section": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Guarantee section": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Reviews section": [
+  "region (section landmark)",
+  "Its heading",
+  "Tab reaches the controls inside",
+  "Nothing on load"
+ ],
+ "Article header": [
+  "header of the article with a level 1 heading",
+  "The article title",
+  "Tab reaches the author link and share actions",
+  "Nothing on load"
+ ],
+ "Article body": [
+  "article with headings in order (h2, h3)",
+  "The article title",
+  "Read in order; the table of contents links to each heading",
+  "Nothing"
+ ],
+ "Legal page": [
+  "main landmark with a level 1 heading",
+  "Its page title",
+  "Skip link first; Tab order follows reading order",
+  "Page title on load"
+ ],
+ "Map": [
+  "region with a text list of the same places",
+  "Its title, such as \"Studio locations\"",
+  "Markers reachable by Tab; zoom buttons; the list works without the map",
+  "Selected place"
+ ],
+ "QR code": [
+  "img with the link also given as text or a button",
+  "\"QR code for <purpose>\"",
+  "The text link or Copy button by Tab",
+  "Nothing"
+ ],
+ "Tree table": [
+  "treegrid",
+  "Caption",
+  "Arrow keys move; Right expands, Left collapses",
+  "Expanded or collapsed"
+ ],
+ "Usage meter": [
+  "meter",
+  "What is measured, such as \"Bookings this month\"",
+  "Not focusable",
+  "Nearing the limit, politely"
+ ],
+ "Table cell": [
+  "cell (gridcell in an interactive table)",
+  "Its column header",
+  "Tab to controls inside the cell",
+  "Nothing"
+ ],
+ "Cookie consent": [
+  "region (non-modal; never blocks reading)",
+  "Its title",
+  "Accept, Reject and Choose by Tab with equal weight",
+  "Nothing on load"
+ ],
+ "Contextual help": [
+  "button that opens a toggletip",
+  "\"More about <term>\"",
+  "Enter or Space opens, Escape closes",
+  "The explanation, politely"
+ ],
+ "Watermark": [
+  "decorative image, hidden from assistive tech",
+  "None; the state is also written in text (such as \"Draft\")",
+  "Not focusable",
+  "Nothing"
+ ],
+ "Scrim": [
+  "presentation (hidden from assistive tech)",
+  "None; the dialog or loader above it carries the name",
+  "Not focusable; clicking it closes only non-critical overlays",
+  "Nothing"
+ ],
+ "Gauge": [
+  "meter",
+  "What is measured and the value in words",
+  "Not focusable",
+  "Crossing a threshold, politely"
+ ],
+ "Chart legend": [
+  "list of toggle buttons",
+  "Each series name; pressed when shown",
+  "Tab between items, Space toggles",
+  "Series shown or hidden, politely"
+ ],
+ "Chart tooltip": [
+  "tooltip; the same values are in the data table",
+  "Point label and values",
+  "Opens on hover and on focus of a point, Escape hides",
+  "Nothing"
+ ],
+ "Chart header": [
+  "group with a heading and controls",
+  "Chart title as the heading",
+  "Tab reaches the period control and More",
+  "Period changes, politely"
+ ],
+ "Sparkline": [
+  "img",
+  "The trend in words, such as \"Up 12% over 7 days\"",
+  "Not focusable",
+  "Nothing"
+ ],
+ "Input group": [
+  "group containing the field(s)",
+  "Visible label; the addon text is part of the name",
+  "Type; Tab moves on",
+  "Errors through aria-describedby, polite"
+ ],
+ "File field": [
+  "group with a file input",
+  "Visible label",
+  "Enter or Space on Choose file",
+  "Chosen file name or error, politely"
+ ],
+ "Avatar upload": [
+  "group with a file input and an image",
+  "\"Profile photo\"",
+  "Upload and Remove by Tab",
+  "Uploaded or removed, politely"
+ ]
+}

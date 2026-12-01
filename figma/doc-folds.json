@@ -1,0 +1,45 @@
+{
+ "Radio": {
+  "do": "Pre-select the safest option; stack 12 apart",
+  "dont": "More than 6 options (use Select)",
+  "plat": "Field height and hit areas follow the platform tokens (44 iOS, 48 Android, 40 Web). iOS and Android open pickers and long lists in a Bottom sheet with the native keyboard; Web uses popovers.",
+  "bp": "No breakpoint variant: fields fill their column (Fill container) and keep their height; under 640 forms are one column, from 1024 Form section can use two columns.",
+  "make": "<RadioGroup><RadioGroupItem className=\"size-5\"/></RadioGroup>",
+  "anat": "20 circle · on: black fill with 8 white dot · label + description · Disabled keeps the enabled circle at opacity/disabled (38%)",
+  "states": "Built in Figma: Default, Disabled. In code: hover, pressed and focus use the global focus ring"
+ },
+ "Dialog": {
+  "purp": "Ask for a decision or short input that blocks the task.",
+  "anat": "440 raised panel radius 24; padding 24, elevation/3 over a 40% scrim · title heading/lg + body · optional nested Text field · close 20 · actions right: Secondary + Primary (or Danger), 8 apart",
+  "states": "Enter (fade + scale .98 → 1, 200 ms), Loading (primary spinner), Exit. Focus is trapped; Esc closes.",
+  "do": "Name buttons with verbs (\"Cancel booking\"); put the consequence in the body",
+  "dont": "Dialogs for success messages (use Toast); stacking dialogs",
+  "plat": "iOS and Android present overlays from the bottom edge as Bottom sheets (platform/sheet-radius) above the home indicator; Web and Tablet use centred dialogs, popovers and bottom-left toasts.",
+  "bp": "Viewport (Mobile, Desktop) follows viewport/variant/2-step: Mobile below 640, Desktop 640 and up. Actions stack on Mobile and sit in a row on Desktop, which a width variable can't switch, so these variants stay.",
+  "make": "<Dialog> with DialogContent className=\"rounded-3xl p-6 sm:max-w-[440px]\"; on mobile use a Bottom sheet."
+ },
+ "Button": {
+  "anat": "pill · optional leading/trailing icon (6 gap) · label Inter Medium",
+  "states": "default, hover, pressed, focus, disabled, loading",
+  "do": "One Primary per view; short verb labels (\"Book now\", \"Send\"); pair Primary with Secondary 8 px apart",
+  "dont": "Two primary pills side by side; Danger for non-destructive actions; custom colours",
+  "plat": "Hit areas follow platform/touch-target: 44 iOS, 48 Android, 40 Web (pointer). Shape, type and colour stay the same on every platform.",
+  "bp": "No breakpoint variant: the control keeps its height (platform/touch-target) and takes the width it is given; under 640 primary actions in forms and sheets go full width.",
+  "make": "<Button> with rounded-full. Style: Primary → variant=\"default\", Secondary → \"secondary\", Ghost → \"ghost\", Danger → \"destructive\". Size: Large → size=\"lg\", Medium → \"default\", Small → \"sm\", Extra small → \"sm\" with h-7. Icons from lucide-react at size-4, strokeWidth 1.5."
+ },
+ "Card": {
+  "anat": "radius 16 · padding 20 · ring or stone · content slot (Show content) for any nested component",
+  "states": "default, hover (lift), pressed, selected, disabled",
+  "do": "One primary action per card; keep one subject per card",
+  "dont": "Cards in cards"
+ },
+ "Text field": {
+  "anat": "label 13/18 Medium · 44 field radius 12 · leading icon · trailing action · helper/error 12/16",
+  "states": "default, hover, focus (1 px electric edge + 4 px blue halo), filled, error, disabled, read-only",
+  "do": "Always a visible label; say what is wrong and how to fix it in the error",
+  "dont": "Placeholder as label; red text without an icon",
+  "plat": "Field height and hit areas follow the platform tokens (44 iOS, 48 Android, 40 Web). iOS and Android open pickers and long lists in a Bottom sheet with the native keyboard; Web uses popovers.",
+  "bp": "No breakpoint variant: fields fill their column (Fill container) and keep their height; under 640 forms are one column, from 1024 Form section can use two columns.",
+  "make": "<Label/> + <Input className=\"h-11 rounded-xl\"/> + <p className=\"text-sm text-muted-foreground\">"
+ }
+}
