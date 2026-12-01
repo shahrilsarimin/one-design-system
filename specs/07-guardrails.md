@@ -25,6 +25,17 @@ Make the right thing the easy thing: guardrails live in the system, in agents, i
 | Regulated advice (medical, legal, financial) | Topic boundaries; disclosures | `Alert` (`Tone:Info`) with the disclosure text from the glossary; human handoff |
 | Over-reliance | Friction in proportion to risk | Review steps that require looking, not just clicking |
 
+## WCAG 2.2 criteria (new in 2.2)
+
+These six criteria are new in WCAG 2.2 and are checked by `ds-audit-file` and the accessibility review.
+
+- **GRD-09** Focus not obscured (2.4.11): a focused control is never hidden by a sticky header, footer, bottom navigation or toast. Scroll it into view above sticky chrome; sticky footers get a solid surface when content scrolls under them.
+- **GRD-10** Dragging movements (2.5.7): anything that can be dragged has a single-pointer alternative. Kanban cards have the Move to menu; Slider sets a value by a tap on the track and by arrow keys; reorderable lists have Move up and Move down.
+- **GRD-11** Target size (2.5.8): every target is at least 24 × 24 CSS px, or has 24 px of spacing around it. One's own minimum is larger: `platform/touch-target` (44 iOS, 48 Android, 40 web).
+- **GRD-12** Consistent help (3.2.6): help (chat, call, help centre) sits in the same place and order on every screen of a flow, usually the last row before the footer.
+- **GRD-13** Redundant entry (3.3.7): never ask for the same information twice in one flow; prefill or offer \"Same as above\".
+- **GRD-14** Accessible authentication (3.3.8): no memory test or puzzle to sign in. Allow paste and password managers in every field; one-time codes accept paste and autofill; offer passkeys or a magic link (Auth card, OTP input).
+
 ## Guardrail message patterns
 
 | Pattern | Example |

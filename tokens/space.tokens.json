@@ -1,134 +1,164 @@
 {
   "$extensions": {
-    "one.version": "1.12.0"
+    "one.version": "1.13.0"
   },
   "space": {
     "inset": {
       "2xs": {
         "$type": "dimension",
-        "$value": "{space.2}"
+        "$value": "{space.2}",
+        "$description": "Padding inside a component, step 2xs."
       },
       "xs": {
         "$type": "dimension",
-        "$value": "{space.4}"
+        "$value": "{space.4}",
+        "$description": "Padding inside a component, step xs."
       },
       "sm": {
         "$type": "dimension",
-        "$value": "{space.8}"
+        "$value": "{space.8}",
+        "$description": "Padding inside a component, step sm."
       },
       "compact": {
         "$type": "dimension",
-        "$value": "{space.12}"
+        "$value": "{space.12}",
+        "$description": "Padding inside a component, step compact."
       },
       "md": {
         "$type": "dimension",
-        "$value": "{space.16}"
+        "$value": "{space.16}",
+        "$description": "Padding inside a component, step md."
       },
       "card": {
         "$type": "dimension",
-        "$value": "{space.20}"
+        "$value": "{space.20}",
+        "$description": "Padding inside a component, step card."
       },
       "lg": {
         "$type": "dimension",
-        "$value": "{space.24}"
+        "$value": "{space.24}",
+        "$description": "Padding inside a component, step lg."
       },
       "xl": {
         "$type": "dimension",
-        "$value": "{space.32}"
+        "$value": "{space.32}",
+        "$description": "Padding inside a component, step xl."
       }
     },
     "stack": {
       "2xs": {
         "$type": "dimension",
-        "$value": "{space.2}"
+        "$value": "{space.2}",
+        "$description": "Vertical gap between stacked items, step 2xs."
       },
       "xs": {
         "$type": "dimension",
-        "$value": "{space.4}"
+        "$value": "{space.4}",
+        "$description": "Vertical gap between stacked items, step xs."
       },
       "tight": {
         "$type": "dimension",
-        "$value": "{space.6}"
+        "$value": "{space.6}",
+        "$description": "Vertical gap between stacked items, step tight."
       },
       "sm": {
         "$type": "dimension",
-        "$value": "{space.8}"
+        "$value": "{space.8}",
+        "$description": "Vertical gap between stacked items, step sm."
       },
       "related": {
         "$type": "dimension",
-        "$value": "{space.12}"
+        "$value": "{space.12}",
+        "$description": "Vertical gap between stacked items, step related."
       },
       "md": {
         "$type": "dimension",
-        "$value": "{space.16}"
+        "$value": "{space.16}",
+        "$description": "Vertical gap between stacked items, step md."
       },
       "lg": {
         "$type": "dimension",
-        "$value": "{space.24}"
+        "$value": "{space.24}",
+        "$description": "Vertical gap between stacked items, step lg."
       },
       "group": {
         "$type": "dimension",
-        "$value": "{space.32}"
+        "$value": "{space.32}",
+        "$description": "Vertical gap between stacked items, step group."
       },
       "xl": {
         "$type": "dimension",
-        "$value": "{space.40}"
+        "$value": "{space.40}",
+        "$description": "Vertical gap between stacked items, step xl."
       },
       "2xl": {
         "$type": "dimension",
-        "$value": "{space.48}"
+        "$value": "{space.48}",
+        "$description": "Vertical gap between stacked items, step 2xl."
       }
     },
     "inline": {
       "xs": {
         "$type": "dimension",
-        "$value": "{space.4}"
+        "$value": "{space.4}",
+        "$description": "Horizontal gap between items in a row, step xs."
       },
       "icon": {
         "$type": "dimension",
-        "$value": "{space.6}"
+        "$value": "{space.6}",
+        "$description": "Horizontal gap between items in a row, step icon."
       },
       "sm": {
         "$type": "dimension",
-        "$value": "{space.8}"
+        "$value": "{space.8}",
+        "$description": "Horizontal gap between items in a row, step sm."
       },
       "md": {
         "$type": "dimension",
-        "$value": "{space.12}"
+        "$value": "{space.12}",
+        "$description": "Horizontal gap between items in a row, step md."
       },
       "lg": {
         "$type": "dimension",
-        "$value": "{space.16}"
+        "$value": "{space.16}",
+        "$description": "Horizontal gap between items in a row, step lg."
       },
       "xl": {
         "$type": "dimension",
-        "$value": "{space.24}"
+        "$value": "{space.24}",
+        "$description": "Horizontal gap between items in a row, step xl."
       }
     },
     "layout": {
       "sm": {
         "$type": "dimension",
-        "$value": "{space.32}"
+        "$value": "{space.32}",
+        "$description": "Gap between page sections, step sm."
       },
       "md": {
         "$type": "dimension",
-        "$value": "{space.48}"
+        "$value": "{space.48}",
+        "$description": "Gap between page sections, step md."
       },
       "lg": {
         "$type": "dimension",
-        "$value": "{space.64}"
+        "$value": "{space.64}",
+        "$description": "Gap between page sections, step lg."
       },
       "xl": {
         "$type": "dimension",
-        "$value": "{space.96}"
+        "$value": "{space.96}",
+        "$description": "Gap between page sections, step xl."
       },
       "2xl": {
         "$type": "dimension",
-        "$value": "{space.120}"
+        "$value": "{space.120}",
+        "$description": "Gap between page sections, step 2xl."
       },
       "hero": {
         "$type": "dimension",
-        "$value": "{space.160}"
+        "$value": "{space.160}",
+        "$description": "Gap between page sections, step hero."
       }
     },
     "overlap": {
@@ -152,39 +182,48 @@
   "radius": {
     "none": {
       "$type": "dimension",
-      "$value": "{radius.0}"
+      "$value": "{radius.0}",
+      "$description": "Primitive radius none. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "xs": {
       "$type": "dimension",
-      "$value": "{radius.2}"
+      "$value": "{radius.2}",
+      "$description": "Primitive radius xs. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "sm": {
       "$type": "dimension",
-      "$value": "{radius.4}"
+      "$value": "{radius.4}",
+      "$description": "Primitive radius sm. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "md": {
       "$type": "dimension",
-      "$value": "{radius.8}"
+      "$value": "{radius.8}",
+      "$description": "Primitive radius md. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "field": {
       "$type": "dimension",
-      "$value": "{radius.12}"
+      "$value": "{radius.12}",
+      "$description": "Primitive radius field. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "lg": {
       "$type": "dimension",
-      "$value": "{radius.16}"
+      "$value": "{radius.16}",
+      "$description": "Primitive radius lg. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "xl": {
       "$type": "dimension",
-      "$value": "{radius.20}"
+      "$value": "{radius.20}",
+      "$description": "Primitive radius xl. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "2xl": {
       "$type": "dimension",
-      "$value": "{radius.24}"
+      "$value": "{radius.24}",
+      "$description": "Primitive radius 2xl. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "pill": {
       "$type": "dimension",
-      "$value": "{radius.full}"
+      "$value": "{radius.full}",
+      "$description": "Primitive radius pill. Raw scale value referenced by semantic tokens; do not apply directly."
     }
   }
 }

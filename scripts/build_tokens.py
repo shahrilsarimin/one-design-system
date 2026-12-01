@@ -555,7 +555,8 @@ MOTION = {
     "expressive": {"enter": (300, "emphasized"), "exit": (200, "accelerate"), "expand": (400, "emphasized"),
                    "collapse": (300, "standard"), "feedback": (150, "emphasized"), "page-transition": (500, "emphasized"),
                    "attention": (500, "emphasized"), "ai-thinking": (1000, "linear")},
-    "reduced": {k: (0, "linear") for k in ["enter", "exit", "expand", "collapse", "feedback", "page-transition", "attention"]} | {"ai-thinking": (2000, "linear")},
+    # DEC-20: under reduced motion an enter becomes a 150 ms fade (no movement); everything else is instant.
+    "reduced": {k: (0, "linear") for k in ["exit", "expand", "collapse", "feedback", "page-transition", "attention"]} | {"enter": (150, "linear"), "ai-thinking": (2000, "linear")},
 }
 MOTION_DESC = {
     "enter": "Element appears (toast, sheet, alert).", "exit": "Element leaves. Faster than enter (MOT-03).",
@@ -582,8 +583,54 @@ for mode, mapping in MOTION.items():
     motion[mode] = tree
 
 
+PRIMITIVE_USE = {"red": "error and destructive roles", "amber": "warning roles", "green": "success roles", "blue": "info roles"}
+
+
+def auto_description(path):
+    """Every token carries a $description (CI: check_tokens.py). Hand-written ones win; these fill the rest
+    with the same wording the Figma variables use, so repo and Figma never disagree."""
+    p = path.split(".")
+    if p[0] == "color" and len(p) == 3:
+        if p[1] == "neutral":
+            return f"Primitive neutral {p[2]}. Sampled from the One reference screens. Do not apply directly: use a Theme role."
+        if p[1] == "brand":
+            return f"Primitive brand {p[2]}: alias of neutral for the One mono brand. Do not apply directly."
+        use = PRIMITIVE_USE.get(p[1], "semantic colour roles")
+        return (f"Primitive {p[1]} {p[2]}. Raw palette value for {use}. Do not apply directly: use a Theme role "
+                "(color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*).")
+    if p[0] in ("brand", "accent") and len(p) == 2:
+        ramp = "warm stone" if p[0] == "brand" else "theme accent"
+        return f"{p[0].capitalize()} ramp step {p[1]} ({ramp}). Use semantic Theme roles, not this."
+    if p[0] in ("space", "radius", "font-size", "line-height", "duration", "size") and len(p) == 2:
+        return f"Primitive {p[0]} {p[1]}. Raw scale value referenced by semantic tokens; do not apply directly."
+    if p[0] == "space" and len(p) == 3:
+        kind = {"inset": "Padding inside a component", "stack": "Vertical gap between stacked items",
+                "inline": "Horizontal gap between items in a row", "layout": "Gap between page sections",
+                "overlap": "Negative overlap for stacked avatars and chips", "density": "Density-aware spacing"}.get(p[1], "Spacing")
+        return f"{kind}, step {p[2]}."
+    if p[0] == "motion" and p[-1] == "easing":
+        return f"Easing for {p[-2]}. Cubic-bezier for code export."
+    if p[0] == "motion" and p[-1] == "duration":
+        return f"Duration for {p[-2]} in milliseconds."
+    if p[0] == "size" and p[1] == "control-height":
+        return f"Control height ({p[2]}). Follows the Density mode: Comfortable or Compact."
+    return f"{path.replace('.', '/')}: see DESIGN-LANGUAGE and specs/01 for usage."
+
+
+def fill_descriptions(o, path=""):
+    if isinstance(o, dict):
+        if "$value" in o:
+            if not o.get("$description"):
+                o["$description"] = auto_description(path)
+            return
+        for k, v in o.items():
+            if not k.startswith("$"):
+                fill_descriptions(v, f"{path}.{k}" if path else k)
+
+
 def dump(name, data):
     if isinstance(data, dict) and name.endswith(".tokens.json"):
+        fill_descriptions(data)
         data = {"$extensions": {"one.version": VERSION}, **data}
     with open(os.path.join(OUT, name), "w") as f:
         json.dump(data, f, indent=2)

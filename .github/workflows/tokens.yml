@@ -84,6 +84,10 @@ jobs:
           python3 scripts/make_evals.py
           python3 scripts/core_factory_keys.py
           python3 scripts/build_llms.py
+      - name: Component registry matches its sources and the schema (DEC-20)
+        run: pip install --quiet jsonschema && python3 scripts/build_registry.py --check
+      - name: Every token has a description (audit H2)
+        run: python3 scripts/check_tokens.py
       - name: Every CSS custom property has a valid value and every var() is defined
         run: python3 scripts/check_css.py
       - name: Eval datasets are well formed

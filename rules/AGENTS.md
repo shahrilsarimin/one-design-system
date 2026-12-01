@@ -41,7 +41,9 @@ In Figma, run the One DS Contrast Check plugin on the frames you changed, and th
 | Rules for people and agents | One DS repo: `specs/` and `make-kit/kit-files/Guidelines.md` |
 | Tokens | Source: `scripts/build_tokens.py`; generated: `tokens/*.tokens.json` and `make-kit/styles.css` |
 | Components and Code Connect | One DS repo: `code/react`, `code/figma/*.figma.ts`, `COMPONENTS.md` |
+| Component registry (pick components from here first) | One DS repo: `generated/registry.json`, schema `schemas/component.schema.json`; 265 entries with purpose, use and avoid, alternatives, states, tokens, dependencies, accessibility and code status |
 | Glossary | One DS repo: `content/glossary.json` |
+| Eval results | One DS repo: `evals/results/` (first baseline 2026-12-01, with context, self-judged, draft) |
 | Golden screens (eval references) | Figma: DS · Golden Screens |
 
 ## Figma MCP setup (once per machine)

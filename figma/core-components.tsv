@@ -93,7 +93,7 @@ Accordion	Data display	State:Closed/Open/Disabled	Question (text), Answer (text)
 Timeline	Data display	Type:Activity/Compact	Events (slot)	3f80e9bd8123f657636c26a4ec6063e4c60d2f03	2
 Calendar	Data display	View:Week/Month	Weekday label (text), Day label (text), Month (text)	2a0e7dfe64db6ab1c63862924a7a773fac444b35	2
 Booking slot grid	Data display	Viewport:Desktop/Mobile	Staff name (text), Show avatar (boolean)	c0dd02c7c040f1a8b83e7c5cf4183f460bdf6cf1	2
-Kanban card	Data display	State:Default/Dragging	Title (text), Icon (swap), Due label (text), Comment count (text)	95e809e23d277271d837eb11ddeaf636f3c6c181	2
+Kanban card	Data display	State:Default/Dragging	Title (text), Icon (swap), Due label (text), Comment count (text), Show move (boolean)	95e809e23d277271d837eb11ddeaf636f3c6c181	2
 Chat message	Data display	Sender:Customer/AI agent/Business/Typing; Viewport:Mobile/Tablet/Desktop	Message (text), Show meta (boolean), Time (text)	c0cd997489f53c63222dc56bb9e12ff59a072986	12
 Notification item	Data display	State:Unread/Read	Title (text), Body (text), Icon (swap), Time (text)	69823b90f8a1210f421b371024554280eefa38da	2
 Code block	Data display	Theme:Stone/Dark	Code (text), Language (text), Copy icon (swap), Copy label (text)	4b9e64e88432b508f0d8aa6d28f7ef1765ea4cc0	2
@@ -235,7 +235,7 @@ Metric card	Charts	Chart:None/Sparkline/Area/Compare/Columns/Progress/Ring/Steps
 Input group	Inputs	Type:Prefix/Suffix/Both/Pair horizontal/Pair vertical; State:Default/Disabled	-	1a8d41ef33d9ef097e07b0595a13fd1bbe856eb5	10
 File field	Inputs	State:Empty/Selected/Error/Disabled	Label (text)	8a69064234bdfb2c90a445bb0c29cabd0d92e3a2	4
 Avatar upload	Inputs	State:Empty/Uploaded/Uploading/Error	Label (text)	4e2472bbd9e7f0424073c96ff07ddc973fb1d341	4
-Theme toggle	Inputs	Value:Light/Dark/System	-	f0270a27bff0f116d6f1097507abdb5900477f3d	3
+Theme toggle	Inputs	Value:Light/Dark/System; State:Default/Disabled	-	f0270a27bff0f116d6f1097507abdb5900477f3d	6
 Table cell	Data display	Type:Text/Two-line/Avatar/Badge/Status/Progress/Sparkline/Toggle/Checkbox/Actions/Amount/Date	-	05172c2dac36610264f8719442913e131e3d3828	12
 Reactions	Data display	State:Default/Picker open	-	ce2061992b0537febe23be89bdad4bbd6f7ef7b1	2
 Notification panel	Feedback & overlays	State:Default/Empty	Title (text)	59702e21ba3a898541f20b3a2d4ddd2b11c8ec16	2

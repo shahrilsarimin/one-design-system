@@ -24,6 +24,21 @@ Voice is product behaviour, not decoration. These rules apply to people and to A
 - **CNT-09** Money and time formats: amounts that move money (payments, deposits, refunds, payouts, balances) show two decimals ("RM 30.00"); list prices and plan prices may show whole ringgit ("RM 120", "RM 900/month"). Clock times use the 12-hour format with AM or PM ("9:00 AM", "Tue 10:30 AM"); Bahasa Melayu uses pagi, tengah hari, petang or malam ("10:30 pagi"). Durations stay as minutes and seconds ("0:42").
 - **CNT-10** Default text, samples, golden screens and Make output name channels generically ("chat apps", "social", "calendar", "Continue with SSO"), never a real product, as endorsement, logo or sample data. A product built with One may name the integrations its business really connects, in its own copy. Real banks, e-wallets, payment networks, funds, utilities, telcos, malls and employers are never named (see `.github/banned-names.txt`).
 
+- **CNT-11** Locale formats come from the locale, never hard-coded: dates (en-MY 1 Dec 2026, ms-MY 1 Dis 2026), times (12-hour with AM and PM in en-MY), numbers (1,234.50), currency (RM 1,234.50; other currencies with their ISO code), names (one Full name field; never split first and last). See the locale table below.
+- **CNT-12** Right-to-left ready: layouts use start and end, never left and right; direction icons (arrows, send, back) mirror in RTL; logos, checkmarks, media controls and numbers never mirror. Test every new component in an RTL frame before it is called done.
+
+### Locale table
+
+| Item | en-MY | ms-MY | Rule |
+| --- | --- | --- | --- |
+| Date, short | 1 Dec 2026 | 1 Dis 2026 | Day month year, no leading zero |
+| Date, with weekday | Tue, 1 Dec | Sel, 1 Dis | Weekday only where it helps a decision |
+| Time | 9:30 AM | 9:30 PG | 12-hour; 24-hour where the locale prefers it |
+| Number | 1,234.5 | 1,234.5 | Locale grouping; tabular figures in lists |
+| Money | RM 1,234.50 | RM 1,234.50 | Two decimals when money moves (CNT-09) |
+| Percent | 12.5% | 12.5% | No space before % |
+| Length allowance | baseline | +30% | Every label must survive the Bahasa Melayu length (CNT-08) |
+
 ## Tone matrix
 
 | Situation | Stakes | Tone | Example |

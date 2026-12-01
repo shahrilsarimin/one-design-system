@@ -1,1027 +1,1272 @@
 {
   "$extensions": {
-    "one.version": "1.12.0"
+    "one.version": "1.13.0"
   },
   "color": {
     "neutral": {
       "0": {
         "$type": "color",
-        "$value": "#FFFFFF"
+        "$value": "#FFFFFF",
+        "$description": "Primitive neutral 0. Sampled from the One reference screens. Do not apply directly: use a Theme role."
       },
       "50": {
         "$type": "color",
-        "$value": "#FDFCFC"
+        "$value": "#FDFCFC",
+        "$description": "Primitive neutral 50. Sampled from the One reference screens. Do not apply directly: use a Theme role."
       },
       "100": {
         "$type": "color",
-        "$value": "#F5F3F1"
+        "$value": "#F5F3F1",
+        "$description": "Primitive neutral 100. Sampled from the One reference screens. Do not apply directly: use a Theme role."
       },
       "200": {
         "$type": "color",
-        "$value": "#EBE8E4"
+        "$value": "#EBE8E4",
+        "$description": "Primitive neutral 200. Sampled from the One reference screens. Do not apply directly: use a Theme role."
       },
       "300": {
         "$type": "color",
-        "$value": "#E5E2DD"
+        "$value": "#E5E2DD",
+        "$description": "Primitive neutral 300. Sampled from the One reference screens. Do not apply directly: use a Theme role."
       },
       "400": {
         "$type": "color",
-        "$value": "#A59F97"
+        "$value": "#A59F97",
+        "$description": "Primitive neutral 400. Sampled from the One reference screens. Do not apply directly: use a Theme role."
       },
       "450": {
         "$type": "color",
-        "$value": "#8C867E"
+        "$value": "#8C867E",
+        "$description": "Primitive neutral 450. Sampled from the One reference screens. Do not apply directly: use a Theme role."
       },
       "500": {
         "$type": "color",
-        "$value": "#777169"
+        "$value": "#777169",
+        "$description": "Primitive neutral 500. Sampled from the One reference screens. Do not apply directly: use a Theme role."
       },
       "550": {
         "$type": "color",
-        "$value": "#68635C"
+        "$value": "#68635C",
+        "$description": "Primitive neutral 550. Sampled from the One reference screens. Do not apply directly: use a Theme role."
       },
       "600": {
         "$type": "color",
-        "$value": "#57534E"
+        "$value": "#57534E",
+        "$description": "Primitive neutral 600. Sampled from the One reference screens. Do not apply directly: use a Theme role."
       },
       "650": {
         "$type": "color",
-        "$value": "#4A4641"
+        "$value": "#4A4641",
+        "$description": "Primitive neutral 650. Sampled from the One reference screens. Do not apply directly: use a Theme role."
       },
       "700": {
         "$type": "color",
-        "$value": "#44403B"
+        "$value": "#44403B",
+        "$description": "Primitive neutral 700. Sampled from the One reference screens. Do not apply directly: use a Theme role."
       },
       "750": {
         "$type": "color",
-        "$value": "#2E2B28"
+        "$value": "#2E2B28",
+        "$description": "Primitive neutral 750. Sampled from the One reference screens. Do not apply directly: use a Theme role."
       },
       "800": {
         "$type": "color",
-        "$value": "#1F1F1F"
+        "$value": "#1F1F1F",
+        "$description": "Primitive neutral 800. Sampled from the One reference screens. Do not apply directly: use a Theme role."
       },
       "850": {
         "$type": "color",
-        "$value": "#191C1F"
+        "$value": "#191C1F",
+        "$description": "Primitive neutral 850. Sampled from the One reference screens. Do not apply directly: use a Theme role."
       },
       "900": {
         "$type": "color",
-        "$value": "#141414"
+        "$value": "#141414",
+        "$description": "Primitive neutral 900. Sampled from the One reference screens. Do not apply directly: use a Theme role."
       },
       "950": {
         "$type": "color",
-        "$value": "#0B0B0B"
+        "$value": "#0B0B0B",
+        "$description": "Primitive neutral 950. Sampled from the One reference screens. Do not apply directly: use a Theme role."
       },
       "975": {
         "$type": "color",
-        "$value": "#050505"
+        "$value": "#050505",
+        "$description": "Primitive neutral 975. Sampled from the One reference screens. Do not apply directly: use a Theme role."
       },
       "1000": {
         "$type": "color",
-        "$value": "#000000"
+        "$value": "#000000",
+        "$description": "Primitive neutral 1000. Sampled from the One reference screens. Do not apply directly: use a Theme role."
       }
     },
     "green": {
       "50": {
         "$type": "color",
-        "$value": "#EAFDEE"
+        "$value": "#EAFDEE",
+        "$description": "Primitive green 50. Raw palette value for success roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "100": {
         "$type": "color",
-        "$value": "#D7F6DF"
+        "$value": "#D7F6DF",
+        "$description": "Primitive green 100. Raw palette value for success roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "200": {
         "$type": "color",
-        "$value": "#B5EAC3"
+        "$value": "#B5EAC3",
+        "$description": "Primitive green 200. Raw palette value for success roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "300": {
         "$type": "color",
-        "$value": "#86D89F"
+        "$value": "#86D89F",
+        "$description": "Primitive green 300. Raw palette value for success roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "400": {
         "$type": "color",
-        "$value": "#52C27B"
+        "$value": "#52C27B",
+        "$description": "Primitive green 400. Raw palette value for success roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "500": {
         "$type": "color",
-        "$value": "#26A75F"
+        "$value": "#26A75F",
+        "$description": "Primitive green 500. Raw palette value for success roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "600": {
         "$type": "color",
-        "$value": "#1FA35B"
+        "$value": "#1FA35B",
+        "$description": "Primitive green 600. Raw palette value for success roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "700": {
         "$type": "color",
-        "$value": "#036D39"
+        "$value": "#036D39",
+        "$description": "Primitive green 700. Raw palette value for success roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "800": {
         "$type": "color",
-        "$value": "#03572C"
+        "$value": "#03572C",
+        "$description": "Primitive green 800. Raw palette value for success roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "900": {
         "$type": "color",
-        "$value": "#013E1E"
+        "$value": "#013E1E",
+        "$description": "Primitive green 900. Raw palette value for success roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "950": {
         "$type": "color",
-        "$value": "#002710"
+        "$value": "#002710",
+        "$description": "Primitive green 950. Raw palette value for success roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       }
     },
     "red": {
       "50": {
         "$type": "color",
-        "$value": "#FFF4F3"
+        "$value": "#FFF4F3",
+        "$description": "Primitive red 50. Raw palette value for error and destructive roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "100": {
         "$type": "color",
-        "$value": "#FFE6E4"
+        "$value": "#FFE6E4",
+        "$description": "Primitive red 100. Raw palette value for error and destructive roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "200": {
         "$type": "color",
-        "$value": "#FFCDC8"
+        "$value": "#FFCDC8",
+        "$description": "Primitive red 200. Raw palette value for error and destructive roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "300": {
         "$type": "color",
-        "$value": "#FEA9A1"
+        "$value": "#FEA9A1",
+        "$description": "Primitive red 300. Raw palette value for error and destructive roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "400": {
         "$type": "color",
-        "$value": "#FE7971"
+        "$value": "#FE7971",
+        "$description": "Primitive red 400. Raw palette value for error and destructive roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "500": {
         "$type": "color",
-        "$value": "#F41A2F"
+        "$value": "#F41A2F",
+        "$description": "Primitive red 500. Raw palette value for error and destructive roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "600": {
         "$type": "color",
-        "$value": "#D20523"
+        "$value": "#D20523",
+        "$description": "Primitive red 600. Raw palette value for error and destructive roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "700": {
         "$type": "color",
-        "$value": "#AC051B"
+        "$value": "#AC051B",
+        "$description": "Primitive red 700. Raw palette value for error and destructive roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "800": {
         "$type": "color",
-        "$value": "#8A0414"
+        "$value": "#8A0414",
+        "$description": "Primitive red 800. Raw palette value for error and destructive roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "900": {
         "$type": "color",
-        "$value": "#65020C"
+        "$value": "#65020C",
+        "$description": "Primitive red 900. Raw palette value for error and destructive roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "950": {
         "$type": "color",
-        "$value": "#430004"
+        "$value": "#430004",
+        "$description": "Primitive red 950. Raw palette value for error and destructive roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       }
     },
     "amber": {
       "50": {
         "$type": "color",
-        "$value": "#FFF5E9"
+        "$value": "#FFF5E9",
+        "$description": "Primitive amber 50. Raw palette value for warning roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "100": {
         "$type": "color",
-        "$value": "#FFE9CF"
+        "$value": "#FFE9CF",
+        "$description": "Primitive amber 100. Raw palette value for warning roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "200": {
         "$type": "color",
-        "$value": "#FCD3A1"
+        "$value": "#FCD3A1",
+        "$description": "Primitive amber 200. Raw palette value for warning roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "300": {
         "$type": "color",
-        "$value": "#F2B667"
+        "$value": "#F2B667",
+        "$description": "Primitive amber 300. Raw palette value for warning roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "400": {
         "$type": "color",
-        "$value": "#F5A524"
+        "$value": "#F5A524",
+        "$description": "Primitive amber 400. Raw palette value for warning roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "500": {
         "$type": "color",
-        "$value": "#BF7E0E"
+        "$value": "#BF7E0E",
+        "$description": "Primitive amber 500. Raw palette value for warning roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "600": {
         "$type": "color",
-        "$value": "#98640B"
+        "$value": "#98640B",
+        "$description": "Primitive amber 600. Raw palette value for warning roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "700": {
         "$type": "color",
-        "$value": "#7C5008"
+        "$value": "#7C5008",
+        "$description": "Primitive amber 700. Raw palette value for warning roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "800": {
         "$type": "color",
-        "$value": "#633F00"
+        "$value": "#633F00",
+        "$description": "Primitive amber 800. Raw palette value for warning roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "900": {
         "$type": "color",
-        "$value": "#482C00"
+        "$value": "#482C00",
+        "$description": "Primitive amber 900. Raw palette value for warning roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "950": {
         "$type": "color",
-        "$value": "#2E1A00"
+        "$value": "#2E1A00",
+        "$description": "Primitive amber 950. Raw palette value for warning roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       }
     },
     "electric": {
       "50": {
         "$type": "color",
-        "$value": "#F3F7FF"
+        "$value": "#F3F7FF",
+        "$description": "Primitive electric 50. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "100": {
         "$type": "color",
-        "$value": "#E4EDFE"
+        "$value": "#E4EDFE",
+        "$description": "Primitive electric 100. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "200": {
         "$type": "color",
-        "$value": "#CADBFE"
+        "$value": "#CADBFE",
+        "$description": "Primitive electric 200. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "300": {
         "$type": "color",
-        "$value": "#A5C2FE"
+        "$value": "#A5C2FE",
+        "$description": "Primitive electric 300. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "400": {
         "$type": "color",
-        "$value": "#7BA6FD"
+        "$value": "#7BA6FD",
+        "$description": "Primitive electric 400. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "500": {
         "$type": "color",
-        "$value": "#5287FB"
+        "$value": "#5287FB",
+        "$description": "Primitive electric 500. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "600": {
         "$type": "color",
-        "$value": "#0447FF"
+        "$value": "#0447FF",
+        "$description": "Primitive electric 600. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "700": {
         "$type": "color",
-        "$value": "#0C44DA"
+        "$value": "#0C44DA",
+        "$description": "Primitive electric 700. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "800": {
         "$type": "color",
-        "$value": "#0836AF"
+        "$value": "#0836AF",
+        "$description": "Primitive electric 800. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "900": {
         "$type": "color",
-        "$value": "#022384"
+        "$value": "#022384",
+        "$description": "Primitive electric 900. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "950": {
         "$type": "color",
-        "$value": "#011458"
+        "$value": "#011458",
+        "$description": "Primitive electric 950. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       }
     },
     "ember": {
       "50": {
         "$type": "color",
-        "$value": "#FFF4F1"
+        "$value": "#FFF4F1",
+        "$description": "Primitive ember 50. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "100": {
         "$type": "color",
-        "$value": "#FFE7E0"
+        "$value": "#FFE7E0",
+        "$description": "Primitive ember 100. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "200": {
         "$type": "color",
-        "$value": "#FECEC1"
+        "$value": "#FECEC1",
+        "$description": "Primitive ember 200. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "300": {
         "$type": "color",
-        "$value": "#FEAA94"
+        "$value": "#FEAA94",
+        "$description": "Primitive ember 300. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "400": {
         "$type": "color",
-        "$value": "#FC7D5C"
+        "$value": "#FC7D5C",
+        "$description": "Primitive ember 400. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "500": {
         "$type": "color",
-        "$value": "#FF4704"
+        "$value": "#FF4704",
+        "$description": "Primitive ember 500. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "600": {
         "$type": "color",
-        "$value": "#C33709"
+        "$value": "#C33709",
+        "$description": "Primitive ember 600. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "700": {
         "$type": "color",
-        "$value": "#A02C07"
+        "$value": "#A02C07",
+        "$description": "Primitive ember 700. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "800": {
         "$type": "color",
-        "$value": "#821E00"
+        "$value": "#821E00",
+        "$description": "Primitive ember 800. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "900": {
         "$type": "color",
-        "$value": "#5F1300"
+        "$value": "#5F1300",
+        "$description": "Primitive ember 900. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "950": {
         "$type": "color",
-        "$value": "#3F0800"
+        "$value": "#3F0800",
+        "$description": "Primitive ember 950. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       }
     },
     "cyan": {
       "50": {
         "$type": "color",
-        "$value": "#ECFAFF"
+        "$value": "#ECFAFF",
+        "$description": "Primitive cyan 50. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "100": {
         "$type": "color",
-        "$value": "#D4F3FF"
+        "$value": "#D4F3FF",
+        "$description": "Primitive cyan 100. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "200": {
         "$type": "color",
-        "$value": "#AFE4F8"
+        "$value": "#AFE4F8",
+        "$description": "Primitive cyan 200. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "300": {
         "$type": "color",
-        "$value": "#4CC9F0"
+        "$value": "#4CC9F0",
+        "$description": "Primitive cyan 300. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "400": {
         "$type": "color",
-        "$value": "#41B7DC"
+        "$value": "#41B7DC",
+        "$description": "Primitive cyan 400. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "500": {
         "$type": "color",
-        "$value": "#139DC1"
+        "$value": "#139DC1",
+        "$description": "Primitive cyan 500. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "600": {
         "$type": "color",
-        "$value": "#0F7C99"
+        "$value": "#0F7C99",
+        "$description": "Primitive cyan 600. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "700": {
         "$type": "color",
-        "$value": "#00657E"
+        "$value": "#00657E",
+        "$description": "Primitive cyan 700. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "800": {
         "$type": "color",
-        "$value": "#005064"
+        "$value": "#005064",
+        "$description": "Primitive cyan 800. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "900": {
         "$type": "color",
-        "$value": "#003949"
+        "$value": "#003949",
+        "$description": "Primitive cyan 900. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "950": {
         "$type": "color",
-        "$value": "#00242E"
+        "$value": "#00242E",
+        "$description": "Primitive cyan 950. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       }
     },
     "magenta": {
       "50": {
         "$type": "color",
-        "$value": "#FFF3F6"
+        "$value": "#FFF3F6",
+        "$description": "Primitive magenta 50. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "100": {
         "$type": "color",
-        "$value": "#FEE5EC"
+        "$value": "#FEE5EC",
+        "$description": "Primitive magenta 100. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "200": {
         "$type": "color",
-        "$value": "#FECBD8"
+        "$value": "#FECBD8",
+        "$description": "Primitive magenta 200. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "300": {
         "$type": "color",
-        "$value": "#FFA4BE"
+        "$value": "#FFA4BE",
+        "$description": "Primitive magenta 300. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "400": {
         "$type": "color",
-        "$value": "#FC72A2"
+        "$value": "#FC72A2",
+        "$description": "Primitive magenta 400. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "500": {
         "$type": "color",
-        "$value": "#F72585"
+        "$value": "#F72585",
+        "$description": "Primitive magenta 500. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "600": {
         "$type": "color",
-        "$value": "#C91269"
+        "$value": "#C91269",
+        "$description": "Primitive magenta 600. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "700": {
         "$type": "color",
-        "$value": "#A70055"
+        "$value": "#A70055",
+        "$description": "Primitive magenta 700. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "800": {
         "$type": "color",
-        "$value": "#850043"
+        "$value": "#850043",
+        "$description": "Primitive magenta 800. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "900": {
         "$type": "color",
-        "$value": "#61002F"
+        "$value": "#61002F",
+        "$description": "Primitive magenta 900. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "950": {
         "$type": "color",
-        "$value": "#40001D"
+        "$value": "#40001D",
+        "$description": "Primitive magenta 950. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       }
     },
     "blue": {
       "50": {
         "$type": "color",
-        "$value": "#F2F7FF"
+        "$value": "#F2F7FF",
+        "$description": "Primitive blue 50. Raw palette value for info roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "100": {
         "$type": "color",
-        "$value": "#E3EEFE"
+        "$value": "#E3EEFE",
+        "$description": "Primitive blue 100. Raw palette value for info roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "200": {
         "$type": "color",
-        "$value": "#C7DCFE"
+        "$value": "#C7DCFE",
+        "$description": "Primitive blue 200. Raw palette value for info roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "300": {
         "$type": "color",
-        "$value": "#A0C4FE"
+        "$value": "#A0C4FE",
+        "$description": "Primitive blue 300. Raw palette value for info roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "400": {
         "$type": "color",
-        "$value": "#74A7FD"
+        "$value": "#74A7FD",
+        "$description": "Primitive blue 400. Raw palette value for info roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "500": {
         "$type": "color",
-        "$value": "#4689FB"
+        "$value": "#4689FB",
+        "$description": "Primitive blue 500. Raw palette value for info roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "600": {
         "$type": "color",
-        "$value": "#0A59D2"
+        "$value": "#0A59D2",
+        "$description": "Primitive blue 600. Raw palette value for info roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "700": {
         "$type": "color",
-        "$value": "#1754B8"
+        "$value": "#1754B8",
+        "$description": "Primitive blue 700. Raw palette value for info roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "800": {
         "$type": "color",
-        "$value": "#114293"
+        "$value": "#114293",
+        "$description": "Primitive blue 800. Raw palette value for info roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "900": {
         "$type": "color",
-        "$value": "#072E6E"
+        "$value": "#072E6E",
+        "$description": "Primitive blue 900. Raw palette value for info roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "950": {
         "$type": "color",
-        "$value": "#031C49"
+        "$value": "#031C49",
+        "$description": "Primitive blue 950. Raw palette value for info roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       }
     },
     "violet": {
       "50": {
         "$type": "color",
-        "$value": "#F7F5FF"
+        "$value": "#F7F5FF",
+        "$description": "Primitive violet 50. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "100": {
         "$type": "color",
-        "$value": "#EDEAFE"
+        "$value": "#EDEAFE",
+        "$description": "Primitive violet 100. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "200": {
         "$type": "color",
-        "$value": "#DBD4FE"
+        "$value": "#DBD4FE",
+        "$description": "Primitive violet 200. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "300": {
         "$type": "color",
-        "$value": "#C4B7FE"
+        "$value": "#C4B7FE",
+        "$description": "Primitive violet 300. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "400": {
         "$type": "color",
-        "$value": "#AC94FD"
+        "$value": "#AC94FD",
+        "$description": "Primitive violet 400. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "500": {
         "$type": "color",
-        "$value": "#8B5CF6"
+        "$value": "#8B5CF6",
+        "$description": "Primitive violet 500. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "600": {
         "$type": "color",
-        "$value": "#794BDB"
+        "$value": "#794BDB",
+        "$description": "Primitive violet 600. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "700": {
         "$type": "color",
-        "$value": "#633AB7"
+        "$value": "#633AB7",
+        "$description": "Primitive violet 700. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "800": {
         "$type": "color",
-        "$value": "#4E2D93"
+        "$value": "#4E2D93",
+        "$description": "Primitive violet 800. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "900": {
         "$type": "color",
-        "$value": "#381D6E"
+        "$value": "#381D6E",
+        "$description": "Primitive violet 900. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "950": {
         "$type": "color",
-        "$value": "#231049"
+        "$value": "#231049",
+        "$description": "Primitive violet 950. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       }
     },
     "lilac": {
       "50": {
         "$type": "color",
-        "$value": "#F8F5FF"
+        "$value": "#F8F5FF",
+        "$description": "Primitive lilac 50. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "100": {
         "$type": "color",
-        "$value": "#F0E8FF"
+        "$value": "#F0E8FF",
+        "$description": "Primitive lilac 100. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "200": {
         "$type": "color",
-        "$value": "#E2D2FF"
+        "$value": "#E2D2FF",
+        "$description": "Primitive lilac 200. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "300": {
         "$type": "color",
-        "$value": "#C9A7FF"
+        "$value": "#C9A7FF",
+        "$description": "Primitive lilac 300. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "400": {
         "$type": "color",
-        "$value": "#B595E7"
+        "$value": "#B595E7",
+        "$description": "Primitive lilac 400. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "500": {
         "$type": "color",
-        "$value": "#9B7ACE"
+        "$value": "#9B7ACE",
+        "$description": "Primitive lilac 500. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "600": {
         "$type": "color",
-        "$value": "#7D5DAA"
+        "$value": "#7D5DAA",
+        "$description": "Primitive lilac 600. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "700": {
         "$type": "color",
-        "$value": "#664A8D"
+        "$value": "#664A8D",
+        "$description": "Primitive lilac 700. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "800": {
         "$type": "color",
-        "$value": "#513A71"
+        "$value": "#513A71",
+        "$description": "Primitive lilac 800. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "900": {
         "$type": "color",
-        "$value": "#3A2853"
+        "$value": "#3A2853",
+        "$description": "Primitive lilac 900. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "950": {
         "$type": "color",
-        "$value": "#241836"
+        "$value": "#241836",
+        "$description": "Primitive lilac 950. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       }
     },
     "sky": {
       "50": {
         "$type": "color",
-        "$value": "#F0F8FF"
+        "$value": "#F0F8FF",
+        "$description": "Primitive sky 50. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "100": {
         "$type": "color",
-        "$value": "#DDF0FF"
+        "$value": "#DDF0FF",
+        "$description": "Primitive sky 100. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "200": {
         "$type": "color",
-        "$value": "#B9E0FF"
+        "$value": "#B9E0FF",
+        "$description": "Primitive sky 200. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "300": {
         "$type": "color",
-        "$value": "#87CBFE"
+        "$value": "#87CBFE",
+        "$description": "Primitive sky 300. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "400": {
         "$type": "color",
-        "$value": "#51B1F3"
+        "$value": "#51B1F3",
+        "$description": "Primitive sky 400. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "500": {
         "$type": "color",
-        "$value": "#2896DA"
+        "$value": "#2896DA",
+        "$description": "Primitive sky 500. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "600": {
         "$type": "color",
-        "$value": "#0284C7"
+        "$value": "#0284C7",
+        "$description": "Primitive sky 600. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "700": {
         "$type": "color",
-        "$value": "#076092"
+        "$value": "#076092",
+        "$description": "Primitive sky 700. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "800": {
         "$type": "color",
-        "$value": "#054C75"
+        "$value": "#054C75",
+        "$description": "Primitive sky 800. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "900": {
         "$type": "color",
-        "$value": "#003656"
+        "$value": "#003656",
+        "$description": "Primitive sky 900. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "950": {
         "$type": "color",
-        "$value": "#002238"
+        "$value": "#002238",
+        "$description": "Primitive sky 950. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       }
     },
     "teal": {
       "50": {
         "$type": "color",
-        "$value": "#E9FBFB"
+        "$value": "#E9FBFB",
+        "$description": "Primitive teal 50. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "100": {
         "$type": "color",
-        "$value": "#D5F4F3"
+        "$value": "#D5F4F3",
+        "$description": "Primitive teal 100. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "200": {
         "$type": "color",
-        "$value": "#B2E7E6"
+        "$value": "#B2E7E6",
+        "$description": "Primitive teal 200. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "300": {
         "$type": "color",
-        "$value": "#81D3D2"
+        "$value": "#81D3D2",
+        "$description": "Primitive teal 300. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "400": {
         "$type": "color",
-        "$value": "#48BCBB"
+        "$value": "#48BCBB",
+        "$description": "Primitive teal 400. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "500": {
         "$type": "color",
-        "$value": "#14A3A3"
+        "$value": "#14A3A3",
+        "$description": "Primitive teal 500. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "600": {
         "$type": "color",
-        "$value": "#0D8080"
+        "$value": "#0D8080",
+        "$description": "Primitive teal 600. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "700": {
         "$type": "color",
-        "$value": "#0A6868"
+        "$value": "#0A6868",
+        "$description": "Primitive teal 700. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "800": {
         "$type": "color",
-        "$value": "#005353"
+        "$value": "#005353",
+        "$description": "Primitive teal 800. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "900": {
         "$type": "color",
-        "$value": "#003B3B"
+        "$value": "#003B3B",
+        "$description": "Primitive teal 900. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "950": {
         "$type": "color",
-        "$value": "#002525"
+        "$value": "#002525",
+        "$description": "Primitive teal 950. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       }
     },
     "plum": {
       "50": {
         "$type": "color",
-        "$value": "#F8F5FF"
+        "$value": "#F8F5FF",
+        "$description": "Primitive plum 50. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "100": {
         "$type": "color",
-        "$value": "#F0E8FF"
+        "$value": "#F0E8FF",
+        "$description": "Primitive plum 100. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "200": {
         "$type": "color",
-        "$value": "#E2D2FF"
+        "$value": "#E2D2FF",
+        "$description": "Primitive plum 200. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "300": {
         "$type": "color",
-        "$value": "#CFB2FD"
+        "$value": "#CFB2FD",
+        "$description": "Primitive plum 300. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "400": {
         "$type": "color",
-        "$value": "#BC8BFE"
+        "$value": "#BC8BFE",
+        "$description": "Primitive plum 400. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "500": {
         "$type": "color",
-        "$value": "#A568F1"
+        "$value": "#A568F1",
+        "$description": "Primitive plum 500. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "600": {
         "$type": "color",
-        "$value": "#8E4FD6"
+        "$value": "#8E4FD6",
+        "$description": "Primitive plum 600. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "700": {
         "$type": "color",
-        "$value": "#6E3AA8"
+        "$value": "#6E3AA8",
+        "$description": "Primitive plum 700. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "800": {
         "$type": "color",
-        "$value": "#572D86"
+        "$value": "#572D86",
+        "$description": "Primitive plum 800. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "900": {
         "$type": "color",
-        "$value": "#3F1D64"
+        "$value": "#3F1D64",
+        "$description": "Primitive plum 900. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "950": {
         "$type": "color",
-        "$value": "#281042"
+        "$value": "#281042",
+        "$description": "Primitive plum 950. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       }
     },
     "brand": {
       "0": {
         "$type": "color",
-        "$value": "#FFFFFF"
+        "$value": "#FFFFFF",
+        "$description": "Primitive brand 0: alias of neutral for the One mono brand. Do not apply directly."
       },
       "50": {
         "$type": "color",
-        "$value": "#FDFCFC"
+        "$value": "#FDFCFC",
+        "$description": "Primitive brand 50: alias of neutral for the One mono brand. Do not apply directly."
       },
       "100": {
         "$type": "color",
-        "$value": "#F5F3F1"
+        "$value": "#F5F3F1",
+        "$description": "Primitive brand 100: alias of neutral for the One mono brand. Do not apply directly."
       },
       "200": {
         "$type": "color",
-        "$value": "#EBE8E4"
+        "$value": "#EBE8E4",
+        "$description": "Primitive brand 200: alias of neutral for the One mono brand. Do not apply directly."
       },
       "300": {
         "$type": "color",
-        "$value": "#E5E2DD"
+        "$value": "#E5E2DD",
+        "$description": "Primitive brand 300: alias of neutral for the One mono brand. Do not apply directly."
       },
       "400": {
         "$type": "color",
-        "$value": "#A59F97"
+        "$value": "#A59F97",
+        "$description": "Primitive brand 400: alias of neutral for the One mono brand. Do not apply directly."
       },
       "450": {
         "$type": "color",
-        "$value": "#8C867E"
+        "$value": "#8C867E",
+        "$description": "Primitive brand 450: alias of neutral for the One mono brand. Do not apply directly."
       },
       "500": {
         "$type": "color",
-        "$value": "#777169"
+        "$value": "#777169",
+        "$description": "Primitive brand 500: alias of neutral for the One mono brand. Do not apply directly."
       },
       "550": {
         "$type": "color",
-        "$value": "#68635C"
+        "$value": "#68635C",
+        "$description": "Primitive brand 550: alias of neutral for the One mono brand. Do not apply directly."
       },
       "600": {
         "$type": "color",
-        "$value": "#57534E"
+        "$value": "#57534E",
+        "$description": "Primitive brand 600: alias of neutral for the One mono brand. Do not apply directly."
       },
       "650": {
         "$type": "color",
-        "$value": "#4A4641"
+        "$value": "#4A4641",
+        "$description": "Primitive brand 650: alias of neutral for the One mono brand. Do not apply directly."
       },
       "700": {
         "$type": "color",
-        "$value": "#44403B"
+        "$value": "#44403B",
+        "$description": "Primitive brand 700: alias of neutral for the One mono brand. Do not apply directly."
       },
       "750": {
         "$type": "color",
-        "$value": "#2E2B28"
+        "$value": "#2E2B28",
+        "$description": "Primitive brand 750: alias of neutral for the One mono brand. Do not apply directly."
       },
       "800": {
         "$type": "color",
-        "$value": "#1F1F1F"
+        "$value": "#1F1F1F",
+        "$description": "Primitive brand 800: alias of neutral for the One mono brand. Do not apply directly."
       },
       "850": {
         "$type": "color",
-        "$value": "#191C1F"
+        "$value": "#191C1F",
+        "$description": "Primitive brand 850: alias of neutral for the One mono brand. Do not apply directly."
       },
       "900": {
         "$type": "color",
-        "$value": "#141414"
+        "$value": "#141414",
+        "$description": "Primitive brand 900: alias of neutral for the One mono brand. Do not apply directly."
       },
       "950": {
         "$type": "color",
-        "$value": "#0B0B0B"
+        "$value": "#0B0B0B",
+        "$description": "Primitive brand 950: alias of neutral for the One mono brand. Do not apply directly."
       },
       "975": {
         "$type": "color",
-        "$value": "#050505"
+        "$value": "#050505",
+        "$description": "Primitive brand 975: alias of neutral for the One mono brand. Do not apply directly."
       },
       "1000": {
         "$type": "color",
-        "$value": "#000000"
+        "$value": "#000000",
+        "$description": "Primitive brand 1000: alias of neutral for the One mono brand. Do not apply directly."
       }
     },
     "mint": {
       "50": {
         "$type": "color",
-        "$value": "#EAFDEE"
+        "$value": "#EAFDEE",
+        "$description": "Primitive mint 50. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "100": {
         "$type": "color",
-        "$value": "#D7F6DF"
+        "$value": "#D7F6DF",
+        "$description": "Primitive mint 100. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "200": {
         "$type": "color",
-        "$value": "#B5EAC3"
+        "$value": "#B5EAC3",
+        "$description": "Primitive mint 200. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "300": {
         "$type": "color",
-        "$value": "#86D89F"
+        "$value": "#86D89F",
+        "$description": "Primitive mint 300. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "400": {
         "$type": "color",
-        "$value": "#52C27B"
+        "$value": "#52C27B",
+        "$description": "Primitive mint 400. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "500": {
         "$type": "color",
-        "$value": "#26A75F"
+        "$value": "#26A75F",
+        "$description": "Primitive mint 500. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "600": {
         "$type": "color",
-        "$value": "#1FA35B"
+        "$value": "#1FA35B",
+        "$description": "Primitive mint 600. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "700": {
         "$type": "color",
-        "$value": "#036D39"
+        "$value": "#036D39",
+        "$description": "Primitive mint 700. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "800": {
         "$type": "color",
-        "$value": "#03572C"
+        "$value": "#03572C",
+        "$description": "Primitive mint 800. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "900": {
         "$type": "color",
-        "$value": "#013E1E"
+        "$value": "#013E1E",
+        "$description": "Primitive mint 900. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       },
       "950": {
         "$type": "color",
-        "$value": "#002710"
+        "$value": "#002710",
+        "$description": "Primitive mint 950. Raw palette value for semantic colour roles. Do not apply directly: use a Theme role (color/text/*, color/surface/*, color/border/*, color/action/*, color/feedback/*)."
       }
     }
   },
   "space": {
     "0": {
       "$type": "dimension",
-      "$value": "0px"
+      "$value": "0px",
+      "$description": "Primitive space 0. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "2": {
       "$type": "dimension",
-      "$value": "2px"
+      "$value": "2px",
+      "$description": "Primitive space 2. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "4": {
       "$type": "dimension",
-      "$value": "4px"
+      "$value": "4px",
+      "$description": "Primitive space 4. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "6": {
       "$type": "dimension",
-      "$value": "6px"
+      "$value": "6px",
+      "$description": "Primitive space 6. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "8": {
       "$type": "dimension",
-      "$value": "8px"
+      "$value": "8px",
+      "$description": "Primitive space 8. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "12": {
       "$type": "dimension",
-      "$value": "12px"
+      "$value": "12px",
+      "$description": "Primitive space 12. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "16": {
       "$type": "dimension",
-      "$value": "16px"
+      "$value": "16px",
+      "$description": "Primitive space 16. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "20": {
       "$type": "dimension",
-      "$value": "20px"
+      "$value": "20px",
+      "$description": "Primitive space 20. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "24": {
       "$type": "dimension",
-      "$value": "24px"
+      "$value": "24px",
+      "$description": "Primitive space 24. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "32": {
       "$type": "dimension",
-      "$value": "32px"
+      "$value": "32px",
+      "$description": "Primitive space 32. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "40": {
       "$type": "dimension",
-      "$value": "40px"
+      "$value": "40px",
+      "$description": "Primitive space 40. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "48": {
       "$type": "dimension",
-      "$value": "48px"
+      "$value": "48px",
+      "$description": "Primitive space 48. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "64": {
       "$type": "dimension",
-      "$value": "64px"
+      "$value": "64px",
+      "$description": "Primitive space 64. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "80": {
       "$type": "dimension",
-      "$value": "80px"
+      "$value": "80px",
+      "$description": "Primitive space 80. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "96": {
       "$type": "dimension",
-      "$value": "96px"
+      "$value": "96px",
+      "$description": "Primitive space 96. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "120": {
       "$type": "dimension",
-      "$value": "120px"
+      "$value": "120px",
+      "$description": "Primitive space 120. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "160": {
       "$type": "dimension",
-      "$value": "160px"
+      "$value": "160px",
+      "$description": "Primitive space 160. Raw scale value referenced by semantic tokens; do not apply directly."
     }
   },
   "radius": {
     "0": {
       "$type": "dimension",
-      "$value": "0px"
+      "$value": "0px",
+      "$description": "Primitive radius 0. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "2": {
       "$type": "dimension",
-      "$value": "2px"
+      "$value": "2px",
+      "$description": "Primitive radius 2. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "4": {
       "$type": "dimension",
-      "$value": "4px"
+      "$value": "4px",
+      "$description": "Primitive radius 4. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "8": {
       "$type": "dimension",
-      "$value": "8px"
+      "$value": "8px",
+      "$description": "Primitive radius 8. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "10": {
       "$type": "dimension",
-      "$value": "10px"
+      "$value": "10px",
+      "$description": "Primitive radius 10. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "12": {
       "$type": "dimension",
-      "$value": "12px"
+      "$value": "12px",
+      "$description": "Primitive radius 12. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "16": {
       "$type": "dimension",
-      "$value": "16px"
+      "$value": "16px",
+      "$description": "Primitive radius 16. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "20": {
       "$type": "dimension",
-      "$value": "20px"
+      "$value": "20px",
+      "$description": "Primitive radius 20. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "24": {
       "$type": "dimension",
-      "$value": "24px"
+      "$value": "24px",
+      "$description": "Primitive radius 24. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "32": {
       "$type": "dimension",
-      "$value": "32px"
+      "$value": "32px",
+      "$description": "Primitive radius 32. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "full": {
       "$type": "dimension",
-      "$value": "9999px"
+      "$value": "9999px",
+      "$description": "Primitive radius full. Raw scale value referenced by semantic tokens; do not apply directly."
     }
   },
   "font-size": {
     "12": {
       "$type": "dimension",
-      "$value": "12px"
+      "$value": "12px",
+      "$description": "Primitive font-size 12. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "13": {
       "$type": "dimension",
-      "$value": "13px"
+      "$value": "13px",
+      "$description": "Primitive font-size 13. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "14": {
       "$type": "dimension",
-      "$value": "14px"
+      "$value": "14px",
+      "$description": "Primitive font-size 14. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "16": {
       "$type": "dimension",
-      "$value": "16px"
+      "$value": "16px",
+      "$description": "Primitive font-size 16. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "18": {
       "$type": "dimension",
-      "$value": "18px"
+      "$value": "18px",
+      "$description": "Primitive font-size 18. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "20": {
       "$type": "dimension",
-      "$value": "20px"
+      "$value": "20px",
+      "$description": "Primitive font-size 20. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "24": {
       "$type": "dimension",
-      "$value": "24px"
+      "$value": "24px",
+      "$description": "Primitive font-size 24. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "28": {
       "$type": "dimension",
-      "$value": "28px"
+      "$value": "28px",
+      "$description": "Primitive font-size 28. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "32": {
       "$type": "dimension",
-      "$value": "32px"
+      "$value": "32px",
+      "$description": "Primitive font-size 32. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "36": {
       "$type": "dimension",
-      "$value": "36px"
+      "$value": "36px",
+      "$description": "Primitive font-size 36. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "40": {
       "$type": "dimension",
-      "$value": "40px"
+      "$value": "40px",
+      "$description": "Primitive font-size 40. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "44": {
       "$type": "dimension",
-      "$value": "44px"
+      "$value": "44px",
+      "$description": "Primitive font-size 44. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "48": {
       "$type": "dimension",
-      "$value": "48px"
+      "$value": "48px",
+      "$description": "Primitive font-size 48. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "56": {
       "$type": "dimension",
-      "$value": "56px"
+      "$value": "56px",
+      "$description": "Primitive font-size 56. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "64": {
       "$type": "dimension",
-      "$value": "64px"
+      "$value": "64px",
+      "$description": "Primitive font-size 64. Raw scale value referenced by semantic tokens; do not apply directly."
     }
   },
   "duration": {
     "0": {
       "$type": "duration",
-      "$value": "0ms"
+      "$value": "0ms",
+      "$description": "Primitive duration 0. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "50": {
       "$type": "duration",
-      "$value": "50ms"
+      "$value": "50ms",
+      "$description": "Primitive duration 50. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "100": {
       "$type": "duration",
-      "$value": "100ms"
+      "$value": "100ms",
+      "$description": "Primitive duration 100. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "150": {
       "$type": "duration",
-      "$value": "150ms"
+      "$value": "150ms",
+      "$description": "Primitive duration 150. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "200": {
       "$type": "duration",
-      "$value": "200ms"
+      "$value": "200ms",
+      "$description": "Primitive duration 200. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "300": {
       "$type": "duration",
-      "$value": "300ms"
+      "$value": "300ms",
+      "$description": "Primitive duration 300. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "400": {
       "$type": "duration",
-      "$value": "400ms"
+      "$value": "400ms",
+      "$description": "Primitive duration 400. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "500": {
       "$type": "duration",
-      "$value": "500ms"
+      "$value": "500ms",
+      "$description": "Primitive duration 500. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "700": {
       "$type": "duration",
-      "$value": "700ms"
+      "$value": "700ms",
+      "$description": "Primitive duration 700. Raw scale value referenced by semantic tokens; do not apply directly."
     },
     "1000": {
       "$type": "duration",
-      "$value": "1000ms"
+      "$value": "1000ms",
+      "$description": "Primitive duration 1000. Raw scale value referenced by semantic tokens; do not apply directly."
     }
   },
   "easing": {

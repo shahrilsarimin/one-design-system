@@ -16,6 +16,7 @@ A component is done when a designer, an engineer and an agent can each use it co
 - **CMP-10** When a code component exists, its Code Connect template exists, parses (`npx figma connect parse`) and type-checks in CI. Publishing to Dev Mode is deferred: it needs an Organization or Enterprise plan, and the templates are ready for it.
 - **CMP-11** A "Doc · <name>" frame sits beside the set in Core (anatomy, variants, states, tokens, do, don't, In Make) and the entry exists in `COMPONENTS.md` with its Figma variant names.
 - **CMP-12** Passes the `ds-audit-file` skill and the Token swapper plugin finds no raw values. (Add Check designs if you move to an Organization plan.)
+- **CMP-14** Layer names: components and their top-level regions use sentence case role names (`Content`, `Footer`, `Section`, `Headline`); inner layers use lowercase role names (`label`, `leading-icon`). Container padding binds the `inset` family; gaps bind `stack` (vertical) or `inline` (horizontal).
 - **CMP-13** Reviewed by a designer, an engineer and an accessibility reviewer.
 
 ## Property naming

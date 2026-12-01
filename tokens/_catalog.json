@@ -578,7 +578,7 @@
    "purpose": "Pick Light, Dark or follow the device.",
    "anatomy": "stone pill track \u00b7 three 32 icon segments (sun, moon, monitor) \u00b7 chosen segment white with elevation/1",
    "variants": "Light, Dark, System",
-   "states": "default, focus",
+   "states": "default, focus, disabled",
    "tokens": "color/surface/sunken, color/surface/base, elevation/1, radius/pill",
    "do": "Default to System and remember the choice",
    "dont": "Use it for other three-way choices (use Segmented control)"

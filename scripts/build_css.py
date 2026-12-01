@@ -187,6 +187,9 @@ lines.append('''/* Motion library (hover, movement, reveals) */
 .one-orbit { animation: one-orbit calc(var(--motion-ai-thinking-duration) * 20) linear infinite; }
 .one-pulse { animation: one-pulse var(--motion-ai-thinking-duration) var(--motion-ai-thinking-easing) infinite; }
 .one-caret::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 2px; background: currentColor; vertical-align: -.1em; animation: one-caret var(--motion-ai-thinking-duration) steps(1) infinite; }
+.one-link { color: var(--color-text-link); text-decoration: underline; text-underline-offset: 0.2em; }
+.one-link-standalone { color: var(--color-text-link); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.2em; transition: text-decoration-color var(--motion-feedback-duration) var(--motion-feedback-easing); }
+.one-link-standalone:hover { text-decoration-color: currentColor; }
 .one-skeleton { background: linear-gradient(90deg, var(--color-surface-sunken) 0%, var(--color-surface-hover) 50%, var(--color-surface-sunken) 100%); background-size: 200% 100%; animation: one-shimmer calc(var(--motion-ai-thinking-duration) * 1.4) linear infinite; border-radius: var(--radius-md); }
 .one-gradient { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: var(--deep-base); pointer-events: none; isolation: isolate; }
 .one-glass { background: var(--color-glass-fill); border: 1px solid var(--color-glass-edge); -webkit-backdrop-filter: blur(12px) saturate(180%); backdrop-filter: blur(12px) saturate(180%); box-shadow: 0 8px 24px var(--color-shadow-soft); }

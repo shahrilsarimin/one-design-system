@@ -1,6 +1,6 @@
 {
   "$extensions": {
-    "one.version": "1.12.0"
+    "one.version": "1.13.0"
   },
   "motion": {
     "enter": {
@@ -11,7 +11,8 @@
       },
       "easing": {
         "$type": "cubicBezier",
-        "$value": "{easing.decelerate}"
+        "$value": "{easing.decelerate}",
+        "$description": "Easing for enter. Cubic-bezier for code export."
       }
     },
     "exit": {
@@ -22,7 +23,8 @@
       },
       "easing": {
         "$type": "cubicBezier",
-        "$value": "{easing.accelerate}"
+        "$value": "{easing.accelerate}",
+        "$description": "Easing for exit. Cubic-bezier for code export."
       }
     },
     "expand": {
@@ -33,7 +35,8 @@
       },
       "easing": {
         "$type": "cubicBezier",
-        "$value": "{easing.emphasized}"
+        "$value": "{easing.emphasized}",
+        "$description": "Easing for expand. Cubic-bezier for code export."
       }
     },
     "collapse": {
@@ -44,7 +47,8 @@
       },
       "easing": {
         "$type": "cubicBezier",
-        "$value": "{easing.standard}"
+        "$value": "{easing.standard}",
+        "$description": "Easing for collapse. Cubic-bezier for code export."
       }
     },
     "feedback": {
@@ -55,7 +59,8 @@
       },
       "easing": {
         "$type": "cubicBezier",
-        "$value": "{easing.standard}"
+        "$value": "{easing.standard}",
+        "$description": "Easing for feedback. Cubic-bezier for code export."
       }
     },
     "page-transition": {
@@ -66,7 +71,8 @@
       },
       "easing": {
         "$type": "cubicBezier",
-        "$value": "{easing.emphasized}"
+        "$value": "{easing.emphasized}",
+        "$description": "Easing for page-transition. Cubic-bezier for code export."
       }
     },
     "attention": {
@@ -77,7 +83,8 @@
       },
       "easing": {
         "$type": "cubicBezier",
-        "$value": "{easing.emphasized}"
+        "$value": "{easing.emphasized}",
+        "$description": "Easing for attention. Cubic-bezier for code export."
       }
     },
     "ai-thinking": {
@@ -88,7 +95,8 @@
       },
       "easing": {
         "$type": "cubicBezier",
-        "$value": "{easing.linear}"
+        "$value": "{easing.linear}",
+        "$description": "Easing for ai-thinking. Cubic-bezier for code export."
       }
     },
     "spring": {

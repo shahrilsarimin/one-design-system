@@ -1,16 +1,18 @@
 {
   "$extensions": {
-    "one.version": "1.12.0"
+    "one.version": "1.13.0"
   },
   "size": {
     "control-height": {
       "md": {
         "$type": "dimension",
-        "$value": "48px"
+        "$value": "48px",
+        "$description": "Control height (md). Follows the Density mode: Comfortable or Compact."
       },
       "sm": {
         "$type": "dimension",
-        "$value": "40px"
+        "$value": "40px",
+        "$description": "Control height (sm). Follows the Density mode: Comfortable or Compact."
       }
     }
   },
@@ -18,11 +20,13 @@
     "density": {
       "inset": {
         "$type": "dimension",
-        "$value": "16px"
+        "$value": "16px",
+        "$description": "Density-aware spacing, step inset."
       },
       "stack": {
         "$type": "dimension",
-        "$value": "16px"
+        "$value": "16px",
+        "$description": "Density-aware spacing, step stack."
       }
     }
   }

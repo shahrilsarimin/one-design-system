@@ -29,3 +29,13 @@ description: Audit a Figma file or selection for design system drift - raw value
 ## Do not
 - Fix anything without being asked. Propose first.
 - Delete layers.
+
+## WCAG 2.2 checks (GRD-09 to GRD-14)
+
+- Focus not obscured: nothing focusable sits under sticky headers, footers, bottom navigation or toasts.
+- Dragging: every draggable thing has a single-pointer alternative (Move to menu, tap on track, Move up and down).
+- Target size: every target 24 × 24 or more (One's minimum is `platform/touch-target`).
+- Consistent help: the help row sits in the same place on every screen of a flow.
+- Redundant entry: no field asks again for what the flow already has.
+- Accessible authentication: paste and password managers allowed, no puzzles; one-time codes accept paste.
+- Non-text contrast: state markers (timeline steps, switch knobs, radio dots) reach 3:1 against what touches them.

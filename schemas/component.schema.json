@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://one-ds.example/schemas/component.schema.json",
+  "title": "One design system component (registry entry)",
+  "type": "object",
+  "required": ["name", "category", "purpose", "useWhen", "doNotUseWhen", "alternatives", "variants", "properties", "states", "tokens", "dependencies", "usedBy", "accessibility", "responsive", "content", "examples", "antiPatterns", "figma", "code"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {"type": "string", "minLength": 1},
+    "category": {"type": "string"},
+    "purpose": {"type": "string", "minLength": 3},
+    "anatomy": {"type": "string"},
+    "useWhen": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "doNotUseWhen": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "alternatives": {"type": "array", "items": {"type": "string"}},
+    "variants": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "string"}}},
+    "properties": {"type": "object", "additionalProperties": {"type": "string", "enum": ["text", "boolean", "swap", "slot"]}},
+    "states": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "tokens": {"type": "array", "items": {"type": "string"}},
+    "dependencies": {"type": "array", "items": {"type": "string"}},
+    "usedBy": {"type": "array", "items": {"type": "string"}},
+    "accessibility": {
+      "type": "object",
+      "required": ["role", "name", "keyboard", "announce"],
+      "properties": {"role": {"type": "string"}, "name": {"type": "string"}, "keyboard": {"type": "string"}, "announce": {"type": "string"}, "minTarget": {"type": "string"}}
+    },
+    "responsive": {"type": "string"},
+    "content": {"type": "object", "properties": {"rules": {"type": "array", "items": {"type": "string"}}}},
+    "examples": {"type": "array", "items": {"type": "object", "properties": {"good": {"type": "string"}}}},
+    "antiPatterns": {"type": "array", "items": {"type": "string"}},
+    "figma": {"type": "object", "required": ["file", "page", "key", "variantCount"], "properties": {"file": {"type": "string"}, "page": {"type": "string"}, "key": {"type": "string"}, "variantCount": {"type": "integer", "minimum": 1}}},
+    "code": {"type": "object", "required": ["status"], "properties": {"status": {"type": "string", "enum": ["implemented", "planned"]}, "component": {"type": "string"}, "import": {"type": "string"}, "codeConnect": {"type": "boolean"}}}
+  }
+}

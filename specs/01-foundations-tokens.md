@@ -18,6 +18,8 @@ Source of truth: `scripts/build_tokens.py` in the DS repo. It generates `tokens/
 - **TOK-04** Every text and surface pair must reach 4.5:1 (3:1 for large text and UI parts) in every theme (Light, Dark, High contrast). `tokens/contrast-report.md` is generated on every change.
 - **TOK-05** Spacing uses the 4px base scale through semantic space tokens: `inset` (padding), `stack` (vertical gap), `inline` (horizontal gap), `layout` (section gap), `overlap` (negative gap for avatars). 8 inside a decision, 24 between decisions.
 - **TOK-06** Money and tables use `typography/numeric/md` with tabular figures.
+- **TOK-08** Direction-neutral names: layout tokens and properties say start and end (or inline and block), never left and right, so the same tokens work in right-to-left layouts.
+- **TOK-09** Text never goes below 12 px, with one exception: `label/2xs` and `caption/2xs` (10 px) are for bottom navigation and tab bar labels only, where the icon carries the meaning and the label repeats it (the platform convention on iOS and Android, DEC-20).
 - **TOK-07** Touch targets are at least `platform/touch-target` (44 on iOS, 48 on Android, 40 on web; never under 24 × 24).
 
 ## Collections in Figma (11)

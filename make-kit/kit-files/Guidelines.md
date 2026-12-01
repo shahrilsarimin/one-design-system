@@ -1,6 +1,6 @@
 # Design System
 
-This project uses the **One** design system (v1.12). Read every file listed here in full before writing code.
+This project uses the **One** design system (v1.13). Read every file listed here in full before writing code.
 
 ## Rule 1: ask before you build (no exceptions)
 Your first reply to a new request is the checklist in "Before you build: confirm first" (in the Guidelines): one short question per line, each with a suggested default, and nothing else. Do not create or edit files, install packages, run builds or create versions until the person answers. Skip the questions only when their message says "use defaults" or "just build", or already answers every line; then say in one line which defaults you used.

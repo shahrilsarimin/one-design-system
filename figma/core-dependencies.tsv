@@ -1,0 +1,265 @@
+component	nests
+Button	Icon
+Icon button	Icon
+Button group	Button
+Split button	Icon
+Floating action button	Icon
+Link
+Quick action	Icon
+Filter chip	Icon
+Text field	Icon
+Text area
+Search field	Icon|Kbd
+Select	Icon
+Combobox	Icon
+Multi-select tags	Tag
+Prompt composer	Icon
+Checkbox
+Radio
+Switch	Icon
+Segmented control
+Slider
+Stepper	Icon
+Phone field	Flag|Icon
+OTP input
+Amount input	Icon
+Date picker	Icon
+Time picker
+File upload	Icon
+Rating
+Voice recorder	Icon
+Colour swatch picker
+Form section	Text field
+Keypad key
+Option card
+Masked value	Icon
+Signature field
+Condition builder	Icon
+Seat map
+Rich text editor	Icon
+Cascader	Icon
+Transfer list	Checkbox|Icon button
+Mention input
+Colour picker	Icon
+Inline edit	Icon
+Filter bar	Search field|Filter chip|Button
+Date range picker	Icon|Filter chip|Button
+Keypad	Keypad key
+Wheel picker
+Password field	Icon|Icon button
+Card input	Icon
+Input group
+File field	Button
+Avatar upload	Icon|Button
+Theme toggle	Icon
+Top navigation	Logo|Button|Icon
+Announcement bar	Icon
+Mega menu	Icon
+Floating capsule nav	Logo|Button
+Tabs
+Breadcrumbs	Icon
+Pagination	Icon button
+Sidebar	Logo|Icon|Kbd|Nav item|Avatar
+Top app bar	Icon
+Stepper (wizard)
+Command palette	Icon|Kbd
+Footer	Logo|Button
+Nav item	Icon
+Navigation rail	Icon
+Tree view	Icon
+Action bar	Icon
+Toolbar	Icon
+Skip link
+Page header	Breadcrumbs|Button
+Anchor nav
+Page control
+App launcher	Icon button
+Index bar
+Bottom navigation
+Table of contents
+Sticky CTA bar	Button
+Card	Icon
+Feature card	Icon|Gradient
+Media card	Icon
+Product card	Badge|Icon
+Pricing card	Button|Icon
+Testimonial card	Icon|Avatar
+Stat tile	Icon
+List item	Icon
+Description list
+Badge
+Status pill
+Tag	Icon
+Avatar
+Avatar group	Avatar
+Data table
+Tooltip
+Popover
+Accordion	Icon
+Timeline
+Calendar
+Booking slot grid	Avatar
+Kanban card	Badge|Avatar|Icon|Icon button
+Chat message
+Notification item	Icon
+Code block	Icon
+Audio player	Icon
+Video player	Icon
+Carousel	Icon|Media card
+Logo cloud
+Revenue hero	Icon|Quick action
+Payment row	Icon
+Sync badge
+Payout account row	Sync badge
+Provider row	Brand mark|Icon
+Consent row	Icon|Switch
+Section header
+Empty state	Icon|Button
+Error state	Icon|Button
+Kbd
+Gradient
+Image placeholder	Icon
+File item	Icon
+Comment	Avatar
+Countdown	Icon
+Code display
+Map	Icon
+Confidence indicator
+Citation
+Field review row	Citation|Confidence indicator|Icon
+Flow node	Icon
+Divider
+Persona	Avatar
+AI label	Icon
+Setup checklist	Progress bar|Icon|Button
+QR code
+Tree table
+Hover card	Avatar|Button
+Payment card	Icon
+Change indicator	Icon
+Holding chip
+Institution card	Avatar|Change indicator|Holding chip
+Message actions	Icon button
+Suggested prompts	Button
+AI answer	AI label|Citation|Message actions|Suggested prompts
+Invoice	Badge|Divider|Button
+Profile card	Avatar|Icon|Button|Icon button
+File card	Icon|Icon button
+Action panel	Icon
+Usage meter	Icon|Progress bar|Link
+Task item	Checkbox|Icon|Tag|Avatar
+Table cell
+Reactions	Icon button
+List card	Link|Avatar|Badge
+Review summary	Avatar group|Rating
+Review card	Avatar
+Pull quote	Icon|Avatar
+Byline	Avatar
+Proof chip	Icon
+Trust row	Icon|Tag
+Project card	Image placeholder|Tag
+Post card	Tag
+Comparison card	Icon|Badge
+Deliverable row	Tag
+Inline CTA	Button
+Alert	Icon
+Banner	Icon
+Toast	Icon
+Inline validation	Icon
+Progress bar
+Progress ring
+Spinner
+Skeleton
+Dialog	Icon|Button
+Bottom sheet	Icon|List item|Button
+Drawer	Icon|Description list|Button
+Menu
+Cookie consent	Button
+Status timeline	Icon
+Agent status	Avatar|Icon|Button
+Coachmark	Button
+Media viewer	Icon
+Camera viewfinder	Icon
+Contextual help	Icon
+Result	Icon|Button
+Save bar	Button
+Watermark
+Scrim	Spinner
+Loader
+Loading screen	Skeleton
+Notification panel	Link|Segmented control|Notification item
+Line chart	Icon
+Bar chart
+Donut
+Sparkline
+Funnel
+Heatmap
+Area chart
+Stacked bar chart
+Combo chart
+Scatter plot
+Histogram
+Waterfall
+Gauge
+Bullet chart
+Calendar heatmap
+Treemap
+Radar
+Box plot
+Sankey
+Gantt
+Candlestick
+Chart legend
+Chart tooltip
+Chart header	Segmented control|Icon button
+Metric card	Change indicator
+Series stat	Change indicator
+Chart card	Icon button|Segmented control|Series stat|Chart tooltip|Link|Button
+Hero split	Badge|Button|Avatar group|Gradient|Chat message|Agent status
+Hero statement band	Button
+Stone showcase	Section header|Tabs|Prompt composer|Audio player
+Feature grid	Section header|Feature card
+Logo strip	Logo cloud
+Stats band
+Pricing section	Segmented control|Pricing card
+FAQ section	Button|Accordion
+CTA band	Gradient|Button
+Testimonial wall	Testimonial card
+Integration orbit	Logo|Icon
+Dashboard shell	Search field|Icon button|Stat tile|Line chart|Donut|Bottom navigation
+Booking dashboard	Top app bar|Filter chip|Agent status|Section header|List item|Bottom navigation|Floating action button
+Settings page	Tabs|Form section|List item|Button
+Auth screen	Logo|Button|Text field
+Onboarding flow	Stepper (wizard)|Icon|Button
+Checkout	Description list|Radio|Icon|Button
+Split view	List item|Icon
+Contact section	Map|Text field|Select|Text area|Button
+Blog section	Button|Image placeholder|Tag
+Gallery section	Filter chip|Image placeholder|Button
+Event list	Button
+Product detail	Image placeholder|Icon|Filter chip|Stepper|Button
+Profile header	Avatar|Button|Tabs
+How it works section	Section header
+Team section	Section header|Avatar
+Comparison section	Section header|Icon
+Newsletter section	Text field|Button
+App promo section	Button|Device frame|Top app bar|Notification item|Chat message
+Location section	Section header|Map|Icon|Button
+Booking widget section	Section header|Select|Filter chip|Time picker|Button
+App home template	Top app bar|Stat tile|Button|Section header|List item|Bottom navigation
+List and search template	Top app bar|Search field|Filter chip|List item|Bottom navigation
+Detail template	Top app bar|Image placeholder|Status pill|Description list|Button
+Inbox template	Top app bar|Tabs|Notification item|Bottom navigation
+AI chat template	Top app bar|AI label|Chat message|AI answer|Prompt composer
+Profile template	Top app bar|Profile header|List item|Button|Bottom navigation
+System states template	Top app bar|Empty state|Bottom navigation
+Kanban board	Button|Badge|Kanban card
+Auth card	Text field|Password field|Button|Link
+Work showcase section	Section header|Filter chip|Project card|Icon button|Button
+Alternatives section	Section header|Comparison card
+Deliverables section	Section header|Icon|Badge|Deliverable row
+Guarantee section	Icon|Link|Trust row
+Reviews section	Section header|Review summary|Review card|Link
+Article header	Breadcrumbs|Byline|Image placeholder
+Article body	Table of contents|Inline CTA|Image placeholder
+Legal page	Link|Table of contents

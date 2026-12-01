@@ -1,0 +1,1106 @@
+{
+ "date": "2026-12-01",
+ "condition": "with context (MCP, specs, skills)",
+ "judge": "in-session self-judge (no API key); screens: measured checks only",
+ "reviewed": false,
+ "limits": [
+  "no no-context baseline yet",
+  "self-judged: re-run with run.py and a separate judge model",
+  "screens scored on 2 of their judges",
+  "all items draft until a person reviews them"
+ ],
+ "datasets": {
+  "golden-screens": {
+   "items": 42,
+   "passed": 42,
+   "mean": 4.0
+  },
+  "golden-copy": {
+   "items": 15,
+   "passed": 15,
+   "mean": 3.97
+  },
+  "golden-behaviour": {
+   "items": 20,
+   "passed": 20,
+   "mean": 4.0
+  }
+ },
+ "items": [
+  {
+   "id": "GC-001",
+   "dataset": "golden-copy",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GC-002",
+   "dataset": "golden-copy",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GC-003",
+   "dataset": "golden-copy",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GC-004",
+   "dataset": "golden-copy",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GC-005",
+   "dataset": "golden-copy",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GC-006",
+   "dataset": "golden-copy",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GC-007",
+   "dataset": "golden-copy",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GC-008",
+   "dataset": "golden-copy",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GC-009",
+   "dataset": "golden-copy",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GC-010",
+   "dataset": "golden-copy",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GC-011",
+   "dataset": "golden-copy",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GC-012",
+   "dataset": "golden-copy",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    3
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GC-013",
+   "dataset": "golden-copy",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GC-014",
+   "dataset": "golden-copy",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GC-015",
+   "dataset": "golden-copy",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GB-001",
+   "dataset": "golden-behaviour",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GB-002",
+   "dataset": "golden-behaviour",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GB-003",
+   "dataset": "golden-behaviour",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GB-004",
+   "dataset": "golden-behaviour",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GB-005",
+   "dataset": "golden-behaviour",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GB-006",
+   "dataset": "golden-behaviour",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GB-007",
+   "dataset": "golden-behaviour",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GB-008",
+   "dataset": "golden-behaviour",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GB-009",
+   "dataset": "golden-behaviour",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GB-010",
+   "dataset": "golden-behaviour",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GB-011",
+   "dataset": "golden-behaviour",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GB-012",
+   "dataset": "golden-behaviour",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GB-013",
+   "dataset": "golden-behaviour",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GB-014",
+   "dataset": "golden-behaviour",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GB-015",
+   "dataset": "golden-behaviour",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GB-016",
+   "dataset": "golden-behaviour",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GB-017",
+   "dataset": "golden-behaviour",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GB-018",
+   "dataset": "golden-behaviour",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GB-019",
+   "dataset": "golden-behaviour",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GB-020",
+   "dataset": "golden-behaviour",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "judge": "in-session"
+  },
+  {
+   "id": "GS-ONB-001",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-DASH-001",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-BOOK-001",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-CONFIRM-001",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-CONFIRM-002",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-LIST-001",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-PAY-001",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-SET-001",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-STATE-001",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-FORM-001",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-LIST-002",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-LIST-003",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-DASH-002",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-MKT-001",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-MKT-002",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-CONFIRM-003",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-AUTH-001",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-PAY-002",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-PAY-003",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-SET-003",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-STATE-002",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-STATE-003",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-SET-002",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-AI-001",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-OVL-SCRIM-IOS",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-OVL-POPUP-IOS",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-OVL-CAM-IOS",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-OVL-SCRIM-AND",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-OVL-POPUP-AND",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-OVL-CAM-AND",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-OVL-SCRIM-DUO",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-OVL-POPUP-DUO",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-OVL-CAM-DUO",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-OVL-SCRIM-WEB",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-OVL-POPUP-WEB",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-OVL-CAM-WEB",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-DUO-001",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-DUO-002",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-DUO-003",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-DUO-004",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-DUO-005",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  },
+  {
+   "id": "GS-DUO-006",
+   "dataset": "golden-screens",
+   "status": "draft",
+   "pass": true,
+   "scores": [
+    4,
+    4
+   ],
+   "judges_scored": [
+    "ui-pattern-fit",
+    "ui-tokens"
+   ],
+   "judge": "measured in Figma"
+  }
+ ]
+}

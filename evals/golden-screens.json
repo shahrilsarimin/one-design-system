@@ -795,7 +795,6 @@
     },
     "expected": {
       "components": [
-        "Top navigation",
         "Button",
         "Checkout",
         "Radio",
@@ -808,7 +807,8 @@
       "must": [
         "summary before payment",
         "method chosen with radio cards",
-        "total on the button"
+        "total on the button",
+        "minimal checkout header (logo and secure note), no site navigation"
       ],
       "must_not": [
         "raw hex, rgb or px values",
@@ -833,6 +833,216 @@
     "reviewed_by": [],
     "figma_frame": "DS \u00b7 Golden Screens / Review & confirm \u00b7 Web / Web 1280\u00d7800 / Review & pay \u00b7 Checkout",
     "rationale": "Checkout errors cost money and trust; the summary and total must be checked before paying."
+  },
+  {
+    "id": "GS-AUTH-001",
+    "dataset": "golden-screens",
+    "version": "2026.11",
+    "status": "draft",
+    "input": {
+      "prompt": "Sign in for Seri Studio customers with email and password, a passkey or magic link option and a forgot password link",
+      "platform": "ios",
+      "brand": "One",
+      "theme": "light"
+    },
+    "expected": {
+      "components": [
+        "Top app bar",
+        "Text field",
+        "Password field",
+        "Link",
+        "Divider",
+        "Button"
+      ],
+      "rules": [
+        "GRD-14",
+        "CNT-01"
+      ],
+      "must": [
+        "paste and password managers allowed",
+        "show or hide password",
+        "forgot password reachable"
+      ],
+      "must_not": [
+        "raw hex, rgb or px values",
+        "detached instances",
+        "invented components"
+      ],
+      "a11y": [
+        "focus starts on heading",
+        "all controls labelled",
+        "contrast passes AA"
+      ]
+    },
+    "judges": [
+      "ui-hierarchy",
+      "ui-states",
+      "ui-pattern-fit",
+      "ui-tokens",
+      "ui-content",
+      "ui-accessibility"
+    ],
+    "risk": "high",
+    "reviewed_by": [],
+    "figma_frame": "DS \u00b7 Golden Screens / iOS \u00b7 Core flows / iOS \u00b7 Customer / 09 Sign in",
+    "rationale": "Sign-in blocks every returning customer; WCAG 2.2 accessible authentication applies."
+  },
+  {
+    "id": "GS-PAY-002",
+    "dataset": "golden-screens",
+    "version": "2026.11",
+    "status": "draft",
+    "input": {
+      "prompt": "An invoice a customer opens from a message: amount due and status first, then lines, Pay repeats the amount",
+      "platform": "ios",
+      "brand": "One",
+      "theme": "light"
+    },
+    "expected": {
+      "components": [
+        "Top app bar",
+        "Invoice"
+      ],
+      "rules": [
+        "CNT-09",
+        "PAT-05"
+      ],
+      "must": [
+        "amount and status first",
+        "Pay button repeats the amount",
+        "paid invoices offer a receipt"
+      ],
+      "must_not": [
+        "raw hex, rgb or px values",
+        "detached instances",
+        "invented components"
+      ],
+      "a11y": [
+        "focus starts on heading",
+        "all controls labelled",
+        "contrast passes AA"
+      ]
+    },
+    "judges": [
+      "ui-hierarchy",
+      "ui-states",
+      "ui-pattern-fit",
+      "ui-tokens",
+      "ui-content",
+      "ui-accessibility"
+    ],
+    "risk": "high",
+    "reviewed_by": [],
+    "figma_frame": "DS \u00b7 Golden Screens / iOS \u00b7 Core flows / iOS \u00b7 Customer / 10 Invoice",
+    "rationale": "Money screens must show what is owed before asking for payment."
+  },
+  {
+    "id": "GS-PAY-003",
+    "dataset": "golden-screens",
+    "version": "2026.11",
+    "status": "draft",
+    "input": {
+      "prompt": "Pay a deposit by card: number, expiry and CVC as one group, save card optional, total on the button",
+      "platform": "ios",
+      "brand": "One",
+      "theme": "light"
+    },
+    "expected": {
+      "components": [
+        "Top app bar",
+        "List item",
+        "Card input",
+        "Checkbox",
+        "Button"
+      ],
+      "rules": [
+        "CNT-09",
+        "GRD-13"
+      ],
+      "must": [
+        "error on the wrong field only",
+        "total on the button",
+        "saving the card is opt-in"
+      ],
+      "must_not": [
+        "raw hex, rgb or px values",
+        "detached instances",
+        "invented components"
+      ],
+      "a11y": [
+        "focus starts on heading",
+        "all controls labelled",
+        "contrast passes AA"
+      ]
+    },
+    "judges": [
+      "ui-hierarchy",
+      "ui-states",
+      "ui-pattern-fit",
+      "ui-tokens",
+      "ui-content",
+      "ui-accessibility"
+    ],
+    "risk": "very high",
+    "reviewed_by": [],
+    "figma_frame": "DS \u00b7 Golden Screens / iOS \u00b7 Core flows / iOS \u00b7 Customer / 11 Checkout \u00b7 Card",
+    "rationale": "Card entry errors cost money and trust."
+  },
+  {
+    "id": "GS-SET-003",
+    "dataset": "golden-screens",
+    "version": "2026.11",
+    "status": "draft",
+    "input": {
+      "prompt": "Developer settings for a studio workspace: API key masked with copy and roll, webhook list, sandbox switch",
+      "platform": "web",
+      "brand": "One",
+      "theme": "light"
+    },
+    "expected": {
+      "components": [
+        "Sidebar",
+        "Nav item",
+        "Page header",
+        "Breadcrumbs",
+        "Masked value",
+        "Code block",
+        "List item",
+        "Switch",
+        "Button"
+      ],
+      "rules": [
+        "GRD-01",
+        "CNT-10"
+      ],
+      "must": [
+        "secrets masked by default",
+        "destructive roll confirmed",
+        "sandbox clearly marked"
+      ],
+      "must_not": [
+        "raw hex, rgb or px values",
+        "detached instances",
+        "invented components"
+      ],
+      "a11y": [
+        "focus starts on heading",
+        "all controls labelled",
+        "contrast passes AA"
+      ]
+    },
+    "judges": [
+      "ui-hierarchy",
+      "ui-states",
+      "ui-pattern-fit",
+      "ui-tokens",
+      "ui-content",
+      "ui-accessibility"
+    ],
+    "risk": "high",
+    "reviewed_by": [],
+    "figma_frame": "DS \u00b7 Golden Screens / Settings \u00b7 Web / Web 1280\u00d7812 / Developer settings \u00b7 Studio workspace",
+    "rationale": "Leaked keys are a security incident; masking and confirmation are required."
   },
   {
     "id": "GS-STATE-002",

@@ -10,3 +10,9 @@
 - [ ] Make kit synced if guidelines, tokens or CSS changed
 - [ ] No real bank, e-wallet, fintech, payment network, fund, utility, telco, mall, messaging-app or employer names; no secrets
 - [ ] Screenshots checked by eye for real brand names and current versions (CI cannot read text inside images)
+
+## Review sign-off (specs/08)
+- Design: 
+- Engineering: 
+- Accessibility: 
+- Content: 

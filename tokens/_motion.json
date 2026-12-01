@@ -69,10 +69,6 @@
       ]
     },
     "reduced": {
-      "enter": [
-        0,
-        "linear"
-      ],
       "exit": [
         0,
         "linear"
@@ -95,6 +91,10 @@
       ],
       "attention": [
         0,
+        "linear"
+      ],
+      "enter": [
+        150,
         "linear"
       ],
       "ai-thinking": [

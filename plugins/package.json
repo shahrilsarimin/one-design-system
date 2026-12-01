@@ -1,6 +1,6 @@
 {
   "name": "one-ds-plugins",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "private": true,
   "scripts": {
     "build": "set -e; for d in component-readiness content-stress contrast-check stepper token-swapper; do tsc --noEmitOnError --target es2017 --lib es2017 --strict --skipLibCheck --typeRoots ./node_modules/@figma $d/code.ts; done"

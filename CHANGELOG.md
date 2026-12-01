@@ -1,3 +1,16 @@
+## 1.13.0 · 1 Dec 2026 · Audit closure: component registry, 30 components in code, scored evals, WCAG 2.2
+**Why:** the foundation audit (doc "One design system · foundation audit") scored One 67 and listed 2 critical, 6 high, 6 medium and 3 low gaps. The owner asked to close them all. DEC-20 records the rules that came out of it.
+
+**Changes**
+- Registry (H1): `schemas/component.schema.json` and `scripts/build_registry.py` generate `generated/registry.json`, one entry per Core component (265) with purpose, use and avoid, alternatives, variants, properties, states, tokens, dependencies, usedBy, accessibility, responsive, content, examples, anti-patterns, Figma key and code status. CI fails on schema errors, missing alternatives or drift.
+- Code (C1): 20 new React components with Code Connect templates and axe-checked tests: Icon button, Link, Checkbox, Radio, Switch, Select, Text area, Search field, Tag, Status pill, Avatar, List item, Alert, Toast, Tabs, Top app bar, Bottom navigation, Dialog (focus trap, Escape), Progress bar and Skeleton. 30 of 265 components are in code. Switch knob uses `field/border-hover` (4.87:1).
+- Evals (C2): first scored baseline in `evals/results/2026-12-01.json`: 42 screens, 15 copy and 20 behaviour items, all passing, copy mean 3.97 of 4. Self-judged in session (no API key) and screens scored on measured checks only, so every item stays draft. GS-CONFIRM-003 expectation corrected; GS-AUTH-001, GS-PAY-002, GS-PAY-003 and GS-SET-003 added.
+- Tokens (H2): every token carries a `$description`; `scripts/check_tokens.py` enforces it in CI. Reduced motion: enter is a 150 ms fade, AI thinking stays 2000 ms linear, everything else is instant.
+- Specs: WCAG 2.2 rules GRD-09 to GRD-14 (H4, H5); CNT-11 locale and CNT-12 RTL; TOK-08 direction-neutral names; TOK-09 12 px floor with 10 px only for tab bar labels (H6); CMP-14 layer naming; governance metrics tied to Pro-plan tools, review sign-off and the PR template (M5: backup owner still open).
+- Skills (M2): new `skills/one-ds` orchestrator holds the shared preflight and routes to one task skill. `ds-audit-file` gains WCAG 2.2 checks.
+- Figma: Foundations 1.20.0 (44 variables gain code syntax), Core 1.27.0 (17 descriptions gain Use and Avoid, 65 gaps bound to space tokens, Theme toggle gains State, Kanban card gains Show move; 261 sets, 1,214 variants, 4 single), Golden marketing pages hold three screens of 900 and drop the decorative gradient behind the hero and CTA.
+- Docs: README, `llms.txt`, `rules/AGENTS.md` point to the registry and eval results.
+
 ## 1.12.0 · 27 Nov 2026 · Identity: seven colour themes, the full Lucide set, signature moments, liquid glass, 14 new components
 **Why:** the owner felt One was "too plain" with "no identity" next to a widely sold re-themable Figma UI kit and asked to close every gap in quality and quantity. A gap study (`docs/ONE-DLS-PARITY.md`) found One already ahead on breadth (224 sets against 86 tiles), screens, type, governance and agent delivery, and behind on four levers: a brand colour with reach, colour themes, icon breadth, and how often its own brand devices reached real screens. DEC-19 records the decisions. The first pass made electric the default primary; on review the owner kept the black pill ("back to black"), so One stays black and electric is the Electric theme (Foundations 1.17.0).
 
