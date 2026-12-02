@@ -50,7 +50,7 @@ export type PricingSectionProps = {
 export function PricingSection({ headline = "Simple monthly pricing", note = "Every plan includes a 30-day free trial. Cancel any time.", plans }: PricingSectionProps) {
   return (
     <Section center title={headline} body={note}>
-      {plans ?? <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "var(--space-inline-lg)" }}><PricingCard name="Starter" price="RM 49" showListPrice={false} showGuarantee={false} /><PricingCard name="Growth" tier="featured" /><PricingCard name="Studio" price="RM 299" showListPrice={false} showGuarantee={false} /></div>}
+      {plans ?? <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "var(--space-inline-lg)" }}><PricingCard name="Starter" description="For a new studio" price="RM 49" showListPrice={false} showGuarantee={false} /><PricingCard name="Growth" tier="featured" /><PricingCard name="Studio" description="For several branches" price="RM 299" showListPrice={false} showGuarantee={false} /></div>}
     </Section>
   );
 }

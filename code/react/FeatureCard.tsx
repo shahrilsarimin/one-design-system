@@ -17,7 +17,7 @@ export type FeatureCardProps = {
 export function FeatureCard({ media = "gradient", title = "Books while you sleep", body = "Your AI receptionist answers chats and fills empty slots.", icon }: FeatureCardProps) {
   return (
     <article style={{ ...card, ...stack("var(--space-stack-sm)") }}>
-      {media === "gradient" && <div aria-hidden className="one-gradient" style={{ height: 120, borderRadius: "var(--radius-md)" }} />}
+      {media === "gradient" && <div aria-hidden style={{ position: "relative", overflow: "hidden", height: 120, borderRadius: "var(--radius-md)" }}><span aria-hidden className="one-gradient" /></div>}
       {icon && <span aria-hidden style={{ display: "flex" }}>{icon}</span>}
       <h3 className="label-lg" style={{ margin: 0 }}>{title}</h3><p className="body-md" style={{ margin: 0, ...muted }}>{body}</p>
     </article>

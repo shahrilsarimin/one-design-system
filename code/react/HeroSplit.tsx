@@ -59,7 +59,7 @@ export function HeroSplit({ headline = "Your salon, booked while you sleep", sho
           <h1 className="display-lg" style={{ margin: 0 }}>{headline}</h1><p className="body-lg" style={{ margin: 0, ...muted }}>{body}</p>
           {showActions && <div style={{ ...row, flexWrap: "wrap" }}><Button size="lg">Start free</Button><Button size="lg" variant="secondary">See how it works</Button></div>}
           <span className="body-sm" style={muted}>{socialProof}</span></div>
-        <div aria-hidden className="one-gradient" style={{ aspectRatio: "4 / 3", borderRadius: "var(--radius-xl, 24px)" }} /></div>
+        <div aria-hidden style={{ position: "relative", overflow: "hidden", aspectRatio: "4 / 3", borderRadius: "var(--radius-xl, 24px)" }}><span aria-hidden className="one-gradient" /></div></div>
     </Section>
   );
 }

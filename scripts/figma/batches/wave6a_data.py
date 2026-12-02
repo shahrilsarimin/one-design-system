@@ -4,7 +4,7 @@ P = 'import { card, stone, muted, row, stack, pill, btnReset } from "./_parts";\
 H = lambda t, cls="label-lg": f'<h3 className="{cls}" style={{{{ margin: 0 }}}}>{{{t}}}</h3>'
 
 gen("Feature card", r'''<article style={{ ...card, ...stack("var(--space-stack-sm)") }}>
-      {media === "gradient" && <div aria-hidden className="one-gradient" style={{ height: 120, borderRadius: "var(--radius-md)" }} />}
+      {media === "gradient" && <div aria-hidden style={{ position: "relative", overflow: "hidden", height: 120, borderRadius: "var(--radius-md)" }}><span aria-hidden className="one-gradient" /></div>}
       {icon && <span aria-hidden style={{ display: "flex" }}>{icon}</span>}
       <h3 className="label-lg" style={{ margin: 0 }}>{title}</h3><p className="body-md" style={{ margin: 0, ...muted }}>{body}</p>
     </article>''', "explains one capability in a grid; the same background on every card, body up to 3 lines.",
@@ -27,13 +27,13 @@ gen("Product card", r'''<article style={{ ...card, ...stack("var(--space-stack-s
  {"title": '"Hair repair mask"', "price": '"RM 59"', "was": '"RM 79"', "ratingLabel": '"4.8 (210 reviews)"'}, "", P, pre='  const [added, setAdded] = React.useState(state === "added");\n')
 
 gen("Pricing card", r'''<article aria-label={name} style={{ ...card, ...stack("var(--space-stack-md)"), boxShadow: tier === "featured" ? "inset 0 0 0 2px var(--color-text-primary)" : card.boxShadow }}>
-      <div style={stack("var(--space-stack-xs)")}>{tier === "featured" && <span className="label-xs" style={{ ...pill(true), height: 24, width: "fit-content" }}>Most popular</span>}<h3 className="label-lg" style={{ margin: 0 }}>{name}</h3>{showDescription && <span className="body-sm" style={muted}>For a growing studio</span>}</div>
+      <div style={stack("var(--space-stack-xs)")}>{tier === "featured" && <span className="label-xs" style={{ ...pill(true), height: 24, width: "fit-content" }}>Most popular</span>}<h3 className="label-lg" style={{ margin: 0 }}>{name}</h3>{showDescription && <span className="body-sm" style={muted}>{description}</span>}</div>
       <p style={{ margin: 0 }}><span className="numeric-lg">{price}</span><span className="body-sm" style={muted}> / month</span>{showListPrice && <> <s className="body-sm" style={muted}><span className="one-sr-only">was </span>{listPrice}</s></>}</p>
       <ul style={{ listStyle: "none", margin: 0, padding: 0, ...stack("var(--space-stack-xs)") }} className="body-sm">{features ?? ["Unlimited bookings", "Deposits and reminders", "AI receptionist"].map((f) => <li key={f} style={row}><span aria-hidden>{icon ?? "✓"}</span>{f}</li>)}</ul>
       <a href="#" className="label-md" style={{ ...pill(tier === "featured"), justifyContent: "center", textDecoration: "none" }}>Choose {name}</a>
       {showGuarantee && <span className="body-xs" style={muted}>{guarantee}</span>}
     </article>''', "compares one plan: price with period, features, one action. Show the price, not 'Contact us', unless it truly varies.",
- {"name": '"Growth"', "price": '"RM 149"', "listPrice": '"RM 199"', "guarantee": '"30-day refund, no questions"'}, "  name?: string;", P)
+ {"name": '"Growth"', "price": '"RM 149"', "listPrice": '"RM 199"', "guarantee": '"30-day refund, no questions"', "description": '"For a growing studio"'}, "  name?: string;\n  description?: string;", P)
 
 gen("Testimonial card", r'''<figure style={{ margin: 0, ...(style === "stone" ? stone : card), ...stack("var(--space-stack-md)") }}>
       <span aria-hidden style={{ display: "flex" }}>{quoteIcon ?? "“"}</span>
@@ -56,7 +56,7 @@ gen("Avatar group", r'''<div role="img" aria-label={`${people.join(", ")} and ${
 gen("Data table", r'''<div style={{ overflowX: "auto" }}><table style={{ width: "100%", borderCollapse: "collapse" }} className="body-sm">
       <caption className="label-lg" style={{ textAlign: "left", padding: "0 0 8px" }}>{caption}</caption>
       <thead><tr>{cols.map((c, i) => <th key={c} scope="col" aria-sort={i === sortCol ? "ascending" : undefined} style={{ textAlign: i === 3 ? "right" : "left", padding: density === "compact" ? "6px 8px" : "10px 12px", borderBottom: "1px solid var(--color-border-default)" }}><button type="button" onClick={() => setSortCol(i)} className="label-sm" style={btnReset}>{c}</button></th>)}</tr></thead>
-      <tbody>{rows ?? data.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} style={{ textAlign: i === 3 ? "right" : "left", padding: density === "compact" ? "6px 8px" : "10px 12px", borderBottom: "1px solid var(--color-border-subtle)", fontVariantNumeric: i === 3 ? "tabular-nums" : undefined }}>{c}</td>)}</tr>)}</tbody>
+      <tbody>{rows ?? data.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} style={{ textAlign: i === 3 ? "right" : "left", padding: density === "compact" ? "6px 8px" : "10px 12px", borderBottom: "1px solid var(--color-border-subtle)", fontVariantNumeric: i === 3 ? "tabular-nums" : undefined, whiteSpace: i === 3 || i === 1 ? "nowrap" : undefined }}>{c}</td>)}</tr>)}</tbody>
     </table></div>''', "compares records in a real table with a caption, scoped headers and sortable columns (aria-sort); numbers right-aligned.",
  {"caption": '"Today\'s bookings"'}, "  caption?: string;", P,
  pre='  const [sortCol, setSortCol] = React.useState(1); const cols = ["Customer", "Time", "Service", "Amount"];\n  const data = [["Aisyah Rahman", "10:30", "Haircut", "RM 45.00"], ["Lee Mei", "11:15", "Colour", "RM 180.00"], ["Ravi Kumar", "13:00", "Beard trim", "RM 25.00"]];\n')
@@ -166,10 +166,11 @@ gen("Logo cloud", r'''<section aria-label={title} style={stack("var(--space-stac
     </section>''', "shows who uses it; names are text (or images with the company name as alt), one row; the marquee pauses for reduced motion.",
  {"title": '"Trusted by 1,200 studios"'}, "", P, pre='  const logos = ["Huda Hair", "Studio Lima", "Kedai Gunting", "Bloom Spa", "Kopi Barber"];\n')
 
-gen("Revenue hero", r'''<section aria-label={accountLabel} className={tone === "gradient" ? "one-gradient" : undefined} style={{ ...stone, background: tone === "gradient" ? undefined : stone.background, ...stack("var(--space-stack-md)") }}>
-      <span className="label-sm" style={{ ...row, gap: 6, ...muted }}>{showIcon && icon && <span aria-hidden style={{ display: "flex" }}>{icon}</span>}{accountLabel}</span>
-      <p style={{ margin: 0 }} className="numeric-xl"><span>{balance}</span><span className="numeric-md" style={muted}>{cents}</span></p>
-      <span className="body-sm" aria-label={`Change: ${delta}`}>{delta}</span>
+gen("Revenue hero", r'''<section aria-label={accountLabel} style={{ ...stone, position: "relative", overflow: "hidden", ...stack("var(--space-stack-md)") }}>
+      {tone === "gradient" && <span aria-hidden className="one-gradient" />}
+      <span className="label-sm" style={{ ...row, gap: 6, ...muted, position: "relative" }}>{showIcon && icon && <span aria-hidden style={{ display: "flex" }}>{icon}</span>}{accountLabel}</span>
+      <p style={{ margin: 0, position: "relative" }} className="numeric-xl"><span>{balance}</span><span className="numeric-md" style={muted}>{cents}</span></p>
+      <span className="body-sm" style={{ position: "relative" }}>{delta}</span>
       {quickActions}
     </section>''', "the headline figure of a business home screen: today's revenue or bookings, its change in words, quick actions under it. One per screen.",
  {"accountLabel": '"Today\'s revenue"', "balance": '"RM 2,450"', "cents": '".00"', "delta": '"Up 12% on last Tuesday"'}, "", P)

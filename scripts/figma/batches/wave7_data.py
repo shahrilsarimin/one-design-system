@@ -4,7 +4,7 @@ P = 'import { card, stone, muted, row, stack, pill, btnReset } from "./_parts";\
 AV = lambda s, t: f'<span aria-hidden className="label-sm" style={{{{ width: {s}, height: {s}, borderRadius: "50%", display: "grid", placeItems: "center", background: "var(--color-surface-sunken)", flex: "none" }}}}>{t}</span>'
 
 gen("Profile card", r'''<article style={{ ...card, padding: 0, overflow: "hidden" }}>
-      {media === "cover" && <div aria-hidden className="one-gradient" style={{ height: 88 }} />}
+      {media === "cover" && <div aria-hidden style={{ position: "relative", overflow: "hidden", height: 88 }}><span aria-hidden className="one-gradient" /></div>}
       <div style={{ padding: "var(--space-inset-md)", ...stack("var(--space-stack-sm)"), marginTop: media === "cover" ? -40 : 0 }}>
         <span aria-hidden className="label-lg" style={{ width: 64, height: 64, borderRadius: type === "company" ? 16 : "50%", display: "grid", placeItems: "center", background: "var(--color-surface-sunken)", boxShadow: "0 0 0 3px var(--color-surface-base)" }}>{type === "company" ? "SS" : "LW"}</span>
         <h3 className="label-lg" style={{ margin: 0 }}>{type === "company" ? "Seri Studio" : "Lim Wei Ling"}</h3>
@@ -91,7 +91,7 @@ gen("Trust row", r'''<ul aria-label={type === "payment" ? "Accepted payments" : 
     </ul>''', "reassurance near a payment or signup: accepted methods as text, or the guarantees that apply.", {}, "", P)
 
 gen("Project card", r'''<article style={{ ...stack("var(--space-stack-sm)"), display: type === "case-study" ? "grid" : "flex", gridTemplateColumns: type === "case-study" ? "minmax(0, 1fr) minmax(0, 1fr)" : undefined, gap: 16 }}>
-      <a href="#" aria-label="Seri Studio booking app, view project" className="one-gradient" style={{ display: "block", aspectRatio: type === "featured" ? "16 / 9" : type === "editorial" ? "3 / 4" : "4 / 3", borderRadius: "var(--radius-lg)" }} />
+      <a href="#" aria-label="Seri Studio booking app, view project" style={{ position: "relative", overflow: "hidden", display: "block", aspectRatio: type === "featured" ? "16 / 9" : type === "editorial" ? "3 / 4" : "4 / 3", borderRadius: "var(--radius-lg)" }}><span aria-hidden className="one-gradient" /></a>
       <div style={stack("6px")}><span className="label-xs" style={muted}>Product design · 2026</span><h3 className={type === "featured" ? "heading-sm" : "label-lg"} style={{ margin: 0 }}>Seri Studio booking app</h3>
         {type !== "grid" && <p className="body-sm" style={{ margin: 0, ...muted }}>A booking flow that cut no-shows by half for 1,200 salons.</p>}</div>
     </article>''', "one piece of work in a portfolio: picture, title, discipline and year; case studies add the outcome.", {}, "", P)

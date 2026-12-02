@@ -51,7 +51,7 @@ export type BookingDashboardProps = {
 /** One DS Booking dashboard: the owner's home: today's revenue, the booking table and a free-slot panel; the add action is always one tap away. */
 export function BookingDashboard({ showFloatingActionButton = true, pageTitle = "Today", pageSubtitle = "18 bookings · 3 slots free", sidePanelTitle = "Free slots" }: BookingDashboardProps) {
   return (
-    <main style={{ padding: "var(--space-inset-lg)", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: "var(--space-inline-lg)", background: "var(--color-surface-sunken)", position: "relative" }}>
+    <main style={{ padding: "var(--space-inset-lg)", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: "var(--space-inline-lg)", background: "var(--color-surface-sunken)", position: "relative", paddingBottom: 96 }}>
       <div style={{ ...stack("var(--space-stack-md)"), gridColumn: "span 2" }}><div><h1 className="heading-lg" style={{ margin: 0 }}>{pageTitle}</h1><span className="body-md" style={muted}>{pageSubtitle}</span></div><RevenueHero /><DataTable /></div>
       <aside aria-labelledby="bd-side" style={{ ...card, ...stack("var(--space-stack-sm)") }}><h2 id="bd-side" className="label-lg" style={{ margin: 0 }}>{sidePanelTitle}</h2><BookingSlotGrid /></aside>
       {showFloatingActionButton && <button type="button" aria-label="New booking" style={{ ...pill(true), position: "absolute", right: 24, bottom: 24, width: 56, height: 56, padding: 0, justifyContent: "center", boxShadow: "var(--elevation-3)" }}><span aria-hidden>＋</span></button>}

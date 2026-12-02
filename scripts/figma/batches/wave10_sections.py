@@ -48,7 +48,7 @@ S("Hero split", r'''<Section as="header">
           <h1 className="display-lg" style={{ margin: 0 }}>{headline}</h1><p className="body-lg" style={{ margin: 0, ...muted }}>{body}</p>
           {showActions && <div style={{ ...row, flexWrap: "wrap" }}><Button size="lg">Start free</Button><Button size="lg" variant="secondary">See how it works</Button></div>}
           <span className="body-sm" style={muted}>{socialProof}</span></div>
-        <div aria-hidden className="one-gradient" style={{ aspectRatio: "4 / 3", borderRadius: "var(--radius-xl, 24px)" }} /></div>
+        <div aria-hidden style={{ position: "relative", overflow: "hidden", aspectRatio: "4 / 3", borderRadius: "var(--radius-xl, 24px)" }}><span aria-hidden className="one-gradient" /></div></div>
     </Section>''', "the page's opening: one headline, one supporting line, one primary action, and a picture beside it.",
  {"headline": '"Your salon, booked while you sleep"', "body": '"Seri Studio answers chats, fills empty slots and takes deposits, so you can stay with the customer in your chair."', "socialProof": '"Used by 1,200 studios across Malaysia"'})
 
@@ -73,7 +73,7 @@ S("Stats band", r'''<Section tone="stone">
     </Section>''', "3 or 4 headline numbers with what they measure; each must be true and sourced.")
 
 S("Pricing section", r'''<Section center title={headline} body={note}>
-      {plans ?? <div GRID><PricingCard name="Starter" price="RM 49" showListPrice={false} showGuarantee={false} /><PricingCard name="Growth" tier="featured" /><PricingCard name="Studio" price="RM 299" showListPrice={false} showGuarantee={false} /></div>}
+      {plans ?? <div GRID><PricingCard name="Starter" description="For a new studio" price="RM 49" showListPrice={false} showGuarantee={false} /><PricingCard name="Growth" tier="featured" /><PricingCard name="Studio" description="For several branches" price="RM 299" showListPrice={false} showGuarantee={false} /></div>}
     </Section>''', "2 to 4 plans side by side with the recommended one marked; prices shown, the same features listed in the same order.",
  {"headline": '"Simple monthly pricing"', "note": '"Every plan includes a 30-day free trial. Cancel any time."'})
 
@@ -107,7 +107,7 @@ S("Dashboard shell", r'''<div style={{ display: "grid", gridTemplateColumns: "mi
     </div>''', "the frame of a back-office app: sidebar navigation, page title, and the main area; one main landmark.",
  {"date": '"Tuesday, 2 December"', "pageTitle": '"Good morning"'})
 
-S("Booking dashboard", r'''<main style={{ padding: "var(--space-inset-lg)", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: "var(--space-inline-lg)", background: "var(--color-surface-sunken)", position: "relative" }}>
+S("Booking dashboard", r'''<main style={{ padding: "var(--space-inset-lg)", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: "var(--space-inline-lg)", background: "var(--color-surface-sunken)", position: "relative", paddingBottom: 96 }}>
       <div style={{ ...stack("var(--space-stack-md)"), gridColumn: "span 2" }}><div><h1 className="heading-lg" style={{ margin: 0 }}>{pageTitle}</h1><span className="body-md" style={muted}>{pageSubtitle}</span></div><RevenueHero /><DataTable /></div>
       <aside aria-labelledby="bd-side" style={{ ...card, ...stack("var(--space-stack-sm)") }}><h2 id="bd-side" className="label-lg" style={{ margin: 0 }}>{sidePanelTitle}</h2><BookingSlotGrid /></aside>
       {showFloatingActionButton && <button type="button" aria-label="New booking" style={{ ...pill(true), position: "absolute", right: 24, bottom: 24, width: 56, height: 56, padding: 0, justifyContent: "center", boxShadow: "var(--elevation-3)" }}><span aria-hidden>＋</span></button>}

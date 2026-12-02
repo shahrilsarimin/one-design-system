@@ -20,7 +20,7 @@ export function DataTable({ density = "default", content = "bookings", rows, cap
     <div style={{ overflowX: "auto" }}><table style={{ width: "100%", borderCollapse: "collapse" }} className="body-sm">
       <caption className="label-lg" style={{ textAlign: "left", padding: "0 0 8px" }}>{caption}</caption>
       <thead><tr>{cols.map((c, i) => <th key={c} scope="col" aria-sort={i === sortCol ? "ascending" : undefined} style={{ textAlign: i === 3 ? "right" : "left", padding: density === "compact" ? "6px 8px" : "10px 12px", borderBottom: "1px solid var(--color-border-default)" }}><button type="button" onClick={() => setSortCol(i)} className="label-sm" style={btnReset}>{c}</button></th>)}</tr></thead>
-      <tbody>{rows ?? data.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} style={{ textAlign: i === 3 ? "right" : "left", padding: density === "compact" ? "6px 8px" : "10px 12px", borderBottom: "1px solid var(--color-border-subtle)", fontVariantNumeric: i === 3 ? "tabular-nums" : undefined }}>{c}</td>)}</tr>)}</tbody>
+      <tbody>{rows ?? data.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} style={{ textAlign: i === 3 ? "right" : "left", padding: density === "compact" ? "6px 8px" : "10px 12px", borderBottom: "1px solid var(--color-border-subtle)", fontVariantNumeric: i === 3 ? "tabular-nums" : undefined, whiteSpace: i === 3 || i === 1 ? "nowrap" : undefined }}>{c}</td>)}</tr>)}</tbody>
     </table></div>
   );
 }
