@@ -18,7 +18,7 @@ gen("Media card", r'''<article style={{ ...stack("var(--space-stack-sm)") }}>
  {"title": '"How Seri Studio fills Fridays"', "meta": '"3 min · Case study"'}, "", P)
 
 gen("Product card", r'''<article style={{ ...card, ...stack("var(--space-stack-sm)") }}>
-      <div aria-hidden className="one-media-placeholder" style={{ aspectRatio: "4 / 3", borderRadius: "var(--radius-md)", position: "relative" }}>{showBadge && <span className="label-xs" style={{ position: "absolute", top: 8, left: 8, ...pill(true), height: 24 }}>New</span>}</div>
+      <div aria-hidden className="one-media-placeholder" data-label="Product photo" style={{ aspectRatio: "4 / 3", borderRadius: "var(--radius-md)", position: "relative" }}>{showBadge && <span className="label-xs" style={{ position: "absolute", top: 8, left: 8, ...pill(true), height: 24 }}>New</span>}</div>
       <h3 className="label-lg" style={{ margin: 0 }}>{title}</h3>
       <span className="body-sm" style={{ ...row, gap: 4, ...muted }}><span aria-hidden style={{ display: "flex" }}>{starIcon ?? "★"}</span>{ratingLabel}</span>
       <p style={{ margin: 0, ...row, gap: 8 }}><span className="label-lg">{price}</span>{showWasPrice && <s className="body-sm" style={muted}><span className="one-sr-only">Was </span>{was}</s>}</p>

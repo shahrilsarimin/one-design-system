@@ -54,7 +54,7 @@ export function KanbanBoard({ columns, title = "Studio tasks", showAction = true
     <section aria-labelledby="kb-t" style={{ padding: 16, ...stack("var(--space-stack-sm)") }}>
       <div style={{ ...row, justifyContent: "space-between" }}><h2 id="kb-t" className="heading-sm" style={{ margin: 0 }}>{title}</h2>{showAction && <Button size="sm">Add task</Button>}</div>
       <span className="body-xs" style={muted}>{swipeHint}</span>
-      {columns ?? <div style={{ display: "grid", gridAutoFlow: "column", gridAutoColumns: "minmax(240px, 1fr)", gap: 12, overflowX: "auto" }}>{[["To do", ["Restock colour range", "Order towels"]], ["Doing", ["Train new stylist"]], ["Done", ["Fix dryer 3"]]].map(([c, items]) => <section key={c as string} aria-label={`${c}, ${(items as string[]).length} tasks`} style={{ ...stone, padding: 12, ...stack("8px") }}><h3 className="label-md" style={{ margin: 0 }}>{c}</h3><ul style={{ listStyle: "none", margin: 0, padding: 0, ...stack("8px") }}>{(items as string[]).map((t) => <li key={t}><KanbanCard title={t} /></li>)}</ul></section>)}</div>}
+      {columns ?? <div style={{ display: "grid", gridAutoFlow: "column", gridAutoColumns: "minmax(240px, 1fr)", gap: 12, overflowX: "auto" }}>{[["To do", ["Restock colour range", "Order towels"]], ["Doing", ["Train new stylist"]], ["Done", ["Fix dryer 3"]]].map(([c, items]) => <section key={c as string} aria-label={`${c}, ${(items as string[]).length} tasks`} style={{ ...stone, padding: 12, ...stack("8px"), alignContent: "start" }}><h3 className="label-md" style={{ margin: 0 }}>{c}</h3><ul style={{ listStyle: "none", margin: 0, padding: 0, ...stack("8px") }}>{(items as string[]).map((t) => <li key={t}><KanbanCard title={t} /></li>)}</ul></section>)}</div>}
     </section>
   );
 }

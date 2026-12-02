@@ -59,9 +59,9 @@ export function SplitView({ state = "default", detailTitle = "Aisyah Rahman", sh
   return (
     <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto minmax(0, 2fr)", minHeight: 420, ...card, padding: 0, overflow: "hidden" }}>
       <section aria-labelledby="sv-p" style={{ borderRight: "1px solid var(--color-border-subtle)", padding: 12 }}><h2 id="sv-p" className="label-lg" style={{ margin: "4px 4px 12px" }}>{paneTitle}</h2>
-        {list ?? <div role="list">{["Aisyah Rahman", "Lee Mei", "Ravi Kumar"].map((n, i) => <div role="listitem" key={n}><button type="button" aria-current={i === 0} className="body-md" style={{ ...btnReset, width: "100%", textAlign: "left", minHeight: 48, padding: "0 12px", borderRadius: 8, background: i === 0 ? "var(--color-surface-sunken)" : undefined }}>{n}</button></div>)}</div>}</section>
+        {list ?? <div role="list">{["Aisyah Rahman", "Lee Mei", "Ravi Kumar"].map((n, i) => <div role="listitem" key={n}><button type="button" aria-current={i === 0} className="body-md" style={{ ...btnReset, width: "100%", textAlign: "left", minHeight: 48, padding: "0 12px", borderRadius: 8, background: i === 0 ? "var(--color-surface-sunken)" : "transparent" }}>{n}</button></div>)}</div>}</section>
       {showGrip ? <div role="separator" aria-orientation="vertical" aria-label="Resize panes" aria-valuenow={33} tabIndex={0} style={{ width: 8, cursor: "col-resize", display: "grid", placeItems: "center", background: state === "resizing" ? "var(--color-surface-sunken)" : undefined }}><span aria-hidden>{icon ?? "⋮"}</span></div> : <span />}
-      <section aria-labelledby="sv-d" style={{ padding: "var(--space-inset-md)", ...stack("var(--space-stack-sm)") }}><h2 id="sv-d" className="heading-sm" style={{ margin: 0 }}>{detailTitle}</h2><p className="body-md" style={{ margin: 0, ...muted }}>{detailBody}</p></section>
+      <section aria-labelledby="sv-d" style={{ padding: "var(--space-inset-md)", ...stack("var(--space-stack-sm)"), alignContent: "start" }}><h2 id="sv-d" className="heading-sm" style={{ margin: 0 }}>{detailTitle}</h2><p className="body-md" style={{ margin: 0, ...muted }}>{detailBody}</p></section>
     </div>
   );
 }

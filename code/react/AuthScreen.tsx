@@ -48,7 +48,7 @@ export type AuthScreenProps = {
 export function AuthScreen({ title = "Sign in to Seri Studio", dividerLabel = "or" }: AuthScreenProps) {
   return (
     <main style={{ minHeight: 560, display: "grid", placeItems: "center", padding: "var(--space-inset-lg)", background: "var(--color-surface-sunken)" }}>
-      <form onSubmit={(e) => e.preventDefault()} aria-labelledby="au-t" style={{ ...card, width: "min(100%, 400px)", ...stack("var(--space-stack-md)") }}>
+      <form onSubmit={(e) => e.preventDefault()} aria-labelledby="au-t" style={{ ...card, boxSizing: "border-box", width: "min(100%, 400px)", ...stack("var(--space-stack-md)") }}>
         <h1 id="au-t" className="heading-md" style={{ margin: 0 }}>{title}</h1>
         <Button type="button" variant="secondary">Continue with Google</Button>
         <div role="separator" aria-label={dividerLabel} style={{ ...row, gap: 12 }}><span aria-hidden style={{ flex: 1, height: 1, background: "var(--color-border-subtle)" }} /><span className="label-xs" style={muted}>{dividerLabel}</span><span aria-hidden style={{ flex: 1, height: 1, background: "var(--color-border-subtle)" }} /></div>

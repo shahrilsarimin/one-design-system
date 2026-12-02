@@ -54,7 +54,7 @@ export function AuthCard({ step = "sign-in" }: AuthCardProps) {
     done: { t: "You're all set", b: "Your password has been changed.", f: [], a: "Continue to Seri Studio" },
   }; const m = M[step ?? "sign-in"];
   return (
-    <section aria-labelledby="ac-t" style={{ ...card, width: "min(100%, 400px)", ...stack("var(--space-stack-md)") }}>
+    <section aria-labelledby="ac-t" style={{ ...card, boxSizing: "border-box", width: "min(100%, 400px)", ...stack("var(--space-stack-md)") }}>
       <h2 id="ac-t" className="heading-sm" style={{ margin: 0 }}>{m.t}</h2>{m.b && <p className="body-sm" style={{ margin: 0, ...muted }}>{m.b}</p>}
       {m.f.map((f) => <TextField key={f[0]} label={f[0]} type={f[1]} autoComplete={f[2]} />)}
       <Button>{m.a}</Button>{m.l && <a href="#" className="label-sm" style={{ textAlign: "center" }}>{m.l}</a>}

@@ -90,14 +90,14 @@ gen("Trust row", r'''<ul aria-label={type === "payment" ? "Accepted payments" : 
       {(type === "payment" ? ["Card", "FPX", "DuitNow QR", "E-wallet"] : ["Free cancellation 24h before", "Deposit refunded automatically", "Secure checkout"]).map((t) => <li key={t} style={{ ...(type === "payment" ? { ...pill(), height: 28 } : row), gap: 6 }}>{type === "guarantee" && <span aria-hidden>✓</span>}{t}</li>)}
     </ul>''', "reassurance near a payment or signup: accepted methods as text, or the guarantees that apply.", {}, "", P)
 
-gen("Project card", r'''<article style={{ ...stack("var(--space-stack-sm)"), display: type === "case-study" ? "grid" : "flex", gridTemplateColumns: type === "case-study" ? "minmax(0, 1fr) minmax(0, 1fr)" : undefined, gap: 16 }}>
+gen("Project card", r'''<article style={{ ...stack("var(--space-stack-sm)"), display: "grid", gridTemplateColumns: type === "case-study" ? "minmax(0, 1fr) minmax(0, 1fr)" : undefined, gap: 16 }}>
       <a href="#" aria-label="Seri Studio booking app, view project" style={{ position: "relative", overflow: "hidden", display: "block", aspectRatio: type === "featured" ? "16 / 9" : type === "editorial" ? "3 / 4" : "4 / 3", borderRadius: "var(--radius-lg)" }}><span aria-hidden className="one-gradient" /></a>
       <div style={stack("6px")}><span className="label-xs" style={muted}>Product design · 2026</span><h3 className={type === "featured" ? "heading-sm" : "label-lg"} style={{ margin: 0 }}>Seri Studio booking app</h3>
         {type !== "grid" && <p className="body-sm" style={{ margin: 0, ...muted }}>A booking flow that cut no-shows by half for 1,200 salons.</p>}</div>
     </article>''', "one piece of work in a portfolio: picture, title, discipline and year; case studies add the outcome.", {}, "", P)
 
 gen("Post card", r'''<article style={{ display: type === "row" ? "grid" : "flex", flexDirection: "column", gridTemplateColumns: type === "row" ? "120px minmax(0, 1fr)" : undefined, gap: 12 }}>
-      <div aria-hidden className="one-media-placeholder" style={{ aspectRatio: type === "featured" ? "16 / 9" : "4 / 3", borderRadius: "var(--radius-md)" }} />
+      <div aria-hidden className="one-media-placeholder" data-label="Article image" style={{ aspectRatio: type === "featured" ? "16 / 9" : "4 / 3", borderRadius: "var(--radius-md)" }} />
       <div style={stack("6px")}><span className="label-xs" style={muted}>Guides · 4 min read</span>
         <h3 className={type === "featured" ? "heading-sm" : "label-lg"} style={{ margin: 0 }}><a href="#" style={{ color: "inherit", textDecoration: "none" }}>Five reminders that stop no-shows</a></h3>
         {type === "featured" && <p className="body-sm" style={{ margin: 0, ...muted }}>What we learned from 40,000 bookings at Malaysian salons.</p>}</div>

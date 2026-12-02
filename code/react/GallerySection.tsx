@@ -50,7 +50,7 @@ export type GallerySectionProps = {
 export function GallerySection({ showEyebrow = true, eyebrow = "Our work", title = "Recent looks" }: GallerySectionProps) {
   return (
     <Section eyebrow={showEyebrow ? eyebrow : undefined} title={title}>
-      <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 200px), 1fr))", gap: 8 }}>{["Balayage, honey tones", "Bob cut with fringe", "Fade with line detail", "Curly cut and treatment", "Bridal updo", "Copper colour"].map((alt) => <li key={alt}><a href="#" aria-label={`${alt}, open photo`} className="one-media-placeholder" style={{ display: "block", aspectRatio: "1", borderRadius: 12 }} /></li>)}</ul>
+      <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 200px), 1fr))", gap: 8 }}>{["Balayage, honey tones", "Bob cut with fringe", "Fade with line detail", "Curly cut and treatment", "Bridal updo", "Copper colour"].map((alt) => <li key={alt}><a href="#" aria-label={`${alt}, open photo`} className="one-media-placeholder" data-label="Photo" style={{ display: "block", aspectRatio: "1", borderRadius: 12 }} /></li>)}</ul>
     </Section>
   );
 }

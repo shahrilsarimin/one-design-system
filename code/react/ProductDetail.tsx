@@ -61,7 +61,7 @@ export function ProductDetail({ showEyebrow = true, eyebrow = "Retail", title = 
   return (
     <Section eyebrow={showEyebrow ? eyebrow : undefined}>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: "var(--space-layout-sm)" }}>
-        <div aria-hidden className="one-media-placeholder" style={{ aspectRatio: "1", borderRadius: "var(--radius-lg)" }} />
+        <div aria-hidden className="one-media-placeholder" data-label="Product photo" style={{ aspectRatio: "1", borderRadius: "var(--radius-lg)" }} />
         <div style={stack("var(--space-stack-md)")}><h1 className="heading-lg" style={{ margin: 0 }}>{title}</h1>
           <span className="body-sm" style={{ ...row, gap: 6 }}><span role="img" aria-label={`${rating} out of 5`}>★★★★★</span><span style={muted}>{reviews}</span></span>
           <span className="numeric-lg">{price}</span><p className="body-md" style={{ margin: 0, ...muted }}>{description}</p>

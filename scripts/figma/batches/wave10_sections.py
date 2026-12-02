@@ -122,7 +122,7 @@ S("Settings page", r'''<main style={{ padding: "var(--space-inset-lg)", maxWidth
     </main>''', "grouped settings in one column, each group under a heading, with one Save for the page.", {"title": '"Settings"'})
 
 S("Auth screen", r'''<main style={{ minHeight: 560, display: "grid", placeItems: "center", padding: "var(--space-inset-lg)", background: "var(--color-surface-sunken)" }}>
-      <form onSubmit={(e) => e.preventDefault()} aria-labelledby="au-t" style={{ ...card, width: "min(100%, 400px)", ...stack("var(--space-stack-md)") }}>
+      <form onSubmit={(e) => e.preventDefault()} aria-labelledby="au-t" style={{ ...card, boxSizing: "border-box", width: "min(100%, 400px)", ...stack("var(--space-stack-md)") }}>
         <h1 id="au-t" className="heading-md" style={{ margin: 0 }}>{title}</h1>
         <Button type="button" variant="secondary">Continue with Google</Button>
         <div role="separator" aria-label={dividerLabel} style={{ ...row, gap: 12 }}><span aria-hidden style={{ flex: 1, height: 1, background: "var(--color-border-subtle)" }} /><span className="label-xs" style={muted}>{dividerLabel}</span><span aria-hidden style={{ flex: 1, height: 1, background: "var(--color-border-subtle)" }} /></div>
@@ -157,9 +157,9 @@ S("Checkout", r'''<main style={{ padding: "var(--space-inset-lg)", display: "gri
 
 S("Split view", r'''<div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto minmax(0, 2fr)", minHeight: 420, ...card, padding: 0, overflow: "hidden" }}>
       <section aria-labelledby="sv-p" style={{ borderRight: "1px solid var(--color-border-subtle)", padding: 12 }}><h2 id="sv-p" className="label-lg" style={{ margin: "4px 4px 12px" }}>{paneTitle}</h2>
-        {list ?? <div role="list">{["Aisyah Rahman", "Lee Mei", "Ravi Kumar"].map((n, i) => <div role="listitem" key={n}><button type="button" aria-current={i === 0} className="body-md" style={{ ...btnReset, width: "100%", textAlign: "left", minHeight: 48, padding: "0 12px", borderRadius: 8, background: i === 0 ? "var(--color-surface-sunken)" : undefined }}>{n}</button></div>)}</div>}</section>
+        {list ?? <div role="list">{["Aisyah Rahman", "Lee Mei", "Ravi Kumar"].map((n, i) => <div role="listitem" key={n}><button type="button" aria-current={i === 0} className="body-md" style={{ ...btnReset, width: "100%", textAlign: "left", minHeight: 48, padding: "0 12px", borderRadius: 8, background: i === 0 ? "var(--color-surface-sunken)" : "transparent" }}>{n}</button></div>)}</div>}</section>
       {showGrip ? <div role="separator" aria-orientation="vertical" aria-label="Resize panes" aria-valuenow={33} tabIndex={0} style={{ width: 8, cursor: "col-resize", display: "grid", placeItems: "center", background: state === "resizing" ? "var(--color-surface-sunken)" : undefined }}><span aria-hidden>{icon ?? "⋮"}</span></div> : <span />}
-      <section aria-labelledby="sv-d" style={{ padding: "var(--space-inset-md)", ...stack("var(--space-stack-sm)") }}><h2 id="sv-d" className="heading-sm" style={{ margin: 0 }}>{detailTitle}</h2><p className="body-md" style={{ margin: 0, ...muted }}>{detailBody}</p></section>
+      <section aria-labelledby="sv-d" style={{ padding: "var(--space-inset-md)", ...stack("var(--space-stack-sm)"), alignContent: "start" }}><h2 id="sv-d" className="heading-sm" style={{ margin: 0 }}>{detailTitle}</h2><p className="body-md" style={{ margin: 0, ...muted }}>{detailBody}</p></section>
     </div>''', "list and detail side by side; the divider can be dragged or moved with arrow keys; on phones it becomes two screens.",
  {"paneTitle": '"Customers"', "detailTitle": '"Aisyah Rahman"', "detailBody": '"12 visits · Last: haircut on 18 Nov · Prefers Lim Wei Ling"'})
 
@@ -175,7 +175,7 @@ S("Blog section", r'''<Section eyebrow={showEyebrow ? eyebrow : undefined} title
     </Section>''', "latest articles as cards, the newest featured; each title is the link.", {"eyebrow": '"Blog"', "title": '"Ideas for busier studios"'})
 
 S("Gallery section", r'''<Section eyebrow={showEyebrow ? eyebrow : undefined} title={title}>
-      <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 200px), 1fr))", gap: 8 }}>{["Balayage, honey tones", "Bob cut with fringe", "Fade with line detail", "Curly cut and treatment", "Bridal updo", "Copper colour"].map((alt) => <li key={alt}><a href="#" aria-label={`${alt}, open photo`} className="one-media-placeholder" style={{ display: "block", aspectRatio: "1", borderRadius: 12 }} /></li>)}</ul>
+      <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 200px), 1fr))", gap: 8 }}>{["Balayage, honey tones", "Bob cut with fringe", "Fade with line detail", "Curly cut and treatment", "Bridal updo", "Copper colour"].map((alt) => <li key={alt}><a href="#" aria-label={`${alt}, open photo`} className="one-media-placeholder" data-label="Photo" style={{ display: "block", aspectRatio: "1", borderRadius: 12 }} /></li>)}</ul>
     </Section>''', "a grid of photos, each with a real description as its name, opening in a viewer.", {"eyebrow": '"Our work"', "title": '"Recent looks"'})
 
 S("Event list", r'''<Section eyebrow={showEyebrow ? eyebrow : undefined} title={title}>
@@ -184,7 +184,7 @@ S("Event list", r'''<Section eyebrow={showEyebrow ? eyebrow : undefined} title={
 
 S("Product detail", r'''<Section eyebrow={showEyebrow ? eyebrow : undefined}>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: "var(--space-layout-sm)" }}>
-        <div aria-hidden className="one-media-placeholder" style={{ aspectRatio: "1", borderRadius: "var(--radius-lg)" }} />
+        <div aria-hidden className="one-media-placeholder" data-label="Product photo" style={{ aspectRatio: "1", borderRadius: "var(--radius-lg)" }} />
         <div style={stack("var(--space-stack-md)")}><h1 className="heading-lg" style={{ margin: 0 }}>{title}</h1>
           <span className="body-sm" style={{ ...row, gap: 6 }}><span role="img" aria-label={`${rating} out of 5`}>★★★★★</span><span style={muted}>{reviews}</span></span>
           <span className="numeric-lg">{price}</span><p className="body-md" style={{ margin: 0, ...muted }}>{description}</p>
@@ -278,11 +278,11 @@ S("System states template", r'''<main style={{ maxWidth: 420, padding: 16, ...st
 S("Kanban board", r'''<section aria-labelledby="kb-t" style={{ padding: 16, ...stack("var(--space-stack-sm)") }}>
       <div style={{ ...row, justifyContent: "space-between" }}><h2 id="kb-t" className="heading-sm" style={{ margin: 0 }}>{title}</h2>{showAction && <Button size="sm">Add task</Button>}</div>
       <span className="body-xs" style={muted}>{swipeHint}</span>
-      {columns ?? <div style={{ display: "grid", gridAutoFlow: "column", gridAutoColumns: "minmax(240px, 1fr)", gap: 12, overflowX: "auto" }}>{[["To do", ["Restock colour range", "Order towels"]], ["Doing", ["Train new stylist"]], ["Done", ["Fix dryer 3"]]].map(([c, items]) => <section key={c as string} aria-label={`${c}, ${(items as string[]).length} tasks`} style={{ ...stone, padding: 12, ...stack("8px") }}><h3 className="label-md" style={{ margin: 0 }}>{c}</h3><ul style={{ listStyle: "none", margin: 0, padding: 0, ...stack("8px") }}>{(items as string[]).map((t) => <li key={t}><KanbanCard title={t} /></li>)}</ul></section>)}</div>}
+      {columns ?? <div style={{ display: "grid", gridAutoFlow: "column", gridAutoColumns: "minmax(240px, 1fr)", gap: 12, overflowX: "auto" }}>{[["To do", ["Restock colour range", "Order towels"]], ["Doing", ["Train new stylist"]], ["Done", ["Fix dryer 3"]]].map(([c, items]) => <section key={c as string} aria-label={`${c}, ${(items as string[]).length} tasks`} style={{ ...stone, padding: 12, ...stack("8px"), alignContent: "start" }}><h3 className="label-md" style={{ margin: 0 }}>{c}</h3><ul style={{ listStyle: "none", margin: 0, padding: 0, ...stack("8px") }}>{(items as string[]).map((t) => <li key={t}><KanbanCard title={t} /></li>)}</ul></section>)}</div>}
     </section>''', "work items in columns by status; each card can be moved with a menu, not only by dragging.",
  {"title": '"Studio tasks"', "swipeHint": '"Swipe sideways to see more columns"'})
 
-S("Auth card", r'''<section aria-labelledby="ac-t" style={{ ...card, width: "min(100%, 400px)", ...stack("var(--space-stack-md)") }}>
+S("Auth card", r'''<section aria-labelledby="ac-t" style={{ ...card, boxSizing: "border-box", width: "min(100%, 400px)", ...stack("var(--space-stack-md)") }}>
       <h2 id="ac-t" className="heading-sm" style={{ margin: 0 }}>{m.t}</h2>{m.b && <p className="body-sm" style={{ margin: 0, ...muted }}>{m.b}</p>}
       {m.f.map((f) => <TextField key={f[0]} label={f[0]} type={f[1]} autoComplete={f[2]} />)}
       <Button>{m.a}</Button>{m.l && <a href="#" className="label-sm" style={{ textAlign: "center" }}>{m.l}</a>}
