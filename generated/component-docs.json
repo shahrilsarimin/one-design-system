@@ -199,7 +199,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Related actions as one control",
@@ -249,7 +249,7 @@
    "ai": [
     "Pick it for: Related actions as one control",
     "Max 3 actions",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ButtonGroup> from @one/ds"
    ],
    "changelog": [
     [
@@ -269,7 +269,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Primary action plus a menu of alternatives",
@@ -326,7 +326,7 @@
    "ai": [
     "Pick it for: Primary action plus a menu of alternatives",
     "Default action on the left",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <SplitButton> from @one/ds"
    ],
    "changelog": [
     [
@@ -346,7 +346,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "The one constant action on a mobile screen",
@@ -402,7 +402,7 @@
    "ai": [
     "Pick it for: The one constant action on a mobile screen",
     "Bottom right above tab bar",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <FloatingActionButton> from @one/ds"
    ],
    "changelog": [
     [
@@ -504,7 +504,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Shortcut tile under a hero figure",
@@ -560,7 +560,7 @@
    "ai": [
     "Pick it for: Shortcut tile under a hero figure",
     "4 in a row",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <QuickAction> from @one/ds"
    ],
    "changelog": [
     [
@@ -659,7 +659,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "In-app numeric keypad for PINs, amounts and OTP codes",
@@ -710,7 +710,7 @@
    "ai": [
     "Pick it for: In-app numeric keypad for PINs, amounts and OTP codes",
     "Keep the field being filled visible above it",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Keypad> from @one/ds"
    ],
    "changelog": [
     [
@@ -1092,7 +1092,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Type to filter and pick",
@@ -1143,7 +1143,7 @@
     "Pick it for: Type to filter and pick",
     "Highlight matched text",
     "Otherwise consider Select, Search field",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Combobox> from @one/ds"
    ],
    "changelog": [
     [
@@ -1862,7 +1862,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "International phone number",
@@ -1917,7 +1917,7 @@
    "ai": [
     "Pick it for: International phone number",
     "Auto-format",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <PhoneField> from @one/ds"
    ],
    "changelog": [
     [
@@ -2017,7 +2017,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Money or quantity hero input",
@@ -2086,7 +2086,7 @@
    "ai": [
     "Pick it for: Money or quantity hero input",
     "Live validation",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <AmountInput> from @one/ds"
    ],
    "changelog": [
     [
@@ -2106,7 +2106,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Pick a date",
@@ -2169,7 +2169,7 @@
     "Pick it for: Pick a date",
     "Type or pick",
     "Otherwise consider Date range picker, Wheel picker",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <DatePicker> from @one/ds"
    ],
    "changelog": [
     [
@@ -2683,7 +2683,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "One key of the numeric keypad used by Amount input and PIN entry",
@@ -2742,7 +2742,7 @@
    "ai": [
     "Pick it for: One key of the numeric keypad used by Amount input and PIN entry",
     "Label Delete for screen readers",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <KeypadKey> from @one/ds"
    ],
    "changelog": [
     [
@@ -2762,7 +2762,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Selectable card for one-of or many-of choices with detail (plans, delivery or payment methods, accounts, rooms)",
@@ -2842,7 +2842,7 @@
     "Pick it for: Selectable card for one-of or many-of choices with detail (plans, delivery or payment methods, accounts, rooms)",
     "Whole card is the hit area",
     "Otherwise consider Radio, Checkbox",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <OptionCard> from @one/ds"
    ],
    "changelog": [
     [
@@ -2862,7 +2862,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Hide a sensitive value with reveal and copy (account, card, ID, API key, policy, member numbers)",
@@ -2927,7 +2927,7 @@
    "ai": [
     "Pick it for: Hide a sensitive value with reveal and copy (account, card, ID, API key, policy, member numbers)",
     "Show the last 4",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <MaskedValue> from @one/ds"
    ],
    "changelog": [
     [
@@ -3327,7 +3327,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Pick one item from a hierarchy in one field",
@@ -3387,7 +3387,7 @@
    "ai": [
     "Pick it for: Pick one item from a hierarchy in one field",
     "Show the whole path",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Cascader> from @one/ds"
    ],
    "changelog": [
     [
@@ -3999,7 +3999,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Enter or create a password, with a reveal toggle and a strength meter",
@@ -4091,7 +4091,7 @@
    "ai": [
     "Pick it for: Enter or create a password, with a reveal toggle and a strength meter",
     "Show the rule before typing",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <PasswordField> from @one/ds"
    ],
    "changelog": [
     [
@@ -4116,7 +4116,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Take card number, expiry and security code as one group",
@@ -4208,7 +4208,7 @@
    "ai": [
     "Pick it for: Take card number, expiry and security code as one group",
     "Group the number in fours",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <CardInput> from @one/ds"
    ],
    "changelog": [
     [
@@ -5544,7 +5544,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Bulk actions for selected items in lists, tables, boards and galleries",
@@ -5602,7 +5602,7 @@
    "ai": [
     "Pick it for: Bulk actions for selected items in lists, tables, boards and galleries",
     "Count first, destructive action last",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ActionBar> from @one/ds"
    ],
    "changelog": [
     [
@@ -9196,7 +9196,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "One permission with its purpose: reminders, marketing messages, call recording",
@@ -9256,7 +9256,7 @@
     "Pick it for: One permission with its purpose: reminders, marketing messages, call recording",
     "Plain language",
     "Otherwise consider Switch, Checkbox",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ConsentRow> from @one/ds"
    ],
    "changelog": [
     [
@@ -12730,7 +12730,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Mobile panel from the bottom",
@@ -12804,7 +12804,7 @@
     "Pick it for: Mobile panel from the bottom",
     "Swipe to dismiss",
     "Otherwise consider Dialog, Drawer",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <BottomSheet> from @one/ds"
    ],
    "changelog": [
     [
@@ -12973,7 +12973,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Side panel on tablet and up",
@@ -13045,7 +13045,7 @@
     "Pick it for: Side panel on tablet and up",
     "Keep context visible",
     "Otherwise consider Bottom sheet, Dialog",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Drawer> from @one/ds"
    ],
    "changelog": [
     [
@@ -13976,7 +13976,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Dim the page behind a dialog, sheet or loading state",
@@ -14026,7 +14026,7 @@
    "ai": [
     "Pick it for: Dim the page behind a dialog, sheet or loading state",
     "Close the overlay on a scrim tap unless work would be lost",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Scrim> from @one/ds"
    ],
    "changelog": [
     [
@@ -19507,7 +19507,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "One task in a list: done or not, due when, owned by whom",
@@ -19555,7 +19555,7 @@
    "ai": [
     "Pick it for: One task in a list: done or not, due when, owned by whom",
     "Due line in words",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <TaskItem> from @one/ds"
    ],
    "changelog": [
     [
