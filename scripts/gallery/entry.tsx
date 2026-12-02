@@ -4,6 +4,7 @@ import * as One from "../../code/react/index";
 const G = (window as unknown as { __G: { ALL: string[]; DONE: Record<string, string>; STAMP: string } }).__G; const { ALL, DONE, STAMP } = G;
 
 const noop = () => {};
+const TALL = new Set(["Scrim", "Menu", "Popover", "Hover card", "Contextual help", "Mega menu", "Command palette", "Split button", "Combobox", "Reactions", "Cascader", "Date picker", "Select"]);
 const opts = [{ value: "cut", label: "Haircut" }, { value: "colour", label: "Colour" }, { value: "trim", label: "Beard trim" }];
 const SAMPLE: Record<string, Record<string, unknown>> = {
   Select: { label: "Service", options: opts },
@@ -19,6 +20,13 @@ const SAMPLE: Record<string, Record<string, unknown>> = {
   StatusPill: { status: "confirmed" },
   Avatar: { name: "Lim Wei Ling" },
 };
+const MODAL = new Set(["Dialog", "Drawer", "BottomSheet"]);
+function ModalDemo({ C }: { C: React.ComponentType<any> }) {
+  const [open, setOpen] = React.useState(false);
+  return <><button type="button" onClick={() => setOpen(true)} className="label-md" style={{ height: 44, padding: "0 16px", borderRadius: 999, border: "1px solid var(--color-border-default)", background: "transparent", color: "inherit", cursor: "pointer" }}>Open preview</button>
+    <C open={open} onClose={() => setOpen(false)} title="Cancel this booking?" actions={<button type="button" onClick={() => setOpen(false)} className="label-md" style={{ height: 44, padding: "0 16px", borderRadius: 999, border: 0, background: "var(--color-text-primary)", color: "var(--color-surface-base)" }}>Keep booking</button>}>
+      <p className="body-md" style={{ margin: 0 }}>Aisyah's deposit of RM 50 will be refunded.</p></C></>;
+}
 class Safe extends React.Component<{ children: React.ReactNode }, { err: boolean }> {
   state = { err: false };
   static getDerivedStateFromError() { return { err: true }; }
@@ -45,7 +53,7 @@ function App() {
         {list.map((n) => { const C = DONE[n] ? (One as Record<string, any>)[DONE[n]] : null; return (
           <section key={n} aria-label={n} style={{ borderRadius: 16, border: "1px solid var(--color-border-subtle)", background: C ? "var(--color-surface-base)" : "var(--color-surface-sunken)", padding: 16, display: "grid", gap: 12, alignContent: "start", minHeight: 120 }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><h2 className="label-md" style={{ margin: 0 }}>{n}</h2><span className="label-xs" style={{ color: C ? "var(--color-feedback-success-text)" : "var(--color-text-tertiary)" }}>{C ? "✓ Connected" : "To do"}</span></div>
-            {C ? <div style={{ overflow: "hidden", position: "relative" }}><Safe><C {...(SAMPLE[DONE[n]] ?? {})} /></Safe></div> : null}
+            {C ? <div style={{ overflow: "hidden", position: "relative", transform: MODAL.has(DONE[n]) ? undefined : "translateZ(0)", minHeight: TALL.has(n) ? 320 : 0 }}><Safe>{MODAL.has(DONE[n]) ? <ModalDemo C={C} /> : <C {...(SAMPLE[DONE[n]] ?? {})} />}</Safe></div> : null}
           </section>); })}
       </div>
     </main>);

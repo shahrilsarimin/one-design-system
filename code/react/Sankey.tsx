@@ -21,6 +21,7 @@ export function Sankey({ type = "flow", title = "From visit to deposit", meta = 
       <path d="M34 10 C134 10 134 10 220 10 L220 94 C134 94 134 94 34 94 Z" fill={series[0]} fillOpacity={0.25} />
       <path d="M34 94 C134 94 134 120 220 120 L220 190 C134 190 134 190 34 190 Z" fill={series[3]} fillOpacity={0.2} />
       <path d="M234 10 C334 10 334 10 420 10 L420 72 C334 72 334 72 234 72 Z" fill={series[0]} fillOpacity={0.25} />
+      <path d="M234 72 C334 72 334 80 420 80 L420 102 C334 102 334 94 234 94 Z" fill={series[3]} fillOpacity={0.2} />
     </ChartFrame>
   );
 }

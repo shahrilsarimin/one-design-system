@@ -44,7 +44,7 @@ gen("Histogram", r'''<ChartFrame title={title} summary="Most bookings are made 1
     </ChartFrame>''', "how values are distributed across ranges; bars touch because bins are continuous.",
  t("How far ahead people book"), "", P, pre='  const bins = ["0", "1", "2", "3", "4–7", "8–14", "15+"]; const counts = [12, 64, 58, 41, 30, 14, 6]; const total = counts.reduce((a, b) => a + b, 0);\n')
 
-gen("Waterfall", r'''<ChartFrame title={title} meta={meta} summary="Gross sales of RM 12,400 end as RM 10,050 net after refunds, fees and payouts to stylists." data={steps.map((s) => ({ Step: s[0], "Amount (RM)": s[1] }))}>
+gen("Waterfall", r'''<ChartFrame title={title} meta={meta} summary="Gross sales of RM 12,400 end as RM 11,850 net: refunds and card fees take RM 950, tips add RM 400." data={steps.map((s) => ({ Step: s[0], "Amount (RM)": s[1] }))}>
       <Grid max={14000} fmt={(v) => `${Math.round(v / 1000)}k`} /><XLabels labels={steps.map((s) => (s[0] as string).split(" ")[0])} bands />
       {(() => { let acc = 0; return steps.map((s, i) => { const v = s[1] as number; const total = i === 0 || i === steps.length - 1; const from = total ? 0 : acc; const to = total ? v : acc + v; if (!total) acc += v; else acc = v;
         return <rect key={i} x={band(i, steps.length) - bandW(steps.length) * 0.3} y={yAt(Math.max(from, to), 14000)} width={bandW(steps.length) * 0.6} height={Math.abs(yAt(from, 14000) - yAt(to, 14000))} fill={total ? "var(--color-text-primary)" : v < 0 ? series[3] : series[0]} />; }); })()}
@@ -72,7 +72,7 @@ gen("Calendar heatmap", r'''<ChartFrame title={title} summary="Busiest days are 
  t("Bookings per day", ), "", P, pre='  const n = type === "month" ? 31 : 7 * 26; const vals = Array.from({ length: n }, (_, i) => [18, 24, 21, 30, 42, 56, 34][i % 7] - ((i * 7) % 11));\n')
 
 gen("Treemap", r'''<ChartFrame title={title} meta={meta} summary="Colour earns the most revenue at 38%, then haircuts at 27%." data={items.map((it) => ({ Service: it[0], Group: it[2], "Revenue (RM)": it[1] }))}>
-      {(() => { let x = 0; const tot = items.reduce((s, it) => s + (it[1] as number), 0); return items.map((it, i) => { const w = ((it[1] as number) / tot) * W; const r = <g key={i}><rect x={x + 1} y={1} width={w - 2} height={H - 2} rx={4} fill={series[type === "grouped" ? (it[2] === "Hair" ? 0 : 2) : i]} /><text x={x + 8} y={20} fontSize={12} fill="var(--color-text-primary)">{w > 60 ? it[0] : ""}</text></g>; x += w; return r; }); })()}
+      {(() => { let x = 0; const tot = items.reduce((s, it) => s + (it[1] as number), 0); return items.map((it, i) => { const w = ((it[1] as number) / tot) * W; const r = <g key={i}><rect x={x + 1} y={1} width={w - 2} height={H - 2} rx={4} fill={series[type === "grouped" ? (it[2] === "Hair" ? 0 : 2) : i]} /><text x={x + 8} y={20} fontSize={12} fill="var(--color-text-inverse)">{w > 60 ? it[0] : ""}</text></g>; x += w; return r; }); })()}
     </ChartFrame>''', "parts of a whole by area when there are many; label the big ones, the table lists all.",
  t("Revenue by service", "November"), "", P, pre='  const items: (string | number)[][] = [["Colour", 4700, "Hair"], ["Haircut", 3350, "Hair"], ["Treatment", 2100, "Care"], ["Highlights", 1500, "Hair"], ["Nails", 750, "Care"]];\n')
 
@@ -95,6 +95,7 @@ gen("Sankey", r'''<ChartFrame title={title} meta={meta} summary="Of 1,000 visits
       <path d="M34 10 C134 10 134 10 220 10 L220 94 C134 94 134 94 34 94 Z" fill={series[0]} fillOpacity={0.25} />
       <path d="M34 94 C134 94 134 120 220 120 L220 190 C134 190 134 190 34 190 Z" fill={series[3]} fillOpacity={0.2} />
       <path d="M234 10 C334 10 334 10 420 10 L420 72 C334 72 334 72 234 72 Z" fill={series[0]} fillOpacity={0.25} />
+      <path d="M234 72 C334 72 334 80 420 80 L420 102 C334 102 334 94 234 94 Z" fill={series[3]} fillOpacity={0.2} />
     </ChartFrame>''', "how quantities flow and split between stages; label each node with its count, the table lists every flow.",
  t("From visit to deposit", "November"), "", P, pre='''  const flows: (string | number)[][] = [["Visit", "Started booking", 420], ["Visit", "Left", 580], ["Started booking", "Paid deposit", 310], ["Started booking", "Abandoned", 110]];
   const cols: (string | number)[][][] = [[["Visits 1,000", 10, 180]], [["Started 420", 10, 84], ["Left 580", 120, 70]], [["Paid 310", 10, 62], ["Abandoned 110", 80, 22]]];
@@ -160,15 +161,15 @@ gen("Sparkline", r'''<svg role="img" aria-label={trend === "down" ? "Trending do
  {}, "", P, pre='  const up = [4, 8, 6, 12, 14, 18, 22]; const vals = trend === "down" ? [...up].reverse() : up;\n')
 
 gen("Funnel", r'''<ChartFrame title={title} meta={value} summary="72% of visitors open the booking page and 31% pay a deposit; the biggest drop is at choosing a time." data={stages.map((s) => ({ Step: s[0], People: s[1], Share: `${Math.round(((s[1] as number) / 1000) * 100)}%` }))} height={type === "vertical" ? 200 : 160}>
-      {steps ?? stages.map((s, i) => { const w = ((s[1] as number) / 1000) * (type === "vertical" ? 400 : W - 140); return type === "vertical"
+      {steps ?? stages.map((s, i) => { const w = ((s[1] as number) / 1000) * (type === "vertical" ? 400 : W - 180); return type === "vertical"
         ? <g key={i}><rect x={(480 - w) / 2} y={i * 48} width={w} height={40} rx={4} fill={series[0]} fillOpacity={1 - i * 0.18} /><text x={240} y={i * 48 + 25} textAnchor="middle" fontSize={12} fill="var(--color-text-primary)">{s[0]} · {s[1]}</text></g>
         : <g key={i}><text x={0} y={i * 38 + 22} fontSize={12} fill="var(--color-text-primary)">{s[0]}</text><rect x={130} y={i * 38 + 6} width={w} height={26} rx={4} fill={series[0]} fillOpacity={1 - i * 0.18} /><text x={136 + w} y={i * 38 + 23} fontSize={11} fill={axis}>{s[1]}</text></g>; })}
     </ChartFrame>''', "drop-off through ordered steps, with counts and the share kept at each step.",
  {"title": '"Booking funnel"', "value": '"November"'}, "", P, pre='  const stages: (string | number)[][] = [["Visited", 1000], ["Opened booking", 720], ["Picked a time", 410], ["Paid deposit", 310]];\n')
 
 gen("Heatmap", r'''<ChartFrame title={title} meta={value} summary="Busiest hours are 11:00 to 14:00 on Saturday; weekday mornings are quiet." data={rowsD.map((d, r) => ({ Day: d, ...Object.fromEntries(hours.map((h, c) => [h, m[r][c]])) }))}>
-      {rowsD.map((d, r) => <g key={d}><text aria-hidden x={0} y={18 + r * 26} fontSize={11} fill={axis}>{d}</text>{hours.map((h, c) => <rect key={h} x={40 + c * 40} y={6 + r * 26} width={36} height={22} rx={3} fill={series[0]} fillOpacity={0.1 + (m[r][c] / 10) * 0.9} />)}</g>)}
-      <g aria-hidden>{hours.map((h, c) => <text key={h} x={58 + c * 40} y={H - 4} textAnchor="middle" fontSize={10} fill={axis}>{h}</text>)}</g>
+      {rowsD.map((d, r) => <g key={d}><text aria-hidden x={0} y={18 + r * 26} fontSize={11} fill={axis}>{d}</text>{hours.map((h, c) => <rect key={h} x={40 + c * 34} y={6 + r * 26} width={30} height={22} rx={3} fill={series[0]} fillOpacity={0.1 + (m[r][c] / 10) * 0.9} />)}</g>)}
+      <g aria-hidden>{hours.map((h, c) => <text key={h} x={55 + c * 34} y={H - 4} textAnchor="middle" fontSize={10} fill={axis}>{h}</text>)}</g>
       {showLegend && <text aria-hidden x={W - 4} y={H - 4} textAnchor="end" fontSize={10} fill={axis}>{hourLabel}</text>}
     </ChartFrame>''', "intensity across two dimensions such as day and hour; shade is relative, the table gives the numbers.",
  {"title": '"Busy hours"', "value": '"Last 4 weeks"', "hourLabel": '"Darker is busier"'}, "", P,
