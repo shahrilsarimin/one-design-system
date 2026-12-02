@@ -4,7 +4,7 @@ or if a var() points at a variable that is never defined. Run in CI after build_
 import os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-css = open(os.path.join(ROOT, "make-kit", "styles.css")).read()
+css = open(os.path.join(ROOT, "tokens", "styles.css")).read()
 defined = set(re.findall(r"(--[a-z0-9-]+)\s*:", css))
 VALID = re.compile(r"""^(
     -?[\d.]+(px|ms|s|%|em|rem|deg)? |

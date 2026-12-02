@@ -1,4 +1,4 @@
-"""Build make-kit/styles.css (One CSS) from build_tokens.py, the single source of truth.
+"""Build tokens/styles.css (One CSS) from build_tokens.py, the single source of truth.
 
 Output: light theme on :root (also [data-theme="light"]), dark and high-contrast themes, component and platform tokens,
 space, radius, motion, system scales, type classes and font import. Run after build_tokens.py.
@@ -266,7 +266,7 @@ for k, (fam, sty, fs, lh, fsl, lhl, ls, desc) in g["TYPE"].items():
 
 lines.insert(type_start, ":root {\n" + "\n".join(type_vars) + "\n}\n[data-text-size=\"large\"] {\n" + "\n".join(type_vars_large) + "\n}")
 
-# Bridge: Figma Make / + Tailwind variables -> One roles, so Make's default UI renders as One.
+# Bridge: common UI-kit and Tailwind variables -> One roles, so default UI primitives render as One.
 BRIDGE = {
     "background": "color-surface-base", "foreground": "color-text-primary",
     "card": "color-surface-raised", "card-foreground": "color-text-primary",
@@ -298,5 +298,5 @@ lines.append("html { font-size: 100%; }\n"
              ".section-title { font-family: var(--font-display); font-weight: 300; font-size: var(--type-section-size); line-height: var(--type-section-line); letter-spacing: -0.015em; }")
 
 css = "\n\n".join(l for l in lines if l) + "\n"
-open(os.path.join(ROOT, "make-kit", "styles.css"), "w").write(css)
+open(os.path.join(ROOT, "tokens", "styles.css"), "w").write(css)
 print("styles.css", len(css), "bytes,", css.count("\n  --"), "variables")

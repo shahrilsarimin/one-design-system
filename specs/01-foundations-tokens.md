@@ -51,7 +51,7 @@ Source of truth: `scripts/build_tokens.py` in the DS repo. It generates `tokens/
 | dataviz | categorical 1-8 (fixed order, ink first), sequential 1-5 (sky), diverging 1-5, grid, axis |
 | focus, shadow | focus/halo; shadow/ring, ring-soft, ambient, soft, key, deep, none (elevation colours) |
 
-The full table with Light and Dark values is generated into `make-kit/guidelines/tokens.md`.
+The full values for Light and Dark are in `tokens/theme.light.tokens.json` and `tokens/theme.dark.tokens.json`.
 
 ## Naming
 

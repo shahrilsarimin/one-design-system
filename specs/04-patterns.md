@@ -39,4 +39,4 @@ Status: draft | stable | deprecated
 | Marketing | `Hero split`, `Feature grid`, `Pricing section`, `FAQ section`, `CTA band` and the other Sections | Mobile, Tablet, Laptop, Desktop |
 | Empty, loading, error | `Empty state`, `Skeleton`, `Error state` | any |
 
-Step-by-step recipes for these pages and for AI chat are in `make-kit/guidelines/patterns.md`. List and detail: `List item` rows beside a detail pane built from `Stat tile`, `Status timeline` and `Button` (reference: Golden Screens › Lists & detail · Tablet). Search results: `Search field`, removable `Filter chip`s, `List item` rows and an `Empty state` with recovery (PAT-06; reference: Golden Screens › 05 Search results · Fitness).
+Step-by-step recipes for these pages and for AI chat are in `docs/PATTERNS.md`. List and detail: `List item` rows beside a detail pane built from `Stat tile`, `Status timeline` and `Button` (reference: Golden Screens › Lists & detail · Tablet). Search results: `Search field`, removable `Filter chip`s, `List item` rows and an `Empty state` with recovery (PAT-06; reference: Golden Screens › 05 Search results · Fitness).

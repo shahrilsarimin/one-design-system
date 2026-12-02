@@ -12,11 +12,11 @@ The repository is private: contributions come from collaborators the owner has i
 ## How
 1. **Open an issue** (templates in `.github/ISSUE_TEMPLATE/`) with: the problem in one sentence, screenshots of where it is needed, and which industries or flows use it.
 2. **Prototype** with existing components and tokens, marked `DS gap / <name>` in Figma or `// DS gap: <name>` in code.
-3. **Spec it** with the checklist under "Building a component that does not exist" in `make-kit/guidelines/patterns.md`, and the Doc frame format in `specs/03-components.md` (CMP-11): purpose, anatomy, usage modes, states (default, hover, pressed, focus, disabled, loading, error, empty), tokens, accessibility (role, keyboard, contrast, touch target), content rules, do and don't.
+3. **Spec it** with the checklist under "Building a component that does not exist" in `docs/PATTERNS.md`, and the Doc frame format in `specs/03-components.md` (CMP-11): purpose, anatomy, usage modes, states (default, hover, pressed, focus, disabled, loading, error, empty), tokens, accessibility (role, keyboard, contrast, touch target), content rules, do and don't.
 4. **Build:**
    - Figma: a component set in DS · 02 Core Components on the right page, with every visual property bound to variables (fills, strokes, padding, gap, radius), text styles on every text layer, nested instances for shared parts, and a `Doc · <Name>` card beside it.
    - Repo: add the entry to `scripts/catalog.py`, re-export `figma/core-components.tsv`, add a Code Connect template in `code/figma/` when a code component exists, and a line in `CHANGELOG.md`.
-5. **Check:** run `python3 scripts/build_tokens.py` (0 contrast failures), the rest of the build in the order listed in the README, the Contrast Check and Component Readiness plugins, and one Figma Make prompt that uses the new component.
+5. **Check:** run `python3 scripts/build_tokens.py` (0 contrast failures), the rest of the build in the order listed in the README, the Contrast Check and Component Readiness plugins, and the new component's axe-checked test in `code/tests`.
 6. **Review:** design, accessibility and content review, then publish the library with a description that matches the changelog.
 
 ## Rules that never bend

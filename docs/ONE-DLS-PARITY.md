@@ -21,7 +21,7 @@ The kit's identity comes from breadth, desktop dashboard density, six primary co
 | Brand devices | none | logo, grid pattern, glass illustrations, mesh Gradient (rarely on screens) | **one signature moment per key screen** (rule + applied) | One ahead |
 | Materials | flat | solid surfaces, mesh Gradient | + **liquid glass** (regular and clear) on the floating control layer, opaque in High contrast | One ahead |
 | Motion | none | transitions on components, reduced-motion mode | same | One ahead |
-| Governance | variables, auto layout | tokens, decisions, audits, MCP and Make kit | same | One ahead |
+| Governance | variables, auto layout | tokens, decisions, audits, MCP and Code Connect | same | One ahead |
 | Accessibility | not stated | AA contrast report, focus ring, touch targets | report now covers 7 themes × 3 modes (1,323 pairs, 0 failures) | One ahead |
 
 ## Component tiles mapped

@@ -2,7 +2,7 @@
 // Set BOARDS to the node IDs of the frames that hold your screens. A screen is any
 // frame named "<n.n> · <name>" with a "Content" frame (and optionally "Footer").
 // Uses top-level await and return: paste it into use_figma as is (it is not a Node script).
-// Returns counts and the screens that fail each check. Used by skills/ds-audit-file.
+// Returns counts and the screens that fail each check.
 const BOARDS = ["<board-id>"];
 const MAX_FREE = 200; // px of free space allowed above the footer
 const HUG = new Set(["Badge", "Status pill", "Confidence indicator", "Countdown", "Avatar", "Icon button", "Tag", "Link", "Persona", "Contextual help", "Toast", "Filter chip", "Quick action", "Keypad key", "Illustration/glass/check", "Illustration/glass/link"]); // glass illustrations are a fixed 72 px signature moment (DEC-19)

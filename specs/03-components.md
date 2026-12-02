@@ -15,7 +15,7 @@ A component is done when a designer, an engineer and an agent can each use it co
 - **CMP-09** Description filled: a purpose sentence, "Use:" (when to use) and "Avoid:" (when not to), plus rule IDs where they apply.
 - **CMP-10** When a code component exists, its Code Connect template exists, parses (`npx figma connect parse`) and type-checks in CI. Publishing to Dev Mode is deferred: it needs an Organization or Enterprise plan, and the templates are ready for it.
 - **CMP-11** A "Doc · <name>" frame sits beside the set in Core (anatomy, variants, states, tokens, do, don't, In Make) and the entry exists in `COMPONENTS.md` with its Figma variant names.
-- **CMP-12** Passes the `ds-audit-file` skill and the Token swapper plugin finds no raw values. (Add Check designs if you move to an Organization plan.)
+- **CMP-12** Passes a file audit and the Token swapper plugin finds no raw values. (Add Check designs if you move to an Organization plan.)
 - **CMP-14** Layer names: components and their top-level regions use sentence case role names (`Content`, `Footer`, `Section`, `Headline`); inner layers use lowercase role names (`label`, `leading-icon`). Container padding binds the `inset` family; gaps bind `stack` (vertical) or `inline` (horizontal).
 - **CMP-13** Reviewed by a designer, an engineer and an accessibility reviewer.
 
@@ -65,4 +65,4 @@ A text or boolean property never reuses the name of a variant axis (Figma reject
 
 ## Where components live
 
-All 223 components are built and published in DS · 02 Core Components across Actions, Inputs, Navigation, Data display, Feedback & overlays, Charts and Sections; OS and browser chrome comes from the official Apple kits (Apple-platform mock-ups only) or the Material 3 kit. Industry needs are met by composing these shared sets, never by an industry-specific component; `docs/COVERAGE.md` maps every item of the master inventory. New components follow the contribution path in `specs/08-governance.md`; Figma Make builds missing ones from `make-kit/kit-files/components.md` → "Building a component that does not exist".
+All 223 components are built and published in DS · 02 Core Components across Actions, Inputs, Navigation, Data display, Feedback & overlays, Charts and Sections; OS and browser chrome comes from the official Apple kits (Apple-platform mock-ups only) or the Material 3 kit. Industry needs are met by composing these shared sets, never by an industry-specific component; `docs/COVERAGE.md` maps every item of the master inventory. New components follow the contribution path in `specs/08-governance.md`; build missing ones with the recipe in `docs/PATTERNS.md` → "Building a component that does not exist".

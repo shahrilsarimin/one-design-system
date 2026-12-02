@@ -43,17 +43,15 @@ jobs:
           for f in tokens/*.tokens.json; do
             grep -q "\"one.version\": \"$v\"" "$f" || { echo "$f does not carry one.version $v"; exit 1; }
           done
-          for f in make-kit/styles.css make-kit/kit-files/package-styles.css; do
-            grep -q "One DS v$v" "$f" || { echo "$f header is not v$v"; exit 1; }
-          done
+          grep -q "One DS v$v" tokens/styles.css || { echo "tokens/styles.css header is not v$v"; exit 1; }
           grep -q "(v$v)" llms.txt || { echo "llms.txt is not v$v"; exit 1; }
           n=$(python3 -c "import json;print(len(json.load(open('tokens/_component.json'))))")
           grep -q "Component ($n tokens)" README.md || { echo "README component token count is not $n"; exit 1; }
           grep -q "($n component tokens)" CHANGELOG.md || { echo "CHANGELOG component token count is not $n"; exit 1; }
           python3 - <<'PY'
           import re, sys
-          m = re.search(r"system [0-9.]+ \(Foundations ([0-9.]+), Core ([0-9.]+), Icons ([0-9.]+), Brand ([0-9.]+), Golden Screens ([0-9.]+), Make kit ([0-9.]+)", open("README.md").read())
-          names = ["DS · 00 Foundations", "DS · 02 Core Components", "DS · 07 Icons", "DS · 01 Brand", "DS · Golden Screens (eval references)", "DS · 00 Foundations (Make kit)"]
+          m = re.search(r"system [0-9.]+ \(Foundations ([0-9.]+), Core ([0-9.]+), Icons ([0-9.]+), Brand ([0-9.]+), Golden Screens ([0-9.]+)", open("README.md").read())
+          names = ["DS · 00 Foundations", "DS · 02 Core Components", "DS · 07 Icons", "DS · 01 Brand", "DS · Golden Screens (eval references)"]
           rows = {r.split("|")[1].strip(): r.split("|")[3].strip() for r in open("figma/file-map.md") if r.startswith("| DS ·")}
           bad = [f"{n}: file-map says {rows.get(n)}, README says {v}" for n, v in zip(names, m.groups()) if rows.get(n) != v]
           if bad:
@@ -71,14 +69,12 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with: { python-version: '3.12' }
-      - name: Build tokens, CSS, docs, Make kit, Figma scripts and evals (build_tokens.py fails on any contrast error)
+      - name: Build tokens, CSS, docs, Figma scripts and evals (build_tokens.py fails on any contrast error)
         run: |
           python3 scripts/build_tokens.py
           python3 scripts/build_tier_tokens.py
           python3 scripts/build_css.py
-          python3 scripts/build_tokens_doc.py
           python3 scripts/catalog.py
-          python3 scripts/build_make_kit.py
           python3 scripts/figma_variables_js.py
           python3 scripts/figma_tier_js.py
           python3 scripts/make_evals.py
@@ -94,11 +90,9 @@ jobs:
         run: python3 evals/run.py --check
       - name: Every set in the Figma index is documented in COMPONENTS.md under the same name, with its Figma variants
         run: python3 scripts/check_catalog.py && python3 scripts/coverage.py
-      - name: Make kit uses the consumer stylesheet import
-        run: grep -q '@make-kits/one-ds/style.css' make-kit/kit-files/Guidelines.md
       - name: Generated files are committed (changed or new)
         run: |
-          paths="tokens make-kit COMPONENTS.md figma/js figma/core-keys.json evals llms-full.txt docs/COVERAGE.md"
+          paths="tokens COMPONENTS.md figma/js figma/core-keys.json evals llms-full.txt docs/COVERAGE.md"
           out=$(git status --porcelain -- $paths)
           if [ -n "$out" ]; then echo "$out"; git diff -- $paths | head -200; exit 1; fi
   code:

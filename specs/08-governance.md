@@ -7,12 +7,12 @@
 - **GOV-03** Build on a branch against the definition of done (CMP-01..13).
 - **GOV-04** Review: designer, engineer, accessibility, content. Run `ds-review` first.
 - **GOV-05** Add golden screens items for the new component and run the eval suite.
-- **GOV-06** Publish with semver notes; update Specs, the catalog, the Figma index, Code Connect templates (`code/figma/`) and skills in the same release.
+- **GOV-06** Publish with semver notes; update Specs, the catalog, the Figma index, and Code Connect templates (`code/figma/`) in the same release.
 - **GOV-07** Announce in the DS channel and the monthly release review.
 
 ## Versioning
 
-Semver for libraries and packages: major = breaking, minor = new, patch = fix. Deprecate with the replacement named; keep for two minor releases; then remove. Skills, rules files, datasets and judge prompts are versioned too.
+Semver for libraries and packages: major = breaking, minor = new, patch = fix. Deprecate with the replacement named; keep for two minor releases; then remove. Rules files, datasets and judge prompts are versioned too.
 
 ## File hygiene rules and their exemptions
 Every text layer uses a library text style and every paint a variable, with three named exemptions. Each exempt layer carries the reason in its layer name so audits can tell it from a mistake:

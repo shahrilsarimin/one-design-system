@@ -279,7 +279,7 @@ baseline = [
     "Build a dialog to confirm cancelling a property viewing.", "Build an agent approval card for sending 3 appointment reminders.",
 ]
 open(os.path.join(OUT, "baseline-prompts.md"), "w").write(
-    "# AI readiness baseline prompts\n\nRun each prompt through your agents twice: once with no design system context (baseline), once with the Figma MCP server, Specs and skills. Score both with the rubrics in `judges/`. The difference is the value of the context layer.\n\n"
+    "# AI readiness baseline prompts\n\nRun each prompt through your agents twice: once with no design system context (baseline), once with the Figma MCP server and the Specs. Score both with the rubrics in `judges/`. The difference is the value of the context layer.\n\n"
     + "\n".join(f"{i+1}. {p}" for i, p in enumerate(baseline)) + "\n")
 
 judges = {

@@ -23,7 +23,6 @@ One source of truth for brand, product UI, content and AI behaviour. It serves t
 | DS · 02 Core Components | 223 components (219 sets, 4 single components): actions, inputs, navigation, data display, feedback & overlays, charts and sections (page-level patterns in Mobile, Tablet, Laptop and Desktop; the six added in 1.6 in Desktop and Mobile); OS and browser chrome comes from the official platform kits | Fortnightly |
 | DS · 07 Icons | Lucide icons at 1.5 stroke, Brand mark placeholder | As needed |
 | DS · Golden Screens | Reference screens for evals and onboarding | Each release |
-| Make kit `@make-kits/one-ds` | Guidelines, tokens, components and the One CSS for Figma Make | Each release |
 | `specs/` (this repo) | These rule pages | Continuous |
 
 The v0.1 starter files (03 Patterns, 04 Platform Kits, 05 AI Experience Kit, 06 Marketing Kit, DS · Specs, Lab) were deleted in 1.6.0; `figma/file-map.md` lists where their content lives now.

@@ -1,7 +1,7 @@
-"""One DS component catalog: single source for COMPONENTS.md, the Make kit and Figma build checks.
+"""One DS component catalog: single source for COMPONENTS.md and Figma build checks.
 
 Each entry: (category, name, purpose, anatomy, variants, states, tokens, do, dont)
-Run: python3 scripts/catalog.py  ->  COMPONENTS.md + make-kit/guidelines/components.md
+Run: python3 scripts/catalog.py  ->  COMPONENTS.md
 """
 import json
 import re
@@ -377,7 +377,6 @@ def build():
         lines.append(f"- **{k}** ({len(v)}): {', '.join(v)}. Framework: {FRAMEWORKS[k]}")
     md = "\n".join(lines) + "\n"
     open(os.path.join(ROOT, "COMPONENTS.md"), "w").write(md)
-    open(os.path.join(ROOT, "make-kit", "guidelines", "components.md"), "w").write(md)
     json.dump({"components": items, "industries": INDUSTRIES, "frameworks": FRAMEWORKS}, open(os.path.join(ROOT, "tokens", "_catalog.json"), "w"), indent=1)
     print(len(items), "components;", sum(len(v) for v in INDUSTRIES.values()), "industries;", len(md), "chars")
 

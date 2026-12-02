@@ -458,7 +458,7 @@ def resolve(item, section, group=""):
             if len(hits) >= 2:
                 break
     if not hits:
-        return SECTION_DEFAULT.get(section, INDUSTRY_DEFAULT if 41 <= section <= 72 else ["Pattern (see make-kit/guidelines/patterns.md)"])[:4], False
+        return SECTION_DEFAULT.get(section, INDUSTRY_DEFAULT if 41 <= section <= 72 else ["Pattern (see specs/04-patterns.md)"])[:4], False
     return hits[:4], True
 
 

@@ -11,7 +11,7 @@ Make the right thing the easy thing: guardrails live in the system, in agents, i
 - **GRD-05** Include empty, loading and error states for every data view.
 - **GRD-06** Keep regulated wording exactly as written in the glossary.
 - **GRD-07** Flag uncertainty instead of guessing; ask when the brief is ambiguous.
-- **GRD-08** Run the audit skill and linters before returning work.
+- **GRD-08** Run the audits and linters before returning work.
 
 ## Product guardrails for AI features
 

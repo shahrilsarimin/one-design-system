@@ -2456,49 +2456,49 @@ Document AI references (intelligent document processing: upload, classify, extra
 | Item | One |
 |---|---|
 | Search | Search field (Large, Medium), Command palette, Empty state |
-| Browse | Pattern (see make-kit/guidelines/patterns.md) † |
+| Browse | Pattern (see specs/04-patterns.md) † |
 | Filter | Filter chip, Menu |
-| Compare | Pattern (see make-kit/guidelines/patterns.md) † |
+| Compare | Pattern (see specs/04-patterns.md) † |
 | Select | Select, Combobox, Multi-select tags |
-| Create | Pattern (see make-kit/guidelines/patterns.md) † |
+| Create | Pattern (see specs/04-patterns.md) † |
 | Edit | Button (Primary, Secondary, Ghost, Danger), Icon button, Button group, Split button |
 | Delete | Button (Primary, Secondary, Ghost, Danger), Icon button, Button group, Split button |
 | Submit | Button (Primary, Secondary, Ghost, Danger), Icon button, Button group, Split button |
 | Review | Comment (Comment, Reply, Internal note), Rating, Testimonial card |
-| Approve | Pattern (see make-kit/guidelines/patterns.md) † |
+| Approve | Pattern (see specs/04-patterns.md) † |
 | Reject | Button, Icon button, Action bar |
-| Pay | Pattern (see make-kit/guidelines/patterns.md) † |
+| Pay | Pattern (see specs/04-patterns.md) † |
 | Transfer | Payment row (Debit, Credit, Pending), Data table |
-| Book | Pattern (see make-kit/guidelines/patterns.md) † |
-| Reserve | Pattern (see make-kit/guidelines/patterns.md) † |
-| Track | Pattern (see make-kit/guidelines/patterns.md) † |
+| Book | Pattern (see specs/04-patterns.md) † |
+| Reserve | Pattern (see specs/04-patterns.md) † |
+| Track | Pattern (see specs/04-patterns.md) † |
 | Upload | File upload, File item |
 | Download | Button (Primary, Secondary, Ghost, Danger), Icon button, Button group, Split button |
 | Share | Button (Primary, Secondary, Ghost, Danger), Icon button, Button group, Split button |
-| Invite | Pattern (see make-kit/guidelines/patterns.md) † |
+| Invite | Pattern (see specs/04-patterns.md) † |
 | Assign | Select, Avatar, Comment |
 | Escalate | Flow node (Trigger, Condition, Action, Approval), Status timeline |
-| Resolve | Pattern (see make-kit/guidelines/patterns.md) † |
+| Resolve | Pattern (see specs/04-patterns.md) † |
 | Report | File item, Document viewer |
 | Export | Button (Primary, Secondary, Ghost, Danger), Icon button, Button group, Split button |
 | Import | Button (Primary, Secondary, Ghost, Danger), Icon button, Button group, Split button |
-| Configure | Pattern (see make-kit/guidelines/patterns.md) † |
-| Manage | Pattern (see make-kit/guidelines/patterns.md) † |
-| Monitor | Pattern (see make-kit/guidelines/patterns.md) † |
-| Analyse | Pattern (see make-kit/guidelines/patterns.md) † |
-| Notify | Pattern (see make-kit/guidelines/patterns.md) † |
-| Verify | Pattern (see make-kit/guidelines/patterns.md) † |
-| Authenticate | Pattern (see make-kit/guidelines/patterns.md) † |
-| Onboard | Pattern (see make-kit/guidelines/patterns.md) † |
-| Offboard | Pattern (see make-kit/guidelines/patterns.md) † |
+| Configure | Pattern (see specs/04-patterns.md) † |
+| Manage | Pattern (see specs/04-patterns.md) † |
+| Monitor | Pattern (see specs/04-patterns.md) † |
+| Analyse | Pattern (see specs/04-patterns.md) † |
+| Notify | Pattern (see specs/04-patterns.md) † |
+| Verify | Pattern (see specs/04-patterns.md) † |
+| Authenticate | Pattern (see specs/04-patterns.md) † |
+| Onboard | Pattern (see specs/04-patterns.md) † |
+| Offboard | Pattern (see specs/04-patterns.md) † |
 | Schedule | Calendar (Week, Month), Booking slot grid |
 | Cancel | Button (Primary, Secondary, Ghost, Danger), Icon button, Button group, Split button |
 | Reschedule | Date picker, Time picker, Booking slot grid, Calendar |
-| Renew | Pattern (see make-kit/guidelines/patterns.md) † |
+| Renew | Pattern (see specs/04-patterns.md) † |
 | Refund | Payment row (Debit, Credit, Pending), Data table |
 | Return | Stat tile, Revenue hero |
-| Dispute | Pattern (see make-kit/guidelines/patterns.md) † |
-| Appeal | Pattern (see make-kit/guidelines/patterns.md) † |
+| Dispute | Pattern (see specs/04-patterns.md) † |
+| Appeal | Pattern (see specs/04-patterns.md) † |
 
 ## 74 · Common Enterprise Objects
 
@@ -2512,7 +2512,7 @@ Document AI references (intelligent document processing: upload, classify, extra
 | Department | Tree view |
 | Account | List item, Masked value, Sync badge |
 | Product | Card (Outlined, Stone, Elevated), Product card, List item |
-| Service | Pattern (see make-kit/guidelines/patterns.md) † |
+| Service | Pattern (see specs/04-patterns.md) † |
 | Order | Status timeline, Card, Map |
 | Transaction | Payment row (Debit, Credit, Pending), Data table |
 | Payment | Payment row, Status pill, Description list |
@@ -2541,7 +2541,7 @@ Document AI references (intelligent document processing: upload, classify, extra
 | Activity | Timeline (Activity, Compact), Status timeline |
 | Audit | Timeline (Activity, Compact), Status timeline |
 | Risk | Card (Outlined, Stone, Elevated), Description list, Status pill |
-| Compliance | Pattern (see make-kit/guidelines/patterns.md) † |
+| Compliance | Pattern (see specs/04-patterns.md) † |
 | Permission | Data table, Switch, Avatar |
 
 ## 75 · Component → Pattern → Industry Mapping
@@ -2556,11 +2556,11 @@ Document AI references (intelligent document processing: upload, classify, extra
 | Form · Loan Application | Stepper (wizard), Onboarding flow, Form section |
 | Form · Insurance Claim | Status timeline, Field review row, Status pill |
 | Form · Government Application | Status timeline, Field review row, Status pill |
-| Date Picker · Scheduling Pattern | Pattern (see make-kit/guidelines/patterns.md) † |
+| Date Picker · Scheduling Pattern | Pattern (see specs/04-patterns.md) † |
 | Date Picker · Doctor Appointment | Date picker, Time picker, Booking slot grid, Calendar |
 | Date Picker · Hotel Booking | Date picker, Time picker, Booking slot grid, Calendar |
 | Date Picker · Service Booking | Date picker, Time picker, Booking slot grid, Calendar |
-| Table · Data Management Pattern | Pattern (see make-kit/guidelines/patterns.md) † |
+| Table · Data Management Pattern | Pattern (see specs/04-patterns.md) † |
 | Table · Financial Transactions | Payment row (Debit, Credit, Pending), Data table |
 | Table · Patient Records | Timeline (Activity, Compact), File item |
 | Table · Inventory Management | Data table (Default, Compact), Description list, Stepper |
@@ -2579,12 +2579,12 @@ Document AI references (intelligent document processing: upload, classify, extra
 | Timeline · Shipment Tracking | Status timeline, Card, Map |
 | Timeline · Patient Journey | Timeline (Activity, Compact), File item |
 | Timeline · Legal Case | Status timeline, Field review row, Status pill |
-| Search · Discovery Pattern | Pattern (see make-kit/guidelines/patterns.md) † |
+| Search · Discovery Pattern | Pattern (see specs/04-patterns.md) † |
 | Search · Banking Product Search | Search field (Large, Medium), Command palette, Empty state |
 | Search · Product Search | Search field (Large, Medium), Command palette, Empty state |
-| Search · Knowledge Base | Pattern (see make-kit/guidelines/patterns.md) † |
+| Search · Knowledge Base | Pattern (see specs/04-patterns.md) † |
 | Search · Property Search | Search field (Large, Medium), Command palette, Empty state |
-| Filter · Data Exploration Pattern | Pattern (see make-kit/guidelines/patterns.md) † |
+| Filter · Data Exploration Pattern | Pattern (see specs/04-patterns.md) † |
 | Filter · Transaction Filter | Filter chip, Menu |
 | Filter · Product Filter | Filter chip, Menu, Drawer |
 | Filter · Candidate Filter | Filter chip, Menu |
@@ -2600,10 +2600,10 @@ Document AI references (intelligent document processing: upload, classify, extra
 | Upload · Loan Application | Stepper (wizard), Onboarding flow, Form section |
 | Upload · Government Application | Status timeline, Field review row, Status pill |
 | Chart · Analytics Pattern | Dashboard shell, Stat tile, Chart header |
-| Chart · Wealth Portfolio | Pattern (see make-kit/guidelines/patterns.md) † |
-| Chart · Sales Pipeline | Pattern (see make-kit/guidelines/patterns.md) † |
+| Chart · Wealth Portfolio | Pattern (see specs/04-patterns.md) † |
+| Chart · Sales Pipeline | Pattern (see specs/04-patterns.md) † |
 | Chart · Energy Usage | Stat tile, Revenue hero |
-| Chart · Manufacturing Performance | Pattern (see make-kit/guidelines/patterns.md) † |
+| Chart · Manufacturing Performance | Pattern (see specs/04-patterns.md) † |
 | Notification · Alert Pattern | Alert, Banner |
 | Notification · Fraud Alert | Alert, Data table (Default, Compact), Status pill |
 | Notification · Healthcare Reminder | Notification item, Badge, Toast |
@@ -2616,9 +2616,9 @@ Document AI references (intelligent document processing: upload, classify, extra
 | AI Assistant · Sales Copilot | Prompt composer, Chat message (AI agent), Agent status, Citation |
 | Queue · Queue Management Pattern | Kanban card, Data table, Status pill |
 | Queue · Banking Branch | Select, Map (Markers, Route, Area), List item |
-| Queue · Healthcare | Pattern (see make-kit/guidelines/patterns.md) † |
-| Queue · Restaurant | Pattern (see make-kit/guidelines/patterns.md) † |
-| Queue · Government Service | Pattern (see make-kit/guidelines/patterns.md) † |
+| Queue · Healthcare | Pattern (see specs/04-patterns.md) † |
+| Queue · Restaurant | Pattern (see specs/04-patterns.md) † |
+| Queue · Government Service | Pattern (see specs/04-patterns.md) † |
 | Location · Location Pattern | Map (Markers, Route, Area), List item |
 | Location · Branch Locator | Select, Map (Markers, Route, Area), List item |
 | Location · Store Locator | Map (Markers, Route, Area), List item |
@@ -2656,7 +2656,7 @@ Document AI references (intelligent document processing: upload, classify, extra
 | Core Components · File Upload | File upload, File item |
 | Core Components · Search | Search field (Large, Medium), Command palette, Empty state |
 | Core Components · Filter | Filter chip, Menu |
-| Core Components · Chart | Pattern (see make-kit/guidelines/patterns.md) † |
+| Core Components · Chart | Pattern (see specs/04-patterns.md) † |
 | Enterprise Components · Approval | Status timeline, Field review row, Status pill |
 | Enterprise Components · Audit Trail | Timeline (Activity, Compact), Status timeline |
 | Enterprise Components · Activity Timeline | Timeline (Activity, Compact), Status timeline |
@@ -2677,74 +2677,74 @@ Document AI references (intelligent document processing: upload, classify, extra
 | Enterprise Components · Workflow Builder | Flow node (Trigger, Condition, Action, Approval), Status timeline |
 | Enterprise Components · Report Builder | Pattern (builder: Drawer + Condition builder + Option card + Data table), Dashboard shell |
 | Universal Patterns · Search | Search field (Large, Medium), Command palette, Empty state |
-| Universal Patterns · Browse | Pattern (see make-kit/guidelines/patterns.md) † |
-| Universal Patterns · Create | Pattern (see make-kit/guidelines/patterns.md) † |
+| Universal Patterns · Browse | Pattern (see specs/04-patterns.md) † |
+| Universal Patterns · Create | Pattern (see specs/04-patterns.md) † |
 | Universal Patterns · Edit | Button (Primary, Secondary, Ghost, Danger), Icon button, Button group, Split button |
 | Universal Patterns · Submit | Button (Primary, Secondary, Ghost, Danger), Icon button, Button group, Split button |
 | Universal Patterns · Review | Comment (Comment, Reply, Internal note), Rating, Testimonial card |
-| Universal Patterns · Approve | Pattern (see make-kit/guidelines/patterns.md) † |
-| Universal Patterns · Pay | Pattern (see make-kit/guidelines/patterns.md) † |
-| Universal Patterns · Book | Pattern (see make-kit/guidelines/patterns.md) † |
-| Universal Patterns · Track | Pattern (see make-kit/guidelines/patterns.md) † |
+| Universal Patterns · Approve | Pattern (see specs/04-patterns.md) † |
+| Universal Patterns · Pay | Pattern (see specs/04-patterns.md) † |
+| Universal Patterns · Book | Pattern (see specs/04-patterns.md) † |
+| Universal Patterns · Track | Pattern (see specs/04-patterns.md) † |
 | Universal Patterns · Upload | File upload, File item |
 | Universal Patterns · Share | Button (Primary, Secondary, Ghost, Danger), Icon button, Button group, Split button |
-| Universal Patterns · Invite | Pattern (see make-kit/guidelines/patterns.md) † |
+| Universal Patterns · Invite | Pattern (see specs/04-patterns.md) † |
 | Universal Patterns · Assign | Select, Avatar, Comment |
 | Universal Patterns · Escalate | Flow node (Trigger, Condition, Action, Approval), Status timeline |
-| Universal Patterns · Resolve | Pattern (see make-kit/guidelines/patterns.md) † |
+| Universal Patterns · Resolve | Pattern (see specs/04-patterns.md) † |
 | Universal Patterns · Report | File item, Document viewer |
 | Universal Patterns · Export | Button (Primary, Secondary, Ghost, Danger), Icon button, Button group, Split button |
 | Universal Patterns · Import | Button (Primary, Secondary, Ghost, Danger), Icon button, Button group, Split button |
-| Universal Patterns · Configure | Pattern (see make-kit/guidelines/patterns.md) † |
-| Universal Patterns · Monitor | Pattern (see make-kit/guidelines/patterns.md) † |
-| Industry Components · Banking | Pattern (see make-kit/guidelines/patterns.md) † |
-| Industry Components · Fintech | Pattern (see make-kit/guidelines/patterns.md) † |
+| Universal Patterns · Configure | Pattern (see specs/04-patterns.md) † |
+| Universal Patterns · Monitor | Pattern (see specs/04-patterns.md) † |
+| Industry Components · Banking | Pattern (see specs/04-patterns.md) † |
+| Industry Components · Fintech | Pattern (see specs/04-patterns.md) † |
 | Industry Components · Insurance | Card (Outlined, Stone, Elevated), Description list, Status pill |
-| Industry Components · Healthcare | Pattern (see make-kit/guidelines/patterns.md) † |
-| Industry Components · Pharmacy | Pattern (see make-kit/guidelines/patterns.md) † |
-| Industry Components · E-commerce | Pattern (see make-kit/guidelines/patterns.md) † |
-| Industry Components · Retail | Pattern (see make-kit/guidelines/patterns.md) † |
-| Industry Components · SaaS | Pattern (see make-kit/guidelines/patterns.md) † |
-| B2B · Sales | Pattern (see make-kit/guidelines/patterns.md) † |
-| CRM · Marketing | Pattern (see make-kit/guidelines/patterns.md) † |
+| Industry Components · Healthcare | Pattern (see specs/04-patterns.md) † |
+| Industry Components · Pharmacy | Pattern (see specs/04-patterns.md) † |
+| Industry Components · E-commerce | Pattern (see specs/04-patterns.md) † |
+| Industry Components · Retail | Pattern (see specs/04-patterns.md) † |
+| Industry Components · SaaS | Pattern (see specs/04-patterns.md) † |
+| B2B · Sales | Pattern (see specs/04-patterns.md) † |
+| CRM · Marketing | Pattern (see specs/04-patterns.md) † |
 | CRM · Customer Support | Chat message, Status timeline |
-| CRM · HR | Pattern (see make-kit/guidelines/patterns.md) † |
-| CRM · Recruiting | Pattern (see make-kit/guidelines/patterns.md) † |
-| CRM · Finance | Pattern (see make-kit/guidelines/patterns.md) † |
+| CRM · HR | Pattern (see specs/04-patterns.md) † |
+| CRM · Recruiting | Pattern (see specs/04-patterns.md) † |
+| CRM · Finance | Pattern (see specs/04-patterns.md) † |
 | CRM · Accounting | Data table (Default, Compact), Stat tile |
-| CRM · Legal | Pattern (see make-kit/guidelines/patterns.md) † |
-| CRM · Government | Pattern (see make-kit/guidelines/patterns.md) † |
-| CRM · Education | Pattern (see make-kit/guidelines/patterns.md) † |
-| CRM · Logistics | Pattern (see make-kit/guidelines/patterns.md) † |
-| CRM · Manufacturing | Pattern (see make-kit/guidelines/patterns.md) † |
-| CRM · Automotive | Pattern (see make-kit/guidelines/patterns.md) † |
-| CRM · Real Estate | Pattern (see make-kit/guidelines/patterns.md) † |
-| CRM · Travel | Pattern (see make-kit/guidelines/patterns.md) † |
-| CRM · Hospitality | Pattern (see make-kit/guidelines/patterns.md) † |
-| CRM · Telecom | Pattern (see make-kit/guidelines/patterns.md) † |
-| CRM · Energy | Pattern (see make-kit/guidelines/patterns.md) † |
-| CRM · Utilities | Pattern (see make-kit/guidelines/patterns.md) † |
-| CRM · Construction | Pattern (see make-kit/guidelines/patterns.md) † |
+| CRM · Legal | Pattern (see specs/04-patterns.md) † |
+| CRM · Government | Pattern (see specs/04-patterns.md) † |
+| CRM · Education | Pattern (see specs/04-patterns.md) † |
+| CRM · Logistics | Pattern (see specs/04-patterns.md) † |
+| CRM · Manufacturing | Pattern (see specs/04-patterns.md) † |
+| CRM · Automotive | Pattern (see specs/04-patterns.md) † |
+| CRM · Real Estate | Pattern (see specs/04-patterns.md) † |
+| CRM · Travel | Pattern (see specs/04-patterns.md) † |
+| CRM · Hospitality | Pattern (see specs/04-patterns.md) † |
+| CRM · Telecom | Pattern (see specs/04-patterns.md) † |
+| CRM · Energy | Pattern (see specs/04-patterns.md) † |
+| CRM · Utilities | Pattern (see specs/04-patterns.md) † |
+| CRM · Construction | Pattern (see specs/04-patterns.md) † |
 | F&B · Media | Image placeholder, Media card |
-| F&B · Aviation | Pattern (see make-kit/guidelines/patterns.md) † |
-| F&B · Marine | Pattern (see make-kit/guidelines/patterns.md) † |
-| F&B · Agriculture | Pattern (see make-kit/guidelines/patterns.md) † |
-| F&B · Security | Pattern (see make-kit/guidelines/patterns.md) † |
+| F&B · Aviation | Pattern (see specs/04-patterns.md) † |
+| F&B · Marine | Pattern (see specs/04-patterns.md) † |
+| F&B · Agriculture | Pattern (see specs/04-patterns.md) † |
+| F&B · Security | Pattern (see specs/04-patterns.md) † |
 | F&B · Property Management | Description list, Status timeline, Card (Outlined, Stone, Elevated) |
 | Industry Patterns · Bank Transfer | Payment row (Debit, Credit, Pending), Data table |
 | Industry Patterns · Loan Application | Stepper (wizard), Onboarding flow, Form section |
-| Industry Patterns · Investment Journey | Pattern (see make-kit/guidelines/patterns.md) † |
+| Industry Patterns · Investment Journey | Pattern (see specs/04-patterns.md) † |
 | Industry Patterns · Insurance Claim | Status timeline, Field review row, Status pill |
 | Industry Patterns · Patient Appointment | Date picker, Time picker, Booking slot grid, Calendar |
-| Industry Patterns · Medication Refill | Pattern (see make-kit/guidelines/patterns.md) † |
+| Industry Patterns · Medication Refill | Pattern (see specs/04-patterns.md) † |
 | Industry Patterns · E-commerce Checkout | Checkout, Payment row, Description list |
-| Industry Patterns · Retail POS | Pattern (see make-kit/guidelines/patterns.md) † |
-| Industry Patterns · CRM Pipeline | Pattern (see make-kit/guidelines/patterns.md) † |
+| Industry Patterns · Retail POS | Pattern (see specs/04-patterns.md) † |
+| Industry Patterns · CRM Pipeline | Pattern (see specs/04-patterns.md) † |
 | Industry Patterns · Support Case | Status timeline, Field review row, Status pill |
 | Industry Patterns · Employee Onboarding | Stepper (wizard), Onboarding flow, Checkbox |
 | Industry Patterns · Financial Reconciliation | Field review row, Document viewer (Extraction) |
 | Industry Patterns · Shipment Tracking | Status timeline, Card, Map |
-| Industry Patterns · Warehouse Picking | Pattern (see make-kit/guidelines/patterns.md) † |
+| Industry Patterns · Warehouse Picking | Pattern (see specs/04-patterns.md) † |
 | Industry Patterns · Production Monitoring | Status pill, Gauge (Arc, Meter), Stat tile |
 | Industry Patterns · Vehicle Service | Description list, Status timeline, Card (Outlined, Stone, Elevated) |
 | Industry Patterns · Property Booking | Date picker, Time picker, Booking slot grid, Calendar |
@@ -2752,7 +2752,7 @@ Document AI references (intelligent document processing: upload, classify, extra
 | Industry Patterns · Flight Check-in | Status timeline, Code display (QR, Barcode), Auth screen |
 | Industry Patterns · Telecom Plan Upgrade | Pricing card, Pricing section |
 | Industry Patterns · Energy Usage Monitoring | Stat tile, Revenue hero |
-| Industry Patterns · Construction Site Management | Pattern (see make-kit/guidelines/patterns.md) † |
+| Industry Patterns · Construction Site Management | Pattern (see specs/04-patterns.md) † |
 | Templates · Dashboard | Dashboard shell, Stat tile, Chart header |
 | Templates · Admin Console | Dashboard shell, Stat tile, Chart header |
 | Templates · Customer Portal | Dashboard shell, Sidebar |
@@ -2767,30 +2767,30 @@ Document AI references (intelligent document processing: upload, classify, extra
 | Templates · Profile | Avatar, List item, Description list, Card |
 | Templates · Settings | Settings page, List item (Toggle), Consent row |
 | Templates · Search Results | Search field (Large, Medium), Command palette, Empty state |
-| Templates · Detail Page | Pattern (see make-kit/guidelines/patterns.md) † |
+| Templates · Detail Page | Pattern (see specs/04-patterns.md) † |
 | Templates · List Page | Data table (Default, Compact) |
 | Templates · Workflow Page | Flow node (Trigger, Condition, Action, Approval), Status timeline |
 | Templates · Ekyc end to end | Camera viewfinder (Document, Face), Status timeline, Field review row |
 | Templates · Ekyb end to end | Camera viewfinder (Document, Face), Status timeline, Field review row |
 | Templates · Loan appication | Stepper (wizard), Onboarding flow, Form section |
 | Templates · Social media | Image placeholder, Media card |
-| Product Experience · Homepage | Pattern (see make-kit/guidelines/patterns.md) † |
+| Product Experience · Homepage | Pattern (see specs/04-patterns.md) † |
 | Product Experience · Onboarding | Stepper (wizard), Onboarding flow, Form section |
 | Product Experience · Authentication | Auth screen, OTP input, Text field |
 | Product Experience · Dashboard | Dashboard shell, Stat tile, Chart header |
 | Product Experience · Search | Search field (Large, Medium), Command palette, Empty state |
-| Product Experience · Detail | Pattern (see make-kit/guidelines/patterns.md) † |
+| Product Experience · Detail | Pattern (see specs/04-patterns.md) † |
 | Product Experience · Transaction | Payment row (Debit, Credit, Pending), Data table |
 | Product Experience · Confirmation | Dialog (Confirm, Destructive, Form) |
 | Product Experience · History | Timeline (Activity, Compact), Status timeline |
 | Product Experience · Profile | Avatar, List item, Description list, Card |
 | Product Experience · Settings | Settings page, List item (Toggle), Consent row |
 | Product Experience · Notifications | Notification item, Badge, Toast |
-| Product Experience · Support | Pattern (see make-kit/guidelines/patterns.md) † |
+| Product Experience · Support | Pattern (see specs/04-patterns.md) † |
 | Product Experience · Analytics | Dashboard shell, Stat tile, Chart header |
 | Product Experience · Administration | Dashboard shell, Stat tile, Chart header |
 | Product Experience · Checkout page | Checkout, Payment row, Description list |
-| Product Experience · Ecommerce | Pattern (see make-kit/guidelines/patterns.md) † |
-| Product Experience · T&C page | Pattern (see make-kit/guidelines/patterns.md) † |
-| Product Experience · Data protection page | Pattern (see make-kit/guidelines/patterns.md) † |
+| Product Experience · Ecommerce | Pattern (see specs/04-patterns.md) † |
+| Product Experience · T&C page | Pattern (see specs/04-patterns.md) † |
+| Product Experience · Data protection page | Pattern (see specs/04-patterns.md) † |
 | Product Experience · Social media | Image placeholder, Media card |

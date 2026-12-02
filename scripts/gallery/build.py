@@ -18,7 +18,7 @@ subprocess.run([f"{R}/code/node_modules/.bin/esbuild", f"{R}/scripts/gallery/ent
   "--jsx=automatic", 
   "--log-level=error", "--define:process.env.NODE_ENV=\"production\"", f"--outfile=/tmp/gallery/app.js", f"--resolve-extensions=.tsx,.ts,.js",
   f"--tsconfig={R}/code/tsconfig.json"], check=True, cwd=f"{R}/code", env={**os.environ, "NODE_PATH": f"{R}/code/node_modules"}, capture_output=False)
-css = open(f"{R}/make-kit/styles.css").read()
+css = open(f"{R}/tokens/styles.css").read()
 js = open("/tmp/gallery/app.js").read().replace("</script", "<\\/script")
 html = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One DS · Code Connect progress</title>
 <style>{css}</style><style>body{{margin:0;background:var(--color-surface-canvas,var(--color-surface-base));color:var(--color-text-primary);font-family:var(--font-family-sans,Geist,system-ui,sans-serif)}}</style></head>

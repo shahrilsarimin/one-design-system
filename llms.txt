@@ -7,20 +7,17 @@ Everything below in one file: [llms-full.txt](llms-full.txt) (generated). Links 
 ## Start here
 - [README](README.md): what exists in Figma and how the repo is built
 - [Design language](DESIGN-LANGUAGE.md): references, type, colour, spacing architecture, motion, composition patterns
-- [Make kit guidelines](make-kit/kit-files/Guidelines.md): the rules given to Figma Make. In a Make file the stylesheet is `import "@make-kits/one-ds/style.css"`
-- [How-to](docs/HOW-TO.md): designing in Figma, building with Make, building in code, adding a component, checking your work
-- [Make kit files](make-kit/kit-files/): Guidelines, setup, styles, tokens and components exactly as loaded into the kit
+- [How-to](docs/HOW-TO.md): designing in Figma, building in code, adding a component, checking your work
 
 ## Tokens
-- [Tokens reference](make-kit/guidelines/tokens.md): every role with Light and Dark values, component, viewport and platform tokens
-- [One CSS](make-kit/styles.css): CSS variables, type classes, motion classes, bridge
+- [One CSS](tokens/styles.css): CSS variables, type classes, motion classes, bridge
 - [DTCG tokens](tokens/): themes, space, type, motion, platform.*, viewport.* and component.tokens.json
 
 ## Components
 - [Component registry](generated/registry.json): one JSON entry per component, validated by schemas/component.schema.json
 - [Components](COMPONENTS.md): 265 components with anatomy, variants, states, tokens, do and don't, Figma variant names, and industry frameworks
 - [Figma component index](figma/core-components.tsv): names, variant axes, properties and component keys
-- [Patterns](make-kit/guidelines/patterns.md): page recipes, flows, building a missing component
+- [Patterns](docs/PATTERNS.md): page recipes, flows, building a missing component
 
 ## Code
 - [React reference components and Code Connect templates](code/README.md)
@@ -42,5 +39,5 @@ Everything below in one file: [llms-full.txt](llms-full.txt) (generated). Links 
 - [Changelog](CHANGELOG.md)
 - [Specs](specs/): rules with stable IDs (SYS, TOK, CMP, PAT, CNT, MOT, AI, GRD, GOV)
 - [Evals](evals/): golden screens, copy and behaviour datasets with judge prompts
-- [Agent skills](skills/) and [agent rules](rules/AGENTS.md); [UI craft playbook](skills/ui-design-craft/SKILL.md) for layout, type, colour, states, motion, platforms, accessibility and review
+- [Agent rules](rules/AGENTS.md)
 - [Figma file map](figma/file-map.md), [library keys](figma/library-keys.json) and the [rename map](figma/rename-map.json)

@@ -1,7 +1,7 @@
 """Write llms-full.txt: the docs an agent needs, concatenated in reading order, so one fetch gives the whole system.
 
 llms.txt stays the short, hand-written index. Links in both files are relative to the repository root, because the
-repository is private: absolute GitHub URLs would not open for an agent working from a clone or a bundle. Run after catalog.py and build_tokens_doc.py, because COMPONENTS.md and the tokens reference
+repository is private: absolute GitHub URLs would not open for an agent working from a clone or a bundle. Run after catalog.py, because COMPONENTS.md and the tokens reference
 are generated.
 """
 import glob
@@ -11,8 +11,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = ""  # repository-root relative (llms-full.txt sits at the root)
 ORDER = [
-    "README.md", "DESIGN-LANGUAGE.md", "rules/AGENTS.md", "make-kit/kit-files/Guidelines.md",
-    "make-kit/guidelines/tokens.md", "make-kit/guidelines/patterns.md", "COMPONENTS.md",
+    "README.md", "DESIGN-LANGUAGE.md", "rules/AGENTS.md", "COMPONENTS.md",
     "specs/00-overview.md", "specs/01-foundations-tokens.md", "specs/02-voice-tone-content.md",
     "specs/03-components.md", "specs/04-patterns.md", "specs/05-motion.md", "specs/06-ai-experience.md",
     "specs/07-guardrails.md", "specs/08-governance.md", "code/README.md", "CHANGELOG.md",

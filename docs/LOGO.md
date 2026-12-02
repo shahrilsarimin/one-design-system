@@ -1,5 +1,4 @@
-
-## Logo (use exactly this, never a text wordmark)
+# Logo
 The One logo is the pixel “1”. Use this SVG (fill follows `color`: black `--color-text-primary` on light, white on dark), 15 × 24 in top bars, 20 × 32 in footers, 80 × 128 on splash. Never type “one” as a logo, never recolour it, never redraw it.
 
 ```html

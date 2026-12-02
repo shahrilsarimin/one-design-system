@@ -4,7 +4,7 @@ Copy this file into every product repo that uses One DS as `AGENTS.md` (or `CLAU
 
 ## Always
 
-- Build UI from One DS: the React reference components in `code/react` (package name `@one-ds/react`; it is vendored, not on npm: copy `code/react` into the app or import it by path), the One CSS `make-kit/styles.css` (in Figma Make: `import "@make-kits/one-ds/style.css"`), and Lucide icons at `strokeWidth={1.5}`. Never re-create a component that exists.
+- Build UI from One DS: the React reference components in `code/react` (package name `@one-ds/react`; it is vendored, not on npm: copy `code/react` into the app or import it by path), the One CSS `tokens/styles.css`, and Lucide icons at `strokeWidth={1.5}`. Never re-create a component that exists.
 - Get designs through the Figma MCP server. Prefer Code Connect snippets over generated markup.
 - Use tokens for every colour, space, radius, type and motion value: `var(--color-*)`, `var(--space-*)`, `var(--radius-*)`, `var(--motion-*)`. No hex, rgb or px literals in styles.
 - Choose tokens by intent: `--color-feedback-error-surface`, not "light red".
@@ -38,8 +38,8 @@ In Figma, run the One DS Contrast Check plugin on the frames you changed, and th
 
 | What | Where |
 | --- | --- |
-| Rules for people and agents | One DS repo: `specs/` and `make-kit/kit-files/Guidelines.md` |
-| Tokens | Source: `scripts/build_tokens.py`; generated: `tokens/*.tokens.json` and `make-kit/styles.css` |
+| Rules for people and agents | One DS repo: `specs/` and `docs/PATTERNS.md` |
+| Tokens | Source: `scripts/build_tokens.py`; generated: `tokens/*.tokens.json` and `tokens/styles.css` |
 | Components and Code Connect | One DS repo: `code/react`, `code/figma/*.figma.ts`, `COMPONENTS.md` |
 | Component registry (pick components from here first) | One DS repo: `generated/registry.json`, schema `schemas/component.schema.json`; 265 entries with purpose, use and avoid, alternatives, states, tokens, dependencies, accessibility and code status |
 | Glossary | One DS repo: `content/glossary.json` |

@@ -23,7 +23,7 @@
 - **Errors**: Inline validation for fields, Alert for page problems, Banner for system problems, Error state for failed screens, Toast for transient failures with Retry.
 
 ## Building a component that does not exist
-Make may need something not in `components.md` (e.g. a loyalty card, a prescription list, a delivery tracker, a dosage schedule). Build it so it looks like it shipped with One:
+A screen may need something not in `COMPONENTS.md` (e.g. a loyalty card, a prescription list, a delivery tracker, a dosage schedule). Build it so it looks like it shipped with One:
 1. **Start from the nearest component** and nest real ones inside (a delivery tracker = Card + Status timeline + Avatar + Button; a loyalty card = Card Stone + numeric/xl + Progress bar).
 2. **Shape**: pill for anything pressed, 12 radius for anything typed into, 16 for containers, 20–24 for hero panels, 4 for badges.
 3. **Surface**: on app screens (stone page) a white `--color-surface-raised` card with `--elevation-1` ring; on marketing pages (white page) a stone `--color-surface-sunken` tile with no border. Never a coloured background.
