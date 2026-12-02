@@ -18,6 +18,16 @@ version = open(os.path.join(ROOT, "VERSION")).read().strip()
 code_dir = os.path.join(ROOT, "code/react")
 cc_dir = os.path.join(ROOT, "code/figma")
 code_names = {f[:-4] for f in os.listdir(code_dir) if f.endswith(".tsx")}
+# Code Connect templates name their Figma node and their React component: map Figma set -> component through the node id.
+_node_ids = json.load(open(os.path.join(ROOT, "figma/core-node-ids.json")))["ids"]
+_by_node = {v.replace(":", "-"): k for k, v in _node_ids.items()}
+cc_by_figma = {}
+for _f in os.listdir(os.path.join(ROOT, "code/figma")):
+    if _f.endswith(".figma.ts"):
+        _t = open(os.path.join(ROOT, "code/figma", _f)).read()
+        _m, _c = re.search(r"node-id=([0-9]+-[0-9]+)", _t), re.search(r"^// component=(\w+)", _t, re.M)
+        if _m and _c and _m.group(1) in _by_node:
+            cc_by_figma[_by_node[_m.group(1)]] = _c.group(1)
 cc_names = {f.split(".")[0] for f in os.listdir(cc_dir) if f.endswith(".figma.ts")}
 pascal = lambda n: re.sub(r"[^A-Za-z0-9]", "", n.title().replace("Ai ", "AI "))
 
@@ -63,7 +73,7 @@ for name, row in index.items():
     c = catalog.get(name, {})
     variants = parse_variants(row["variants"])
     viewport = variants.get("Viewport")
-    comp = pascal(name)
+    comp = cc_by_figma.get(name, pascal(name))
     entry = {
         "name": name,
         "category": c.get("category", row["page"]),
@@ -84,7 +94,7 @@ for name, row in index.items():
         "examples": [{"good": g} for g in split(c.get("do"))[:2]],
         "antiPatterns": split(c.get("dont")),
         "figma": {"file": "DS · 02 Core Components", "page": row["page"], "key": row["key"], "variantCount": int(row["variant_count"] or 1)},
-        "code": ({"status": "implemented", "component": comp, "import": "@one/ds", "codeConnect": comp in cc_names} if comp in code_names else {"status": "planned"}),
+        "code": ({"status": "implemented", "component": comp, "import": "@one-ds/react", "codeConnect": (comp in cc_names or name in cc_by_figma)} if (comp in code_names or name in cc_by_figma) else {"status": "planned"}),
     }
     registry.append(entry)
 

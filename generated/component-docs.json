@@ -1490,7 +1490,7 @@
     "Pick it for: Pick one in a small set",
     "Stack vertically",
     "Otherwise consider Select, Segmented control, Option card",
-    "Code: <Radio> from @one/ds"
+    "Code: <RadioGroup> from @one/ds"
    ],
    "changelog": [
     [
@@ -1942,7 +1942,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "One-time code",
@@ -1997,7 +1997,7 @@
    "ai": [
     "Pick it for: One-time code",
     "Auto-advance and paste",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <OTPInput> from @one/ds"
    ],
    "changelog": [
     [
@@ -21437,7 +21437,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Keep the one next step in reach on a long marketing page",
@@ -21485,7 +21485,7 @@
    "ai": [
     "Pick it for: Keep the one next step in reach on a long marketing page",
     "Repeat the hero action word for word",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <StickyCTABar> from @one/ds"
    ],
    "changelog": [
     [
