@@ -52,7 +52,7 @@ gen("Sidebar", r'''<nav aria-label="App" style={{ width: state === "collapsed" ?
         <div style={row}>{showAvatar && <span aria-hidden className="label-sm" style={{ width: 32, height: 32, borderRadius: "50%", display: "grid", placeItems: "center", background: "var(--color-surface-base)" }}>{userName.slice(0, 1)}</span>}{state !== "collapsed" && <span className="body-sm">{userName}<br /><span style={muted}>{userRole}</span></span>}</div>
       </div>
     </nav>''', "app navigation on tablet and up; collapsed keeps each link named. One level of nesting at most.",
- {"workspaceLabel": '"Seri Studio"', "agentLabel": '"AI receptionist"', "agentMeta": '"Answered 12 today"', "userName": '"Shahril"', "userRole": '"Owner"'}, "", P)
+ {"workspaceLabel": '"Seri Studio"', "agentLabel": '"AI receptionist"', "agentMeta": '"Answered 12 today"', "userName": '"Nurul Huda"', "userRole": '"Owner"'}, "", P)
 
 gen("Stepper (wizard)", r'''<nav aria-label="Progress"><ol style={{ ...row, listStyle: "none", margin: 0, padding: 0, gap: "var(--space-inline-sm)" }}>
       {(steps ? [] : labels).map((l, i) => { const n = i + 1, cur = Number(current); return <li key={l} aria-current={n === cur ? "step" : undefined} style={{ ...row, gap: 6, flex: 1 }} className="label-sm">

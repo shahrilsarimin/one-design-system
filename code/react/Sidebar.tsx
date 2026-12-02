@@ -26,7 +26,7 @@ export type SidebarProps = {
 };
 
 /** One DS Sidebar: app navigation on tablet and up; collapsed keeps each link named. One level of nesting at most. */
-export function Sidebar({ state = "expanded", workspaceLabel = "Seri Studio", showIcon = true, showAvatar = true, icon, navItems, agentLabel = "AI receptionist", agentMeta = "Answered 12 today", userName = "Shahril", userRole = "Owner" }: SidebarProps) {
+export function Sidebar({ state = "expanded", workspaceLabel = "Seri Studio", showIcon = true, showAvatar = true, icon, navItems, agentLabel = "AI receptionist", agentMeta = "Answered 12 today", userName = "Nurul Huda", userRole = "Owner" }: SidebarProps) {
   return (
     <nav aria-label="App" style={{ width: state === "collapsed" ? 72 : 260, height: "100%", display: "grid", gridTemplateRows: "auto 1fr auto", gap: "var(--space-stack-md)", padding: "var(--space-inset-md)", background: "var(--color-surface-sunken)" }}>
       <div style={row}>{showIcon && icon && <span aria-hidden style={{ display: "flex" }}>{icon}</span>}{state !== "collapsed" && <span className="label-lg">{workspaceLabel}</span>}</div>
