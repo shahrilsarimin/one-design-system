@@ -3,6 +3,22 @@ import { createRoot } from "react-dom/client";
 import * as One from "../../code/react/index";
 const G = (window as unknown as { __G: { ALL: string[]; DONE: Record<string, string>; STAMP: string } }).__G; const { ALL, DONE, STAMP } = G;
 
+const noop = () => {};
+const opts = [{ value: "cut", label: "Haircut" }, { value: "colour", label: "Colour" }, { value: "trim", label: "Beard trim" }];
+const SAMPLE: Record<string, Record<string, unknown>> = {
+  Select: { label: "Service", options: opts },
+  Combobox: { label: "Service", options: opts, value: null, onChange: noop },
+  RadioGroup: { label: "Stylist", options: [{ value: "a", label: "Lim Wei Ling" }, { value: "b", label: "Muthu Kumar" }], value: "a" },
+  SegmentedControl: { label: "View", options: ["Day", "Week", "Month"], value: "Week", onChange: noop },
+  OTPInput: { label: "Verification code", value: "", onChange: noop },
+  MaskedValue: { label: "Account number", value: "8004417260114417" },
+  Cascader: { label: "Location", options: [{ value: "kl", label: "Kuala Lumpur", children: [{ value: "sentul", label: "Sentul" }] }], value: [], onChange: noop },
+  CardInput: { value: { number: "", expiry: "", cvc: "", name: "" }, onChange: noop },
+  Tabs: { label: "Bookings", tabs: [{ id: "up", label: "Upcoming" }, { id: "past", label: "Past" }], value: "up", onChange: noop },
+  BottomNavigation: { items: [{ label: "Home", icon: "⌂", active: true }, { label: "Bookings", icon: "▦" }, { label: "Inbox", icon: "✉", badge: "3" }, { label: "Profile", icon: "◯" }] },
+  StatusPill: { status: "confirmed" },
+  Avatar: { name: "Lim Wei Ling" },
+};
 class Safe extends React.Component<{ children: React.ReactNode }, { err: boolean }> {
   state = { err: false };
   static getDerivedStateFromError() { return { err: true }; }
@@ -29,7 +45,7 @@ function App() {
         {list.map((n) => { const C = DONE[n] ? (One as Record<string, any>)[DONE[n]] : null; return (
           <section key={n} aria-label={n} style={{ borderRadius: 16, border: "1px solid var(--color-border-subtle)", background: C ? "var(--color-surface-base)" : "var(--color-surface-sunken)", padding: 16, display: "grid", gap: 12, alignContent: "start", minHeight: 120 }}>
             <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}><h2 className="label-md" style={{ margin: 0 }}>{n}</h2><span className="label-xs" style={{ color: C ? "var(--color-feedback-success-text)" : "var(--color-text-tertiary)" }}>{C ? "✓ Connected" : "To do"}</span></div>
-            {C ? <div style={{ overflow: "hidden", position: "relative" }}><Safe><C /></Safe></div> : null}
+            {C ? <div style={{ overflow: "hidden", position: "relative" }}><Safe><C {...(SAMPLE[DONE[n]] ?? {})} /></Safe></div> : null}
           </section>); })}
       </div>
     </main>);
