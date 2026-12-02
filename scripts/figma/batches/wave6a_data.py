@@ -181,7 +181,7 @@ gen("Payment row", r'''<div style={{ ...row, padding: "12px 0", borderBottom: "1
     </div>''', "one deposit, refund, payout or fee in a list; direction is said in words, not only by sign or colour.",
  {"title": '"Deposit · Aisyah Rahman"', "meta": '"Tue 2 Dec, 10:31"', "amount": '"RM 50.00"'}, "  title?: string;\n  meta?: string;\n  amount?: string;", P)
 
-gen("Sync badge", r'''<span role="status" className="label-xs" style={{ ...pill(), height: 24, background: state === "failed" ? "var(--color-feedback-error-bg)" : "var(--color-surface-sunken)", color: state === "failed" ? "var(--color-feedback-error-text)" : undefined }}>
+gen("Sync badge", r'''<span role="status" className="label-xs" style={{ ...pill(), height: 24, background: state === "failed" ? "var(--color-feedback-error-surface)" : "var(--color-surface-sunken)", color: state === "failed" ? "var(--color-feedback-error-text)" : undefined }}>
       <span aria-hidden>{state === "syncing" ? "↻" : state === "failed" ? "!" : "●"}</span>{state === "fresh" ? `Synced ${ago}` : state === "syncing" ? "Syncing…" : state === "stale" ? `Last synced ${ago}` : "Sync failed. Retry"}
     </span>''', "says how current synced data is, in relative time, and announces changes politely.",
  {"ago": '"2 min ago"'}, "  ago?: string;", P)
