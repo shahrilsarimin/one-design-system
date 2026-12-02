@@ -45,7 +45,7 @@ export type AlternativesSectionProps = {
 export function AlternativesSection({  }: AlternativesSectionProps) {
   return (
     <Section title="What studios used before">
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "var(--space-inline-lg)" }}>{[["Paper diary", "Free, but no reminders and no deposits."], ["WhatsApp only", "Familiar, but you answer at midnight."], ["Generic booking app", "Works, but not built for salons."]].map(([t, b]) => <FeatureCard key={t} title={t} body={b} />)}</div>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "var(--space-inline-lg)" }}>{[["Paper diary", "Free, but no reminders and no deposits."], ["Chat messages only", "Familiar, but you answer at midnight."], ["Generic booking app", "Works, but not built for salons."]].map(([t, b]) => <FeatureCard key={t} title={t} body={b} />)}</div>
     </Section>
   );
 }

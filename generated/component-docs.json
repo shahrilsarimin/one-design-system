@@ -580,7 +580,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Toggle a filter on a list, map or calendar",
@@ -639,7 +639,7 @@
     "Pick it for: Toggle a filter on a list, map or calendar",
     "Horizontal scroll row, 8 gap",
     "Otherwise consider Segmented control, Tag",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <FilterChip> from @one/ds"
    ],
    "changelog": [
     [
@@ -1163,7 +1163,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Pick many, show as tags",
@@ -1218,7 +1218,7 @@
    "ai": [
     "Pick it for: Pick many, show as tags",
     "Remove with ×",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <MultiSelectTags> from @one/ds"
    ],
    "changelog": [
     [
@@ -1238,7 +1238,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "AI input (text-to-speech, agent chat)",
@@ -1301,7 +1301,7 @@
    "ai": [
     "Pick it for: AI input (text-to-speech, agent chat)",
     "Model/voice chip inline",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <PromptComposer> from @one/ds"
    ],
    "changelog": [
     [
@@ -1696,7 +1696,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Pick a value in a range",
@@ -1766,7 +1766,7 @@
    "ai": [
     "Pick it for: Pick a value in a range",
     "Show the value",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Slider> from @one/ds"
    ],
    "changelog": [
     [
@@ -1786,7 +1786,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Increment a small number",
@@ -1842,7 +1842,7 @@
    "ai": [
     "Pick it for: Increment a small number",
     "Min/max limits",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Stepper> from @one/ds"
    ],
    "changelog": [
     [
@@ -2189,7 +2189,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Pick a time or slot",
@@ -2264,7 +2264,7 @@
     "Pick it for: Pick a time or slot",
     "Show timezone",
     "Otherwise consider Wheel picker",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <TimePicker> from @one/ds"
    ],
    "changelog": [
     [
@@ -2284,7 +2284,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Upload files",
@@ -2353,7 +2353,7 @@
    "ai": [
     "Pick it for: Upload files",
     "Accepted types and size",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <FileUpload> from @one/ds"
    ],
    "changelog": [
     [
@@ -2373,7 +2373,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Score 0 to 5",
@@ -2422,7 +2422,7 @@
    "ai": [
     "Pick it for: Score 0 to 5",
     "Half steps for display only",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Rating> from @one/ds"
    ],
    "changelog": [
     [
@@ -2447,7 +2447,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Record audio (voice cloning)",
@@ -2504,7 +2504,7 @@
    "ai": [
     "Pick it for: Record audio (voice cloning)",
     "Show input level",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <VoiceRecorder> from @one/ds"
    ],
    "changelog": [
     [
@@ -2524,7 +2524,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Pick from preset colours",
@@ -2579,7 +2579,7 @@
    "ai": [
     "Pick it for: Pick from preset colours",
     "Name each swatch",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ColourSwatchPicker> from @one/ds"
    ],
    "changelog": [
     [
@@ -2599,7 +2599,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Group fields under a title",
@@ -2663,7 +2663,7 @@
    "ai": [
     "Pick it for: Group fields under a title",
     "24 between sections",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <FormSection> from @one/ds"
    ],
    "changelog": [
     [
@@ -2947,7 +2947,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Capture a handwritten signature (consent, delivery proof, contracts, claims)",
@@ -3017,7 +3017,7 @@
    "ai": [
     "Pick it for: Capture a handwritten signature (consent, delivery proof, contracts, claims)",
     "Offer a typed-name fallback for keyboard users",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <SignatureField> from @one/ds"
    ],
    "changelog": [
     [
@@ -3037,7 +3037,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Build rules from field, operator and value rows (filters, automations, routing, alerts, segments)",
@@ -3132,7 +3132,7 @@
    "ai": [
     "Pick it for: Build rules from field, operator and value rows (filters, automations, routing, alerts, segments)",
     "Plain-language operators",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ConditionBuilder> from @one/ds"
    ],
    "changelog": [
     [
@@ -3152,7 +3152,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Pick a spot on a plan (seats, tables, rooms, beds, desks, bays, bins)",
@@ -3222,7 +3222,7 @@
    "ai": [
     "Pick it for: Pick a spot on a plan (seats, tables, rooms, beds, desks, bays, bins)",
     "Legend plus a list alternative for screen readers",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <SeatMap> from @one/ds"
    ],
    "changelog": [
     [
@@ -3242,7 +3242,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Formatted long-form input with a toolbar (notes, comments, articles, emails)",
@@ -3307,7 +3307,7 @@
    "ai": [
     "Pick it for: Formatted long-form input with a toolbar (notes, comments, articles, emails)",
     "Markdown shortcuts",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <RichTextEditor> from @one/ds"
    ],
    "changelog": [
     [
@@ -3407,7 +3407,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Move items between two lists (what is bookable online, who is on shift)",
@@ -3460,7 +3460,7 @@
    "ai": [
     "Pick it for: Move items between two lists (what is bookable online, who is on shift)",
     "Name both lists by outcome",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <TransferList> from @one/ds"
    ],
    "changelog": [
     [
@@ -3480,7 +3480,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Write a note and tag a person so they are notified",
@@ -3550,7 +3550,7 @@
    "ai": [
     "Pick it for: Write a note and tag a person so they are notified",
     "Open suggestions after @ and filter as they type",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <MentionInput> from @one/ds"
    ],
    "changelog": [
     [
@@ -3570,7 +3570,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Choose a custom colour (booking page accent, calendar label)",
@@ -3641,7 +3641,7 @@
    "ai": [
     "Pick it for: Choose a custom colour (booking page accent, calendar label)",
     "Offer theme presets first",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ColourPicker> from @one/ds"
    ],
    "changelog": [
     [
@@ -3661,7 +3661,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Change one value in place without opening a form",
@@ -3733,7 +3733,7 @@
    "ai": [
     "Pick it for: Change one value in place without opening a form",
     "Enter saves, Escape cancels",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <InlineEdit> from @one/ds"
    ],
    "changelog": [
     [
@@ -3753,7 +3753,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Search and narrow a list, table or calendar and show the filters that are on",
@@ -3812,7 +3812,7 @@
    "ai": [
     "Pick it for: Search and narrow a list, table or calendar and show the filters that are on",
     "Show the result count and one-tap Clear all",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <FilterBar> from @one/ds"
    ],
    "changelog": [
     [
@@ -3832,7 +3832,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Pick a departure and a return date, with times, the way a flight search does",
@@ -3903,7 +3903,7 @@
    "ai": [
     "Pick it for: Pick a departure and a return date, with times, the way a flight search does",
     "Show the picked dates in the fields as they are chosen",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <DateRangePicker> from @one/ds"
    ],
    "changelog": [
     [
@@ -3923,7 +3923,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Pick a time or a date of birth on a phone with scrolling wheels",
@@ -3979,7 +3979,7 @@
     "Pick it for: Pick a time or a date of birth on a phone with scrolling wheels",
     "Use for dates of birth and times inside a Bottom sheet",
     "Otherwise consider Date picker, Time picker, Select",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <WheelPicker> from @one/ds"
    ],
    "changelog": [
     [
@@ -4233,7 +4233,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Site header",
@@ -4280,7 +4280,7 @@
     "Pick it for: Site header",
     "Max 6 links",
     "Otherwise consider Floating capsule nav, Sidebar",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <TopNavigation> from @one/ds"
    ],
    "changelog": [
     [
@@ -4300,7 +4300,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Top promo strip",
@@ -4358,7 +4358,7 @@
    "ai": [
     "Pick it for: Top promo strip",
     "One message",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <AnnouncementBar> from @one/ds"
    ],
    "changelog": [
     [
@@ -4378,7 +4378,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Rich product menu",
@@ -4441,7 +4441,7 @@
    "ai": [
     "Pick it for: Rich product menu",
     "Group by job",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <MegaMenu> from @one/ds"
    ],
    "changelog": [
     [
@@ -4461,7 +4461,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Compact sticky nav after scroll",
@@ -4513,7 +4513,7 @@
    "ai": [
     "Pick it for: Compact sticky nav after scroll",
     "Appears after hero",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <FloatingCapsuleNav> from @one/ds"
    ],
    "changelog": [
     [
@@ -4628,7 +4628,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Show location in a hierarchy",
@@ -4684,7 +4684,7 @@
    "ai": [
     "Pick it for: Show location in a hierarchy",
     "Current page not a link",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Breadcrumbs> from @one/ds"
    ],
    "changelog": [
     [
@@ -4704,7 +4704,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Move through pages",
@@ -4767,7 +4767,7 @@
    "ai": [
     "Pick it for: Move through pages",
     "Show total",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Pagination> from @one/ds"
    ],
    "changelog": [
     [
@@ -4787,7 +4787,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "App navigation on tablet and up",
@@ -4884,7 +4884,7 @@
     "Pick it for: App navigation on tablet and up",
     "Counts as Badge",
     "Otherwise consider Navigation rail, Top navigation",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Sidebar> from @one/ds"
    ],
    "changelog": [
     [
@@ -5012,7 +5012,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Progress through a multi-step task",
@@ -5086,7 +5086,7 @@
     "Pick it for: Progress through a multi-step task",
     "3-6 steps",
     "Otherwise consider Status timeline, Progress bar",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <StepperWizard> from @one/ds"
    ],
    "changelog": [
     [
@@ -5111,7 +5111,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Keyboard search and actions",
@@ -5169,7 +5169,7 @@
    "ai": [
     "Pick it for: Keyboard search and actions",
     "⌘K everywhere",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <CommandPalette> from @one/ds"
    ],
    "changelog": [
     [
@@ -5189,7 +5189,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Site footer ",
@@ -5259,7 +5259,7 @@
    "ai": [
     "Pick it for: Site footer ",
     "Group links by audience",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Footer> from @one/ds"
    ],
    "changelog": [
     [
@@ -5373,7 +5373,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Compact vertical navigation for tablet and laptop apps",
@@ -5433,7 +5433,7 @@
     "Pick it for: Compact vertical navigation for tablet and laptop apps",
     "3 to 7 destinations between Bottom navigation and Sidebar",
     "Otherwise consider Bottom navigation, Sidebar",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <NavigationRail> from @one/ds"
    ],
    "changelog": [
     [
@@ -5453,7 +5453,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Expandable hierarchy (folders, org charts, categories, chart of accounts, locations)",
@@ -5524,7 +5524,7 @@
    "ai": [
     "Pick it for: Expandable hierarchy (folders, org charts, categories, chart of accounts, locations)",
     "Role=tree with arrow keys to move and expand",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <TreeView> from @one/ds"
    ],
    "changelog": [
     [
@@ -5622,7 +5622,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Grouped icon tools for editors, canvases, viewers and media tools",
@@ -5681,7 +5681,7 @@
    "ai": [
     "Pick it for: Grouped icon tools for editors, canvases, viewers and media tools",
     "Tooltips with shortcuts",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Toolbar> from @one/ds"
    ],
    "changelog": [
     [
@@ -5701,7 +5701,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "First focusable element that jumps past navigation (WCAG 2.4.1)",
@@ -5752,7 +5752,7 @@
    "ai": [
     "Pick it for: First focusable element that jumps past navigation (WCAG 2.4.1)",
     "On every web page, top left",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <SkipLink> from @one/ds"
    ],
    "changelog": [
     [
@@ -5772,7 +5772,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Open a page with where you are, what it is for and its main actions",
@@ -5862,7 +5862,7 @@
    "ai": [
     "Pick it for: Open a page with where you are, what it is for and its main actions",
     "One page header per page",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <PageHeader> from @one/ds"
    ],
    "changelog": [
     [
@@ -5882,7 +5882,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Jump between sections of a long page and see where you are",
@@ -5945,7 +5945,7 @@
    "ai": [
     "Pick it for: Jump between sections of a long page and see where you are",
     "Update the active item while scrolling",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <AnchorNav> from @one/ds"
    ],
    "changelog": [
     [
@@ -5965,7 +5965,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Show how many pages a carousel or onboarding has and which is current",
@@ -6028,7 +6028,7 @@
    "ai": [
     "Pick it for: Show how many pages a carousel or onboarding has and which is current",
     "Pair with swipe and Next",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <PageControl> from @one/ds"
    ],
    "changelog": [
     [
@@ -6048,7 +6048,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Switch between the parts of a product from one button",
@@ -6101,7 +6101,7 @@
    "ai": [
     "Pick it for: Switch between the parts of a product from one button",
     "Use with more than 5 areas",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <AppLauncher> from @one/ds"
    ],
    "changelog": [
     [
@@ -6126,7 +6126,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Jump through a long A to Z list",
@@ -6188,7 +6188,7 @@
    "ai": [
     "Pick it for: Jump through a long A to Z list",
     "Use it on lists sorted A to Z with about 50 items or more",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <IndexBar> from @one/ds"
    ],
    "changelog": [
     [
@@ -6429,7 +6429,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Explain a capability (grid)",
@@ -6488,7 +6488,7 @@
    "ai": [
     "Pick it for: Explain a capability (grid)",
     "Same height in a row",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <FeatureCard> from @one/ds"
    ],
    "changelog": [
     [
@@ -6508,7 +6508,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Image or video led card",
@@ -6566,7 +6566,7 @@
    "ai": [
     "Pick it for: Image or video led card",
     "Readable scrim",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <MediaCard> from @one/ds"
    ],
    "changelog": [
     [
@@ -6586,7 +6586,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Sell an item (commerce, menus, rooms)",
@@ -6670,7 +6670,7 @@
    "ai": [
     "Pick it for: Sell an item (commerce, menus, rooms)",
     "Price always visible",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ProductCard> from @one/ds"
    ],
    "changelog": [
     [
@@ -6690,7 +6690,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Compare plans",
@@ -6779,7 +6779,7 @@
    "ai": [
     "Pick it for: Compare plans",
     "Highlight one plan",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <PricingCard> from @one/ds"
    ],
    "changelog": [
     [
@@ -6799,7 +6799,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Social proof",
@@ -6864,7 +6864,7 @@
    "ai": [
     "Pick it for: Social proof",
     "Invented names with a role",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <TestimonialCard> from @one/ds"
    ],
    "changelog": [
     [
@@ -7087,7 +7087,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Key-value details",
@@ -7150,7 +7150,7 @@
    "ai": [
     "Pick it for: Key-value details",
     "Group related keys",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <DescriptionList> from @one/ds"
    ],
    "changelog": [
     [
@@ -7488,7 +7488,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Several people",
@@ -7544,7 +7544,7 @@
    "ai": [
     "Pick it for: Several people",
     "Max 4 faces, then +N",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <AvatarGroup> from @one/ds"
    ],
    "changelog": [
     [
@@ -7564,7 +7564,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Compare records",
@@ -7632,7 +7632,7 @@
    "ai": [
     "Pick it for: Compare records",
     "Right-align numbers",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <DataTable> from @one/ds"
    ],
    "changelog": [
     [
@@ -7652,7 +7652,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Name or explain a control",
@@ -7705,7 +7705,7 @@
     "Pick it for: Name or explain a control",
     "One line",
     "Otherwise consider Popover, Contextual help",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Tooltip> from @one/ds"
    ],
    "changelog": [
     [
@@ -7725,7 +7725,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Rich contextual content",
@@ -7790,7 +7790,7 @@
     "Pick it for: Rich contextual content",
     "Close on outside click",
     "Otherwise consider Tooltip, Hover card, Menu",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Popover> from @one/ds"
    ],
    "changelog": [
     [
@@ -7810,7 +7810,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Show and hide sections (FAQ)",
@@ -7868,7 +7868,7 @@
    "ai": [
     "Pick it for: Show and hide sections (FAQ)",
     "One open at a time for FAQ",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Accordion> from @one/ds"
    ],
    "changelog": [
     [
@@ -7888,7 +7888,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Events in order (agent log)",
@@ -7943,7 +7943,7 @@
     "Pick it for: Events in order (agent log)",
     "Newest first for logs",
     "Otherwise consider Status timeline",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Timeline> from @one/ds"
    ],
    "changelog": [
     [
@@ -7963,7 +7963,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Month or week view",
@@ -8027,7 +8027,7 @@
    "ai": [
     "Pick it for: Month or week view",
     "Today marked",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Calendar> from @one/ds"
    ],
    "changelog": [
     [
@@ -8047,7 +8047,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Pick an available slot",
@@ -8104,7 +8104,7 @@
    "ai": [
     "Pick it for: Pick an available slot",
     "Show duration and price",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <BookingSlotGrid> from @one/ds"
    ],
    "changelog": [
     [
@@ -8124,7 +8124,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Work item on a board",
@@ -8195,7 +8195,7 @@
    "ai": [
     "Pick it for: Work item on a board",
     "Drag handle on hover",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <KanbanCard> from @one/ds"
    ],
    "changelog": [
     [
@@ -8215,7 +8215,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "One message in a conversation (support inbox, AI agent chat, Ask One)",
@@ -8291,7 +8291,7 @@
    "ai": [
     "Pick it for: One message in a conversation (support inbox, AI agent chat, Ask One)",
     "Set the instance to Fill its thread",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ChatMessage> from @one/ds"
    ],
    "changelog": [
     [
@@ -8316,7 +8316,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Inbox entry",
@@ -8381,7 +8381,7 @@
    "ai": [
     "Pick it for: Inbox entry",
     "Group by day",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <NotificationItem> from @one/ds"
    ],
    "changelog": [
     [
@@ -8401,7 +8401,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Show code (API)",
@@ -8465,7 +8465,7 @@
    "ai": [
     "Pick it for: Show code (API)",
     "Copy button",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <CodeBlock> from @one/ds"
    ],
    "changelog": [
     [
@@ -8485,7 +8485,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Play a voice or track",
@@ -8543,7 +8543,7 @@
    "ai": [
     "Pick it for: Play a voice or track",
     "Waveform shows progress",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <AudioPlayer> from @one/ds"
    ],
    "changelog": [
     [
@@ -8563,7 +8563,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Play video",
@@ -8614,7 +8614,7 @@
    "ai": [
     "Pick it for: Play video",
     "Captions",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <VideoPlayer> from @one/ds"
    ],
    "changelog": [
     [
@@ -8634,7 +8634,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Browse a row of cards",
@@ -8692,7 +8692,7 @@
    "ai": [
     "Pick it for: Browse a row of cards",
     "Show next card edge",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Carousel> from @one/ds"
    ],
    "changelog": [
     [
@@ -8712,7 +8712,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Trusted by (marquee)",
@@ -8762,7 +8762,7 @@
    "ai": [
     "Pick it for: Trusted by (marquee)",
     "Monochrome logos",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <LogoCloud> from @one/ds"
    ],
    "changelog": [
     [
@@ -8782,7 +8782,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "The headline figure of a business home screen: today's revenue or bookings",
@@ -8864,7 +8864,7 @@
    "ai": [
     "Pick it for: The headline figure of a business home screen: today's revenue or bookings",
     "Sync status visible",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <RevenueHero> from @one/ds"
    ],
    "changelog": [
     [
@@ -8884,7 +8884,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "A deposit, refund, payout or no-show fee in a list",
@@ -8944,7 +8944,7 @@
    "ai": [
     "Pick it for: A deposit, refund, payout or no-show fee in a list",
     "Status visible",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <PaymentRow> from @one/ds"
    ],
    "changelog": [
     [
@@ -8964,7 +8964,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "How current synced data is (calendars, POS, payments)",
@@ -9008,7 +9008,7 @@
    "ai": [
     "Pick it for: How current synced data is (calendars, POS, payments)",
     "Relative time",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <SyncBadge> from @one/ds"
    ],
    "changelog": [
     [
@@ -9028,7 +9028,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "The account deposits and payments are paid out to",
@@ -9092,7 +9092,7 @@
    "ai": [
     "Pick it for: The account deposits and payments are paid out to",
     "Masked numbers",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <PayoutAccountRow> from @one/ds"
    ],
    "changelog": [
     [
@@ -9112,7 +9112,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "An integration to connect: chat apps, calendars, POS, payment providers",
@@ -9176,7 +9176,7 @@
    "ai": [
     "Pick it for: An integration to connect: chat apps, calendars, POS, payment providers",
     "Connection status",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ProviderRow> from @one/ds"
    ],
    "changelog": [
     [
@@ -9276,7 +9276,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Title a section",
@@ -9369,7 +9369,7 @@
    "ai": [
     "Pick it for: Title a section",
     "Split second line grey",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <SectionHeader> from @one/ds"
    ],
    "changelog": [
     [
@@ -9389,7 +9389,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "First use or no results",
@@ -9455,7 +9455,7 @@
     "Pick it for: First use or no results",
     "Promise the outcome",
     "Otherwise consider Error state, Result",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <EmptyState> from @one/ds"
    ],
    "changelog": [
     [
@@ -9475,7 +9475,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Recover from failure",
@@ -9541,7 +9541,7 @@
     "Pick it for: Recover from failure",
     "One action",
     "Otherwise consider Empty state, Result",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ErrorState> from @one/ds"
    ],
    "changelog": [
     [
@@ -9794,7 +9794,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "One file with type, size and state (attachments, upload queues, document lists, evidence)",
@@ -9846,7 +9846,7 @@
    "ai": [
     "Pick it for: One file with type, size and state (attachments, upload queues, document lists, evidence)",
     "Plain errors with a fix",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <FileItem> from @one/ds"
    ],
    "changelog": [
     [
@@ -9866,7 +9866,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Comment, threaded reply or staff-only internal note",
@@ -9936,7 +9936,7 @@
    "ai": [
     "Pick it for: Comment, threaded reply or staff-only internal note",
     "Label internal notes plainly",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Comment> from @one/ds"
    ],
    "changelog": [
     [
@@ -9956,7 +9956,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Time left before something happens (holds, OTP resend, session, SLA, offers)",
@@ -10017,7 +10017,7 @@
    "ai": [
     "Pick it for: Time left before something happens (holds, OTP resend, session, SLA, offers)",
     "Announce at thresholds, not every second",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Countdown> from @one/ds"
    ],
    "changelog": [
     [
@@ -10037,7 +10037,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Scannable QR or barcode with its human-readable value (payments, tickets, pickups, check-in)",
@@ -10097,7 +10097,7 @@
    "ai": [
     "Pick it for: Scannable QR or barcode with its human-readable value (payments, tickets, pickups, check-in)",
     "Ink on white in every theme",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <CodeDisplay> from @one/ds"
    ],
    "changelog": [
     [
@@ -10117,7 +10117,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Location surface with markers, clusters, a route or a service area",
@@ -10175,7 +10175,7 @@
    "ai": [
     "Pick it for: Location surface with markers, clusters, a route or a service area",
     "Always offer a list alternative",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Map> from @one/ds"
    ],
    "changelog": [
     [
@@ -10195,7 +10195,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "How sure the system is about an extracted value, match or AI answer",
@@ -10247,7 +10247,7 @@
    "ai": [
     "Pick it for: How sure the system is about an extracted value, match or AI answer",
     "Bars plus words",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ConfidenceIndicator> from @one/ds"
    ],
    "changelog": [
     [
@@ -10267,7 +10267,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Where an answer or extracted value came from",
@@ -10328,7 +10328,7 @@
    "ai": [
     "Pick it for: Where an answer or extracted value came from",
     "Opens the source at the exact spot",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Citation> from @one/ds"
    ],
    "changelog": [
     [
@@ -10348,7 +10348,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "One captured value to check before it flows on (extraction, KYC, claims, invoices)",
@@ -10413,7 +10413,7 @@
    "ai": [
     "Pick it for: One captured value to check before it flows on (extraction, KYC, claims, invoices)",
     "Show the source and confidence for every value",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <FieldReviewRow> from @one/ds"
    ],
    "changelog": [
     [
@@ -10433,7 +10433,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Read a document with zoom and paging; Extraction mode boxes the fields read",
@@ -10497,7 +10497,7 @@
    "ai": [
     "Pick it for: Read a document with zoom and paging; Extraction mode boxes the fields read",
     "Selecting a box focuses its row and the reverse",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <DocumentViewer> from @one/ds"
    ],
    "changelog": [
     [
@@ -10517,7 +10517,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "A step in a workflow, automation, approval chain or process map",
@@ -10583,7 +10583,7 @@
    "ai": [
     "Pick it for: A step in a workflow, automation, approval chain or process map",
     "Trigger first",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <FlowNode> from @one/ds"
    ],
    "changelog": [
     [
@@ -10603,7 +10603,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Separate groups of content",
@@ -10665,7 +10665,7 @@
    "ai": [
     "Pick it for: Separate groups of content",
     "Subtle inside a surface, Default between surfaces",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Divider> from @one/ds"
    ],
    "changelog": [
     [
@@ -10685,7 +10685,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Show a person with name and role wherever people are listed or assigned",
@@ -10750,7 +10750,7 @@
    "ai": [
     "Pick it for: Show a person with name and role wherever people are listed or assigned",
     "Name first, role after",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Persona> from @one/ds"
    ],
    "changelog": [
     [
@@ -10770,7 +10770,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Mark content or actions produced by AI so people review them",
@@ -10833,7 +10833,7 @@
    "ai": [
     "Pick it for: Mark content or actions produced by AI so people review them",
     "Next to every AI-written message, summary or value",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <AILabel> from @one/ds"
    ],
    "changelog": [
     [
@@ -10853,7 +10853,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Guide a new owner through the steps that make the product useful",
@@ -10915,7 +10915,7 @@
    "ai": [
     "Pick it for: Guide a new owner through the steps that make the product useful",
     "Order by value",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <SetupChecklist> from @one/ds"
    ],
    "changelog": [
     [
@@ -10935,7 +10935,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Let a phone open a booking, payment or check-in link from a screen or print",
@@ -11006,7 +11006,7 @@
    "ai": [
     "Pick it for: Let a phone open a booking, payment or check-in link from a screen or print",
     "Say what scanning does",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <QRCode> from @one/ds"
    ],
    "changelog": [
     [
@@ -11026,7 +11026,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Browse nested records with columns",
@@ -11084,7 +11084,7 @@
    "ai": [
     "Pick it for: Browse nested records with columns",
     "Expand on the chevron, open on the name",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <TreeTable> from @one/ds"
    ],
    "changelog": [
     [
@@ -11104,7 +11104,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Preview a person or a booking on hover without leaving the page",
@@ -11165,7 +11165,7 @@
     "Pick it for: Preview a person or a booking on hover without leaving the page",
     "Keep it open while the pointer is on it",
     "Otherwise consider Popover, Tooltip",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <HoverCard> from @one/ds"
    ],
    "changelog": [
     [
@@ -11185,7 +11185,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Show a saved card for wallets and payouts",
@@ -11289,7 +11289,7 @@
    "ai": [
     "Pick it for: Show a saved card for wallets and payouts",
     "Show only the last four digits",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <PaymentCard> from @one/ds"
    ],
    "changelog": [
     [
@@ -11309,7 +11309,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Show how much a number moved and in which direction",
@@ -11373,7 +11373,7 @@
    "ai": [
     "Pick it for: Show how much a number moved and in which direction",
     "Write the sign and the unit and say the period",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ChangeIndicator> from @one/ds"
    ],
    "changelog": [
     [
@@ -11393,7 +11393,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Name one holding and its weight or change",
@@ -11459,7 +11459,7 @@
    "ai": [
     "Pick it for: Name one holding and its weight or change",
     "Made-up tickers in examples",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <HoldingChip> from @one/ds"
    ],
    "changelog": [
     [
@@ -11479,7 +11479,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Summarise one institution's holdings, its change and the positions it added",
@@ -11572,7 +11572,7 @@
    "ai": [
     "Pick it for: Summarise one institution's holdings, its change and the positions it added",
     "Say the period of the change",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <InstitutionCard> from @one/ds"
    ],
    "changelog": [
     [
@@ -11592,7 +11592,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Actions under an AI answer",
@@ -11651,7 +11651,7 @@
    "ai": [
     "Pick it for: Actions under an AI answer",
     "Keep the order copy, read aloud, good, bad, share",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <MessageActions> from @one/ds"
    ],
    "changelog": [
     [
@@ -11671,7 +11671,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Starter or follow-up questions the person can tap",
@@ -11728,7 +11728,7 @@
    "ai": [
     "Pick it for: Starter or follow-up questions the person can tap",
     "Two to four prompts written as the person would ask them",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <SuggestedPrompts> from @one/ds"
    ],
    "changelog": [
     [
@@ -11748,7 +11748,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "A plain-text AI answer that reads like a document, not a bubble",
@@ -11853,7 +11853,7 @@
    "ai": [
     "Pick it for: A plain-text AI answer that reads like a document, not a bubble",
     "Cite sources for every figure",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <AIAnswer> from @one/ds"
    ],
    "changelog": [
     [
@@ -11873,7 +11873,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Show what is owed or paid, and the one thing to do next",
@@ -11970,7 +11970,7 @@
    "ai": [
     "Pick it for: Show what is owed or paid, and the one thing to do next",
     "Lead with amount and status",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Invoice> from @one/ds"
    ],
    "changelog": [
     [
@@ -12082,7 +12082,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Page-wide system message",
@@ -12142,7 +12142,7 @@
     "Pick it for: Page-wide system message",
     "One at a time",
     "Otherwise consider Alert, Toast, Announcement bar",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Banner> from @one/ds"
    ],
    "changelog": [
     [
@@ -12248,7 +12248,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Field-level message",
@@ -12300,7 +12300,7 @@
     "Pick it for: Field-level message",
     "Say how to fix",
     "Otherwise consider Alert",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <InlineValidation> from @one/ds"
    ],
    "changelog": [
     [
@@ -12396,7 +12396,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Circular progress or goal",
@@ -12446,7 +12446,7 @@
    "ai": [
     "Pick it for: Circular progress or goal",
     "Label the goal",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ProgressRing> from @one/ds"
    ],
    "changelog": [
     [
@@ -12471,7 +12471,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Short wait",
@@ -12522,7 +12522,7 @@
     "Pick it for: Short wait",
     "Under 1 s waits",
     "Otherwise consider Loader, Skeleton, Progress bar",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Spinner> from @one/ds"
    ],
    "changelog": [
     [
@@ -12824,7 +12824,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Waiting feedback when the result has no known shape or the wait is inline",
@@ -12879,7 +12879,7 @@
     "Pick it for: Waiting feedback when the result has no known shape or the wait is inline",
     "Say what is loading",
     "Otherwise consider Spinner, Skeleton",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Loader> from @one/ds"
    ],
    "changelog": [
     [
@@ -12899,7 +12899,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "First-load shimmer for a whole screen, per platform",
@@ -12953,7 +12953,7 @@
     "Pick it for: First-load shimmer for a whole screen, per platform",
     "Match the real layout so nothing jumps",
     "Otherwise consider Skeleton, Loader",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <LoadingScreen> from @one/ds"
    ],
    "changelog": [
     [
@@ -13065,7 +13065,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "List of actions or options",
@@ -13118,7 +13118,7 @@
    "ai": [
     "Pick it for: List of actions or options",
     "Group with dividers",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Menu> from @one/ds"
    ],
    "changelog": [
     [
@@ -13138,7 +13138,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Privacy choice",
@@ -13209,7 +13209,7 @@
    "ai": [
     "Pick it for: Privacy choice",
     "Equal weight reject",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <CookieConsent> from @one/ds"
    ],
    "changelog": [
     [
@@ -13229,7 +13229,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Track a transfer, order or booking",
@@ -13294,7 +13294,7 @@
     "Pick it for: Track a transfer, order or booking",
     "Say what happens next",
     "Otherwise consider Timeline, Stepper (wizard)",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <StatusTimeline> from @one/ds"
    ],
    "changelog": [
     [
@@ -13314,7 +13314,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "AI agent online/offline",
@@ -13371,7 +13371,7 @@
    "ai": [
     "Pick it for: AI agent online/offline",
     "Show since when",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <AgentStatus> from @one/ds"
    ],
    "changelog": [
     [
@@ -13391,7 +13391,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "One step of a product tour or feature discovery pointing at a real control",
@@ -13472,7 +13472,7 @@
    "ai": [
     "Pick it for: One step of a product tour or feature discovery pointing at a real control",
     "At most 4 steps",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Coachmark> from @one/ds"
    ],
    "changelog": [
     [
@@ -13492,7 +13492,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Full-screen viewer for photos, videos and documents",
@@ -13559,7 +13559,7 @@
    "ai": [
     "Pick it for: Full-screen viewer for photos, videos and documents",
     "Arrow keys and swipe",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <MediaViewer> from @one/ds"
    ],
    "changelog": [
     [
@@ -13579,7 +13579,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Camera overlay for scanning codes, capturing documents and face checks",
@@ -13633,7 +13633,7 @@
    "ai": [
     "Pick it for: Camera overlay for scanning codes, capturing documents and face checks",
     "One instruction, auto-capture, a manual entry fallback",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <CameraViewfinder> from @one/ds"
    ],
    "changelog": [
     [
@@ -13653,7 +13653,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Explain a term, rule or number where it appears",
@@ -13728,7 +13728,7 @@
    "ai": [
     "Pick it for: Explain a term, rule or number where it appears",
     "Answer one question in plain words",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ContextualHelp> from @one/ds"
    ],
    "changelog": [
     [
@@ -13748,7 +13748,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Tell people the outcome of a whole task or page and the next step",
@@ -13802,7 +13802,7 @@
     "Pick it for: Tell people the outcome of a whole task or page and the next step",
     "Say what happened and what to do next",
     "Otherwise consider Empty state, Error state",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Result> from @one/ds"
    ],
    "changelog": [
     [
@@ -13822,7 +13822,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Hold unsaved changes and save or discard them in one place",
@@ -13880,7 +13880,7 @@
    "ai": [
     "Pick it for: Hold unsaved changes and save or discard them in one place",
     "Show it as soon as something changes",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <SaveBar> from @one/ds"
    ],
    "changelog": [
     [
@@ -13900,7 +13900,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Mark a document or preview as draft, sample or confidential",
@@ -13956,7 +13956,7 @@
    "ai": [
     "Pick it for: Mark a document or preview as draft, sample or confidential",
     "Use on previews, PDFs and screenshots",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Watermark> from @one/ds"
    ],
    "changelog": [
     [
@@ -14046,7 +14046,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Volume over time; Stacked shows parts of a total",
@@ -14114,7 +14114,7 @@
    "ai": [
     "Pick it for: Volume over time; Stacked shows parts of a total",
     "Zero baseline",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <AreaChart> from @one/ds"
    ],
    "changelog": [
     [
@@ -14134,7 +14134,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Totals and their parts across categories",
@@ -14201,7 +14201,7 @@
    "ai": [
     "Pick it for: Totals and their parts across categories",
     "Stacked for totals, Grouped for parts, 100% for share",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <StackedBarChart> from @one/ds"
    ],
    "changelog": [
     [
@@ -14221,7 +14221,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Bars with a line (dual axis, Pareto) or bars against targets",
@@ -14285,7 +14285,7 @@
    "ai": [
     "Pick it for: Bars with a line (dual axis, Pareto) or bars against targets",
     "Label both axes",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ComboChart> from @one/ds"
    ],
    "changelog": [
     [
@@ -14305,7 +14305,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Relationship between two measures; Bubble adds size",
@@ -14370,7 +14370,7 @@
    "ai": [
     "Pick it for: Relationship between two measures; Bubble adds size",
     "Highlight outliers",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ScatterPlot> from @one/ds"
    ],
    "changelog": [
     [
@@ -14390,7 +14390,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Distribution across equal bins",
@@ -14450,7 +14450,7 @@
    "ai": [
     "Pick it for: Distribution across equal bins",
     "State the bin width",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Histogram> from @one/ds"
    ],
    "changelog": [
     [
@@ -14470,7 +14470,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "How a start value becomes an end value (bridges, variance, P&L)",
@@ -14535,7 +14535,7 @@
    "ai": [
     "Pick it for: How a start value becomes an end value (bridges, variance, P&L)",
     "Legend and signed labels",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Waterfall> from @one/ds"
    ],
    "changelog": [
     [
@@ -14555,7 +14555,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "One value against a fixed range (capacity, utilisation, score, SLA)",
@@ -14620,7 +14620,7 @@
    "ai": [
     "Pick it for: One value against a fixed range (capacity, utilisation, score, SLA)",
     "Show the number as text",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Gauge> from @one/ds"
    ],
    "changelog": [
     [
@@ -14640,7 +14640,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Actual against target with qualitative ranges",
@@ -14705,7 +14705,7 @@
    "ai": [
     "Pick it for: Actual against target with qualitative ranges",
     "One measure per row",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <BulletChart> from @one/ds"
    ],
    "changelog": [
     [
@@ -14725,7 +14725,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Daily intensity across weeks or a month",
@@ -14784,7 +14784,7 @@
    "ai": [
     "Pick it for: Daily intensity across weeks or a month",
     "Tooltip with exact counts",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <CalendarHeatmap> from @one/ds"
    ],
    "changelog": [
     [
@@ -14804,7 +14804,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Part-to-whole for many categories or a hierarchy",
@@ -14869,7 +14869,7 @@
    "ai": [
     "Pick it for: Part-to-whole for many categories or a hierarchy",
     "Label tiles above 6%",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Treemap> from @one/ds"
    ],
    "changelog": [
     [
@@ -14889,7 +14889,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "A profile across 5 to 8 dimensions",
@@ -14954,7 +14954,7 @@
    "ai": [
     "Pick it for: A profile across 5 to 8 dimensions",
     "Same scale on every axis",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Radar> from @one/ds"
    ],
    "changelog": [
     [
@@ -14974,7 +14974,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Compare distributions: median, quartiles, range",
@@ -15039,7 +15039,7 @@
    "ai": [
     "Pick it for: Compare distributions: median, quartiles, range",
     "Explain whiskers in the caption",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <BoxPlot> from @one/ds"
    ],
    "changelog": [
     [
@@ -15059,7 +15059,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "How quantities flow between stages or categories",
@@ -15123,7 +15123,7 @@
    "ai": [
     "Pick it for: How quantities flow between stages or categories",
     "Label every node with its value",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Sankey> from @one/ds"
    ],
    "changelog": [
     [
@@ -15143,7 +15143,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Tasks over time with a today line",
@@ -15211,7 +15211,7 @@
    "ai": [
     "Pick it for: Tasks over time with a today line",
     "One row per task",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Gantt> from @one/ds"
    ],
    "changelog": [
     [
@@ -15231,7 +15231,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Open, high, low and close per period",
@@ -15296,7 +15296,7 @@
    "ai": [
     "Pick it for: Open, high, low and close per period",
     "Name up and down in the legend",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Candlestick> from @one/ds"
    ],
    "changelog": [
     [
@@ -15316,7 +15316,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Names each series; items toggle series",
@@ -15373,7 +15373,7 @@
    "ai": [
     "Pick it for: Names each series; items toggle series",
     "Same order as the stack",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ChartLegend> from @one/ds"
    ],
    "changelog": [
     [
@@ -15393,7 +15393,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Exact values for the hovered or focused point",
@@ -15444,7 +15444,7 @@
    "ai": [
     "Pick it for: Exact values for the hovered or focused point",
     "Follow keyboard focus too",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ChartTooltip> from @one/ds"
    ],
    "changelog": [
     [
@@ -15464,7 +15464,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Controls above any chart: title, period, overflow",
@@ -15515,7 +15515,7 @@
    "ai": [
     "Pick it for: Controls above any chart: title, period, overflow",
     "Keep the period in the URL",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ChartHeader> from @one/ds"
    ],
    "changelog": [
     [
@@ -15535,7 +15535,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Trend over time",
@@ -15605,7 +15605,7 @@
    "ai": [
     "Pick it for: Trend over time",
     "Label last value",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <LineChart> from @one/ds"
    ],
    "changelog": [
     [
@@ -15630,7 +15630,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Compare categories or periods",
@@ -15692,7 +15692,7 @@
    "ai": [
     "Pick it for: Compare categories or periods",
     "Start at zero",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <BarChart> from @one/ds"
    ],
    "changelog": [
     [
@@ -15712,7 +15712,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Parts of a whole (max 5)",
@@ -15795,7 +15795,7 @@
    "ai": [
     "Pick it for: Parts of a whole (max 5)",
     "Legend with values",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Donut> from @one/ds"
    ],
    "changelog": [
     [
@@ -15815,7 +15815,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Tiny trend in a tile or row",
@@ -15865,7 +15865,7 @@
    "ai": [
     "Pick it for: Tiny trend in a tile or row",
     "No axes",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Sparkline> from @one/ds"
    ],
    "changelog": [
     [
@@ -15885,7 +15885,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Conversion drop-off",
@@ -15954,7 +15954,7 @@
    "ai": [
     "Pick it for: Conversion drop-off",
     "Show drop between stages",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Funnel> from @one/ds"
    ],
    "changelog": [
     [
@@ -15974,7 +15974,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Density over two axes (bookings by hour)",
@@ -16049,7 +16049,7 @@
    "ai": [
     "Pick it for: Density over two axes (bookings by hour)",
     "Legend",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Heatmap> from @one/ds"
    ],
    "changelog": [
     [
@@ -16069,7 +16069,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Landing hero with a split headline",
@@ -16145,7 +16145,7 @@
    "ai": [
     "Pick it for: Landing hero with a split headline",
     "One headline",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <HeroSplit> from @one/ds"
    ],
    "changelog": [
     [
@@ -16165,7 +16165,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Full-bleed centred statement",
@@ -16230,7 +16230,7 @@
    "ai": [
     "Pick it for: Full-bleed centred statement",
     "Short statement",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <HeroStatementBand> from @one/ds"
    ],
    "changelog": [
     [
@@ -16250,7 +16250,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Product demo panel",
@@ -16302,7 +16302,7 @@
    "ai": [
     "Pick it for: Product demo panel",
     "Real product output",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <StoneShowcase> from @one/ds"
    ],
    "changelog": [
     [
@@ -16322,7 +16322,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Capabilities in cards",
@@ -16372,7 +16372,7 @@
    "ai": [
     "Pick it for: Capabilities in cards",
     "Parallel copy",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <FeatureGrid> from @one/ds"
    ],
    "changelog": [
     [
@@ -16392,7 +16392,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Social proof row",
@@ -16437,7 +16437,7 @@
    "ai": [
     "Pick it for: Social proof row",
     "Grey logos",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <LogoStrip> from @one/ds"
    ],
    "changelog": [
     [
@@ -16457,7 +16457,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Proof numbers",
@@ -16506,7 +16506,7 @@
    "ai": [
     "Pick it for: Proof numbers",
     "Sourced numbers",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <StatsBand> from @one/ds"
    ],
    "changelog": [
     [
@@ -16526,7 +16526,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Compare plans",
@@ -16589,7 +16589,7 @@
    "ai": [
     "Pick it for: Compare plans",
     "One featured plan",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <PricingSection> from @one/ds"
    ],
    "changelog": [
     [
@@ -16609,7 +16609,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Answer objections",
@@ -16671,7 +16671,7 @@
    "ai": [
     "Pick it for: Answer objections",
     "6-10 questions",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <FAQSection> from @one/ds"
    ],
    "changelog": [
     [
@@ -16691,7 +16691,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Final conversion (gradient)",
@@ -16749,7 +16749,7 @@
    "ai": [
     "Pick it for: Final conversion (gradient)",
     "One action",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <CTABand> from @one/ds"
    ],
    "changelog": [
     [
@@ -16769,7 +16769,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Many voices",
@@ -16818,7 +16818,7 @@
    "ai": [
     "Pick it for: Many voices",
     "Mix lengths",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <TestimonialWall> from @one/ds"
    ],
    "changelog": [
     [
@@ -16838,7 +16838,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Tools we connect",
@@ -16889,7 +16889,7 @@
    "ai": [
     "Pick it for: Tools we connect",
     "Real integrations",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <IntegrationOrbit> from @one/ds"
    ],
    "changelog": [
     [
@@ -16909,7 +16909,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "App frame. Tablet and up use the Sidebar; Mobile swaps it for Bottom navigation",
@@ -16967,7 +16967,7 @@
    "ai": [
     "Pick it for: App frame. Tablet and up use the Sidebar; Mobile swaps it for Bottom navigation",
     "Content max 1280",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <DashboardShell> from @one/ds"
    ],
    "changelog": [
     [
@@ -16987,7 +16987,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Owner view for appointment businesses (service-business pattern)",
@@ -17057,7 +17057,7 @@
    "ai": [
     "Pick it for: Owner view for appointment businesses (service-business pattern)",
     "Show agent actions",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <BookingDashboard> from @one/ds"
    ],
    "changelog": [
     [
@@ -17077,7 +17077,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Account and preferences",
@@ -17128,7 +17128,7 @@
    "ai": [
     "Pick it for: Account and preferences",
     "Autosave or sticky save",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <SettingsPage> from @one/ds"
    ],
    "changelog": [
     [
@@ -17148,7 +17148,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Sign in / sign up",
@@ -17208,7 +17208,7 @@
    "ai": [
     "Pick it for: Sign in / sign up",
     "Social first",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <AuthScreen> from @one/ds"
    ],
    "changelog": [
     [
@@ -17228,7 +17228,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "First-run steps",
@@ -17286,7 +17286,7 @@
    "ai": [
     "Pick it for: First-run steps",
     "Skip option",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <OnboardingFlow> from @one/ds"
    ],
    "changelog": [
     [
@@ -17306,7 +17306,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Pay for an order",
@@ -17371,7 +17371,7 @@
    "ai": [
     "Pick it for: Pay for an order",
     "Total always visible",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Checkout> from @one/ds"
    ],
    "changelog": [
     [
@@ -17391,7 +17391,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Show a list and the selected item side by side with a draggable divider",
@@ -17468,7 +17468,7 @@
    "ai": [
     "Pick it for: Show a list and the selected item side by side with a draggable divider",
     "List between 280 and 480 wide",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <SplitView> from @one/ds"
    ],
    "changelog": [
     [
@@ -17488,7 +17488,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Let people reach the business with a short form and the details",
@@ -17571,7 +17571,7 @@
    "ai": [
     "Pick it for: Let people reach the business with a short form and the details",
     "Say how soon people get a reply",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ContactSection> from @one/ds"
    ],
    "changelog": [
     [
@@ -17591,7 +17591,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Show the latest articles",
@@ -17656,7 +17656,7 @@
    "ai": [
     "Pick it for: Show the latest articles",
     "Date every post",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <BlogSection> from @one/ds"
    ],
    "changelog": [
     [
@@ -17676,7 +17676,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Show photos of the place or the work",
@@ -17740,7 +17740,7 @@
    "ai": [
     "Pick it for: Show photos of the place or the work",
     "Write alt text for every photo",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <GallerySection> from @one/ds"
    ],
    "changelog": [
     [
@@ -17760,7 +17760,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "List upcoming events with a date tile and one action each",
@@ -17827,7 +17827,7 @@
    "ai": [
     "Pick it for: List upcoming events with a date tile and one action each",
     "Say when an event is full and offer the waitlist",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <EventList> from @one/ds"
    ],
    "changelog": [
     [
@@ -17847,7 +17847,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Show one product with photos, price, options and Add to cart",
@@ -17946,7 +17946,7 @@
    "ai": [
     "Pick it for: Show one product with photos, price, options and Add to cart",
     "Show delivery and returns before Add to cart",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ProductDetail> from @one/ds"
    ],
    "changelog": [
     [
@@ -17966,7 +17966,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Introduce a person or a business at the top of their page",
@@ -18033,7 +18033,7 @@
    "ai": [
     "Pick it for: Introduce a person or a business at the top of their page",
     "One primary action",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ProfileHeader> from @one/ds"
    ],
    "changelog": [
     [
@@ -18053,7 +18053,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Explain the product in three steps",
@@ -18097,7 +18097,7 @@
    "ai": [
     "Pick it for: Explain the product in three steps",
     "Verbs first, one idea per step",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <HowItWorksSection> from @one/ds"
    ],
    "changelog": [
     [
@@ -18117,7 +18117,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Introduce the people customers will meet",
@@ -18161,7 +18161,7 @@
    "ai": [
     "Pick it for: Introduce the people customers will meet",
     "Roles customers understand",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <TeamSection> from @one/ds"
    ],
    "changelog": [
     [
@@ -18181,7 +18181,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Compare plans feature by feature",
@@ -18225,7 +18225,7 @@
    "ai": [
     "Pick it for: Compare plans feature by feature",
     "Icons plus text, never colour alone",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ComparisonSection> from @one/ds"
    ],
    "changelog": [
     [
@@ -18245,7 +18245,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Capture an email for updates",
@@ -18303,7 +18303,7 @@
    "ai": [
     "Pick it for: Capture an email for updates",
     "Say how often you write",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <NewsletterSection> from @one/ds"
    ],
    "changelog": [
     [
@@ -18323,7 +18323,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Promote the app with a device mock",
@@ -18389,7 +18389,7 @@
    "ai": [
     "Pick it for: Promote the app with a device mock",
     "Show a real app screen in the frame",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <AppPromoSection> from @one/ds"
    ],
    "changelog": [
     [
@@ -18409,7 +18409,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Help customers find and reach the business",
@@ -18473,7 +18473,7 @@
    "ai": [
     "Pick it for: Help customers find and reach the business",
     "Write Closed, never a blank",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <LocationSection> from @one/ds"
    ],
    "changelog": [
     [
@@ -18493,7 +18493,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Book without leaving the page",
@@ -18549,7 +18549,7 @@
    "ai": [
     "Pick it for: Book without leaving the page",
     "Repeat the chosen slot in the button",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <BookingWidgetSection> from @one/ds"
    ],
    "changelog": [
     [
@@ -18569,7 +18569,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Start screen for a signed-in owner",
@@ -18629,7 +18629,7 @@
    "ai": [
     "Pick it for: Start screen for a signed-in owner",
     "Lead with what needs action now",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <AppHomeTemplate> from @one/ds"
    ],
    "changelog": [
     [
@@ -18649,7 +18649,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Find a record in a long list",
@@ -18700,7 +18700,7 @@
    "ai": [
     "Pick it for: Find a record in a long list",
     "Keep search and filters sticky",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ListAndSearchTemplate> from @one/ds"
    ],
    "changelog": [
     [
@@ -18720,7 +18720,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "One record and what to do next",
@@ -18778,7 +18778,7 @@
    "ai": [
     "Pick it for: One record and what to do next",
     "One primary action",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <DetailTemplate> from @one/ds"
    ],
    "changelog": [
     [
@@ -18798,7 +18798,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Notifications and conversations in one place",
@@ -18851,7 +18851,7 @@
     "Pick it for: Notifications and conversations in one place",
     "Mark read on open",
     "Otherwise consider Notification panel",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <InboxTemplate> from @one/ds"
    ],
    "changelog": [
     [
@@ -18876,7 +18876,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Ask the assistant and act on answers",
@@ -18944,7 +18944,7 @@
    "ai": [
     "Pick it for: Ask the assistant and act on answers",
     "Say what changed and how to undo",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <AIChatTemplate> from @one/ds"
    ],
    "changelog": [
     [
@@ -18964,7 +18964,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Account and settings hub",
@@ -19009,7 +19009,7 @@
    "ai": [
     "Pick it for: Account and settings hub",
     "Group by what people look for",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ProfileTemplate> from @one/ds"
    ],
    "changelog": [
     [
@@ -19029,7 +19029,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Whole-screen empty, error and offline inside the app shell",
@@ -19086,7 +19086,7 @@
    "ai": [
     "Pick it for: Whole-screen empty, error and offline inside the app shell",
     "Always give a next action",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <SystemStatesTemplate> from @one/ds"
    ],
    "changelog": [
     [
@@ -19106,7 +19106,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Columns of work items you move through stages",
@@ -19178,7 +19178,7 @@
    "ai": [
     "Pick it for: Columns of work items you move through stages",
     "Five columns or fewer",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <KanbanBoard> from @one/ds"
    ],
    "changelog": [
     [
@@ -19198,7 +19198,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Introduce a person or a business with the numbers that matter and one action",
@@ -19253,7 +19253,7 @@
    "ai": [
     "Pick it for: Introduce a person or a business with the numbers that matter and one action",
     "Three numbers people compare",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ProfileCard> from @one/ds"
    ],
    "changelog": [
     [
@@ -19278,7 +19278,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Show a stored file with its type, name, size and date",
@@ -19328,7 +19328,7 @@
    "ai": [
     "Pick it for: Show a stored file with its type, name, size and date",
     "Name the type in the meta",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <FileCard> from @one/ds"
    ],
    "changelog": [
     [
@@ -19353,7 +19353,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Group the few actions people take most, one tap each",
@@ -19404,7 +19404,7 @@
    "ai": [
     "Pick it for: Group the few actions people take most, one tap each",
     "Order by frequency, at most six",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ActionPanel> from @one/ds"
    ],
    "changelog": [
     [
@@ -19429,7 +19429,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Show how much of a plan limit is used and the next step",
@@ -19482,7 +19482,7 @@
    "ai": [
     "Pick it for: Show how much of a plan limit is used and the next step",
     "Say the amount in words",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <UsageMeter> from @one/ds"
    ],
    "changelog": [
     [
@@ -19580,7 +19580,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "One number that matters, its change and a small picture of why",
@@ -19634,7 +19634,7 @@
     "Pick it for: One number that matters, its change and a small picture of why",
     "Write the comparison in the footnote",
     "Otherwise consider Stat tile, Chart card, Series stat",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <MetricCard> from @one/ds"
    ],
    "changelog": [
     [
@@ -19659,7 +19659,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Attach fixed text to a field, or join two related fields into one control",
@@ -19710,7 +19710,7 @@
    "ai": [
     "Pick it for: Attach fixed text to a field, or join two related fields into one control",
     "Addons hold fixed words (https://, RM, minutes)",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <InputGroup> from @one/ds"
    ],
    "changelog": [
     [
@@ -19735,7 +19735,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Pick one file inside a form, in the height of a text field",
@@ -19786,7 +19786,7 @@
    "ai": [
     "Pick it for: Pick one file inside a form, in the height of a text field",
     "State the allowed types and size up front",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <FileField> from @one/ds"
    ],
    "changelog": [
     [
@@ -19811,7 +19811,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Add, replace or remove a profile photo or logo",
@@ -19863,7 +19863,7 @@
    "ai": [
     "Pick it for: Add, replace or remove a profile photo or logo",
     "Say the format and minimum size",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <AvatarUpload> from @one/ds"
    ],
    "changelog": [
     [
@@ -19888,7 +19888,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Pick Light, Dark or follow the device",
@@ -19939,7 +19939,7 @@
    "ai": [
     "Pick it for: Pick Light, Dark or follow the device",
     "Default to System and remember the choice",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ThemeToggle> from @one/ds"
    ],
    "changelog": [
     [
@@ -19964,7 +19964,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Build custom table columns from one cell type per column",
@@ -20009,7 +20009,7 @@
    "ai": [
     "Pick it for: Build custom table columns from one cell type per column",
     "Numbers align right",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <TableCell> from @one/ds"
    ],
    "changelog": [
     [
@@ -20034,7 +20034,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Answer a message with a quick emoji and see who agrees",
@@ -20079,7 +20079,7 @@
    "ai": [
     "Pick it for: Answer a message with a quick emoji and see who agrees",
     "Show who reacted on hover or long press",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Reactions> from @one/ds"
    ],
    "changelog": [
     [
@@ -20104,7 +20104,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Show what happened since you last looked, from the bell",
@@ -20159,7 +20159,7 @@
     "Pick it for: Show what happened since you last looked, from the bell",
     "Mark items read when opened",
     "Otherwise consider Inbox template, Notification item",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <NotificationPanel> from @one/ds"
    ],
    "changelog": [
     [
@@ -20184,7 +20184,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Every account step in one consistent card",
@@ -20235,7 +20235,7 @@
    "ai": [
     "Pick it for: Every account step in one consistent card",
     "One step per screen",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <AuthCard> from @one/ds"
    ],
    "changelog": [
     [
@@ -20260,7 +20260,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "One series in a chart card: name, value, change and comparison",
@@ -20339,7 +20339,7 @@
     "Pick it for: One series in a chart card: name, value, change and comparison",
     "Match the swatch to the series colour",
     "Otherwise consider Stat tile, Metric card",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <SeriesStat> from @one/ds"
    ],
    "changelog": [
     [
@@ -20364,7 +20364,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "A complete chart in one card: title, period, numbers, plot and next step",
@@ -20449,7 +20449,7 @@
     "Pick it for: A complete chart in one card: title, period, numbers, plot and next step",
     "One question per card",
     "Otherwise consider Metric card, Line chart",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ChartCard> from @one/ds"
    ],
    "changelog": [
     [
@@ -20474,7 +20474,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Four to six related things in one titled card, with a way to the full list",
@@ -20537,7 +20537,7 @@
     "Pick it for: Four to six related things in one titled card, with a way to the full list",
     "One row type per card",
     "Otherwise consider List item",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ListCard> from @one/ds"
    ],
    "changelog": [
     [
@@ -20562,7 +20562,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Show how many people rated the business and how well, in one glance",
@@ -20611,7 +20611,7 @@
    "ai": [
     "Pick it for: Show how many people rated the business and how well, in one glance",
     "Name the count and link to the reviews",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ReviewSummary> from @one/ds"
    ],
    "changelog": [
     [
@@ -20636,7 +20636,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Show one real review with when it was written and who wrote it",
@@ -20685,7 +20685,7 @@
    "ai": [
     "Pick it for: Show one real review with when it was written and who wrote it",
     "Keep the date and country",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ReviewCard> from @one/ds"
    ],
    "changelog": [
     [
@@ -20710,7 +20710,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Let one strong quote carry a section",
@@ -20757,7 +20757,7 @@
    "ai": [
     "Pick it for: Let one strong quote carry a section",
     "Real name and role",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <PullQuote> from @one/ds"
    ],
    "changelog": [
     [
@@ -20782,7 +20782,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Credit the author and date an article",
@@ -20829,7 +20829,7 @@
    "ai": [
     "Pick it for: Credit the author and date an article",
     "Show the updated date",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <Byline> from @one/ds"
    ],
    "changelog": [
     [
@@ -20854,7 +20854,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Back a promise with a fact where the promise is made",
@@ -20904,7 +20904,7 @@
     "Pick it for: Back a promise with a fact where the promise is made",
     "Say what was delivered and when",
     "Otherwise consider Tag, Badge",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ProofChip> from @one/ds"
    ],
    "changelog": [
     [
@@ -20929,7 +20929,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Answer whether paying is safe and refundable, at the moment of paying",
@@ -20976,7 +20976,7 @@
    "ai": [
     "Pick it for: Answer whether paying is safe and refundable, at the moment of paying",
     "State the guarantee's condition in the same line",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <TrustRow> from @one/ds"
    ],
    "changelog": [
     [
@@ -21001,7 +21001,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Show one project from a portfolio with just enough context to click",
@@ -21048,7 +21048,7 @@
    "ai": [
     "Pick it for: Show one project from a portfolio with just enough context to click",
     "Name the industry",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ProjectCard> from @one/ds"
    ],
    "changelog": [
     [
@@ -21073,7 +21073,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Let readers scan articles by topic, title and freshness",
@@ -21121,7 +21121,7 @@
    "ai": [
     "Pick it for: Let readers scan articles by topic, title and freshness",
     "Show the date on advice that ages",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <PostCard> from @one/ds"
    ],
    "changelog": [
     [
@@ -21146,7 +21146,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Compare ways of solving the problem, not only your own plans",
@@ -21195,7 +21195,7 @@
    "ai": [
     "Pick it for: Compare ways of solving the problem, not only your own plans",
     "Fair points and real price ranges for every option",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ComparisonCard> from @one/ds"
    ],
    "changelog": [
     [
@@ -21220,7 +21220,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "List exactly what is included, in the formats it comes in",
@@ -21268,7 +21268,7 @@
    "ai": [
     "Pick it for: List exactly what is included, in the formats it comes in",
     "Name the file formats",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <DeliverableRow> from @one/ds"
    ],
    "changelog": [
     [
@@ -21293,7 +21293,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Offer the next step inside long content without breaking the read",
@@ -21338,7 +21338,7 @@
    "ai": [
     "Pick it for: Offer the next step inside long content without breaking the read",
     "Say what the visitor gets beside the button",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <InlineCTA> from @one/ds"
    ],
    "changelog": [
     [
@@ -21363,7 +21363,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Let readers jump to the part of a long page they came for",
@@ -21412,7 +21412,7 @@
    "ai": [
     "Pick it for: Let readers jump to the part of a long page they came for",
     "Mirror the H2 wording",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <TableOfContents> from @one/ds"
    ],
    "changelog": [
     [
@@ -21510,7 +21510,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Let visitors find work for businesses like theirs and start",
@@ -21556,7 +21556,7 @@
    "ai": [
     "Pick it for: Let visitors find work for businesses like theirs and start",
     "Keep Featured first",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <WorkShowcaseSection> from @one/ds"
    ],
    "changelog": [
     [
@@ -21581,7 +21581,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Help visitors choose between kinds of provider, fairly",
@@ -21626,7 +21626,7 @@
    "ai": [
     "Pick it for: Help visitors choose between kinds of provider, fairly",
     "Say where prices come from",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <AlternativesSection> from @one/ds"
    ],
    "changelog": [
     [
@@ -21651,7 +21651,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Make the hand-over concrete: every item, every format, who owns it",
@@ -21695,7 +21695,7 @@
    "ai": [
     "Pick it for: Make the hand-over concrete: every item, every format, who owns it",
     "Name formats and rights",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <DeliverablesSection> from @one/ds"
    ],
    "changelog": [
     [
@@ -21720,7 +21720,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Remove the fear of paying for something you might not like",
@@ -21768,7 +21768,7 @@
    "ai": [
     "Pick it for: Remove the fear of paying for something you might not like",
     "State the condition and timeline",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <GuaranteeSection> from @one/ds"
    ],
    "changelog": [
     [
@@ -21793,7 +21793,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Show that many real people are happy, and let visitors check",
@@ -21839,7 +21839,7 @@
    "ai": [
     "Pick it for: Show that many real people are happy, and let visitors check",
     "Keep dates and countries",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ReviewsSection> from @one/ds"
    ],
    "changelog": [
     [
@@ -21864,7 +21864,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Say what the page is, who wrote it and why it is worth reading",
@@ -21918,7 +21918,7 @@
    "ai": [
     "Pick it for: Say what the page is, who wrote it and why it is worth reading",
     "One-sentence lead",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ArticleHeader> from @one/ds"
    ],
    "changelog": [
     [
@@ -21943,7 +21943,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Make long content easy to read, scan and act on",
@@ -21987,7 +21987,7 @@
    "ai": [
     "Pick it for: Make long content easy to read, scan and act on",
     "Short paragraphs, one idea each",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <ArticleBody> from @one/ds"
    ],
    "changelog": [
     [
@@ -22012,7 +22012,7 @@
     "Version": "1.27.0",
     "Owner": "One DS",
     "Updated": "1 Dec 2026",
-    "Code": "Planned"
+    "Code": "React + Code Connect"
    },
    "overview": [
     "Make policies easy to find, read and quote",
@@ -22059,7 +22059,7 @@
    "ai": [
     "Pick it for: Make policies easy to find, read and quote",
     "Number every section",
-    "Code: not built yet; build from tokens or ask for it"
+    "Code: <LegalPage> from @one/ds"
    ],
    "changelog": [
     [

@@ -87,7 +87,7 @@ gen("Byline", r'''<div style={{ ...row, gap: size === "compact" ? 6 : 10 }}>
 gen("Proof chip", r'''<span className="label-sm" style={{ ...pill(tone === "inverse"), height: 32, gap: 6 }}><span aria-hidden>✓</span>1,200 studios use Seri</span>''', "one short, true proof point (a count, an award, a certification); never invented.", {}, "", P)
 
 gen("Trust row", r'''<ul aria-label={type === "payment" ? "Accepted payments" : "Our guarantees"} style={{ listStyle: "none", margin: 0, padding: 0, ...row, flexWrap: "wrap", gap: 12 }} className="label-sm">
-      {(type === "payment" ? ["Card", "FPX", "DuitNow QR", "E-wallet"] : ["Free cancellation 24h before", "Deposit refunded automatically", "Secure checkout"]).map((t) => <li key={t} style={{ ...(type === "payment" ? { ...pill(), height: 28 } : row), gap: 6 }}>{type === "guarantee" && <span aria-hidden>✓</span>}{t}</li>)}
+      {(type === "payment" ? ["Card", "Online banking", "QR pay", "E-wallet"] : ["Free cancellation 24h before", "Deposit refunded automatically", "Secure checkout"]).map((t) => <li key={t} style={{ ...(type === "payment" ? { ...pill(), height: 28 } : row), gap: 6 }}>{type === "guarantee" && <span aria-hidden>✓</span>}{t}</li>)}
     </ul>''', "reassurance near a payment or signup: accepted methods as text, or the guarantees that apply.", {}, "", P)
 
 gen("Project card", r'''<article style={{ ...stack("var(--space-stack-sm)"), display: "grid", gridTemplateColumns: type === "case-study" ? "minmax(0, 1fr) minmax(0, 1fr)" : undefined, gap: 16 }}>

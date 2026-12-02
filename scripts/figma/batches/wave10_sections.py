@@ -78,7 +78,7 @@ S("Pricing section", r'''<Section center title={headline} body={note}>
  {"headline": '"Simple monthly pricing"', "note": '"Every plan includes a 30-day free trial. Cancel any time."'})
 
 S("FAQ section", r'''<Section title={title} body={body}>
-      {questions ?? <div style={{ maxWidth: 720 }}>{[["Can customers cancel online?", "Yes, up to 24 hours before. Deposits are refunded automatically."], ["Do I need a card reader?", "No. Customers pay by card, FPX or e-wallet when they book."], ["Can I move my existing bookings?", "Import them from a spreadsheet in a few minutes."]].map(([q, a]) => <Accordion key={q} question={q} answer={a} state="closed" />)}</div>}
+      {questions ?? <div style={{ maxWidth: 720 }}>{[["Can customers cancel online?", "Yes, up to 24 hours before. Deposits are refunded automatically."], ["Do I need a card reader?", "No. Customers pay by card, online banking or e-wallet when they book."], ["Can I move my existing bookings?", "Import them from a spreadsheet in a few minutes."]].map(([q, a]) => <Accordion key={q} question={q} answer={a} state="closed" />)}</div>}
     </Section>''', "common questions as an accordion list; 4 to 8 real questions, answers start with the answer.",
  {"title": '"Questions studios ask"', "body": '"Can\'t find yours? Message us any time."'})
 
@@ -88,7 +88,7 @@ S("CTA band", r'''<Section tone="inverse" center title={headline} body={body}>
  {"headline": '"Ready for fuller weeks?"', "body": '"Set up in an afternoon. Free for 30 days."'})
 
 S("Testimonial wall", r'''<Section title={headline}>
-      <div style={{ columns: "280px 3", columnGap: "var(--space-inline-lg)" }}>{[["No-shows dropped by half in the first month.", "Nurul Huda", "Owner, Huda Hair"], ["I stopped answering WhatsApp at midnight.", "Muthu Kumar", "Kopi Barber"], ["Deposits changed everything for our colour bookings.", "Sarah Tan", "Bloom Spa"]].map(([q, n, r]) => <div key={n} style={{ breakInside: "avoid", marginBottom: 16 }}><TestimonialCard quote={q} name={n} role={r} /></div>)}</div>
+      <div style={{ columns: "280px 3", columnGap: "var(--space-inline-lg)" }}>{[["No-shows dropped by half in the first month.", "Nurul Huda", "Owner, Huda Hair"], ["I stopped answering messages at midnight.", "Muthu Kumar", "Kopi Barber"], ["Deposits changed everything for our colour bookings.", "Sarah Tan", "Bloom Spa"]].map(([q, n, r]) => <div key={n} style={{ breakInside: "avoid", marginBottom: 16 }}><TestimonialCard quote={q} name={n} role={r} /></div>)}</div>
     </Section>''', "several short real quotes in a masonry wall, each with name and role.", {"headline": '"Studios that stopped chasing customers"'})
 
 S("Integration orbit", r'''<Section center title={headline} body="Seri Studio connects to the tools you already use.">
@@ -199,7 +199,7 @@ S("Profile header", r'''<header style={{ ...stack("var(--space-stack-md)"), padd
     </header>''', "the top of a person's or business's page: picture, name, role, and section links.", {"name": '"Lim Wei Ling"', "role": '"Senior stylist at Seri Studio"'})
 
 S("How it works section", r'''<Section center title="How it works">
-      <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: "var(--space-inline-lg)", textAlign: "left" }}>{[["Share your link", "Put it on Instagram, Google and WhatsApp."], ["Customers book and pay a deposit", "They pick a time that suits them."], ["Reminders go out", "No more chasing. Fewer no-shows."]].map(([t, b], i) => <li key={t} style={{ ...card, ...stack("8px") }}><span className="numeric-md" style={muted}>{i + 1}</span><h3 className="label-lg" style={{ margin: 0 }}>{t}</h3><p className="body-sm" style={{ margin: 0, ...muted }}>{b}</p></li>)}</ol>
+      <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: "var(--space-inline-lg)", textAlign: "left" }}>{[["Share your link", "Put it on your social pages and in your chat replies."], ["Customers book and pay a deposit", "They pick a time that suits them."], ["Reminders go out", "No more chasing. Fewer no-shows."]].map(([t, b], i) => <li key={t} style={{ ...card, ...stack("8px") }}><span className="numeric-md" style={muted}>{i + 1}</span><h3 className="label-lg" style={{ margin: 0 }}>{t}</h3><p className="body-sm" style={{ margin: 0, ...muted }}>{b}</p></li>)}</ol>
     </Section>''', "the process in 3 or 4 numbered steps (an ordered list), each a title and one line.")
 
 S("Team section", r'''<Section title="The team">
@@ -303,7 +303,7 @@ S("Work showcase section", r'''<Section title="Selected work">
     </Section>''', "a portfolio's best projects, one featured and the rest in a grid.")
 
 S("Alternatives section", r'''<Section title="What studios used before">
-      <div GRID>{[["Paper diary", "Free, but no reminders and no deposits."], ["WhatsApp only", "Familiar, but you answer at midnight."], ["Generic booking app", "Works, but not built for salons."]].map(([t, b]) => <FeatureCard key={t} title={t} body={b} />)}</div>
+      <div GRID>{[["Paper diary", "Free, but no reminders and no deposits."], ["Chat messages only", "Familiar, but you answer at midnight."], ["Generic booking app", "Works, but not built for salons."]].map(([t, b]) => <FeatureCard key={t} title={t} body={b} />)}</div>
     </Section>''', "the honest alternatives people consider and what each costs them; no named competitors.")
 
 S("Deliverables section", r'''<Section title="What you get">

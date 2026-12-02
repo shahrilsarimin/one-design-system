@@ -25,7 +25,7 @@ const cases: [string, React.ReactElement][] = [
   ["Cascader", <Cascader label="Service" value={[]} onChange={noop} options={[{ value: "hair", label: "Hair", children: [{ value: "cut", label: "Haircut" }] }]} />],
   ["OptionCard", <div role="radiogroup" aria-label="Plan"><OptionCard name="p" title="Monthly" meta="RM 49" description="Cancel any time" checked onChange={noop} /><OptionCard name="p" title="Yearly" meta="RM 490" onChange={noop} /></div>],
   ["TaskItem", <ul><TaskItem title="Call Aisyah back" done={false} onToggle={noop} due="Today" overdue /></ul>],
-  ["ConsentRow", <ConsentRow title="Booking reminders" description="A WhatsApp message the day before" checked={false} onChange={noop} icon={<Bell />} />],
+  ["ConsentRow", <ConsentRow title="Booking reminders" description="A text message the day before" checked={false} onChange={noop} icon={<Bell />} />],
   ["Keypad", <Keypad type="decimal" onKey={noop} onDelete={noop} />],
   ["KeypadKey", <KeypadKey value="⌫" label="Delete" />],
   ["SplitButton", <SplitButton label="Save" onClick={noop} options={[{ label: "Save as draft", onSelect: noop }]} />],

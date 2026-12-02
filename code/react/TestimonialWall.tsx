@@ -46,7 +46,7 @@ export type TestimonialWallProps = {
 export function TestimonialWall({ headline = "Studios that stopped chasing customers" }: TestimonialWallProps) {
   return (
     <Section title={headline}>
-      <div style={{ columns: "280px 3", columnGap: "var(--space-inline-lg)" }}>{[["No-shows dropped by half in the first month.", "Nurul Huda", "Owner, Huda Hair"], ["I stopped answering WhatsApp at midnight.", "Muthu Kumar", "Kopi Barber"], ["Deposits changed everything for our colour bookings.", "Sarah Tan", "Bloom Spa"]].map(([q, n, r]) => <div key={n} style={{ breakInside: "avoid", marginBottom: 16 }}><TestimonialCard quote={q} name={n} role={r} /></div>)}</div>
+      <div style={{ columns: "280px 3", columnGap: "var(--space-inline-lg)" }}>{[["No-shows dropped by half in the first month.", "Nurul Huda", "Owner, Huda Hair"], ["I stopped answering messages at midnight.", "Muthu Kumar", "Kopi Barber"], ["Deposits changed everything for our colour bookings.", "Sarah Tan", "Bloom Spa"]].map(([q, n, r]) => <div key={n} style={{ breakInside: "avoid", marginBottom: 16 }}><TestimonialCard quote={q} name={n} role={r} /></div>)}</div>
     </Section>
   );
 }

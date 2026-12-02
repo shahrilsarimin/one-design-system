@@ -45,7 +45,7 @@ export type HowItWorksSectionProps = {
 export function HowItWorksSection({  }: HowItWorksSectionProps) {
   return (
     <Section center title="How it works">
-      <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: "var(--space-inline-lg)", textAlign: "left" }}>{[["Share your link", "Put it on Instagram, Google and WhatsApp."], ["Customers book and pay a deposit", "They pick a time that suits them."], ["Reminders go out", "No more chasing. Fewer no-shows."]].map(([t, b], i) => <li key={t} style={{ ...card, ...stack("8px") }}><span className="numeric-md" style={muted}>{i + 1}</span><h3 className="label-lg" style={{ margin: 0 }}>{t}</h3><p className="body-sm" style={{ margin: 0, ...muted }}>{b}</p></li>)}</ol>
+      <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: "var(--space-inline-lg)", textAlign: "left" }}>{[["Share your link", "Put it on your social pages and in your chat replies."], ["Customers book and pay a deposit", "They pick a time that suits them."], ["Reminders go out", "No more chasing. Fewer no-shows."]].map(([t, b], i) => <li key={t} style={{ ...card, ...stack("8px") }}><span className="numeric-md" style={muted}>{i + 1}</span><h3 className="label-lg" style={{ margin: 0 }}>{t}</h3><p className="body-sm" style={{ margin: 0, ...muted }}>{b}</p></li>)}</ol>
     </Section>
   );
 }

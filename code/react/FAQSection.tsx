@@ -50,7 +50,7 @@ export type FAQSectionProps = {
 export function FAQSection({ title = "Questions studios ask", body = "Can't find yours? Message us any time.", questions }: FAQSectionProps) {
   return (
     <Section title={title} body={body}>
-      {questions ?? <div style={{ maxWidth: 720 }}>{[["Can customers cancel online?", "Yes, up to 24 hours before. Deposits are refunded automatically."], ["Do I need a card reader?", "No. Customers pay by card, FPX or e-wallet when they book."], ["Can I move my existing bookings?", "Import them from a spreadsheet in a few minutes."]].map(([q, a]) => <Accordion key={q} question={q} answer={a} state="closed" />)}</div>}
+      {questions ?? <div style={{ maxWidth: 720 }}>{[["Can customers cancel online?", "Yes, up to 24 hours before. Deposits are refunded automatically."], ["Do I need a card reader?", "No. Customers pay by card, online banking or e-wallet when they book."], ["Can I move my existing bookings?", "Import them from a spreadsheet in a few minutes."]].map(([q, a]) => <Accordion key={q} question={q} answer={a} state="closed" />)}</div>}
     </Section>
   );
 }
