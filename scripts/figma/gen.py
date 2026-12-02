@@ -100,4 +100,8 @@ def finish(batch):
     if add: open(idx, "a").write(f"// {batch} (generated props, hand-written markup)\n" + "\n".join(add) + "\n")
     os.makedirs(os.path.join(ROOT, "code/tests/generated"), exist_ok=True)
     json.dump([f for _, f in WRITTEN], open(os.path.join(ROOT, "code/tests/generated", f"{batch}.json"), "w"))
+    gd = os.path.join(ROOT, "code/tests/generated"); allnames = []
+    for fn in sorted(os.listdir(gd)):
+        if fn.endswith(".json"): allnames += json.load(open(os.path.join(gd, fn)))
+    open(os.path.join(gd, "names.ts"), "w").write("// Written by scripts/figma/gen.py: every generated component, for tests/generated.test.tsx\nexport const names: string[] = " + json.dumps(allnames) + ";\n")
     print(batch, len(WRITTEN), [f for _, f in WRITTEN])

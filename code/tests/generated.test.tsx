@@ -6,8 +6,7 @@ import * as React from "react";
 import * as One from "../react";
 
 afterEach(cleanup);
-const lists = (import.meta as unknown as { glob: (p: string, o: object) => Record<string, string[]> }).glob("./generated/*.json", { eager: true, import: "default" });
-const names = Object.values(lists).flat();
+import { names } from "./generated/names";
 
 describe("generated components render with defaults and have no axe violations", () => {
   for (const n of names) it(n, async () => {
